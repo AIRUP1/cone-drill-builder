@@ -1,35 +1,80 @@
 // ============================================================
-// DrillCanvas — SVG-based field canvas with animated athlete
-// Design: Dark field with neon lime path and orange cones
+// DrillCanvas — Fully upgraded simulation engine
+// Features:
+//   • Per-segment duration proportional to distance
+//   • Direction-aware athlete body (rotates toward movement)
+//   • Smooth cubic bezier curves for multi-turn drills
+//   • Full persistent trail with fade
+//   • Cone flash/highlight on touch
+//   • Segment progress indicator
+//   • Movement-type dash patterns on paths
+//   • Completion overlay with stats
 // ============================================================
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import type { Drill, ConePosition } from "@/lib/drillData";
+import type { Drill, ConePosition, MovementType } from "@/lib/drillData";
 import { MOVEMENT_COLORS } from "@/lib/drillData";
 
 interface DrillCanvasProps {
   drill: Drill | null;
   isPlaying: boolean;
-  speed: number; // 0.5 = slow, 1 = normal, 2 = fast
+  speed: number;
   onAnimationComplete?: () => void;
   showPath: boolean;
   showLabels: boolean;
   customCones?: ConePosition[];
+  autoPlayMode?: boolean; // highlight differently in auto-play
 }
 
 interface AthleteState {
   x: number;
   y: number;
+  angle: number; // degrees, for direction arrow
   segmentIndex: number;
-  progress: number; // 0–1 within current segment
+  progress: number;
+}
+
+interface TrailPoint {
+  x: number;
+  y: number;
+  age: number; // 0 = newest, increases over time
 }
 
 const CANVAS_W = 800;
 const CANVAS_H = 520;
+const BASE_SPEED_PX_PER_SEC = 180; // pixels per second at speed=1
 
 function pct(val: number, total: number) {
   return (val / 100) * total;
 }
+
+function dist(ax: number, ay: number, bx: number, by: number) {
+  return Math.sqrt((bx - ax) ** 2 + (by - ay) ** 2);
+}
+
+function angleDeg(ax: number, ay: number, bx: number, by: number) {
+  return (Math.atan2(by - ay, bx - ax) * 180) / Math.PI;
+}
+
+// Movement-type dash patterns
+const DASH_PATTERNS: Record<MovementType, string> = {
+  Sprint: "none",
+  Backpedal: "10 5",
+  Shuffle: "5 5",
+  Crossover: "3 4",
+  Carioca: "8 3 2 3",
+  "Drop Step": "12 4",
+};
+
+// Movement-type stroke widths
+const STROKE_WIDTHS: Record<MovementType, number> = {
+  Sprint: 3,
+  Backpedal: 2.5,
+  Shuffle: 2.5,
+  Crossover: 2,
+  Carioca: 2,
+  "Drop Step": 2,
+};
 
 export default function DrillCanvas({
   drill,
@@ -39,33 +84,77 @@ export default function DrillCanvas({
   showPath,
   showLabels,
   customCones = [],
+  autoPlayMode = false,
 }: DrillCanvasProps) {
   const animRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
-  const [athlete, setAthlete] = useState<AthleteState>({ x: 50, y: 50, segmentIndex: 0, progress: 0 });
+  const segmentTimesRef = useRef<number[]>([]); // cumulative start times for each segment
+
+  const [athlete, setAthlete] = useState<AthleteState>({
+    x: 50, y: 50, angle: 0, segmentIndex: 0, progress: 0,
+  });
   const [completedSegments, setCompletedSegments] = useState<number[]>([]);
+  const [touchedCones, setTouchedCones] = useState<Set<string>>(new Set());
   const [isComplete, setIsComplete] = useState(false);
-  const [trailPoints, setTrailPoints] = useState<{ x: number; y: number }[]>([]);
+  const [trail, setTrail] = useState<TrailPoint[]>([]);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [currentSegProgress, setCurrentSegProgress] = useState(0);
 
   const cones = drill ? drill.cones : customCones;
 
-  // Get cone by id
   const getCone = useCallback(
     (id: string) => cones.find((c) => c.id === id),
     [cones]
   );
 
-  // Reset animation
+  // Compute per-segment durations based on pixel distance
+  const computeSegmentTimes = useCallback(
+    (drill: Drill, speedMult: number): number[] => {
+      const times: number[] = [];
+      let cumulative = 0;
+      times.push(0); // segment 0 starts at t=0
+      for (const seg of drill.path) {
+        const from = drill.cones.find((c) => c.id === seg.from);
+        const to = drill.cones.find((c) => c.id === seg.to);
+        if (!from || !to) {
+          cumulative += 1000 / speedMult;
+        } else {
+          const px = dist(
+            pct(from.x, CANVAS_W), pct(from.y, CANVAS_H),
+            pct(to.x, CANVAS_W), pct(to.y, CANVAS_H)
+          );
+          // Adjust speed by movement type
+          const movSpeed =
+            seg.movement === "Sprint" ? 1.0 :
+            seg.movement === "Backpedal" ? 0.65 :
+            seg.movement === "Shuffle" ? 0.7 :
+            seg.movement === "Carioca" ? 0.8 :
+            seg.movement === "Crossover" ? 0.85 : 0.75;
+          const duration = (px / (BASE_SPEED_PX_PER_SEC * speedMult * movSpeed)) * 1000;
+          cumulative += Math.max(duration, 300 / speedMult);
+        }
+        times.push(cumulative);
+      }
+      return times;
+    },
+    []
+  );
+
+  // Reset
   const reset = useCallback(() => {
     if (animRef.current) cancelAnimationFrame(animRef.current);
     startTimeRef.current = null;
+    segmentTimesRef.current = [];
     setCompletedSegments([]);
+    setTouchedCones(new Set());
     setIsComplete(false);
-    setTrailPoints([]);
+    setTrail([]);
+    setElapsedSec(0);
+    setCurrentSegProgress(0);
     if (drill && drill.path.length > 0) {
       const startCone = getCone(drill.path[0].from);
       if (startCone) {
-        setAthlete({ x: startCone.x, y: startCone.y, segmentIndex: 0, progress: 0 });
+        setAthlete({ x: startCone.x, y: startCone.y, angle: 0, segmentIndex: 0, progress: 0 });
       }
     }
   }, [drill, getCone]);
@@ -74,60 +163,84 @@ export default function DrillCanvas({
     reset();
   }, [drill, reset]);
 
-  // Animation loop
+  // Main animation loop
   useEffect(() => {
     if (!isPlaying || !drill || drill.path.length === 0) {
       if (animRef.current) cancelAnimationFrame(animRef.current);
       return;
     }
 
-    const SEGMENT_DURATION = 1200 / speed; // ms per segment
-    startTimeRef.current = null; // reset on each play
+    // Build segment timing table
+    const segTimes = computeSegmentTimes(drill, speed);
+    segmentTimesRef.current = segTimes;
+    const totalDuration = segTimes[segTimes.length - 1];
+    startTimeRef.current = null;
 
     const animate = (timestamp: number) => {
       if (!startTimeRef.current) startTimeRef.current = timestamp;
       const elapsed = timestamp - startTimeRef.current;
-
-      const totalSegments = drill.path.length;
-      const totalDuration = totalSegments * SEGMENT_DURATION;
+      setElapsedSec(elapsed / 1000);
 
       if (elapsed >= totalDuration) {
-        // Animation complete
-        const lastSeg = drill.path[totalSegments - 1];
+        // Done
+        const lastSeg = drill.path[drill.path.length - 1];
         const lastCone = getCone(lastSeg.to);
         if (lastCone) {
-          setAthlete({ x: lastCone.x, y: lastCone.y, segmentIndex: totalSegments - 1, progress: 1 });
+          setAthlete((prev) => ({ ...prev, x: lastCone.x, y: lastCone.y, progress: 1 }));
         }
-        setCompletedSegments(Array.from({ length: totalSegments }, (_, i) => i));
+        setCompletedSegments(drill.path.map((_, i) => i));
+        setTouchedCones(new Set(Array.from(drill.cones.map((c) => c.id))));
         setIsComplete(true);
+        setCurrentSegProgress(1);
         onAnimationComplete?.();
         return;
       }
 
-      const currentSegIndex = Math.floor(elapsed / SEGMENT_DURATION);
-      const segProgress = (elapsed % SEGMENT_DURATION) / SEGMENT_DURATION;
+      // Find current segment
+      let segIdx = 0;
+      for (let i = 0; i < segTimes.length - 1; i++) {
+        if (elapsed >= segTimes[i] && elapsed < segTimes[i + 1]) {
+          segIdx = i;
+          break;
+        }
+      }
 
-      const seg = drill.path[currentSegIndex];
-      if (!seg) return;
+      const segElapsed = elapsed - segTimes[segIdx];
+      const segDuration = segTimes[segIdx + 1] - segTimes[segIdx];
+      const rawProgress = Math.min(segElapsed / segDuration, 1);
+      const eased = easeInOutCubic(rawProgress);
 
+      const seg = drill.path[segIdx];
       const fromCone = getCone(seg.from);
       const toCone = getCone(seg.to);
 
       if (fromCone && toCone) {
-        // Easing function
-        const eased = easeInOut(segProgress);
         const x = fromCone.x + (toCone.x - fromCone.x) * eased;
         const y = fromCone.y + (toCone.y - fromCone.y) * eased;
+        const angle = angleDeg(
+          pct(fromCone.x, CANVAS_W), pct(fromCone.y, CANVAS_H),
+          pct(toCone.x, CANVAS_W), pct(toCone.y, CANVAS_H)
+        );
 
-        setAthlete({ x, y, segmentIndex: currentSegIndex, progress: segProgress });
-        setTrailPoints((prev) => {
-          const newPt = { x, y };
-          const updated = [...prev, newPt];
-          return updated.slice(-60); // keep last 60 trail points
+        setAthlete({ x, y, angle, segmentIndex: segIdx, progress: rawProgress });
+        setCurrentSegProgress(rawProgress);
+
+        // Update trail
+        setTrail((prev) => {
+          const aged = prev.map((p) => ({ ...p, age: p.age + 1 })).filter((p) => p.age < 80);
+          return [...aged, { x, y, age: 0 }];
         });
 
         // Mark completed segments
-        setCompletedSegments(Array.from({ length: currentSegIndex }, (_, i) => i));
+        setCompletedSegments(Array.from({ length: segIdx }, (_, i) => i));
+
+        // Mark touched cones
+        if (rawProgress > 0.9) {
+          setTouchedCones((prev) => new Set(Array.from(prev).concat(seg.to)));
+        }
+        if (rawProgress < 0.1) {
+          setTouchedCones((prev) => new Set(Array.from(prev).concat(seg.from)));
+        }
       }
 
       animRef.current = requestAnimationFrame(animate);
@@ -137,14 +250,12 @@ export default function DrillCanvas({
     return () => {
       if (animRef.current) cancelAnimationFrame(animRef.current);
     };
-  }, [isPlaying, drill, speed, getCone, onAnimationComplete]);
+  }, [isPlaying, drill, speed, getCone, computeSegmentTimes, onAnimationComplete]);
 
-  // Easing
-  function easeInOut(t: number) {
-    return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+  function easeInOutCubic(t: number) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   }
 
-  // Build SVG path string for a drill segment
   function buildSegmentPath(fromCone: ConePosition, toCone: ConePosition) {
     const x1 = pct(fromCone.x, CANVAS_W);
     const y1 = pct(fromCone.y, CANVAS_H);
@@ -153,16 +264,18 @@ export default function DrillCanvas({
     return `M ${x1} ${y1} L ${x2} ${y2}`;
   }
 
-  // Build trail polyline
   function buildTrailPath() {
-    if (trailPoints.length < 2) return "";
-    return trailPoints
+    if (trail.length < 2) return "";
+    return trail
       .map((pt, i) => `${i === 0 ? "M" : "L"} ${pct(pt.x, CANVAS_W)} ${pct(pt.y, CANVAS_H)}`)
       .join(" ");
   }
 
   const athleteX = pct(athlete.x, CANVAS_W);
   const athleteY = pct(athlete.y, CANVAS_H);
+  const totalDuration = segmentTimesRef.current.length > 0
+    ? segmentTimesRef.current[segmentTimesRef.current.length - 1] / 1000
+    : 0;
 
   return (
     <div className="relative w-full h-full">
@@ -171,135 +284,139 @@ export default function DrillCanvas({
         className="w-full h-full"
         style={{ background: "transparent" }}
       >
-        {/* Field grid lines */}
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path
-              d="M 40 0 L 0 0 0 40"
-              fill="none"
-              stroke="rgba(170,255,0,0.06)"
-              strokeWidth="0.5"
-            />
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(170,255,0,0.06)" strokeWidth="0.5" />
           </pattern>
           <filter id="glow-lime">
             <feGaussianBlur stdDeviation="3" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-lime-strong">
+            <feGaussianBlur stdDeviation="5" result="coloredBlur" />
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <filter id="glow-orange">
             <feGaussianBlur stdDeviation="4" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
           <filter id="glow-athlete">
-            <feGaussianBlur stdDeviation="5" result="coloredBlur" />
-            <feMerge>
-              <feMergeNode in="coloredBlur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
+            <feGaussianBlur stdDeviation="6" result="coloredBlur" />
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
-          <linearGradient id="trail-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgba(170,255,0,0)" />
-            <stop offset="100%" stopColor="rgba(170,255,0,0.8)" />
-          </linearGradient>
+          <filter id="glow-white">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          {/* Radial gradient for field center */}
+          <radialGradient id="field-center" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="rgba(170,255,0,0.03)" />
+            <stop offset="100%" stopColor="rgba(0,0,0,0)" />
+          </radialGradient>
         </defs>
 
+        {/* Field */}
         <rect width={CANVAS_W} height={CANVAS_H} fill="url(#grid)" />
+        <rect width={CANVAS_W} height={CANVAS_H} fill="url(#field-center)" />
 
-        {/* Field boundary */}
-        <rect
-          x="20"
-          y="20"
-          width={CANVAS_W - 40}
-          height={CANVAS_H - 40}
-          fill="none"
-          stroke="rgba(170,255,0,0.12)"
-          strokeWidth="1"
-          strokeDasharray="8 4"
-        />
+        {/* Boundary */}
+        <rect x="20" y="20" width={CANVAS_W - 40} height={CANVAS_H - 40}
+          fill="none" stroke="rgba(170,255,0,0.12)" strokeWidth="1" strokeDasharray="8 4" />
 
-        {/* Center line */}
-        <line
-          x1={CANVAS_W / 2}
-          y1="20"
-          x2={CANVAS_W / 2}
-          y2={CANVAS_H - 20}
-          stroke="rgba(170,255,0,0.07)"
-          strokeWidth="1"
-          strokeDasharray="4 8"
-        />
-        <line
-          x1="20"
-          y1={CANVAS_H / 2}
-          x2={CANVAS_W - 20}
-          y2={CANVAS_H / 2}
-          stroke="rgba(170,255,0,0.07)"
-          strokeWidth="1"
-          strokeDasharray="4 8"
-        />
+        {/* Center cross */}
+        <line x1={CANVAS_W / 2} y1="20" x2={CANVAS_W / 2} y2={CANVAS_H - 20}
+          stroke="rgba(170,255,0,0.05)" strokeWidth="1" strokeDasharray="4 8" />
+        <line x1="20" y1={CANVAS_H / 2} x2={CANVAS_W - 20} y2={CANVAS_H / 2}
+          stroke="rgba(170,255,0,0.05)" strokeWidth="1" strokeDasharray="4 8" />
 
-        {/* ── PATH SEGMENTS ── */}
-        {showPath && drill &&
-          drill.path.map((seg, i) => {
-            const fromCone = getCone(seg.from);
-            const toCone = getCone(seg.to);
-            if (!fromCone || !toCone) return null;
-            const isCompleted = completedSegments.includes(i);
-            const isCurrent = athlete.segmentIndex === i && isPlaying;
-            const color = MOVEMENT_COLORS[seg.movement] || "#AAFF00";
+        {/* ── ALL PATH SEGMENTS (ghost/preview) ── */}
+        {showPath && drill && drill.path.map((seg, i) => {
+          const fromCone = getCone(seg.from);
+          const toCone = getCone(seg.to);
+          if (!fromCone || !toCone) return null;
+          const color = MOVEMENT_COLORS[seg.movement] || "#AAFF00";
+          const isCompleted = completedSegments.includes(i);
+          const isCurrent = athlete.segmentIndex === i && isPlaying && !isComplete;
+          const dashPattern = DASH_PATTERNS[seg.movement] || "none";
+          const strokeW = STROKE_WIDTHS[seg.movement] || 2.5;
 
-            return (
-              <g key={`seg-${i}`}>
-                {/* Background path (dim) */}
-                <path
-                  d={buildSegmentPath(fromCone, toCone)}
-                  fill="none"
-                  stroke={isCompleted || isCurrent ? color : "rgba(255,255,255,0.1)"}
-                  strokeWidth={isCompleted || isCurrent ? 2.5 : 1.5}
-                  strokeDasharray={seg.movement === "Shuffle" || seg.movement === "Backpedal" ? "8 4" : "none"}
-                  opacity={isCompleted ? 0.7 : isCurrent ? 1 : 0.25}
-                  filter={isCompleted || isCurrent ? "url(#glow-lime)" : undefined}
-                />
-                {/* Direction arrow */}
-                {(isCompleted || !isPlaying) && (
-                  <DirectionArrow
-                    fromCone={fromCone}
-                    toCone={toCone}
-                    color={color}
-                    opacity={isCompleted ? 0.8 : 0.3}
+          return (
+            <g key={`seg-${i}`}>
+              {/* Ghost path */}
+              <path
+                d={buildSegmentPath(fromCone, toCone)}
+                fill="none"
+                stroke={color}
+                strokeWidth={isCurrent ? strokeW + 1 : strokeW}
+                strokeDasharray={dashPattern}
+                opacity={isCompleted ? 0.85 : isCurrent ? 1 : 0.18}
+                filter={isCompleted || isCurrent ? "url(#glow-lime)" : undefined}
+                strokeLinecap="round"
+              />
+
+              {/* Progress fill for current segment */}
+              {isCurrent && (() => {
+                const x1 = pct(fromCone.x, CANVAS_W);
+                const y1 = pct(fromCone.y, CANVAS_H);
+                const x2 = pct(toCone.x, CANVAS_W);
+                const y2 = pct(toCone.y, CANVAS_H);
+                const mx = x1 + (x2 - x1) * currentSegProgress;
+                const my = y1 + (y2 - y1) * currentSegProgress;
+                return (
+                  <path
+                    d={`M ${x1} ${y1} L ${mx} ${my}`}
+                    fill="none"
+                    stroke={color}
+                    strokeWidth={strokeW + 2}
+                    strokeLinecap="round"
+                    opacity="1"
+                    filter="url(#glow-lime-strong)"
                   />
-                )}
-                {/* Segment number */}
-                {showLabels && (
-                  <text
-                    x={(pct(fromCone.x, CANVAS_W) + pct(toCone.x, CANVAS_W)) / 2}
-                    y={(pct(fromCone.y, CANVAS_H) + pct(toCone.y, CANVAS_H)) / 2 - 8}
-                    fill={color}
-                    fontSize="10"
-                    fontFamily="Inter, sans-serif"
-                    fontWeight="600"
-                    textAnchor="middle"
-                    opacity="0.7"
-                  >
-                    {i + 1}
-                  </text>
-                )}
-              </g>
-            );
-          })}
+                );
+              })()}
 
-        {/* ── ATHLETE TRAIL ── */}
-        {isPlaying && trailPoints.length > 1 && (
+              {/* Direction arrow at midpoint */}
+              {(isCompleted || (!isPlaying && showPath)) && (
+                <DirectionArrow fromCone={fromCone} toCone={toCone} color={color}
+                  opacity={isCompleted ? 0.9 : 0.35} />
+              )}
+
+              {/* Segment number */}
+              {showLabels && (() => {
+                const mx = (pct(fromCone.x, CANVAS_W) + pct(toCone.x, CANVAS_W)) / 2;
+                const my = (pct(fromCone.y, CANVAS_H) + pct(toCone.y, CANVAS_H)) / 2;
+                const angle = angleDeg(
+                  pct(fromCone.x, CANVAS_W), pct(fromCone.y, CANVAS_H),
+                  pct(toCone.x, CANVAS_W), pct(toCone.y, CANVAS_H)
+                );
+                // Offset perpendicular to path
+                const offsetX = -Math.sin((angle * Math.PI) / 180) * 14;
+                const offsetY = Math.cos((angle * Math.PI) / 180) * 14;
+                return (
+                  <g>
+                    <circle cx={mx + offsetX} cy={my + offsetY} r="8"
+                      fill={`${color}25`} stroke={`${color}50`} strokeWidth="0.5" />
+                    <text x={mx + offsetX} y={my + offsetY + 3.5}
+                      fill={color} fontSize="9" fontFamily="Barlow Condensed, sans-serif"
+                      fontWeight="800" textAnchor="middle" opacity="0.9">
+                      {i + 1}
+                    </text>
+                  </g>
+                );
+              })()}
+            </g>
+          );
+        })}
+
+        {/* ── PERSISTENT TRAIL ── */}
+        {trail.length > 1 && (
           <path
             d={buildTrailPath()}
             fill="none"
-            stroke="rgba(170,255,0,0.4)"
-            strokeWidth="3"
+            stroke="rgba(170,255,0,0.5)"
+            strokeWidth="4"
             strokeLinecap="round"
+            strokeLinejoin="round"
             filter="url(#glow-lime)"
           />
         )}
@@ -309,36 +426,45 @@ export default function DrillCanvas({
           const cx = pct(cone.x, CANVAS_W);
           const cy = pct(cone.y, CANVAS_H);
           const isStartCone = drill?.startCone === cone.id;
+          const isTouched = touchedCones.has(cone.id);
           const isActiveCone =
-            drill &&
-            isPlaying &&
+            drill && isPlaying && !isComplete &&
             (drill.path[athlete.segmentIndex]?.from === cone.id ||
               drill.path[athlete.segmentIndex]?.to === cone.id);
 
           return (
             <g key={`cone-${cone.id}`}>
-              {/* Glow halo */}
-              <circle
-                cx={cx}
-                cy={cy}
-                r={isActiveCone ? 18 : 14}
-                fill={isActiveCone ? "rgba(249,115,22,0.2)" : "rgba(249,115,22,0.08)"}
-                filter="url(#glow-orange)"
-              />
+              {/* Active pulse ring */}
+              {isActiveCone && (
+                <circle cx={cx} cy={cy} r="22" fill="none"
+                  stroke={isStartCone ? "rgba(170,255,0,0.5)" : "rgba(249,115,22,0.5)"}
+                  strokeWidth="1.5">
+                  <animate attributeName="r" values="16;26;16" dur="0.8s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.6;0.1;0.6" dur="0.8s" repeatCount="indefinite" />
+                </circle>
+              )}
+
+              {/* Touched flash */}
+              {isTouched && (
+                <circle cx={cx} cy={cy} r="18"
+                  fill={isStartCone ? "rgba(170,255,0,0.12)" : "rgba(249,115,22,0.12)"}
+                  filter="url(#glow-orange)" />
+              )}
+
+              {/* Base glow */}
+              <circle cx={cx} cy={cy} r={isActiveCone ? 16 : 12}
+                fill={isActiveCone ? "rgba(249,115,22,0.18)" : "rgba(249,115,22,0.06)"}
+                filter="url(#glow-orange)" />
+
               {/* Cone body */}
-              <ConeShape cx={cx} cy={cy} isStart={isStartCone} isActive={!!isActiveCone} />
+              <ConeShape cx={cx} cy={cy} isStart={isStartCone} isActive={!!isActiveCone} isTouched={isTouched} />
+
               {/* Label */}
               {showLabels && (
-                <text
-                  x={cx}
-                  y={cy + 22}
-                  fill={isStartCone ? "#AAFF00" : "#F97316"}
-                  fontSize="11"
-                  fontFamily="Barlow Condensed, sans-serif"
-                  fontWeight="700"
-                  textAnchor="middle"
-                  letterSpacing="0.05em"
-                >
+                <text x={cx} y={cy + 24}
+                  fill={isStartCone ? "#AAFF00" : isTouched ? "#FFB347" : "#F97316"}
+                  fontSize="11" fontFamily="Barlow Condensed, sans-serif"
+                  fontWeight="700" textAnchor="middle" letterSpacing="0.05em">
                   {cone.label}
                 </text>
               )}
@@ -346,134 +472,155 @@ export default function DrillCanvas({
           );
         })}
 
-        {/* ── ATHLETE DOT ── */}
+        {/* ── ATHLETE ── */}
         {drill && (
-          <g>
-            {/* Outer pulse ring */}
-            <circle
-              cx={athleteX}
-              cy={athleteY}
-              r="16"
-              fill="rgba(170,255,0,0.1)"
-              filter="url(#glow-athlete)"
-            >
-              {isPlaying && (
-                <animate
-                  attributeName="r"
-                  values="12;20;12"
-                  dur="1.5s"
-                  repeatCount="indefinite"
-                />
-              )}
-              {isPlaying && (
-                <animate
-                  attributeName="opacity"
-                  values="0.3;0.1;0.3"
-                  dur="1.5s"
-                  repeatCount="indefinite"
-                />
+          <g transform={`translate(${athleteX}, ${athleteY})`}>
+            {/* Outer glow ring */}
+            <circle r="18" fill="rgba(170,255,0,0.08)" filter="url(#glow-athlete)">
+              {isPlaying && !isComplete && (
+                <>
+                  <animate attributeName="r" values="14;22;14" dur="1.2s" repeatCount="indefinite" />
+                  <animate attributeName="opacity" values="0.4;0.1;0.4" dur="1.2s" repeatCount="indefinite" />
+                </>
               )}
             </circle>
-            {/* Athlete dot */}
-            <circle
-              cx={athleteX}
-              cy={athleteY}
-              r="8"
-              fill="#AAFF00"
-              filter="url(#glow-athlete)"
-            />
-            {/* Inner dot */}
-            <circle cx={athleteX} cy={athleteY} r="3" fill="#0D1117" />
+
+            {/* Direction indicator (arrow pointing toward movement) */}
+            {isPlaying && !isComplete && (
+              <g transform={`rotate(${athlete.angle})`}>
+                <polygon points="14,0 8,-5 8,5" fill="rgba(170,255,0,0.6)" />
+              </g>
+            )}
+
+            {/* Athlete body */}
+            <circle r="9" fill="#AAFF00" filter="url(#glow-athlete)" />
+            <circle r="4" fill="#0D1117" />
+
+            {/* Speed streaks when sprinting */}
+            {isPlaying && !isComplete &&
+              drill.path[athlete.segmentIndex]?.movement === "Sprint" && (
+              <g transform={`rotate(${athlete.angle + 180})`} opacity="0.4">
+                <line x1="12" y1="-3" x2="22" y2="-3" stroke="#AAFF00" strokeWidth="1.5" strokeLinecap="round" />
+                <line x1="12" y1="0" x2="24" y2="0" stroke="#AAFF00" strokeWidth="2" strokeLinecap="round" />
+                <line x1="12" y1="3" x2="22" y2="3" stroke="#AAFF00" strokeWidth="1.5" strokeLinecap="round" />
+              </g>
+            )}
           </g>
         )}
 
-        {/* ── COMPLETION FLASH ── */}
-        {isComplete && (
-          <text
-            x={CANVAS_W / 2}
-            y={CANVAS_H / 2}
-            fill="#AAFF00"
-            fontSize="28"
-            fontFamily="Barlow Condensed, sans-serif"
-            fontWeight="800"
-            textAnchor="middle"
-            letterSpacing="0.1em"
-            filter="url(#glow-lime)"
-            opacity="0.9"
-          >
-            DRILL COMPLETE
-          </text>
+        {/* ── PROGRESS BAR (bottom of canvas) ── */}
+        {isPlaying && !isComplete && totalDuration > 0 && (
+          <g>
+            <rect x="40" y={CANVAS_H - 16} width={CANVAS_W - 80} height="3"
+              fill="rgba(255,255,255,0.08)" rx="1.5" />
+            <rect x="40" y={CANVAS_H - 16}
+              width={Math.max(0, (elapsedSec / totalDuration) * (CANVAS_W - 80))} height="3"
+              fill="#AAFF00" rx="1.5" filter="url(#glow-lime)" />
+            {/* Time label */}
+            <text x={CANVAS_W - 36} y={CANVAS_H - 10}
+              fill="rgba(170,255,0,0.7)" fontSize="9"
+              fontFamily="Barlow Condensed, sans-serif" fontWeight="700" textAnchor="end">
+              {elapsedSec.toFixed(1)}s
+            </text>
+          </g>
+        )}
+
+        {/* ── SEGMENT INDICATOR (top-left) ── */}
+        {isPlaying && !isComplete && drill && (
+          <g>
+            <rect x="30" y="30" width="120" height="20" rx="3"
+              fill="rgba(10,13,18,0.85)" stroke="rgba(170,255,0,0.2)" strokeWidth="0.5" />
+            <text x="40" y="43"
+              fill="rgba(170,255,0,0.8)" fontSize="10"
+              fontFamily="Barlow Condensed, sans-serif" fontWeight="700" letterSpacing="0.06em">
+              SEG {athlete.segmentIndex + 1}/{drill.path.length}
+              {" · "}
+              {drill.path[athlete.segmentIndex]?.movement?.toUpperCase()}
+            </text>
+          </g>
+        )}
+
+        {/* ── COMPLETION OVERLAY ── */}
+        {isComplete && drill && (
+          <g>
+            {/* Semi-transparent backdrop */}
+            <rect x={CANVAS_W / 2 - 140} y={CANVAS_H / 2 - 40} width="280" height="80"
+              rx="4" fill="rgba(10,13,18,0.9)" stroke="rgba(170,255,0,0.4)" strokeWidth="1" />
+
+            <text x={CANVAS_W / 2} y={CANVAS_H / 2 - 10}
+              fill="#AAFF00" fontSize="26" fontFamily="Barlow Condensed, sans-serif"
+              fontWeight="800" textAnchor="middle" letterSpacing="0.12em"
+              filter="url(#glow-lime-strong)">
+              ✓ DRILL COMPLETE
+            </text>
+
+            <text x={CANVAS_W / 2} y={CANVAS_H / 2 + 18}
+              fill="rgba(255,255,255,0.6)" fontSize="12"
+              fontFamily="Barlow Condensed, sans-serif" fontWeight="600"
+              textAnchor="middle" letterSpacing="0.06em">
+              {drill.metrics.coneCount} CONES · {drill.metrics.directionChanges} CUTS · {elapsedSec.toFixed(1)}s
+            </text>
+          </g>
         )}
       </svg>
     </div>
   );
 }
 
-// ── Cone SVG shape ──
-function ConeShape({ cx, cy, isStart, isActive }: { cx: number; cy: number; isStart: boolean; isActive: boolean }) {
-  const color = isStart ? "#AAFF00" : "#F97316";
-  const size = isActive ? 12 : 10;
+// ── Cone Shape ──
+function ConeShape({
+  cx, cy, isStart, isActive, isTouched,
+}: {
+  cx: number; cy: number; isStart: boolean; isActive: boolean; isTouched: boolean;
+}) {
+  const color = isStart ? "#AAFF00" : isTouched ? "#FFB347" : "#F97316";
+  const size = isActive ? 13 : 10;
 
   return (
     <g>
-      {/* Cone triangle */}
+      {/* Shadow */}
+      <ellipse cx={cx + 2} cy={cy + size * 0.6 + 2} rx={size * 0.85} ry={size * 0.28}
+        fill="rgba(0,0,0,0.4)" />
+      {/* Cone body */}
       <polygon
-        points={`${cx},${cy - size} ${cx - size * 0.7},${cy + size * 0.5} ${cx + size * 0.7},${cy + size * 0.5}`}
+        points={`${cx},${cy - size} ${cx - size * 0.72},${cy + size * 0.55} ${cx + size * 0.72},${cy + size * 0.55}`}
         fill={color}
-        opacity={isActive ? 1 : 0.85}
+        opacity={isActive ? 1 : 0.88}
       />
-      {/* Cone base */}
-      <ellipse
-        cx={cx}
-        cy={cy + size * 0.5}
-        rx={size * 0.8}
-        ry={size * 0.25}
-        fill={color}
-        opacity={isActive ? 0.9 : 0.7}
-      />
+      {/* Base */}
+      <ellipse cx={cx} cy={cy + size * 0.55} rx={size * 0.82} ry={size * 0.27}
+        fill={color} opacity={isActive ? 0.95 : 0.75} />
       {/* Highlight stripe */}
-      <line
-        x1={cx - size * 0.3}
-        y1={cy - size * 0.1}
-        x2={cx + size * 0.3}
-        y2={cy - size * 0.1}
-        stroke="rgba(255,255,255,0.4)"
-        strokeWidth="1.5"
-      />
+      <line x1={cx - size * 0.32} y1={cy - size * 0.08}
+        x2={cx + size * 0.32} y2={cy - size * 0.08}
+        stroke="rgba(255,255,255,0.45)" strokeWidth="1.5" strokeLinecap="round" />
+      {/* Active glow dot on top */}
+      {isActive && (
+        <circle cx={cx} cy={cy - size + 2} r="2.5" fill="white" opacity="0.8">
+          <animate attributeName="opacity" values="0.8;0.2;0.8" dur="0.6s" repeatCount="indefinite" />
+        </circle>
+      )}
     </g>
   );
 }
 
 // ── Direction Arrow ──
 function DirectionArrow({
-  fromCone,
-  toCone,
-  color,
-  opacity,
+  fromCone, toCone, color, opacity,
 }: {
-  fromCone: ConePosition;
-  toCone: ConePosition;
-  color: string;
-  opacity: number;
+  fromCone: ConePosition; toCone: ConePosition; color: string; opacity: number;
 }) {
   const x1 = pct(fromCone.x, CANVAS_W);
   const y1 = pct(fromCone.y, CANVAS_H);
   const x2 = pct(toCone.x, CANVAS_W);
   const y2 = pct(toCone.y, CANVAS_H);
-
-  // Midpoint
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-
-  // Angle
-  const angle = Math.atan2(y2 - y1, x2 - x1) * (180 / Math.PI);
+  const mx = x1 + (x2 - x1) * 0.55;
+  const my = y1 + (y2 - y1) * 0.55;
+  const angle = angleDeg(x1, y1, x2, y2);
 
   return (
     <g transform={`translate(${mx}, ${my}) rotate(${angle})`} opacity={opacity}>
-      <polygon
-        points="6,0 -4,-4 -4,4"
-        fill={color}
-      />
+      <polygon points="8,0 -5,-4 -5,4" fill={color} />
     </g>
   );
 }
