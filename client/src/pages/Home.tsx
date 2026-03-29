@@ -4,8 +4,9 @@
 // Features:
 //   • Drill Library with sport/search filtering
 //   • Full simulation of every drill with animated athlete
-//   • Auto-Play All Drills mode (runs all drills sequentially)
-//   • Prev/Next drill navigation
+//   • Auto-Play All Drills mode
+//   • Equipment overlays: Hurdles, Ladder, Bands, Sled, Prowler
+//   • Progression System: Beginner → Elite training plans
 //   • Custom Builder mode
 // ============================================================
 
@@ -13,8 +14,9 @@ import { useState, useCallback, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
-  Layers, Settings2, X, Search, Gauge, BookOpen, Hammer,
-  SkipForward, SkipBack, ListVideo, ChevronRight
+  Layers, X, Search, Gauge, BookOpen, Hammer,
+  SkipForward, SkipBack, ListVideo, ChevronRight,
+  Dumbbell, TrendingUp
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -22,15 +24,19 @@ import DrillStats from "@/components/DrillStats";
 import CustomDrillBuilder from "@/components/CustomDrillBuilder";
 import MovementLegend from "@/components/MovementLegend";
 import DrillOverviewBar from "@/components/DrillOverviewBar";
+import EquipmentPanel from "@/components/EquipmentPanel";
+import ProgressionSystem from "@/components/ProgressionSystem";
 import { DRILLS, ALL_SPORTS, SPORT_COLORS } from "@/lib/drillData";
 import type { Drill, Sport, ConePosition } from "@/lib/drillData";
+import type { EquipmentType, ProgressionLevel } from "@/lib/equipmentData";
+import { EQUIPMENT_CATALOG } from "@/lib/equipmentData";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
 
 type AppMode = "library" | "custom";
+type RightPanel = "details" | "equipment" | "progression";
 
-// Delay between drills in auto-play mode (ms)
 const AUTO_PLAY_DELAY = 1800;
 
 export default function Home() {
@@ -42,28 +48,34 @@ export default function Home() {
   const [speed, setSpeed] = useState(1);
   const [animKey, setAnimKey] = useState(0);
 
-  // Auto-play all drills
+  // Auto-play
   const [autoPlayAll, setAutoPlayAll] = useState(false);
   const [autoPlayIndex, setAutoPlayIndex] = useState(0);
   const autoPlayTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Sidebar / filter state
+  // Filters
   const [selectedSport, setSelectedSport] = useState<Sport>("All Sports");
   const [searchQuery, setSearchQuery] = useState("");
   const [showPath, setShowPath] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [statsOpen, setStatsOpen] = useState(true);
-  const [mobilePanel, setMobilePanel] = useState<"library" | "stats" | null>(null);
+  const [mobilePanel, setMobilePanel] = useState<"library" | "right" | null>(null);
+
+  // Right panel tab
+  const [rightPanel, setRightPanel] = useState<RightPanel>("details");
+
+  // Equipment
+  const [activeEquipment, setActiveEquipment] = useState<EquipmentType[]>([]);
+
+  // Progression
+  const [progressionLevel, setProgressionLevel] = useState<ProgressionLevel>("Beginner");
 
   // Custom builder
   const [customCones, setCustomCones] = useState<ConePosition[]>([]);
 
-  // Sidebar scroll ref for auto-scrolling to active drill
-  const sidebarListRef = useRef<HTMLDivElement>(null);
+  // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
 
-  // Filtered drills
   const filteredDrills = DRILLS.filter((drill) => {
     const matchesSport = selectedSport === "All Sports" || drill.sports.includes(selectedSport);
     const matchesSearch =
@@ -74,24 +86,20 @@ export default function Home() {
     return matchesSport && matchesSearch;
   });
 
-  // Current drill index in DRILLS array
   const currentDrillIndex = DRILLS.findIndex((d) => d.id === selectedDrill?.id);
 
-  // ── Drill selection ──
   const handleSelectDrill = useCallback((drill: Drill) => {
     setSelectedDrill(drill);
     setIsPlaying(false);
     setAnimKey((k) => k + 1);
   }, []);
 
-  // ── Play / Pause ──
   const handlePlay = () => {
     if (!selectedDrill) return;
     if (!isPlaying) setAnimKey((k) => k + 1);
     setIsPlaying((p) => !p);
   };
 
-  // ── Reset ──
   const handleReset = () => {
     setIsPlaying(false);
     setAutoPlayAll(false);
@@ -99,7 +107,6 @@ export default function Home() {
     setAnimKey((k) => k + 1);
   };
 
-  // ── Next drill ──
   const handleNext = useCallback(() => {
     const nextIdx = (currentDrillIndex + 1) % DRILLS.length;
     setSelectedDrill(DRILLS[nextIdx]);
@@ -107,7 +114,6 @@ export default function Home() {
     setAnimKey((k) => k + 1);
   }, [currentDrillIndex]);
 
-  // ── Prev drill ──
   const handlePrev = useCallback(() => {
     const prevIdx = (currentDrillIndex - 1 + DRILLS.length) % DRILLS.length;
     setSelectedDrill(DRILLS[prevIdx]);
@@ -115,15 +121,12 @@ export default function Home() {
     setAnimKey((k) => k + 1);
   }, [currentDrillIndex]);
 
-  // ── Auto-play all drills ──
   const handleToggleAutoPlay = () => {
     if (autoPlayAll) {
-      // Stop auto-play
       setAutoPlayAll(false);
       setIsPlaying(false);
       if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current);
     } else {
-      // Start auto-play from current drill
       setAutoPlayAll(true);
       setAutoPlayIndex(currentDrillIndex >= 0 ? currentDrillIndex : 0);
       setSelectedDrill(DRILLS[currentDrillIndex >= 0 ? currentDrillIndex : 0]);
@@ -132,7 +135,6 @@ export default function Home() {
     }
   };
 
-  // ── Auto-play: on drill complete, advance to next ──
   const handleAnimComplete = useCallback(() => {
     setIsPlaying(false);
     if (autoPlayAll) {
@@ -148,16 +150,14 @@ export default function Home() {
     }
   }, [autoPlayAll]);
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current);
     };
   }, []);
 
-  // Auto-scroll sidebar to active drill card
   useEffect(() => {
-    if (activeCardRef.current && sidebarListRef.current) {
+    if (activeCardRef.current) {
       activeCardRef.current.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }, [selectedDrill?.id]);
@@ -178,7 +178,6 @@ export default function Home() {
         className="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b"
         style={{ borderColor: "rgba(170,255,0,0.1)", background: "rgba(10,13,18,0.98)" }}
       >
-        {/* Logo */}
         <div className="flex items-center gap-3">
           <div
             className="w-7 h-7 rounded-sm flex items-center justify-center flex-shrink-0"
@@ -254,9 +253,9 @@ export default function Home() {
           <button
             className="md:hidden p-1.5 rounded-sm text-muted-foreground hover:text-foreground"
             style={{ border: "1px solid rgba(255,255,255,0.1)" }}
-            onClick={() => setMobilePanel(mobilePanel === "stats" ? null : "stats")}
+            onClick={() => setMobilePanel(mobilePanel === "right" ? null : "right")}
           >
-            <Settings2 size={14} />
+            <Dumbbell size={14} />
           </button>
 
           <button
@@ -284,6 +283,30 @@ export default function Home() {
             <Tag size={12} />
             Labels
           </button>
+
+          {/* Active equipment badges */}
+          {activeEquipment.length > 0 && (
+            <div className="hidden md:flex items-center gap-1">
+              {activeEquipment.map((eId) => {
+                const eq = EQUIPMENT_CATALOG.find((e) => e.id === eId)!;
+                return (
+                  <span
+                    key={eId}
+                    className="px-1.5 py-0.5 rounded-sm text-[10px]"
+                    style={{
+                      background: `${eq.color}20`,
+                      border: `1px solid ${eq.color}40`,
+                      color: eq.color,
+                      fontFamily: "Barlow Condensed, sans-serif",
+                      fontWeight: 700,
+                    }}
+                  >
+                    {eq.icon}
+                  </span>
+                );
+              })}
+            </div>
+          )}
 
           <div
             className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-sm text-xs"
@@ -327,52 +350,29 @@ export default function Home() {
                   Auto-Simulating All Drills
                 </span>
               </div>
-
-              {/* Drill queue pills */}
               <div className="flex items-center gap-1 overflow-x-auto flex-1" style={{ scrollbarWidth: "none" }}>
                 {DRILLS.map((drill, idx) => (
                   <div
                     key={drill.id}
                     className="flex-shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] transition-all"
                     style={{
-                      background:
-                        idx === autoPlayIndex
-                          ? `${drill.color}25`
-                          : idx < autoPlayIndex
-                          ? "rgba(170,255,0,0.06)"
-                          : "rgba(255,255,255,0.03)",
-                      border: `1px solid ${
-                        idx === autoPlayIndex
-                          ? `${drill.color}60`
-                          : idx < autoPlayIndex
-                          ? "rgba(170,255,0,0.2)"
-                          : "rgba(255,255,255,0.06)"
-                      }`,
-                      color:
-                        idx === autoPlayIndex
-                          ? drill.color
-                          : idx < autoPlayIndex
-                          ? "rgba(170,255,0,0.5)"
-                          : "rgba(255,255,255,0.25)",
+                      background: idx === autoPlayIndex ? `${drill.color}25` : idx < autoPlayIndex ? "rgba(170,255,0,0.06)" : "rgba(255,255,255,0.03)",
+                      border: `1px solid ${idx === autoPlayIndex ? `${drill.color}60` : idx < autoPlayIndex ? "rgba(170,255,0,0.2)" : "rgba(255,255,255,0.06)"}`,
+                      color: idx === autoPlayIndex ? drill.color : idx < autoPlayIndex ? "rgba(170,255,0,0.5)" : "rgba(255,255,255,0.25)",
                       fontFamily: "Barlow Condensed, sans-serif",
                       fontWeight: 700,
                     }}
                   >
                     {idx < autoPlayIndex && "✓ "}
-                    {idx === autoPlayIndex && (
-                      <span className="mr-0.5" style={{ color: drill.color }}>▶ </span>
-                    )}
+                    {idx === autoPlayIndex && <span className="mr-0.5" style={{ color: drill.color }}>▶ </span>}
                     {drill.shortName}
                   </div>
                 ))}
               </div>
-
               <span className="text-xs text-muted-foreground flex-shrink-0">
                 {autoPlayIndex + 1} / {DRILLS.length}
               </span>
             </div>
-
-            {/* Progress track */}
             <div className="h-0.5 w-full" style={{ background: "rgba(255,255,255,0.06)" }}>
               <motion.div
                 className="h-full"
@@ -406,7 +406,6 @@ export default function Home() {
                 width: mobilePanel === "library" ? "280px" : undefined,
               }}
             >
-              {/* Sidebar header */}
               <div
                 className="flex-shrink-0 px-3 py-2.5 border-b"
                 style={{ borderColor: "rgba(255,255,255,0.06)" }}
@@ -437,8 +436,6 @@ export default function Home() {
                     <X size={14} />
                   </button>
                 </div>
-
-                {/* Search */}
                 <div className="relative mb-2">
                   <Search size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
                   <input
@@ -450,8 +447,6 @@ export default function Home() {
                     style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.8)" }}
                   />
                 </div>
-
-                {/* Sport filters */}
                 <div className="flex gap-1 flex-wrap">
                   {ALL_SPORTS.slice(0, 5).map((sport) => (
                     <button
@@ -486,8 +481,7 @@ export default function Home() {
                 </div>
               </div>
 
-              {/* Drill list */}
-              <div ref={sidebarListRef} className="flex-1 overflow-y-auto px-2 py-2 space-y-1">
+              <div className="flex-1 overflow-y-auto px-2 py-2 space-y-1">
                 {filteredDrills.length === 0 ? (
                   <div className="text-center py-8 text-xs text-muted-foreground">
                     No drills match your filters
@@ -503,7 +497,6 @@ export default function Home() {
                           onClick={() => {
                             handleSelectDrill(drill);
                             setMobilePanel(null);
-                            // Stop auto-play when manually selecting
                             if (autoPlayAll) {
                               setAutoPlayAll(false);
                               if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current);
@@ -532,17 +525,13 @@ export default function Home() {
 
         {/* ── CENTER — Canvas ── */}
         <div className="flex-1 flex flex-col overflow-hidden">
-
           {appMode === "library" ? (
             <>
-              {/* ── Drill name banner ── */}
+              {/* Drill name banner */}
               {selectedDrill && (
                 <div
                   className="flex-shrink-0 flex items-center justify-between px-4 py-1.5 border-b"
-                  style={{
-                    borderColor: "rgba(255,255,255,0.06)",
-                    background: "rgba(10,13,18,0.9)",
-                  }}
+                  style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(10,13,18,0.9)" }}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <span
@@ -561,16 +550,39 @@ export default function Home() {
                     >
                       {selectedDrill.name}
                     </span>
-                    <span
-                      className="text-xs text-muted-foreground hidden sm:block flex-shrink-0"
-                    >
+                    <span className="text-xs text-muted-foreground hidden sm:block flex-shrink-0">
                       — {selectedDrill.category}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-xs text-muted-foreground flex-shrink-0">
-                    <span>{currentDrillIndex + 1}</span>
-                    <ChevronRight size={10} />
-                    <span>{DRILLS.length}</span>
+                  <div className="flex items-center gap-2">
+                    {/* Equipment active indicator */}
+                    {activeEquipment.length > 0 && (
+                      <div className="flex items-center gap-1">
+                        {activeEquipment.map((eId) => {
+                          const eq = EQUIPMENT_CATALOG.find((e) => e.id === eId)!;
+                          return (
+                            <span
+                              key={eId}
+                              className="text-[10px] px-1.5 py-0.5 rounded-sm"
+                              style={{
+                                background: `${eq.color}15`,
+                                border: `1px solid ${eq.color}35`,
+                                color: eq.color,
+                                fontFamily: "Barlow Condensed, sans-serif",
+                                fontWeight: 700,
+                              }}
+                            >
+                              {eq.icon} {eq.shortName}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <div className="flex items-center gap-1 text-xs text-muted-foreground flex-shrink-0">
+                      <span>{currentDrillIndex + 1}</span>
+                      <ChevronRight size={10} />
+                      <span>{DRILLS.length}</span>
+                    </div>
                   </div>
                 </div>
               )}
@@ -595,6 +607,7 @@ export default function Home() {
                     showPath={showPath}
                     showLabels={showLabels}
                     autoPlayMode={autoPlayAll}
+                    activeEquipment={activeEquipment}
                   />
                 </div>
 
@@ -625,7 +638,6 @@ export default function Home() {
                 )}
               </div>
 
-              {/* Movement legend */}
               <MovementLegend />
 
               {/* ── Playback controls ── */}
@@ -633,7 +645,6 @@ export default function Home() {
                 className="flex-shrink-0 flex items-center gap-2 px-3 py-2 border-t"
                 style={{ borderColor: "rgba(170,255,0,0.1)", background: "rgba(10,13,18,0.98)" }}
               >
-                {/* Prev */}
                 <button
                   onClick={handlePrev}
                   disabled={!selectedDrill}
@@ -644,7 +655,6 @@ export default function Home() {
                   <SkipBack size={14} />
                 </button>
 
-                {/* Play/Pause */}
                 <motion.button
                   onClick={handlePlay}
                   disabled={!selectedDrill || autoPlayAll}
@@ -664,7 +674,6 @@ export default function Home() {
                   {isPlaying && !autoPlayAll ? "Pause" : "Play"}
                 </motion.button>
 
-                {/* Reset */}
                 <button
                   onClick={handleReset}
                   disabled={!selectedDrill}
@@ -675,7 +684,6 @@ export default function Home() {
                   <RotateCcw size={14} />
                 </button>
 
-                {/* Next */}
                 <button
                   onClick={handleNext}
                   disabled={!selectedDrill}
@@ -686,10 +694,8 @@ export default function Home() {
                   <SkipForward size={14} />
                 </button>
 
-                {/* Divider */}
                 <div className="w-px h-5 mx-1" style={{ background: "rgba(255,255,255,0.08)" }} />
 
-                {/* Auto-Play All button */}
                 <motion.button
                   onClick={handleToggleAutoPlay}
                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
@@ -704,7 +710,6 @@ export default function Home() {
                     boxShadow: autoPlayAll ? "0 0 12px rgba(168,85,247,0.25)" : "none",
                   }}
                   whileTap={{ scale: 0.95 }}
-                  title="Simulate every drill automatically"
                 >
                   <ListVideo size={13} />
                   <span className="hidden sm:inline">
@@ -736,15 +741,10 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Quick stats */}
                 {selectedDrill && (
                   <div className="ml-auto hidden lg:flex items-center gap-3 text-xs text-muted-foreground">
-                    <span>
-                      <span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.coneCount}</span> cones
-                    </span>
-                    <span>
-                      <span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.directionChanges}</span> cuts
-                    </span>
+                    <span><span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.coneCount}</span> cones</span>
+                    <span><span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.directionChanges}</span> cuts</span>
                     <span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.totalDistance}</span>
                     <span style={{ color: selectedDrill.color }}>{selectedDrill.metrics.estimatedTime}</span>
                   </div>
@@ -752,7 +752,6 @@ export default function Home() {
               </div>
             </>
           ) : (
-            /* ── CUSTOM BUILDER MODE ── */
             <div
               className="flex-1 relative overflow-hidden"
               style={{
@@ -763,74 +762,145 @@ export default function Home() {
             >
               <div className="absolute inset-0" style={{ background: "rgba(8,12,16,0.78)" }} />
               <div className="absolute inset-0 flex flex-col">
-                <CustomDrillBuilder
-                  cones={customCones}
-                  onConesChange={setCustomCones}
-                />
+                <CustomDrillBuilder cones={customCones} onConesChange={setCustomCones} />
               </div>
             </div>
           )}
         </div>
 
-        {/* ── RIGHT PANEL — Drill Stats ── */}
+        {/* ── RIGHT PANEL ── */}
         <AnimatePresence>
-          {(statsOpen || mobilePanel === "stats") && appMode === "library" && (
+          {(true || mobilePanel === "right") && appMode === "library" && (
             <motion.aside
               initial={{ width: 0, opacity: 0 }}
-              animate={{ width: 260, opacity: 1 }}
+              animate={{ width: 280, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ duration: 0.2 }}
               className="flex-shrink-0 flex flex-col overflow-hidden"
               style={{
                 borderLeft: "1px solid rgba(170,255,0,0.1)",
                 background: "rgba(12,15,20,0.98)",
-                position: mobilePanel === "stats" ? "absolute" : "relative",
-                right: mobilePanel === "stats" ? 0 : undefined,
-                zIndex: mobilePanel === "stats" ? 50 : "auto",
+                position: mobilePanel === "right" ? "absolute" : "relative",
+                right: mobilePanel === "right" ? 0 : undefined,
+                zIndex: mobilePanel === "right" ? 50 : "auto",
                 height: "100%",
-                width: mobilePanel === "stats" ? "260px" : undefined,
+                width: mobilePanel === "right" ? "280px" : undefined,
               }}
             >
+              {/* Right panel tab bar */}
               <div
-                className="flex-shrink-0 flex items-center justify-between px-3 py-2.5 border-b"
+                className="flex-shrink-0 flex border-b"
                 style={{ borderColor: "rgba(255,255,255,0.06)" }}
               >
-                <h2
-                  className="text-xs"
+                <button
+                  onClick={() => setRightPanel("details")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
                   style={{
                     fontFamily: "Barlow Condensed, sans-serif",
                     fontWeight: 700,
-                    letterSpacing: "0.1em",
+                    letterSpacing: "0.07em",
                     textTransform: "uppercase",
-                    color: "rgba(255,255,255,0.5)",
+                    borderBottom: `2px solid ${rightPanel === "details" ? "#AAFF00" : "transparent"}`,
+                    color: rightPanel === "details" ? "#AAFF00" : "rgba(255,255,255,0.35)",
                   }}
                 >
-                  Drill Details
-                </h2>
+                  <BookOpen size={11} />
+                  Details
+                </button>
                 <button
-                  className="text-muted-foreground hover:text-foreground"
-                  onClick={() => { setStatsOpen(false); setMobilePanel(null); }}
+                  onClick={() => setRightPanel("equipment")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    borderBottom: `2px solid ${rightPanel === "equipment" ? "#F59E0B" : "transparent"}`,
+                    color: rightPanel === "equipment" ? "#F59E0B" : "rgba(255,255,255,0.35)",
+                  }}
                 >
-                  <X size={14} />
+                  <Dumbbell size={11} />
+                  Equip
+                  {activeEquipment.length > 0 && (
+                    <span
+                      className="ml-0.5 px-1 rounded-full text-[8px]"
+                      style={{ background: "#F59E0B", color: "#000", fontWeight: 800 }}
+                    >
+                      {activeEquipment.length}
+                    </span>
+                  )}
+                </button>
+                <button
+                  onClick={() => setRightPanel("progression")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    borderBottom: `2px solid ${rightPanel === "progression" ? "#AAFF00" : "transparent"}`,
+                    color: rightPanel === "progression" ? "#AAFF00" : "rgba(255,255,255,0.35)",
+                  }}
+                >
+                  <TrendingUp size={11} />
+                  Progress
                 </button>
               </div>
+
+              {/* Panel content */}
               <div className="flex-1 overflow-hidden">
-                <DrillStats drill={selectedDrill} />
+                <AnimatePresence mode="wait">
+                  {rightPanel === "details" && (
+                    <motion.div
+                      key="details"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full"
+                    >
+                      <DrillStats drill={selectedDrill} />
+                    </motion.div>
+                  )}
+                  {rightPanel === "equipment" && (
+                    <motion.div
+                      key="equipment"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full"
+                    >
+                      <EquipmentPanel
+                        selectedEquipment={activeEquipment}
+                        onEquipmentChange={setActiveEquipment}
+                        selectedDrill={selectedDrill}
+                        progressionLevel={progressionLevel}
+                      />
+                    </motion.div>
+                  )}
+                  {rightPanel === "progression" && (
+                    <motion.div
+                      key="progression"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full"
+                    >
+                      <ProgressionSystem
+                        progressionLevel={progressionLevel}
+                        onLevelChange={setProgressionLevel}
+                        onSelectDrill={(drill) => {
+                          handleSelectDrill(drill);
+                          setMobilePanel(null);
+                        }}
+                        onEquipmentChange={setActiveEquipment}
+                      />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.aside>
           )}
         </AnimatePresence>
-
-        {/* Stats toggle when closed */}
-        {!statsOpen && appMode === "library" && (
-          <button
-            className="flex-shrink-0 w-8 flex items-center justify-center border-l transition-all hover:bg-white/5"
-            style={{ borderColor: "rgba(170,255,0,0.1)" }}
-            onClick={() => setStatsOpen(true)}
-          >
-            <Settings2 size={14} style={{ color: "rgba(170,255,0,0.5)" }} />
-          </button>
-        )}
       </div>
 
       {/* Mobile overlay backdrop */}
