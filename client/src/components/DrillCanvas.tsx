@@ -16,6 +16,7 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import type { Drill, ConePosition, MovementType } from "@/lib/drillData";
 import { MOVEMENT_COLORS } from "@/lib/drillData";
 import type { EquipmentType } from "@/lib/equipmentData";
+import FieldLandscape, { type LandscapeType } from "@/components/FieldLandscape";
 import { EQUIPMENT_OVERLAYS } from "@/lib/equipmentData";
 
 interface DrillCanvasProps {
@@ -28,6 +29,7 @@ interface DrillCanvasProps {
   customCones?: ConePosition[];
   autoPlayMode?: boolean;
   activeEquipment?: EquipmentType[];
+  landscape?: LandscapeType;
 }
 
 interface AthleteState {
@@ -97,6 +99,7 @@ export default function DrillCanvas({
   customCones = [],
   autoPlayMode = false,
   activeEquipment = [],
+  landscape = "turf",
 }: DrillCanvasProps) {
   const animRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
@@ -331,15 +334,8 @@ export default function DrillCanvas({
           </radialGradient>
         </defs>
 
-        {/* Field */}
-        <rect width={CANVAS_W} height={CANVAS_H} fill="url(#grid)" />
-        <rect width={CANVAS_W} height={CANVAS_H} fill="url(#field-center)" />
-        <rect x="20" y="20" width={CANVAS_W - 40} height={CANVAS_H - 40}
-          fill="none" stroke="rgba(170,255,0,0.12)" strokeWidth="1" strokeDasharray="8 4" />
-        <line x1={CANVAS_W / 2} y1="20" x2={CANVAS_W / 2} y2={CANVAS_H - 20}
-          stroke="rgba(170,255,0,0.05)" strokeWidth="1" strokeDasharray="4 8" />
-        <line x1="20" y1={CANVAS_H / 2} x2={CANVAS_W - 20} y2={CANVAS_H / 2}
-          stroke="rgba(170,255,0,0.05)" strokeWidth="1" strokeDasharray="4 8" />
+        {/* Field Landscape */}
+        <FieldLandscape landscape={landscape} opacity={0.9} />
 
         {/* ── EQUIPMENT OVERLAYS ── */}
         {equipmentOverlays.map((overlay) => {

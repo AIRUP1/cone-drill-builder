@@ -30,6 +30,7 @@ import { DRILLS, ALL_SPORTS, SPORT_COLORS } from "@/lib/drillData";
 import type { Drill, Sport, ConePosition } from "@/lib/drillData";
 import type { EquipmentType, ProgressionLevel } from "@/lib/equipmentData";
 import { EQUIPMENT_CATALOG } from "@/lib/equipmentData";
+import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeType } from "@/components/FieldLandscape";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -70,6 +71,10 @@ export default function Home() {
   // Progression
   const [progressionLevel, setProgressionLevel] = useState<ProgressionLevel>("Beginner");
 
+  // Landscape
+  const [landscape, setLandscape] = useState<LandscapeType>("turf");
+  const [landscapeAuto, setLandscapeAuto] = useState(true);
+
   // Custom builder
   const [customCones, setCustomCones] = useState<ConePosition[]>([]);
 
@@ -93,6 +98,15 @@ export default function Home() {
     setIsPlaying(false);
     setAnimKey((k) => k + 1);
   }, []);
+
+  // Auto-switch landscape when drill changes
+  useEffect(() => {
+    if (landscapeAuto && selectedDrill) {
+      const primarySport = selectedDrill.sports[0] ?? "All Sports";
+      const auto = SPORT_TO_LANDSCAPE[primarySport as import("@/lib/drillData").Sport] ?? "turf";
+      setLandscape(auto);
+    }
+  }, [selectedDrill, landscapeAuto]);
 
   const handlePlay = () => {
     if (!selectedDrill) return;
@@ -587,17 +601,67 @@ export default function Home() {
                 </div>
               )}
 
+              {/* Landscape selector bar */}
+              <div
+                className="flex-shrink-0 flex items-center gap-1.5 px-3 py-1.5 border-b overflow-x-auto"
+                style={{ borderColor: "rgba(255,255,255,0.06)", background: "rgba(10,13,18,0.95)", scrollbarWidth: "none" }}
+              >
+                <span
+                  className="text-[9px] flex-shrink-0 mr-1"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.08em",
+                    textTransform: "uppercase",
+                    color: "rgba(255,255,255,0.3)",
+                  }}
+                >
+                  Field:
+                </span>
+                {/* Auto toggle */}
+                <button
+                  onClick={() => setLandscapeAuto((a) => !a)}
+                  className="flex-shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] transition-all"
+                  style={{
+                    background: landscapeAuto ? "rgba(170,255,0,0.12)" : "rgba(255,255,255,0.04)",
+                    border: `1px solid ${landscapeAuto ? "rgba(170,255,0,0.35)" : "rgba(255,255,255,0.1)"}`,
+                    color: landscapeAuto ? "#AAFF00" : "rgba(255,255,255,0.35)",
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                  }}
+                >
+                  ⚡ Auto
+                </button>
+                {/* Manual landscape buttons */}
+                {(Object.entries(LANDSCAPE_LABELS) as [LandscapeType, string][]).map(([id, label]) => {
+                  const lc = LANDSCAPE_COLORS[id];
+                  const isActive = landscape === id;
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => { setLandscape(id); setLandscapeAuto(false); }}
+                      className="flex-shrink-0 flex items-center gap-1 px-2 py-0.5 rounded-sm text-[10px] transition-all"
+                      style={{
+                        background: isActive ? `${lc.label}18` : "rgba(255,255,255,0.03)",
+                        border: `1px solid ${isActive ? `${lc.label}50` : "rgba(255,255,255,0.07)"}`,
+                        color: isActive ? lc.label : "rgba(255,255,255,0.35)",
+                        fontFamily: "Barlow Condensed, sans-serif",
+                        fontWeight: 700,
+                        boxShadow: isActive ? `0 0 8px ${lc.label}20` : "none",
+                      }}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+
               {/* Field canvas */}
               <div
                 className="flex-1 relative overflow-hidden"
-                style={{
-                  backgroundImage: `url(${FIELD_BG})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                }}
+                style={{ background: "#0a0d12" }}
               >
-                <div className="absolute inset-0" style={{ background: "rgba(8,12,16,0.72)" }} />
-                <div className="absolute inset-0 p-4">
+                <div className="absolute inset-0 p-2">
                   <DrillCanvas
                     key={animKey}
                     drill={selectedDrill}
@@ -608,6 +672,7 @@ export default function Home() {
                     showLabels={showLabels}
                     autoPlayMode={autoPlayAll}
                     activeEquipment={activeEquipment}
+                    landscape={landscape}
                   />
                 </div>
 
