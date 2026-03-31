@@ -161,7 +161,7 @@ export default function VideoAnalysisStudio({
   const [linkCopied, setLinkCopied] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const uploadMutation = trpc.video.uploadVideo.useMutation();
+  const uploadMutation = trpc.video.uploadAndSave.useMutation();
   const analyzeMutation = trpc.video.analyzeVideo.useMutation();
 
   const handleFile = useCallback((file: File) => {
@@ -205,12 +205,14 @@ export default function VideoAnalysisStudio({
 
       toast.info("Uploading video...");
 
-      // Step 2: Upload to S3
-      const { url: videoUrl } = await uploadMutation.mutateAsync({
+      // Step 2: Upload to S3 + save to SQL
+      const uploadResult = await uploadMutation.mutateAsync({
         base64Data,
         mimeType: videoFile.type,
         fileName: videoFile.name,
+        title: videoFile.name.replace(/\.[^.]+$/, "") || "Training Video",
       });
+      const videoUrl = uploadResult.video?.videoUrl ?? "";
 
       toast.info("Analyzing movements with AI...");
 

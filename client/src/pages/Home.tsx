@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video
+  Dumbbell, TrendingUp, Copy, Check, Video, Film
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -33,6 +33,7 @@ import { EQUIPMENT_CATALOG } from "@/lib/equipmentData";
 import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeType } from "@/components/FieldLandscape";
 import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 import VideoAnalysisStudio from "@/components/VideoAnalysisStudio";
+import VideoLibrary from "@/components/VideoLibrary";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 
@@ -40,7 +41,7 @@ const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
 
 type AppMode = "library" | "custom";
-type RightPanel = "details" | "equipment" | "progression" | "video";
+type RightPanel = "details" | "equipment" | "progression" | "video" | "library";
 
 const AUTO_PLAY_DELAY = 1800;
 
@@ -1017,7 +1018,22 @@ export default function Home() {
                   }}
                 >
                   <Video size={11} />
-                  Video AI
+                  AI
+                </button>
+                <button
+                  onClick={() => setRightPanel("library")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    borderBottom: `2px solid ${rightPanel === "library" ? "#8B5CF6" : "transparent"}`,
+                    color: rightPanel === "library" ? "#8B5CF6" : "rgba(255,255,255,0.35)",
+                  }}
+                >
+                  <Film size={11} />
+                  Videos
                 </button>
               </div>
 
@@ -1081,7 +1097,6 @@ export default function Home() {
                       <VideoAnalysisStudio
                         shareUrl={shareUrl}
                         onDrillDetected={(drillName) => {
-                          // Try to match detected drill name to library
                           const match = DRILLS.find((d) =>
                             d.name.toLowerCase().includes(drillName.toLowerCase()) ||
                             drillName.toLowerCase().includes(d.shortName?.toLowerCase() ?? "")
@@ -1095,6 +1110,17 @@ export default function Home() {
                           }
                         }}
                       />
+                    </motion.div>
+                  )}
+                  {rightPanel === "library" && (
+                    <motion.div
+                      key="library"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full"
+                    >
+                      <VideoLibrary />
                     </motion.div>
                   )}
                 </AnimatePresence>
