@@ -31,6 +31,7 @@ import type { Drill, Sport, ConePosition } from "@/lib/drillData";
 import type { EquipmentType, ProgressionLevel } from "@/lib/equipmentData";
 import { EQUIPMENT_CATALOG } from "@/lib/equipmentData";
 import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeType } from "@/components/FieldLandscape";
+import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -74,6 +75,11 @@ export default function Home() {
   // Landscape
   const [landscape, setLandscape] = useState<LandscapeType>("turf");
   const [landscapeAuto, setLandscapeAuto] = useState(true);
+
+  // Field equipment placement
+  const [placedEquipment, setPlacedEquipment] = useState<PlacedEquipment[]>([]);
+  const [equipPlaceActive, setEquipPlaceActive] = useState(false);
+  const [activeEquipType, setActiveEquipType] = useState<FieldEquipmentType | null>(null);
 
   // Custom builder
   const [customCones, setCustomCones] = useState<ConePosition[]>([]);
@@ -656,6 +662,21 @@ export default function Home() {
                 })}
               </div>
 
+              {/* Equipment placement toolbar */}
+              <EquipmentToolbar
+                activeType={activeEquipType}
+                onSelect={(t) => { setActiveEquipType(t); if (t) setEquipPlaceActive(true); }}
+                placedCount={placedEquipment.length}
+                onClearAll={() => setPlacedEquipment([])}
+                enabled={equipPlaceActive}
+                onToggle={() => {
+                  setEquipPlaceActive((v) => {
+                    if (v) { setActiveEquipType(null); }
+                    return !v;
+                  });
+                }}
+              />
+
               {/* Field canvas */}
               <div
                 className="flex-1 relative overflow-hidden"
@@ -675,6 +696,15 @@ export default function Home() {
                     landscape={landscape}
                   />
                 </div>
+                {/* Placed equipment overlay */}
+                <FieldEquipmentPlacer
+                  items={placedEquipment}
+                  onChange={setPlacedEquipment}
+                  activeType={activeEquipType}
+                  canvasW={800}
+                  canvasH={520}
+                  enabled={equipPlaceActive}
+                />
 
                 {!selectedDrill && (
                   <div className="absolute inset-0 flex items-center justify-center">
