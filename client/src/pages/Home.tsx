@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp
+  Dumbbell, TrendingUp, Copy, Check, Video
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -32,12 +32,15 @@ import type { EquipmentType, ProgressionLevel } from "@/lib/equipmentData";
 import { EQUIPMENT_CATALOG } from "@/lib/equipmentData";
 import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeType } from "@/components/FieldLandscape";
 import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
+import VideoAnalysisStudio from "@/components/VideoAnalysisStudio";
+import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
+import { toast } from "sonner";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
 
 type AppMode = "library" | "custom";
-type RightPanel = "details" | "equipment" | "progression";
+type RightPanel = "details" | "equipment" | "progression" | "video";
 
 const AUTO_PLAY_DELAY = 1800;
 
@@ -84,8 +87,52 @@ export default function Home() {
   // Custom builder
   const [customCones, setCustomCones] = useState<ConePosition[]>([]);
 
+  // Share link state
+  const [shareUrl, setShareUrl] = useState<string>("");
+  const [shareCopied, setShareCopied] = useState(false);
+
   // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
+
+  // On mount: restore state from URL share params
+  useEffect(() => {
+    if (hasShareParams()) {
+      const s = decodeShareState();
+      if (s.drillId) {
+        const drill = DRILLS.find((d) => d.id === s.drillId);
+        if (drill) setSelectedDrill(drill);
+      }
+      if (s.landscape) { setLandscape(s.landscape); setLandscapeAuto(false); }
+      if (s.equipment) setActiveEquipment(s.equipment);
+      if (s.speed) setSpeed(s.speed);
+      if (s.showPath === false) setShowPath(false);
+      if (s.showLabels === false) setShowLabels(false);
+      clearShareParams();
+      toast.success("Drill loaded from shared link!");
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep share URL in sync with current state
+  useEffect(() => {
+    const url = encodeShareState({
+      drillId: selectedDrill?.id,
+      landscape,
+      equipment: activeEquipment,
+      speed,
+      showPath,
+      showLabels,
+    });
+    setShareUrl(url);
+  }, [selectedDrill, landscape, activeEquipment, speed, showPath, showLabels]);
+
+  const handleCopyShareLink = () => {
+    navigator.clipboard.writeText(shareUrl).then(() => {
+      setShareCopied(true);
+      toast.success("Share link copied to clipboard!");
+      setTimeout(() => setShareCopied(false), 2500);
+    });
+  };
 
   const filteredDrills = DRILLS.filter((drill) => {
     const matchesSport = selectedSport === "All Sports" || drill.sports.includes(selectedSport);
@@ -335,6 +382,23 @@ export default function Home() {
             <Zap size={11} />
             {DRILLS.length} Drills
           </div>
+
+          {/* Share link button */}
+          <button
+            onClick={handleCopyShareLink}
+            className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs transition-all"
+            style={{
+              border: `1px solid ${shareCopied ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.12)"}`,
+              color: shareCopied ? "#AAFF00" : "rgba(255,255,255,0.45)",
+              background: shareCopied ? "rgba(170,255,0,0.08)" : "transparent",
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+            }}
+            title="Copy shareable link to this drill"
+          >
+            {shareCopied ? <Check size={11} /> : <Copy size={11} />}
+            <span className="hidden lg:inline">{shareCopied ? "Copied!" : "Share"}</span>
+          </button>
         </div>
       </header>
 
@@ -940,6 +1004,21 @@ export default function Home() {
                   <TrendingUp size={11} />
                   Progress
                 </button>
+                <button
+                  onClick={() => setRightPanel("video")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    borderBottom: `2px solid ${rightPanel === "video" ? "#8B5CF6" : "transparent"}`,
+                    color: rightPanel === "video" ? "#8B5CF6" : "rgba(255,255,255,0.35)",
+                  }}
+                >
+                  <Video size={11} />
+                  Video AI
+                </button>
               </div>
 
               {/* Panel content */}
@@ -988,6 +1067,33 @@ export default function Home() {
                           setMobilePanel(null);
                         }}
                         onEquipmentChange={setActiveEquipment}
+                      />
+                    </motion.div>
+                  )}
+                  {rightPanel === "video" && (
+                    <motion.div
+                      key="video"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full"
+                    >
+                      <VideoAnalysisStudio
+                        shareUrl={shareUrl}
+                        onDrillDetected={(drillName) => {
+                          // Try to match detected drill name to library
+                          const match = DRILLS.find((d) =>
+                            d.name.toLowerCase().includes(drillName.toLowerCase()) ||
+                            drillName.toLowerCase().includes(d.shortName?.toLowerCase() ?? "")
+                          );
+                          if (match) {
+                            handleSelectDrill(match);
+                            setRightPanel("details");
+                            toast.success(`Loaded: ${match.name}`);
+                          } else {
+                            toast.info(`Detected: ${drillName} — not in library, try Custom Builder`);
+                          }
+                        }}
                       />
                     </motion.div>
                   )}
