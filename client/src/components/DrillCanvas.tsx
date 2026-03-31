@@ -18,6 +18,7 @@ import { MOVEMENT_COLORS } from "@/lib/drillData";
 import type { EquipmentType } from "@/lib/equipmentData";
 import FieldLandscape, { type LandscapeType } from "@/components/FieldLandscape";
 import { EQUIPMENT_OVERLAYS } from "@/lib/equipmentData";
+import type { LightingConfig } from "@/components/LightingControl";
 
 interface DrillCanvasProps {
   drill: Drill | null;
@@ -30,6 +31,7 @@ interface DrillCanvasProps {
   autoPlayMode?: boolean;
   activeEquipment?: EquipmentType[];
   landscape?: LandscapeType;
+  lighting?: LightingConfig;
 }
 
 interface AthleteState {
@@ -100,6 +102,7 @@ export default function DrillCanvas({
   autoPlayMode = false,
   activeEquipment = [],
   landscape = "turf",
+  lighting,
 }: DrillCanvasProps) {
   const animRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
@@ -289,8 +292,13 @@ export default function DrillCanvas({
     ? segmentTimesRef.current[segmentTimesRef.current.length - 1] / 1000
     : 0;
 
+  // Build CSS filter string from lighting config
+  const cssFilter = lighting
+    ? `brightness(${lighting.brightness}%) contrast(${lighting.contrast}%)`
+    : undefined;
+
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full" style={{ filter: cssFilter, transition: "filter 0.5s ease" }}>
       <svg
         viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
         className="w-full h-full"
@@ -342,6 +350,17 @@ export default function DrillCanvas({
 
         {/* Field Landscape */}
         <FieldLandscape landscape={landscape} opacity={0.9} />
+
+        {/* Lighting ambient color overlay */}
+        {lighting && lighting.ambientOpacity > 0 && (
+          <rect
+            x="0" y="0"
+            width={CANVAS_W} height={CANVAS_H}
+            fill={lighting.ambientColor}
+            opacity={lighting.ambientOpacity}
+            style={{ pointerEvents: "none", transition: "opacity 0.5s ease, fill 0.5s ease" }}
+          />
+        )}
 
         {/* ── EQUIPMENT OVERLAYS ── */}
         {equipmentOverlays.map((overlay) => {

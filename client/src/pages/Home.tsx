@@ -34,6 +34,7 @@ import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeT
 import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 import VideoAnalysisStudio from "@/components/VideoAnalysisStudio";
 import VideoLibrary from "@/components/VideoLibrary";
+import LightingControl, { LIGHTING_PRESETS, type LightingConfig } from "@/components/LightingControl";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 
@@ -91,6 +92,9 @@ export default function Home() {
   // Share link state
   const [shareUrl, setShareUrl] = useState<string>("");
   const [shareCopied, setShareCopied] = useState(false);
+
+  // Lighting
+  const [lighting, setLighting] = useState<LightingConfig>(LIGHTING_PRESETS.night);
 
   // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
@@ -727,6 +731,11 @@ export default function Home() {
                 })}
               </div>
 
+              {/* Lighting control */}
+              <div className="flex-shrink-0 ml-auto pl-2">
+                <LightingControl config={lighting} onChange={setLighting} />
+              </div>
+
               {/* Equipment placement toolbar */}
               <EquipmentToolbar
                 activeType={activeEquipType}
@@ -759,6 +768,7 @@ export default function Home() {
                     autoPlayMode={autoPlayAll}
                     activeEquipment={activeEquipment}
                     landscape={landscape}
+                    lighting={lighting}
                   />
                 </div>
                 {/* Placed equipment overlay */}
