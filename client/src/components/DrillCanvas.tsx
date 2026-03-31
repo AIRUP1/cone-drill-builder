@@ -328,6 +328,12 @@ export default function DrillCanvas({
             <feGaussianBlur stdDeviation="3" result="coloredBlur" />
             <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
           </filter>
+          <filter id="glow-chucky-red" x="-40%" y="-40%" width="180%" height="180%">
+            <feColorMatrix type="matrix"
+              values="1 0 0 0 0.3  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="redTint" />
+            <feGaussianBlur in="redTint" stdDeviation="7" result="coloredBlur" />
+            <feMerge><feMergeNode in="coloredBlur" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
           <radialGradient id="field-center" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="rgba(170,255,0,0.03)" />
             <stop offset="100%" stopColor="rgba(0,0,0,0)" />
@@ -601,34 +607,77 @@ export default function DrillCanvas({
           );
         })}
 
-        {/* ── ATHLETE ── */}
-        {drill && (
-          <g transform={`translate(${athleteX}, ${athleteY})`}>
-            <circle r="18" fill="rgba(170,255,0,0.08)" filter="url(#glow-athlete)">
-              {isPlaying && !isComplete && (
-                <>
-                  <animate attributeName="r" values="14;22;14" dur="1.2s" repeatCount="indefinite" />
-                  <animate attributeName="opacity" values="0.4;0.1;0.4" dur="1.2s" repeatCount="indefinite" />
-                </>
+        {/* ── CHUCKY ATHLETE AVATAR ── */}
+        {drill && (() => {
+          const isSprinting = drill.path[athlete.segmentIndex]?.movement === "Sprint";
+          const isMoving = isPlaying && !isComplete;
+          // Bounce offset: bob up/down while running
+          const bounceAmt = isMoving ? Math.sin(Date.now() / 120) * 4 : 0;
+          // Horror glow color: red when sprinting, lime otherwise
+          const glowColor = isSprinting ? "url(#glow-chucky-red)" : "url(#glow-athlete)";
+          const avatarSize = 52;
+          const halfSize = avatarSize / 2;
+          return (
+            <g transform={`translate(${athleteX}, ${athleteY + bounceAmt})`}>
+              {/* Outer horror pulse ring */}
+              <circle r="32" fill="none"
+                stroke={isSprinting ? "rgba(220,38,38,0.5)" : "rgba(170,255,0,0.3)"}
+                strokeWidth="1.5">
+                {isMoving && (
+                  <>
+                    <animate attributeName="r" values="24;38;24" dur={isSprinting ? "0.6s" : "1.2s"} repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0.5;0;0.5" dur={isSprinting ? "0.6s" : "1.2s"} repeatCount="indefinite" />
+                  </>
+                )}
+              </circle>
+              {/* Speed streaks behind Chucky when sprinting */}
+              {isMoving && isSprinting && (
+                <g transform={`rotate(${athlete.angle + 180})`} opacity="0.55">
+                  <line x1="28" y1="-6" x2="52" y2="-6" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="26" y1="0" x2="56" y2="0" stroke="#FF4444" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="28" y1="6" x2="52" y2="6" stroke="#DC2626" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="32" y1="-11" x2="46" y2="-11" stroke="#FF4444" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+                  <line x1="32" y1="11" x2="46" y2="11" stroke="#FF4444" strokeWidth="1.5" strokeLinecap="round" opacity="0.6" />
+                </g>
               )}
-            </circle>
-            {isPlaying && !isComplete && (
-              <g transform={`rotate(${athlete.angle})`}>
-                <polygon points="14,0 8,-5 8,5" fill="rgba(170,255,0,0.6)" />
+              {/* Shadow under Chucky */}
+              <ellipse cx="0" cy="22" rx={halfSize * 0.7} ry="7"
+                fill="rgba(0,0,0,0.45)" />
+              {/* Chucky image — rotates to face direction of movement */}
+              <g transform={`rotate(${isMoving ? athlete.angle - 90 : -90})`}>
+                <image
+                  href="https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/chucky-avatar-VirJVTrKtPcChNgbYyuvY3.webp"
+                  x={-halfSize}
+                  y={-halfSize}
+                  width={avatarSize}
+                  height={avatarSize}
+                  filter={glowColor}
+                  style={{ imageRendering: "crisp-edges" }}
+                />
               </g>
-            )}
-            <circle r="9" fill="#AAFF00" filter="url(#glow-athlete)" />
-            <circle r="4" fill="#0D1117" />
-            {isPlaying && !isComplete &&
-              drill.path[athlete.segmentIndex]?.movement === "Sprint" && (
-              <g transform={`rotate(${athlete.angle + 180})`} opacity="0.4">
-                <line x1="12" y1="-3" x2="22" y2="-3" stroke="#AAFF00" strokeWidth="1.5" strokeLinecap="round" />
-                <line x1="12" y1="0" x2="24" y2="0" stroke="#AAFF00" strokeWidth="2" strokeLinecap="round" />
-                <line x1="12" y1="3" x2="22" y2="3" stroke="#AAFF00" strokeWidth="1.5" strokeLinecap="round" />
-              </g>
-            )}
-          </g>
-        )}
+              {/* "AAAGH!" scream bubble when touching a cone */}
+              {isMoving && touchedCones.size > 0 && (() => {
+                const lastTouched = Array.from(touchedCones).pop();
+                const touchCone = cones.find((c) => c.id === lastTouched);
+                if (!touchCone) return null;
+                const tcx = pct(touchCone.x, CANVAS_W) - athleteX;
+                const tcy = pct(touchCone.y, CANVAS_H) - athleteY;
+                const bDist = Math.sqrt(tcx * tcx + tcy * tcy);
+                if (bDist > 60) return null;
+                return (
+                  <g transform="translate(20, -44)">
+                    <ellipse cx="0" cy="0" rx="28" ry="14"
+                      fill="rgba(220,38,38,0.9)" stroke="#FF4444" strokeWidth="1.5" />
+                    <text x="0" y="4.5" fill="white" fontSize="10"
+                      fontFamily="Barlow Condensed, sans-serif" fontWeight="900"
+                      textAnchor="middle" letterSpacing="0.05em">AAAGH!</text>
+                    <polygon points="-4,12 4,12 0,20" fill="rgba(220,38,38,0.9)" />
+                  </g>
+                );
+              })()}
+            </g>
+          );
+        })()}
 
         {/* ── PROGRESS BAR ── */}
         {isPlaying && !isComplete && totalDuration > 0 && (
