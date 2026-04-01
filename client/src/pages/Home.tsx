@@ -35,6 +35,7 @@ import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type Fiel
 import VideoAnalysisStudio from "@/components/VideoAnalysisStudio";
 import VideoLibrary from "@/components/VideoLibrary";
 import LightingControl, { LIGHTING_PRESETS, type LightingConfig } from "@/components/LightingControl";
+import DayNightToggle from "@/components/DayNightToggle";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 
@@ -95,6 +96,11 @@ export default function Home() {
 
   // Lighting
   const [lighting, setLighting] = useState<LightingConfig>(LIGHTING_PRESETS.night);
+  const isDay = lighting.mode === "day";
+
+  const handleDayNightToggle = (toDay: boolean) => {
+    setLighting(toDay ? LIGHTING_PRESETS.day : LIGHTING_PRESETS.night);
+  };
 
   // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
@@ -731,8 +737,9 @@ export default function Home() {
                 })}
               </div>
 
-              {/* Lighting control */}
-              <div className="flex-shrink-0 ml-auto pl-2">
+              {/* Lighting controls — Day/Night toggle + fine-tune dropdown */}
+              <div className="flex-shrink-0 ml-auto flex items-center gap-2 pl-2">
+                <DayNightToggle isDay={isDay} onChange={handleDayNightToggle} />
                 <LightingControl config={lighting} onChange={setLighting} />
               </div>
 
@@ -771,6 +778,14 @@ export default function Home() {
                     lighting={lighting}
                   />
                 </div>
+                {/* Floating Day/Night toggle on canvas top-right */}
+                <div
+                  className="absolute top-3 right-3 z-20"
+                  style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.6))" }}
+                >
+                  <DayNightToggle isDay={isDay} onChange={handleDayNightToggle} />
+                </div>
+
                 {/* Placed equipment overlay */}
                 <FieldEquipmentPlacer
                   items={placedEquipment}
