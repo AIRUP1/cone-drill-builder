@@ -34,6 +34,8 @@ import { SPORT_TO_LANDSCAPE, LANDSCAPE_LABELS, LANDSCAPE_COLORS, type LandscapeT
 import FieldEquipmentPlacer, { EquipmentToolbar, type PlacedEquipment, type FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 import VideoAnalysisStudio from "@/components/VideoAnalysisStudio";
 import VideoLibrary from "@/components/VideoLibrary";
+import PositionDrillsToolbox from "@/components/PositionDrillsToolbox";
+import type { PositionDrill, FootballPosition } from "@/lib/footballPositionDrills";
 import LightingControl, { LIGHTING_PRESETS, type LightingConfig } from "@/components/LightingControl";
 import DayNightToggle from "@/components/DayNightToggle";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
@@ -46,7 +48,7 @@ const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
 
 type AppMode = "library" | "custom";
-type RightPanel = "details" | "equipment" | "progression" | "video" | "library";
+type RightPanel = "details" | "equipment" | "progression" | "video" | "library" | "football";
 
 const AUTO_PLAY_DELAY = 1800;
 
@@ -1077,6 +1079,21 @@ export default function Home() {
                   <Film size={11} />
                   Videos
                 </button>
+                <button
+                  onClick={() => setRightPanel("football")}
+                  className="flex-1 flex items-center justify-center gap-1 py-2 text-[10px] transition-all"
+                  style={{
+                    fontFamily: "Barlow Condensed, sans-serif",
+                    fontWeight: 700,
+                    letterSpacing: "0.07em",
+                    textTransform: "uppercase",
+                    borderBottom: `2px solid ${rightPanel === "football" ? "#F97316" : "transparent"}`,
+                    color: rightPanel === "football" ? "#F97316" : "rgba(255,255,255,0.35)",
+                  }}
+                >
+                  🏈
+                  <span>Pos</span>
+                </button>
               </div>
 
               {/* Panel content */}
@@ -1163,6 +1180,37 @@ export default function Home() {
                       className="h-full"
                     >
                       <VideoLibrary />
+                    </motion.div>
+                  )}
+                  {rightPanel === "football" && (
+                    <motion.div
+                      key="football"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      className="h-full overflow-hidden"
+                    >
+                      <PositionDrillsToolbox
+                        onDrillSelect={(drill: PositionDrill, position: FootballPosition) => {
+                          // Auto-switch to football field
+                          setLandscape("football");
+                          setLandscapeAuto(false);
+                          // Switch to library mode
+                          setAppMode("library");
+                          // Try to find matching drill in main library
+                          const match = DRILLS.find(d =>
+                            d.name.toLowerCase().includes(drill.name.toLowerCase().split(" ")[0]) ||
+                            drill.name.toLowerCase().includes(d.shortName?.toLowerCase() ?? "")
+                          );
+                          if (match) {
+                            handleSelectDrill(match);
+                            setRightPanel("details");
+                            toast.success(`Loaded: ${match.name} (${position.name})`);
+                          } else {
+                            toast.info(`${drill.name} — ${position.name} drill. Set up ${drill.coneCount} cones on the field!`);
+                          }
+                        }}
+                      />
                     </motion.div>
                   )}
                 </AnimatePresence>
