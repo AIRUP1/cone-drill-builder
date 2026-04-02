@@ -65,3 +65,54 @@ export const videoUploads = mysqlTable("video_uploads", {
 
 export type VideoUpload = typeof videoUploads.$inferSelect;
 export type InsertVideoUpload = typeof videoUploads.$inferInsert;
+
+/**
+ * Subscriptions — tracks active Stripe subscriptions per user.
+ * Only essential Stripe IDs are stored; status is cached for fast gating.
+ */
+export const subscriptions = mysqlTable("subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId from Manus OAuth */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Stripe Customer ID */
+  stripeCustomerId: varchar("stripeCustomerId", { length: 64 }),
+  /** Stripe Subscription ID (null for one-time purchases) */
+  stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 64 }),
+  /** Stripe Price ID for the subscribed plan */
+  stripePriceId: varchar("stripePriceId", { length: 64 }),
+  /** Plan tier: free | pro | elite */
+  plan: mysqlEnum("plan", ["free", "pro", "elite"]).default("free").notNull(),
+  /** Cached subscription status from Stripe */
+  status: mysqlEnum("status", ["active", "canceled", "past_due", "trialing", "incomplete"]).default("active").notNull(),
+  /** Subscription period end timestamp (UTC ms) */
+  currentPeriodEnd: bigint("currentPeriodEnd", { mode: "number" }),
+  /** Video analysis credits remaining (Pro=20/mo, Elite=unlimited=-1) */
+  videoCredits: int("videoCredits").default(3).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Subscription = typeof subscriptions.$inferSelect;
+export type InsertSubscription = typeof subscriptions.$inferInsert;
+
+/**
+ * Payment history — minimal log of completed payments for the user dashboard.
+ */
+export const paymentHistory = mysqlTable("payment_history", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Stripe Payment Intent or Invoice ID */
+  stripePaymentId: varchar("stripePaymentId", { length: 128 }).notNull(),
+  /** Plan purchased */
+  plan: varchar("plan", { length: 32 }).notNull(),
+  /** Amount in cents */
+  amountCents: int("amountCents").notNull(),
+  /** Currency code e.g. usd */
+  currency: varchar("currency", { length: 8 }).default("usd").notNull(),
+  /** Payment status */
+  status: mysqlEnum("status", ["succeeded", "failed", "refunded"]).default("succeeded").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type PaymentHistory = typeof paymentHistory.$inferSelect;
+export type InsertPaymentHistory = typeof paymentHistory.$inferInsert;
