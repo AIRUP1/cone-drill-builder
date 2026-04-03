@@ -41,7 +41,6 @@ import DayNightToggle from "@/components/DayNightToggle";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
-import SubscriptionBadge from "@/components/SubscriptionBadge";
 import { trpc } from "@/lib/trpc";
 
 const FIELD_BG =
@@ -54,15 +53,6 @@ const AUTO_PLAY_DELAY = 1800;
 
 export default function Home() {
   const [, navigate] = useLocation();
-
-  // Subscription plan for feature gating
-  const { data: subscription } = trpc.stripe.getSubscription.useQuery(undefined, {
-    retry: false,
-    staleTime: 60_000,
-  });
-  const userPlan = subscription?.plan ?? "free";
-  const isPro = userPlan === "pro" || userPlan === "elite";
-  const isElite = userPlan === "elite";
 
   const [appMode, setAppMode] = useState<AppMode>("library");
 
@@ -545,9 +535,6 @@ export default function Home() {
               )}
             </AnimatePresence>
           </div>
-
-          {/* Subscription badge */}
-          <SubscriptionBadge />
 
           {/* Share link button */}
           <button

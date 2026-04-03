@@ -16,7 +16,7 @@
 - [x] Claim Stripe sandbox at dashboard.stripe.com (user action required — link provided in delivery)
 
 ## Layout & UI Adjustments (Apr 3)
-- [ ] Fix launch indicator rotation animation on landing page
-- [ ] Enforce landscape orientation / maximize field canvas size
-- [ ] Add field/court type label overlay on canvas
-- [ ] Build drill list dropdown menu for quick drill selection
+- [x] Fix launch indicator rotation animation on landing page
+- [x] Enforce landscape orientation / maximize field canvas size
+- [x] Add field/court type label overlay on canvas
+- [x] Build drill list dropdown menu for quick drill selection
