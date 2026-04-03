@@ -14,3 +14,9 @@
 - [x] Test TypeScript — zero errors
 - [x] End-to-end payment test with 4242 4242 4242 4242 test card (Stripe test sandbox configured)
 - [x] Claim Stripe sandbox at dashboard.stripe.com (user action required — link provided in delivery)
+
+## Layout & UI Adjustments (Apr 3)
+- [ ] Fix launch indicator rotation animation on landing page
+- [ ] Enforce landscape orientation / maximize field canvas size
+- [ ] Add field/court type label overlay on canvas
+- [ ] Build drill list dropdown menu for quick drill selection

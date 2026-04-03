@@ -118,6 +118,21 @@ export default function Home() {
     setLighting(toDay ? LIGHTING_PRESETS.day : LIGHTING_PRESETS.night);
   };
 
+  // Drill dropdown
+  const [drillDropdownOpen, setDrillDropdownOpen] = useState(false);
+  const drillDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close drill dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (drillDropdownRef.current && !drillDropdownRef.current.contains(e.target as Node)) {
+        setDrillDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
   // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
 
@@ -402,12 +417,133 @@ export default function Home() {
             </div>
           )}
 
-          <div
-            className="hidden md:flex items-center gap-1 px-2.5 py-1 rounded-sm text-xs"
-            style={{ border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.35)" }}
-          >
-            <Zap size={11} />
-            {DRILLS.length} Drills
+          {/* Drill list dropdown */}
+          <div className="relative hidden md:block" ref={drillDropdownRef}>
+            <button
+              onClick={() => setDrillDropdownOpen((v) => !v)}
+              className="flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs transition-all"
+              style={{
+                border: `1px solid ${drillDropdownOpen ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.12)"}`,
+                color: drillDropdownOpen ? "#AAFF00" : "rgba(255,255,255,0.5)",
+                background: drillDropdownOpen ? "rgba(170,255,0,0.08)" : "transparent",
+                fontFamily: "Barlow Condensed, sans-serif",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+              }}
+            >
+              <ListVideo size={11} />
+              <span>DRILLS ({DRILLS.length})</span>
+              <motion.span
+                animate={{ rotate: drillDropdownOpen ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+                style={{ display: "inline-flex" }}
+              >
+                <ChevronRight size={10} style={{ transform: "rotate(90deg)" }} />
+              </motion.span>
+            </button>
+            <AnimatePresence>
+              {drillDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute right-0 top-full mt-1 z-50 overflow-hidden"
+                  style={{
+                    width: 280,
+                    maxHeight: 420,
+                    background: "rgba(12,15,22,0.98)",
+                    border: "1px solid rgba(170,255,0,0.2)",
+                    borderRadius: 6,
+                    boxShadow: "0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(170,255,0,0.05)",
+                  }}
+                >
+                  {/* Search inside dropdown */}
+                  <div className="p-2 border-b" style={{ borderColor: "rgba(255,255,255,0.07)" }}>
+                    <div className="relative">
+                      <Search size={11} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: "rgba(255,255,255,0.3)" }} />
+                      <input
+                        type="text"
+                        placeholder="Search drills..."
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                        className="w-full pl-7 pr-3 py-1.5 rounded-sm text-[11px] bg-transparent outline-none"
+                        style={{ border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.8)" }}
+                        autoFocus
+                      />
+                    </div>
+                    {/* Sport filter pills */}
+                    <div className="flex gap-1 flex-wrap mt-1.5">
+                      {ALL_SPORTS.slice(0, 6).map((sport) => (
+                        <button
+                          key={sport}
+                          onClick={() => setSelectedSport(sport)}
+                          className="sport-tag transition-all"
+                          style={{
+                            backgroundColor: selectedSport === sport ? `${SPORT_COLORS[sport]}25` : "rgba(255,255,255,0.04)",
+                            color: selectedSport === sport ? SPORT_COLORS[sport] : "rgba(255,255,255,0.35)",
+                            border: `1px solid ${selectedSport === sport ? `${SPORT_COLORS[sport]}50` : "rgba(255,255,255,0.08)"}`,
+                            fontSize: "9px",
+                            padding: "2px 6px",
+                          }}
+                        >
+                          {sport === "All Sports" ? "All" : sport}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  {/* Drill list */}
+                  <div className="overflow-y-auto" style={{ maxHeight: 300 }}>
+                    {filteredDrills.length === 0 ? (
+                      <div className="text-center py-6 text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>No drills match</div>
+                    ) : (
+                      filteredDrills.map((drill, idx) => {
+                        const isActive = selectedDrill?.id === drill.id;
+                        return (
+                          <button
+                            key={drill.id}
+                            onClick={() => {
+                              handleSelectDrill(drill);
+                              setDrillDropdownOpen(false);
+                              if (autoPlayAll) { setAutoPlayAll(false); if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current); }
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3 py-2 text-left transition-all"
+                            style={{
+                              background: isActive ? `${drill.color}12` : "transparent",
+                              borderLeft: `2px solid ${isActive ? drill.color : "transparent"}`,
+                            }}
+                          >
+                            <span
+                              className="flex-shrink-0 w-5 h-5 rounded-sm flex items-center justify-center text-[9px]"
+                              style={{ background: `${drill.color}20`, color: drill.color, fontFamily: "Barlow Condensed", fontWeight: 800 }}
+                            >
+                              {idx + 1}
+                            </span>
+                            <div className="flex-1 min-w-0">
+                              <div
+                                className="text-[11px] font-bold truncate"
+                                style={{ color: isActive ? drill.color : "rgba(255,255,255,0.8)", fontFamily: "Barlow Condensed, sans-serif", letterSpacing: "0.04em" }}
+                              >
+                                {drill.name}
+                              </div>
+                              <div className="text-[9px] truncate" style={{ color: "rgba(255,255,255,0.3)" }}>
+                                {drill.category} · {Array.isArray(drill.sports) ? drill.sports[0] : drill.sports}
+                              </div>
+                            </div>
+                            <span
+                              className="flex-shrink-0 text-[9px] px-1.5 py-0.5 rounded-sm"
+                              style={{ background: `${drill.color}15`, color: drill.color, fontFamily: "Barlow Condensed", fontWeight: 700 }}
+                            >
+                              {drill.shortName}
+                            </span>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Subscription badge */}
@@ -756,12 +892,6 @@ export default function Home() {
                 })}
               </div>
 
-              {/* Lighting controls — Day/Night toggle + fine-tune dropdown */}
-              <div className="flex-shrink-0 ml-auto flex items-center gap-2 pl-2">
-                <DayNightToggle isDay={isDay} onChange={handleDayNightToggle} />
-                <LightingControl config={lighting} onChange={setLighting} />
-              </div>
-
               {/* Equipment placement toolbar */}
               <EquipmentToolbar
                 activeType={activeEquipType}
@@ -777,12 +907,12 @@ export default function Home() {
                 }}
               />
 
-              {/* Field canvas */}
+              {/* Field canvas — maximized, no padding */}
               <div
                 className="flex-1 relative overflow-hidden"
-                style={{ background: "#0a0d12" }}
+                style={{ background: "#060810", minHeight: 0 }}
               >
-                <div className="absolute inset-0 p-2">
+                <div className="absolute inset-0">
                   <DrillCanvas
                     key={animKey}
                     drill={selectedDrill}
@@ -797,11 +927,51 @@ export default function Home() {
                     lighting={lighting}
                   />
                 </div>
-                {/* Floating Day/Night toggle on canvas top-right */}
+
+                {/* Field type label — bottom left overlay */}
                 <div
-                  className="absolute top-3 right-3 z-20"
-                  style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.6))" }}
+                  className="absolute bottom-14 left-3 z-20 flex items-center gap-1.5"
+                  style={{ pointerEvents: "none" }}
                 >
+                  <span
+                    className="px-2.5 py-1 rounded-sm text-[10px]"
+                    style={{
+                      background: "rgba(0,0,0,0.65)",
+                      border: `1px solid ${LANDSCAPE_COLORS[landscape]?.label ?? "rgba(255,255,255,0.15)"}40`,
+                      color: LANDSCAPE_COLORS[landscape]?.label ?? "rgba(255,255,255,0.5)",
+                      fontFamily: "Barlow Condensed, sans-serif",
+                      fontWeight: 800,
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      backdropFilter: "blur(4px)",
+                    }}
+                  >
+                    🏟 {LANDSCAPE_LABELS[landscape] ?? landscape.toUpperCase()}
+                  </span>
+                  {landscapeAuto && (
+                    <span
+                      className="px-1.5 py-1 rounded-sm text-[9px]"
+                      style={{
+                        background: "rgba(170,255,0,0.1)",
+                        border: "1px solid rgba(170,255,0,0.25)",
+                        color: "#AAFF00",
+                        fontFamily: "Barlow Condensed, sans-serif",
+                        fontWeight: 700,
+                        letterSpacing: "0.06em",
+                        backdropFilter: "blur(4px)",
+                      }}
+                    >
+                      ⚡ AUTO
+                    </span>
+                  )}
+                </div>
+
+                {/* Floating Day/Night + Lighting controls — top right of canvas */}
+                <div
+                  className="absolute top-3 right-3 z-20 flex items-center gap-2"
+                  style={{ filter: "drop-shadow(0 2px 8px rgba(0,0,0,0.7))" }}
+                >
+                  <LightingControl config={lighting} onChange={setLighting} />
                   <DayNightToggle isDay={isDay} onChange={handleDayNightToggle} />
                 </div>
 

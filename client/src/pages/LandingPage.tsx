@@ -8,8 +8,9 @@ import { motion } from "framer-motion";
 import { useLocation } from "wouter";
 import {
   Play, Zap, Layers, TrendingUp, Video, Share2,
-  ChevronRight, Target, Activity, Award, Crown
+  ChevronRight, Target, Activity, Award, Crown, Loader2
 } from "lucide-react";
+import { useState } from "react";
 
 const SPORTS = [
   { name: "Football", icon: "🏈", color: "#22c55e", drills: 16 },
@@ -72,6 +73,12 @@ const STATS = [
 
 export default function LandingPage() {
   const [, navigate] = useLocation();
+  const [launching, setLaunching] = useState(false);
+
+  const handleLaunch = () => {
+    setLaunching(true);
+    setTimeout(() => navigate("/simulator"), 900);
+  };
 
   return (
     <div className="min-h-screen bg-[#0a0e14] text-white overflow-x-hidden">
@@ -92,11 +99,16 @@ export default function LandingPage() {
           <span className="text-white font-medium">20 Drills · 9 Sports · AI Powered</span>
         </div>
         <button
-          onClick={() => navigate("/simulator")}
-          className="flex items-center gap-2 bg-[#aaff00] text-black font-bold text-sm px-4 py-2 rounded-lg hover:bg-[#ccff44] transition-all active:scale-95"
+          onClick={handleLaunch}
+          disabled={launching}
+          className="flex items-center gap-2 bg-[#aaff00] text-black font-bold text-sm px-4 py-2 rounded-lg hover:bg-[#ccff44] transition-all active:scale-95 disabled:opacity-80"
         >
-          <Play size={14} />
-          LAUNCH SIMULATOR
+          {launching ? (
+            <Loader2 size={14} className="animate-spin" />
+          ) : (
+            <Play size={14} />
+          )}
+          {launching ? "LAUNCHING..." : "LAUNCH SIMULATOR"}
         </button>
       </nav>
 
@@ -149,12 +161,27 @@ export default function LandingPage() {
           className="relative z-10 flex flex-col sm:flex-row gap-4"
         >
           <button
-            onClick={() => navigate("/simulator")}
-            className="flex items-center justify-center gap-2 bg-[#aaff00] text-black font-black text-base px-8 py-4 rounded-xl hover:bg-[#ccff44] transition-all active:scale-95 shadow-[0_0_30px_rgba(170,255,0,0.4)]"
+            onClick={handleLaunch}
+            disabled={launching}
+            className="relative flex items-center justify-center gap-2 bg-[#aaff00] text-black font-black text-base px-8 py-4 rounded-xl hover:bg-[#ccff44] transition-all active:scale-95 shadow-[0_0_30px_rgba(170,255,0,0.4)] disabled:opacity-90 overflow-hidden"
           >
-            <Play size={18} />
-            START TRAINING
-            <ChevronRight size={18} />
+            {launching && (
+              <motion.div
+                className="absolute inset-0 bg-[#aaff00]"
+                initial={{ x: "-100%" }}
+                animate={{ x: "100%" }}
+                transition={{ duration: 0.8, ease: "easeInOut" }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2">
+              {launching ? (
+                <Loader2 size={18} className="animate-spin" />
+              ) : (
+                <Play size={18} />
+              )}
+              {launching ? "LAUNCHING..." : "START TRAINING"}
+              {!launching && <ChevronRight size={18} />}
+            </span>
           </button>
           <button
             onClick={() => navigate("/pricing")}
