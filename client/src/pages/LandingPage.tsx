@@ -15,9 +15,11 @@ import { useLocation } from "wouter";
 import {
   Play, Zap, Layers, TrendingUp, Video, Share2,
   ChevronRight, Target, Activity, Award, Loader2,
-  Timer, BarChart2, Dumbbell, Brain
+  Sun, Moon, SunDim
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import type { LightingMode } from "@/components/LightingControl";
+import { LIGHTING_PRESETS } from "@/components/LightingControl";
 
 // ── Sport data ──────────────────────────────────────────────
 const SPORTS = [
@@ -392,10 +394,19 @@ function FeatureCard({
 }
 
 // ── Main component ───────────────────────────────────────────
+// ── Lighting mode metadata ───────────────────────────────────
+const LIGHTING_META: Record<LightingMode, { label: string; icon: React.ReactNode; accent: string; desc: string; fieldFilter: string }> = {
+  day:     { label: "Day",     icon: <Sun size={14} />,     accent: "#FFD700", desc: "Bright natural sunlight",  fieldFilter: "brightness(110%) contrast(100%)" },
+  dusk:    { label: "Dusk",    icon: <SunDim size={14} />,  accent: "#FF6B35", desc: "Golden hour warmth",       fieldFilter: "brightness(80%) contrast(105%) sepia(30%)" },
+  stadium: { label: "Stadium", icon: <Zap size={14} />,     accent: "#FFE066", desc: "Floodlit arena glow",      fieldFilter: "brightness(95%) contrast(115%) saturate(120%)" },
+  night:   { label: "Night",   icon: <Moon size={14} />,    accent: "#7C9EFF", desc: "Dark with neon accents",   fieldFilter: "brightness(55%) contrast(120%) hue-rotate(200deg)" },
+};
+
 export default function LandingPage() {
   const [, navigate] = useLocation();
   const [launching, setLaunching] = useState(false);
   const [activeSport, setActiveSport] = useState(0);
+  const [lightingMode, setLightingMode] = useState<LightingMode>("stadium");
 
   // Cycle through sports for the pill highlight
   useEffect(() => {
@@ -403,9 +414,10 @@ export default function LandingPage() {
     return () => clearInterval(t);
   }, []);
 
-  const handleLaunch = () => {
+  const handleLaunch = (mode?: LightingMode) => {
+    const m = mode ?? lightingMode;
     setLaunching(true);
-    setTimeout(() => navigate("/simulator"), 900);
+    setTimeout(() => navigate(`/simulator?lighting=${m}`), 900);
   };
 
   return (
@@ -455,8 +467,14 @@ export default function LandingPage() {
       {/* ── Hero: Full-bleed landscape field ───────────────── */}
       <section className="relative flex-1 flex flex-col" style={{ minHeight: "calc(100vh - 53px)" }}>
 
-        {/* Field background — absolutely fills the section, edge to edge */}
-        <div className="absolute inset-0 z-0 overflow-hidden">
+        {/* Field background — absolutely fills the section, edge to edge, with live lighting filter */}
+        <div
+          className="absolute inset-0 z-0 overflow-hidden"
+          style={{
+            filter: LIGHTING_META[lightingMode].fieldFilter,
+            transition: "filter 0.7s ease",
+          }}
+        >
           <FootballFieldSVG />
         </div>
 
@@ -533,7 +551,7 @@ export default function LandingPage() {
               className="flex flex-col sm:flex-row gap-3"
             >
               <button
-                onClick={handleLaunch}
+                onClick={() => handleLaunch()}
                 disabled={launching}
                 className="relative flex items-center justify-center gap-2 bg-[#aaff00] text-black font-black text-base px-8 py-4 rounded-xl hover:bg-[#ccff44] transition-all active:scale-95 shadow-[0_0_40px_rgba(170,255,0,0.5)] disabled:opacity-90 overflow-hidden"
               >
@@ -566,12 +584,60 @@ export default function LandingPage() {
               </button>
             </motion.div>
 
+            {/* ── Lighting preset selector ────────────────────────────────────────────────────────────────── */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 }}
+              className="flex flex-col items-center gap-2 mt-6"
+            >
+              <div className="flex items-center gap-1.5 mb-1">
+                <span className="text-[9px] tracking-widest uppercase font-bold" style={{ color: "rgba(255,255,255,0.35)" }}>Field Lighting</span>
+                <span
+                  className="text-[9px] font-bold tracking-wide"
+                  style={{ color: LIGHTING_META[lightingMode].accent, fontFamily: "'Barlow Condensed', sans-serif" }}
+                >
+                  — {LIGHTING_META[lightingMode].desc}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                {(["day", "dusk", "stadium", "night"] as LightingMode[]).map((mode) => {
+                  const meta = LIGHTING_META[mode];
+                  const active = lightingMode === mode;
+                  return (
+                    <motion.button
+                      key={mode}
+                      onClick={() => setLightingMode(mode)}
+                      whileTap={{ scale: 0.93 }}
+                      className="flex flex-col items-center gap-1 px-4 py-2 rounded-xl transition-all"
+                      style={{
+                        background: active ? `${meta.accent}20` : "rgba(0,0,0,0.45)",
+                        border: `1px solid ${active ? meta.accent : "rgba(255,255,255,0.12)"}`,
+                        color: active ? meta.accent : "rgba(255,255,255,0.45)",
+                        boxShadow: active ? `0 0 16px ${meta.accent}35, inset 0 0 12px ${meta.accent}10` : "none",
+                        backdropFilter: "blur(10px)",
+                        minWidth: 68,
+                      }}
+                    >
+                      <span style={{ color: active ? meta.accent : "rgba(255,255,255,0.4)" }}>{meta.icon}</span>
+                      <span
+                        className="text-[10px] font-black tracking-widest uppercase"
+                        style={{ fontFamily: "'Barlow Condensed', sans-serif" }}
+                      >
+                        {meta.label}
+                      </span>
+                    </motion.button>
+                  );
+                })}
+              </div>
+            </motion.div>
+
             {/* Sport pills — cycling highlight */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="flex flex-wrap justify-center gap-2 mt-8 max-w-sm"
+              className="flex flex-wrap justify-center gap-2 mt-6 max-w-sm"
             >
               {SPORTS.map((sport, i) => (
                 <motion.button

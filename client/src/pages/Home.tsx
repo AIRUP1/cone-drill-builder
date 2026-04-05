@@ -120,8 +120,13 @@ export default function Home() {
   const [shareUrl, setShareUrl] = useState<string>("");
   const [shareCopied, setShareCopied] = useState(false);
 
-  // Lighting
-  const [lighting, setLighting] = useState<LightingConfig>(LIGHTING_PRESETS.night);
+  // Lighting — default to night; overridden by ?lighting= URL param from landing page
+  const [lighting, setLighting] = useState<LightingConfig>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const lp = params.get("lighting") as import("@/components/LightingControl").LightingMode | null;
+    if (lp && LIGHTING_PRESETS[lp]) return LIGHTING_PRESETS[lp];
+    return LIGHTING_PRESETS.night;
+  });
   const isDay = lighting.mode === "day";
 
   const handleDayNightToggle = (toDay: boolean) => {
