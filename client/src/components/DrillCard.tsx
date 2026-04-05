@@ -1,5 +1,7 @@
 // ============================================================
-// DrillCard — Compact drill listing for the sidebar library
+// DrillCard — Visual drill listing card for the sidebar library
+// Design: Landscape tactical card with mini cone diagram,
+//   sport-color accent border, difficulty badge, metrics row
 // ============================================================
 
 import { motion } from "framer-motion";
@@ -12,91 +14,216 @@ interface DrillCardProps {
   onClick: () => void;
 }
 
-const DIFFICULTY_COLORS = {
+const DIFFICULTY_COLORS: Record<string, string> = {
   Beginner: "#22C55E",
   Intermediate: "#F59E0B",
   Advanced: "#EF4444",
 };
 
+const DIFFICULTY_LABELS: Record<string, string> = {
+  Beginner: "BEG",
+  Intermediate: "INT",
+  Advanced: "ADV",
+};
+
+// Sport emoji map
+const SPORT_ICONS: Record<string, string> = {
+  "All Sports": "🏟️",
+  Football: "🏈",
+  Soccer: "⚽",
+  Basketball: "🏀",
+  Baseball: "⚾",
+  Tennis: "🎾",
+  Hockey: "🏒",
+  Lacrosse: "🥍",
+  Rugby: "🏉",
+  "Track & Field": "🏃",
+};
+
+// Mini cone diagram — renders cones as dots on a small SVG canvas
+function MiniConeDiagram({ drill, isActive }: { drill: Drill; isActive: boolean }) {
+  const W = 56;
+  const H = 40;
+  const color = isActive ? drill.color : "rgba(170,255,0,0.6)";
+  const lineColor = isActive ? drill.color + "60" : "rgba(170,255,0,0.2)";
+
+  // Build path points from cone positions
+  const pathConeIds = drill.path.map((seg) => seg.to);
+  const startCone = drill.cones.find((c) => c.id === drill.startCone);
+  const orderedConeIds = startCone
+    ? [drill.startCone, ...pathConeIds]
+    : pathConeIds;
+
+  const points = orderedConeIds
+    .map((id) => drill.cones.find((c) => c.id === id))
+    .filter(Boolean)
+    .map((c) => ({
+      x: (c!.x / 100) * W,
+      y: (c!.y / 100) * H,
+    }));
+
+  const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(" ");
+
+  return (
+    <svg
+      width={W}
+      height={H}
+      viewBox={`0 0 ${W} ${H}`}
+      className="flex-shrink-0"
+      style={{ overflow: "visible" }}
+    >
+      {/* Path line */}
+      {points.length > 1 && (
+        <polyline
+          points={polylinePoints}
+          fill="none"
+          stroke={lineColor}
+          strokeWidth={1.2}
+          strokeDasharray="2 1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      )}
+      {/* Cones */}
+      {drill.cones.map((cone) => {
+        const cx = (cone.x / 100) * W;
+        const cy = (cone.y / 100) * H;
+        const isStart = cone.id === drill.startCone;
+        return (
+          <g key={cone.id}>
+            {isStart && (
+              <circle cx={cx} cy={cy} r={4} fill="none" stroke={color} strokeWidth={0.8} opacity={0.4} />
+            )}
+            <circle
+              cx={cx}
+              cy={cy}
+              r={isStart ? 2.5 : 2}
+              fill={color}
+              opacity={isStart ? 1 : 0.75}
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export default function DrillCard({ drill, isActive, onClick }: DrillCardProps) {
+  const primarySport = drill.sports[0] ?? "All Sports";
+  const sportColor = SPORT_COLORS[primarySport] ?? "#aaff00";
+  const diffColor = DIFFICULTY_COLORS[drill.difficulty] ?? "#AAFF00";
+
   return (
     <motion.button
       onClick={onClick}
-      className={`drill-card w-full text-left p-3 rounded-sm transition-all ${
-        isActive ? "active" : ""
-      }`}
-      whileHover={{ x: 2 }}
+      className="w-full text-left transition-all group"
       whileTap={{ scale: 0.98 }}
+      style={{
+        background: isActive
+          ? `linear-gradient(135deg, ${drill.color}10 0%, ${drill.color}06 100%)`
+          : "rgba(255,255,255,0.02)",
+        border: `1px solid ${isActive ? drill.color + "50" : "rgba(255,255,255,0.07)"}`,
+        borderLeft: `3px solid ${isActive ? drill.color : sportColor + "40"}`,
+        borderRadius: "6px",
+        padding: "10px 10px 8px 10px",
+        marginBottom: "4px",
+      }}
     >
-      <div className="flex items-start justify-between gap-2">
+      {/* Top row: name + mini diagram */}
+      <div className="flex items-start justify-between gap-2 mb-2">
         <div className="flex-1 min-w-0">
-          {/* Drill name */}
-          <div className="flex items-center gap-2 mb-1">
-            <span
-              className="w-2 h-2 rounded-full flex-shrink-0"
-              style={{ backgroundColor: drill.color, boxShadow: `0 0 6px ${drill.color}80` }}
-            />
-            <h4
-              className="text-sm font-bold truncate"
-              style={{
-                fontFamily: "Barlow Condensed, sans-serif",
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                color: isActive ? "#AAFF00" : "rgba(255,255,255,0.9)",
-              }}
-            >
-              {drill.shortName}
-            </h4>
+          {/* Short name */}
+          <div
+            className="text-sm font-black leading-tight truncate"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: isActive ? drill.color : "rgba(255,255,255,0.92)",
+              textShadow: isActive ? `0 0 12px ${drill.color}60` : "none",
+            }}
+          >
+            {drill.shortName}
           </div>
-
           {/* Category */}
-          <p className="text-xs text-muted-foreground truncate mb-2">{drill.category}</p>
-
-          {/* Tags row */}
-          <div className="flex items-center gap-1 flex-wrap">
-            {/* Difficulty */}
-            <span
-              className="sport-tag"
-              style={{
-                backgroundColor: `${DIFFICULTY_COLORS[drill.difficulty]}20`,
-                color: DIFFICULTY_COLORS[drill.difficulty],
-                border: `1px solid ${DIFFICULTY_COLORS[drill.difficulty]}40`,
-              }}
-            >
-              {drill.difficulty}
-            </span>
-
-            {/* Primary sport */}
-            {drill.sports.slice(0, 2).map((sport) => (
-              <span
-                key={sport}
-                className="sport-tag"
-                style={{
-                  backgroundColor: `${SPORT_COLORS[sport]}15`,
-                  color: SPORT_COLORS[sport],
-                  border: `1px solid ${SPORT_COLORS[sport]}30`,
-                }}
-              >
-                {sport}
-              </span>
-            ))}
-            {drill.sports.length > 2 && (
-              <span className="sport-tag" style={{ color: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.1)" }}>
-                +{drill.sports.length - 2}
-              </span>
-            )}
+          <div
+            className="text-[10px] mt-0.5 truncate"
+            style={{ color: "rgba(255,255,255,0.38)", letterSpacing: "0.03em" }}
+          >
+            {drill.category}
           </div>
         </div>
 
-        {/* Metrics */}
-        <div className="text-right flex-shrink-0">
-          <div className="text-xs font-mono" style={{ color: drill.color }}>
-            {drill.metrics.coneCount}🔺
-          </div>
-          <div className="text-xs text-muted-foreground mt-0.5">
-            {drill.metrics.directionChanges} cuts
-          </div>
+        {/* Mini cone diagram */}
+        <div
+          className="flex-shrink-0 rounded"
+          style={{
+            background: isActive ? `${drill.color}08` : "rgba(255,255,255,0.03)",
+            border: `1px solid ${isActive ? drill.color + "25" : "rgba(255,255,255,0.06)"}`,
+            padding: "3px",
+          }}
+        >
+          <MiniConeDiagram drill={drill} isActive={isActive} />
         </div>
+      </div>
+
+      {/* Bottom row: sport pill + difficulty + metrics */}
+      <div className="flex items-center gap-1.5 flex-wrap">
+        {/* Primary sport */}
+        <span
+          className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold"
+          style={{
+            background: sportColor + "18",
+            color: sportColor,
+            border: `1px solid ${sportColor}35`,
+            fontFamily: "Barlow Condensed, sans-serif",
+            letterSpacing: "0.04em",
+          }}
+        >
+          <span style={{ fontSize: "9px" }}>{SPORT_ICONS[primarySport] ?? "🏟️"}</span>
+          {primarySport === "All Sports" ? "Multi" : primarySport}
+        </span>
+
+        {/* Difficulty */}
+        <span
+          className="px-1.5 py-0.5 rounded text-[9px] font-bold"
+          style={{
+            background: diffColor + "18",
+            color: diffColor,
+            border: `1px solid ${diffColor}35`,
+            fontFamily: "Barlow Condensed, sans-serif",
+            letterSpacing: "0.05em",
+          }}
+        >
+          {DIFFICULTY_LABELS[drill.difficulty]}
+        </span>
+
+        {/* Spacer */}
+        <span className="flex-1" />
+
+        {/* Cone count */}
+        <span
+          className="text-[9px] font-bold"
+          style={{ color: isActive ? drill.color : "rgba(255,255,255,0.35)", fontFamily: "Barlow Condensed, sans-serif" }}
+        >
+          🔺{drill.metrics.coneCount}
+        </span>
+
+        {/* Direction changes */}
+        <span
+          className="text-[9px]"
+          style={{ color: "rgba(255,255,255,0.28)", fontFamily: "Barlow Condensed, sans-serif" }}
+        >
+          {drill.metrics.directionChanges} cuts
+        </span>
+
+        {/* Time */}
+        <span
+          className="text-[9px]"
+          style={{ color: "rgba(255,255,255,0.22)", fontFamily: "Barlow Condensed, sans-serif" }}
+        >
+          {drill.metrics.estimatedTime}
+        </span>
       </div>
     </motion.button>
   );
