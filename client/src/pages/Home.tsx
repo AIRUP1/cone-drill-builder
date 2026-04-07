@@ -646,6 +646,23 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
+          {/* Drills Intelligence link */}
+          <button
+            onClick={() => navigate("/drills")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(59,130,246,0.1)",
+              border: "1px solid rgba(59,130,246,0.35)",
+              color: "#3b82f6",
+            }}
+          >
+            <BookOpen size={12} />
+            <span className="hidden sm:inline">Drill Intel</span>
+          </button>
           {/* Share link button — moved to floating panel top-right */}
         </div>
       </header>
