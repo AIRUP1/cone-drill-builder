@@ -27,6 +27,8 @@ import {
   DIFFICULTY_COLORS,
   MOVEMENT_TYPE_LABELS,
   MOVEMENT_TYPE_COLORS,
+  CATEGORY_ICONS,
+  UNIVERSITY_PROGRAMS,
   type FootballDrill,
   type DifficultyLevel,
   type PositionGroup,
@@ -77,6 +79,37 @@ function MuscleBar({ muscle, primary }: { muscle: string; primary: boolean }) {
   );
 }
 
+// ── University Badge ─────────────────────────────────────────
+function UniversityBadge({ source }: { source: string }) {
+  const colors: Record<string, { bg: string; border: string; text: string }> = {
+    Alabama: { bg: "#9e000022", border: "#9e000055", text: "#ff4444" },
+    "Ohio State": { bg: "#bb000022", border: "#bb000055", text: "#ff6b6b" },
+    LSU: { bg: "#46070022", border: "#7a0a0055", text: "#ffd700" },
+    Oregon: { bg: "#00700022", border: "#00700055", text: "#00cc44" },
+    Clemson: { bg: "#f56e0022", border: "#f56e0055", text: "#ff8c00" },
+    Georgia: { bg: "#ba000022", border: "#ba000055", text: "#ff4444" },
+    Michigan: { bg: "#00274c22", border: "#00274c55", text: "#ffcb05" },
+    "Penn State": { bg: "#00265522", border: "#00265555", text: "#4fc3f7" },
+  };
+  const programs = source.split(" / ");
+  return (
+    <div className="flex flex-wrap gap-1">
+      {programs.map(prog => {
+        const style = colors[prog.trim()] ?? { bg: "#AAFF0011", border: "#AAFF0033", text: "#AAFF00" };
+        return (
+          <span
+            key={prog}
+            className="text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider"
+            style={{ background: style.bg, border: `1px solid ${style.border}`, color: style.text }}
+          >
+            🎓 {prog.trim()}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
 // ── Drill Detail Panel ────────────────────────────────────────
 function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: () => void }) {
   const [activeTab, setActiveTab] = useState<"overview" | "movement" | "coaching" | "training" | "videos">("overview");
@@ -116,6 +149,11 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
             </div>
             <h2 className="text-lg font-bold text-white leading-tight">{drill.name}</h2>
             <p className="text-xs text-[#666] mt-0.5">{drill.coneCount} cones · {drill.totalDistance}</p>
+            {drill.universitySource && (
+              <div className="mt-1.5">
+                <UniversityBadge source={drill.universitySource} />
+              </div>
+            )}
           </div>
           <button onClick={onClose} className="text-[#555] hover:text-white transition-colors flex-shrink-0 mt-1">
             <ChevronRight size={18} />
@@ -170,6 +208,12 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#AAFF00] mb-2">Origin</h3>
               <p className="text-xs text-[#777] leading-relaxed italic">{drill.origin}</p>
             </div>
+            {drill.universitySource && (
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-[#AAFF00] mb-2">University Programs</h3>
+                <UniversityBadge source={drill.universitySource} />
+              </div>
+            )}
             <div>
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#AAFF00] mb-2">Cone Setup</h3>
               <p className="text-xs text-[#aaa]">{drill.coneSetup}</p>
@@ -405,6 +449,7 @@ function DrillListCard({
   onClick: () => void;
 }) {
   const allMovements = Array.from(new Set(drill.movementPhases.flatMap(p => p.movementTypes)));
+  const catIcon = CATEGORY_ICONS[drill.category] ?? "📋";
 
   return (
     <motion.div
@@ -424,6 +469,9 @@ function DrillListCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 mb-1 flex-wrap">
             <DifficultyBadge level={drill.difficulty} />
+            <span className="text-[9px] px-1.5 py-0.5 rounded" style={{ background: "#1a1a1a", color: "#888" }}>
+              {catIcon} {drill.category}
+            </span>
             {drill.nflCombineEvent && (
               <span className="text-[9px] font-bold" style={{ color: "#f59e0b" }}>🏈 COMBINE</span>
             )}
@@ -435,6 +483,12 @@ function DrillListCard({
           <span className="text-[10px] text-[#555]">{drill.totalDistance}</span>
         </div>
       </div>
+
+      {drill.universitySource && (
+        <div className="mb-2">
+          <UniversityBadge source={drill.universitySource} />
+        </div>
+      )}
 
       <p className="text-[11px] text-[#666] leading-relaxed mb-2 line-clamp-2">{drill.description}</p>
 
@@ -471,6 +525,7 @@ export default function DrillsIntelligence() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>("All");
   const [selectedPosition, setSelectedPosition] = useState<string>("All");
+  const [selectedUniversity, setSelectedUniversity] = useState<string>("All");
   const [showFilters, setShowFilters] = useState(false);
 
   const filteredDrills = useMemo(() => {
@@ -479,22 +534,27 @@ export default function DrillsIntelligence() {
         searchQuery === "" ||
         drill.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         drill.tags.some(t => t.includes(searchQuery.toLowerCase())) ||
-        drill.category.toLowerCase().includes(searchQuery.toLowerCase());
+        drill.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (drill.universitySource ?? "").toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory = selectedCategory === "All" || drill.category === selectedCategory;
       const matchesDifficulty = selectedDifficulty === "All" || drill.difficulty === selectedDifficulty;
       const matchesPosition =
         selectedPosition === "All" ||
         drill.positions.includes(selectedPosition as PositionGroup) ||
         drill.positions.includes("All Positions");
-      return matchesSearch && matchesCategory && matchesDifficulty && matchesPosition;
+      const matchesUniversity =
+        selectedUniversity === "All" ||
+        (drill.universitySource ?? "").includes(selectedUniversity);
+      return matchesSearch && matchesCategory && matchesDifficulty && matchesPosition && matchesUniversity;
     });
-  }, [searchQuery, selectedCategory, selectedDifficulty, selectedPosition]);
+  }, [searchQuery, selectedCategory, selectedDifficulty, selectedPosition, selectedUniversity]);
 
   const stats = useMemo(() => ({
     total: FOOTBALL_DRILLS.length,
     combineEvents: FOOTBALL_DRILLS.filter(d => d.nflCombineEvent).length,
     totalVideos: FOOTBALL_DRILLS.reduce((sum, d) => sum + d.videos.length, 0),
     categories: DRILL_CATEGORIES.length,
+    universities: UNIVERSITY_PROGRAMS.length,
   }), []);
 
   return (
@@ -521,7 +581,7 @@ export default function DrillsIntelligence() {
               Back to Simulator
             </button>
             <p className="text-xs text-[#555] mt-0.5">
-              Sourced from NFL Combine, Performance Lab of CA, GoRout, King Sports Training, NSCA
+              Sourced from NFL Combine, Alabama, Ohio State, LSU, Oregon, Clemson, Georgia, Michigan, Penn State S&C Programs
             </p>
           </div>
 
@@ -532,6 +592,7 @@ export default function DrillsIntelligence() {
               { label: "Combine Events", value: stats.combineEvents, color: "#f59e0b" },
               { label: "Video Links", value: stats.totalVideos, color: "#ef4444" },
               { label: "Categories", value: stats.categories, color: "#3b82f6" },
+              { label: "Universities", value: stats.universities, color: "#a855f7" },
             ].map(({ label, value, color }) => (
               <div key={label} className="text-center">
                 <div className="text-xl font-black" style={{ color }}>{value}</div>
@@ -578,7 +639,7 @@ export default function DrillsIntelligence() {
             >
               <div className="pt-3 grid grid-cols-3 gap-3">
                 {/* Category */}
-                <div>
+                <div className="col-span-2">
                   <label className="text-[10px] font-bold uppercase tracking-widest text-[#555] mb-1.5 block">Category</label>
                   <div className="flex flex-wrap gap-1">
                     {["All", ...DRILL_CATEGORIES].map(cat => (
@@ -591,7 +652,7 @@ export default function DrillsIntelligence() {
                           : { background: "#111", border: "1px solid #222", color: "#555" }
                         }
                       >
-                        {cat}
+                        {CATEGORY_ICONS[cat] ?? ""} {cat}
                       </button>
                     ))}
                   </div>
@@ -632,6 +693,26 @@ export default function DrillsIntelligence() {
                         }
                       >
                         {pos}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* University */}
+                <div className="col-span-3">
+                  <label className="text-[10px] font-bold uppercase tracking-widest text-[#555] mb-1.5 block">🎓 University Program</label>
+                  <div className="flex flex-wrap gap-1">
+                    {["All", ...UNIVERSITY_PROGRAMS].map(uni => (
+                      <button
+                        key={uni}
+                        onClick={() => setSelectedUniversity(uni)}
+                        className="px-2 py-0.5 rounded text-[10px] font-semibold transition-all"
+                        style={selectedUniversity === uni
+                          ? { background: "#a855f722", border: "1px solid #a855f755", color: "#a855f7" }
+                          : { background: "#111", border: "1px solid #222", color: "#555" }
+                        }
+                      >
+                        {uni}
                       </button>
                     ))}
                   </div>

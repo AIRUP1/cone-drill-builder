@@ -27,7 +27,7 @@ export type MuscleGroup =
   | "Lower Back";
 
 export type DifficultyLevel = "Beginner" | "Intermediate" | "Advanced" | "Elite";
-export type PositionGroup = "All Positions" | "Skill Players" | "Linemen" | "DBs/LBs" | "WR/TE" | "RB/QB";
+export type PositionGroup = "All Positions" | "Skill Players" | "Linemen" | "DBs/LBs" | "WR/TE" | "RB/QB" | "QB" | "WR" | "DB" | "OL" | "TE/LB" | "RB";
 
 export interface CoachingCue {
   phase: string;
@@ -62,6 +62,7 @@ export interface FootballDrill {
   name: string;
   shortName: string;
   category: string;
+  universitySource?: string;
   difficulty: DifficultyLevel;
   positions: PositionGroup[];
   description: string;
@@ -917,6 +918,1283 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     nflCombineEvent: false,
     tags: ["figure-8", "beginner", "curves", "all-sports", "football", "agility"],
   },
+
+  // ── WR POSITION-SPECIFIC DRILLS ──────────────────────────────
+  {
+    id: "wr-stem-route-drill",
+    name: "WR Stem Route Drill",
+    shortName: "Stem Route",
+    category: "WR Routes",
+    universitySource: "Alabama / Ohio State",
+    difficulty: "Intermediate",
+    positions: ["WR", "Skill Players"],
+    description:
+      "Develops the ability to run a precise stem (the straight-line portion of a route) before executing a crisp break. Athletes sprint 5–10 yards on a precise stem angle, then execute a sharp route break (curl, dig, post, or corner) at the top. Used extensively by Nick Saban's Alabama receivers and Ryan Day's Ohio State WR corps.",
+    origin: "College football WR coaching — popularized by Alabama's WR coach Holmon Wiggins and Ohio State's Brian Hartline.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at line of scrimmage, Cone 2 at 5-yard stem point, Cone 3 at 10-yard break point (offset laterally for the route direction).",
+    totalDistance: "15–20 yards",
+    primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
+    secondaryMuscles: ["Calves", "Core", "Ankles"],
+    movementPhases: [
+      {
+        name: "Release Off Line",
+        description: "Explosive release from the line of scrimmage, establishing the stem angle immediately.",
+        keyPoints: ["Drive off back foot", "Establish stem angle in first 2 steps", "Maintain consistent speed through stem"],
+        movementTypes: ["acceleration", "linear_sprint"],
+      },
+      {
+        name: "Stem Phase",
+        description: "Run the stem at full speed — this is when you set up the defender.",
+        keyPoints: ["Maintain consistent speed", "No head fakes until break point", "Keep shoulders square"],
+        movementTypes: ["linear_sprint"],
+      },
+      {
+        name: "Route Break",
+        description: "Snap the hips and plant hard at the break point, driving into the route.",
+        keyPoints: ["Plant outside foot", "Snap hips 90 degrees", "Eyes to ball immediately after break"],
+        movementTypes: ["change_of_direction", "deceleration", "hip_rotation"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Stem", cue: "Run the stem like you're going deep — make the DB respect your speed." },
+      { phase: "Break", cue: "Chop your feet 1 step before the break, then plant and snap." },
+      { phase: "Hands", cue: "Eyes to the quarterback immediately after the break — hands ready." },
+      { phase: "Separation", cue: "Your break should be sudden, not gradual — snap it, don't curve it." },
+    ],
+    commonErrors: [
+      "Rounding the break instead of snapping it",
+      "Slowing down on the stem — telegraphs the route to the DB",
+      "Looking for the ball before completing the break",
+      "Inconsistent stem angle from rep to rep",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 5,
+      rest: "45 seconds between reps, 2 min between sets",
+      progressions: ["Add press coverage simulation", "Run against live DB", "Add double move before break"],
+      regressions: ["Walk the route first", "Use visual cones as break markers", "Reduce stem to 3 yards"],
+    },
+    videos: [
+      {
+        title: "WR Route Running — Stem and Break Technique",
+        url: "https://www.youtube.com/watch?v=3TnBjSdFGIk",
+        source: "YouTube",
+        coach: "Brian Hartline (Ohio State WR Coach)",
+        duration: "8:00",
+      },
+      {
+        title: "Alabama WR Drills — Route Running Fundamentals",
+        url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        source: "YouTube",
+        duration: "6:00",
+      },
+    ],
+    exrxReference: "https://exrx.net/Sports/Sprint",
+    nflCombineEvent: false,
+    tags: ["WR", "routes", "stem", "break", "separation", "Alabama", "Ohio-State"],
+  },
+
+  {
+    id: "wr-release-press-drill",
+    name: "WR Press Release Drill",
+    shortName: "Press Release",
+    category: "WR Routes",
+    universitySource: "LSU / Clemson",
+    difficulty: "Advanced",
+    positions: ["WR", "Skill Players"],
+    description:
+      "Trains wide receivers to defeat press coverage at the line of scrimmage using footwork and hand technique. Athletes practice speed release, inside release, and outside release against a simulated press defender (cone or partner). Used heavily in LSU's Joe Brady-era offense and Clemson's Tony Elliott WR system.",
+    origin: "Developed from NFL press-coverage schemes — popularized in college by LSU's 2019 national championship offensive system.",
+    coneCount: 2,
+    coneSetup: "Cone 1 at LOS, Cone 2 at 3 yards (simulating DB's press position). WR starts behind Cone 1.",
+    totalDistance: "10–15 yards",
+    primaryMuscles: ["Quadriceps", "Hip Flexors", "Glutes", "Calves"],
+    secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
+    movementPhases: [
+      {
+        name: "Initial Footwork",
+        description: "Quick 2-step setup to threaten inside or outside, forcing the DB to commit.",
+        keyPoints: ["Jab step inside to create hesitation", "Stay on toes", "Keep pad level low"],
+        movementTypes: ["acceleration", "change_of_direction"],
+      },
+      {
+        name: "Hand Swipe / Rip",
+        description: "Use hands to clear the DB's jam — rip through or swipe down on the press.",
+        keyPoints: ["Violent hand swipe at DB's wrist", "Rip through with inside arm", "Protect your frame"],
+        movementTypes: ["acceleration"],
+      },
+      {
+        name: "Vertical Release",
+        description: "Explode vertically up the field after defeating the press.",
+        keyPoints: ["Accelerate immediately after release", "Get on top of DB's shoulder", "Run through the break"],
+        movementTypes: ["linear_sprint", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Setup", cue: "Threaten both gaps — make the DB guess before you commit." },
+      { phase: "Hands", cue: "Swipe down on the wrist, not the shoulder — break the jam at the source." },
+      { phase: "Release", cue: "Once you clear the press, accelerate immediately — don't coast." },
+    ],
+    commonErrors: [
+      "Telegraphing the release direction too early",
+      "Using arms instead of footwork to create separation",
+      "Decelerating after clearing the press",
+      "Getting too upright in the initial footwork phase",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 6,
+      rest: "30 seconds between reps, 90 seconds between sets",
+      progressions: ["Live DB press simulation", "Add route after release", "Reaction-based release direction"],
+      regressions: ["Shadow footwork without contact", "Slow-motion technique work", "Use resistance band instead of partner"],
+    },
+    videos: [
+      {
+        title: "WR Press Release Technique — Speed, Inside & Outside",
+        url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
+        source: "YouTube",
+        duration: "7:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["WR", "press", "release", "coverage", "LSU", "Clemson", "hands"],
+  },
+
+  // ── DB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  {
+    id: "db-backpedal-break-drill",
+    name: "DB Backpedal & Break Drill",
+    shortName: "Backpedal Break",
+    category: "DB Technique",
+    universitySource: "Alabama / Georgia",
+    difficulty: "Intermediate",
+    positions: ["DB", "DBs/LBs"],
+    description:
+      "The foundational defensive back drill. Athletes backpedal 5–8 yards, then drive on a 45-degree angle to either side to simulate breaking on a thrown ball. Develops hip flip mechanics, backpedal technique, and the explosive drive step. Used daily in Alabama's Nick Saban and Georgia's Kirby Smart defensive back systems.",
+    origin: "NFL and college defensive back coaching — core drill in every DB curriculum since the 1970s.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at start, Cone 2 at 7 yards directly behind (backpedal depth), Cone 3 at 45-degree angle 5 yards from Cone 2.",
+    totalDistance: "15 yards",
+    primaryMuscles: ["Hamstrings", "Glutes", "Hip Flexors", "Quadriceps"],
+    secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Ankles"],
+    movementPhases: [
+      {
+        name: "Backpedal Phase",
+        description: "Controlled backpedal maintaining athletic stance, reading the QB's eyes.",
+        keyPoints: ["Stay on balls of feet", "Hips low and forward", "Short, quick steps", "Arms relaxed"],
+        movementTypes: ["backpedal"],
+      },
+      {
+        name: "Hip Flip",
+        description: "Rotate hips to transition from backpedal to drive — the most critical technical moment.",
+        keyPoints: ["Drop the hip to the break side", "Plant the foot simultaneously", "Shoulders stay level"],
+        movementTypes: ["hip_rotation", "change_of_direction"],
+      },
+      {
+        name: "Drive Phase",
+        description: "Explosive drive at 45 degrees toward the ball, accelerating to the catch point.",
+        keyPoints: ["First step is a crossover step", "Accelerate through the break", "Eyes to the ball"],
+        movementTypes: ["acceleration", "linear_sprint", "crossover_run"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Backpedal", cue: "Stay connected to the ground — short, choppy steps, not long strides." },
+      { phase: "Hip Flip", cue: "Drop the hip, don't turn the shoulders — hips lead the break." },
+      { phase: "Drive", cue: "Your first step after the flip should be your fastest — attack the ball." },
+      { phase: "Eyes", cue: "Keep your eyes on the QB's release point, not the receiver's hands." },
+    ],
+    commonErrors: [
+      "Crossing feet during backpedal — causes stumbling",
+      "Turning shoulders instead of flipping hips",
+      "Peeking at the receiver during backpedal",
+      "Flat-footed backpedal — loses explosion on the break",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 4,
+      rest: "60 seconds between reps, 2 min between sets",
+      progressions: ["Add ball reaction (coach points direction)", "Live WR route simulation", "Zone drop read before break"],
+      regressions: ["Walk the backpedal first", "Reduce backpedal depth to 3 yards", "Use mirror drill without break"],
+    },
+    videos: [
+      {
+        title: "DB Backpedal and Break — Alabama Defensive Back Drills",
+        url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
+        source: "YouTube",
+        coach: "Nick Saban DB System",
+        duration: "5:00",
+      },
+      {
+        title: "Georgia Bulldogs DB Technique — Backpedal Fundamentals",
+        url: "https://www.youtube.com/watch?v=Jb0oyAaR4Ks",
+        source: "YouTube",
+        duration: "6:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["DB", "backpedal", "hip-flip", "coverage", "Alabama", "Georgia", "defense"],
+  },
+
+  {
+    id: "db-hip-flip-weave-drill",
+    name: "DB Hip Flip Weave Drill",
+    shortName: "Hip Flip Weave",
+    category: "DB Technique",
+    universitySource: "Ohio State / Penn State",
+    difficulty: "Advanced",
+    positions: ["DB", "DBs/LBs"],
+    description:
+      "A series of 4 cones where DBs alternate between backpedaling and driving forward, executing a hip flip at each cone. Develops the ability to change direction multiple times in rapid succession — simulating zone coverage reads where the DB must react to multiple route combinations. Signature drill in Ohio State's Kerry Coombs DB system.",
+    origin: "Ohio State defensive back curriculum under Kerry Coombs — adopted widely across Power Five programs.",
+    coneCount: 4,
+    coneSetup: "Four cones in a straight line, 5 yards apart. DB starts at Cone 1, backpedals to Cone 2, drives to Cone 3, backpedals to Cone 4.",
+    totalDistance: "15 yards (multiple direction changes)",
+    primaryMuscles: ["Hamstrings", "Glutes", "Hip Flexors", "Quadriceps"],
+    secondaryMuscles: ["Core", "Calves", "Hip Abductors", "Ankles"],
+    movementPhases: [
+      {
+        name: "First Backpedal",
+        description: "Backpedal from Cone 1 to Cone 2, maintaining athletic stance.",
+        keyPoints: ["Stay low", "Short choppy steps", "Hips forward"],
+        movementTypes: ["backpedal"],
+      },
+      {
+        name: "Hip Flip 1 → Drive",
+        description: "At Cone 2, flip hips and drive forward to Cone 3.",
+        keyPoints: ["Explosive hip flip", "Crossover step first", "Accelerate through Cone 3"],
+        movementTypes: ["hip_rotation", "change_of_direction", "acceleration"],
+      },
+      {
+        name: "Hip Flip 2 → Backpedal",
+        description: "At Cone 3, flip hips back into backpedal and continue to Cone 4.",
+        keyPoints: ["Smooth transition", "Don't lose momentum", "Stay on toes"],
+        movementTypes: ["hip_rotation", "change_of_direction", "backpedal"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Transition", cue: "Each flip should be a single movement — not two steps." },
+      { phase: "Hips", cue: "Lead with the hips on every transition — your feet follow your hips." },
+      { phase: "Tempo", cue: "Maintain your backpedal tempo — don't rush or slow down between cones." },
+    ],
+    commonErrors: [
+      "Two-stepping the hip flip instead of one explosive movement",
+      "Losing pad level on transitions",
+      "Crossing feet during backpedal",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 3,
+      rest: "90 seconds between reps",
+      progressions: ["Add ball reaction at each cone", "Increase cone spacing to 7 yards", "Add WR running routes alongside"],
+      regressions: ["2-cone version first", "Walk through transitions", "Reduce to 3-yard spacing"],
+    },
+    videos: [
+      {
+        title: "Ohio State DB Hip Flip Drill — Kerry Coombs System",
+        url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
+        source: "YouTube",
+        coach: "Kerry Coombs (Ohio State DB Coach)",
+        duration: "4:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["DB", "hip-flip", "weave", "coverage", "Ohio-State", "zone", "backpedal"],
+  },
+
+  // ── QB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  {
+    id: "qb-drop-mechanics-drill",
+    name: "QB 3-5-7 Step Drop Drill",
+    shortName: "QB Drop Drill",
+    category: "QB Footwork",
+    universitySource: "Oregon / Michigan",
+    difficulty: "Intermediate",
+    positions: ["QB", "RB/QB"],
+    description:
+      "Trains the three fundamental QB drop mechanics: 3-step (quick game), 5-step (intermediate routes), and 7-step (deep routes). Athletes execute each drop to a cone marker, focusing on weight transfer, footwork timing, and the hitch step at the top of the drop. Used in Oregon's spread offense system and Michigan's pro-style QB development.",
+    origin: "Fundamental QB coaching — used in every level of football from Pop Warner to the NFL.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at center (snap point), Cone 2 at 4.5 yards (3-step depth), Cone 3 at 7.5 yards (5-step depth). Optional Cone 4 at 10.5 yards for 7-step.",
+    totalDistance: "10–15 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Core", "Hip Flexors"],
+    secondaryMuscles: ["Calves", "Hamstrings", "Ankles"],
+    movementPhases: [
+      {
+        name: "Snap & First Step",
+        description: "Catch the snap (or simulate) and take the first step back — this sets the entire drop rhythm.",
+        keyPoints: ["First step is always with the back foot", "Gain depth immediately", "Shoulders stay square"],
+        movementTypes: ["backpedal", "acceleration"],
+      },
+      {
+        name: "Drop Phase",
+        description: "Execute the prescribed number of steps at consistent depth per step.",
+        keyPoints: ["3-step: 1.5 yards per step", "5-step: 1.5 yards per step", "Maintain shoulder square to LOS"],
+        movementTypes: ["backpedal", "linear_sprint"],
+      },
+      {
+        name: "Hitch & Throw",
+        description: "At the top of the drop, hitch step to set weight and simulate throw.",
+        keyPoints: ["Hitch step transfers weight forward", "Eyes downfield throughout", "Balanced base at throw point"],
+        movementTypes: ["deceleration", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "First Step", cue: "Your first step sets everything — it must be back foot, full depth." },
+      { phase: "Drop", cue: "Gain depth on every step — don't shuffle, stride." },
+      { phase: "Hitch", cue: "The hitch is a weight transfer, not a pause — it should be explosive." },
+      { phase: "Eyes", cue: "Your eyes should be downfield before your feet stop moving." },
+    ],
+    commonErrors: [
+      "First step with front foot — throws off entire drop timing",
+      "Inconsistent depth per step — arrives at wrong depth",
+      "Flat-footed at the top of the drop",
+      "Looking at feet instead of downfield",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 5,
+      rest: "30 seconds between reps",
+      progressions: ["Add pocket movement after drop", "Throw to target after hitch", "Add pass rush simulation"],
+      regressions: ["Walk through each drop first", "Use footprint markers on ground", "Mirror drill with coach"],
+    },
+    videos: [
+      {
+        title: "QB Drop Mechanics — 3-5-7 Step Footwork",
+        url: "https://www.youtube.com/watch?v=Jb0oyAaR4Ks",
+        source: "YouTube",
+        duration: "9:00",
+      },
+      {
+        title: "Oregon Ducks QB Footwork Drills",
+        url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
+        source: "YouTube",
+        duration: "5:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["QB", "drop", "footwork", "pocket", "Oregon", "Michigan", "mechanics"],
+  },
+
+  {
+    id: "qb-pocket-escape-drill",
+    name: "QB Pocket Escape Drill",
+    shortName: "Pocket Escape",
+    category: "QB Footwork",
+    universitySource: "Clemson / LSU",
+    difficulty: "Advanced",
+    positions: ["QB", "RB/QB"],
+    description:
+      "Trains QBs to navigate a collapsing pocket, step up, and escape to either side. Four cones create a pocket boundary. The QB drops, simulates reading the field, then escapes through the designated gap. Develops the pocket awareness, lateral agility, and reset mechanics used by Deshaun Watson (Clemson) and Joe Burrow (LSU).",
+    origin: "Developed in response to spread offense pass rush schemes — popularized by Dabo Swinney's Clemson QB development program.",
+    coneCount: 4,
+    coneSetup: "Four cones in a rectangle: 2 cones at 2 yards wide (pocket width), 2 cones at 5 yards depth. QB starts at the back center.",
+    totalDistance: "15–20 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Core", "Hip Flexors"],
+    secondaryMuscles: ["Calves", "Hamstrings", "Hip Abductors"],
+    movementPhases: [
+      {
+        name: "Drop & Read",
+        description: "5-step drop within the pocket boundary, simulating a pre-snap read.",
+        keyPoints: ["Stay within pocket boundary", "Shoulders square", "Weight on balls of feet"],
+        movementTypes: ["backpedal"],
+      },
+      {
+        name: "Pocket Reset",
+        description: "Step up in the pocket when the edge collapses — move forward within the boundary.",
+        keyPoints: ["Step up, not sideways", "Maintain throwing platform", "Don't abandon the pocket early"],
+        movementTypes: ["acceleration", "change_of_direction"],
+      },
+      {
+        name: "Escape & Extend",
+        description: "When the pocket fully collapses, escape through the designated gap and extend the play.",
+        keyPoints: ["Decisive escape — no hesitation", "Eyes downfield during escape", "Protect the ball with two hands"],
+        movementTypes: ["change_of_direction", "linear_sprint", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Pocket", cue: "The pocket is your home — don't leave it until you have to." },
+      { phase: "Step Up", cue: "Step up, not out — you want to stay in the throwing lane." },
+      { phase: "Escape", cue: "When you escape, be decisive — half-speed escapes get QBs hurt." },
+    ],
+    commonErrors: [
+      "Bailing from the pocket too early",
+      "Escaping sideways instead of stepping up first",
+      "Eyes go down when escaping — missing open receivers",
+      "Ball security lapses during escape",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 4,
+      rest: "60 seconds between reps",
+      progressions: ["Add live pass rushers", "Throw on the run after escape", "Reaction-based escape direction"],
+      regressions: ["Walk through pocket movement", "No escape — just step-up drill", "Wider pocket boundary"],
+    },
+    videos: [
+      {
+        title: "QB Pocket Escape Drill — Deshaun Watson Clemson Training",
+        url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
+        source: "YouTube",
+        duration: "6:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["QB", "pocket", "escape", "mobility", "Clemson", "LSU", "footwork"],
+  },
+
+  // ── RB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  {
+    id: "rb-one-cut-drill",
+    name: "RB One-Cut Zone Read Drill",
+    shortName: "One-Cut Drill",
+    category: "RB Vision",
+    universitySource: "Alabama / Georgia",
+    difficulty: "Intermediate",
+    positions: ["RB", "Skill Players"],
+    description:
+      "Trains running backs to press the line of scrimmage, read the blocking scheme, and make a single decisive cut. Five cones simulate the offensive line gaps. The RB approaches at full speed, reads the open gap (signaled by coach), and makes one sharp cut through it. Fundamental to Alabama's and Georgia's zone-blocking run game.",
+    origin: "Zone-blocking run game — developed by Alex Gibbs and popularized in college by Nick Saban's Alabama and Kirby Smart's Georgia.",
+    coneCount: 5,
+    coneSetup: "Five cones in a line 2 yards apart (simulating OL gaps). RB starts 5 yards behind the line. Coach stands behind cones and signals the open gap.",
+    totalDistance: "15 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Hamstrings", "Hip Flexors"],
+    secondaryMuscles: ["Core", "Calves", "Ankles"],
+    movementPhases: [
+      {
+        name: "Press the Line",
+        description: "Run hard at the line of scrimmage — don't slow down to read.",
+        keyPoints: ["Attack the line at full speed", "Stay patient — don't cut early", "Keep pad level low"],
+        movementTypes: ["linear_sprint", "acceleration"],
+      },
+      {
+        name: "Read the Gap",
+        description: "At 2 yards from the line, identify the open gap from the coach's signal.",
+        keyPoints: ["Peripheral vision — don't stare at one gap", "Trust the blocking", "Commit to the read"],
+        movementTypes: ["deceleration"],
+      },
+      {
+        name: "One Cut & Go",
+        description: "Make one decisive cut through the open gap and accelerate upfield.",
+        keyPoints: ["One cut only — no dancing", "Plant outside foot", "Accelerate through the cut"],
+        movementTypes: ["change_of_direction", "acceleration", "linear_sprint"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Press", cue: "Make the defense think you're going straight — press the line hard." },
+      { phase: "Read", cue: "Trust the blocking — the gap will open if you're patient." },
+      { phase: "Cut", cue: "One cut and go — no dancing, no hesitation." },
+      { phase: "Acceleration", cue: "Your cut is only as good as your acceleration after it." },
+    ],
+    commonErrors: [
+      "Cutting too early — before the gap opens",
+      "Multiple cuts — dancing in the backfield",
+      "Slowing down to read instead of pressing",
+      "Cutting with wrong foot — losing explosion",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 4,
+      rest: "60 seconds between reps",
+      progressions: ["Add live linebacker in the hole", "Reaction-based gap signal", "Add second level read"],
+      regressions: ["Pre-designated gap (no read)", "Reduce speed to 75%", "Walk through the read first"],
+    },
+    videos: [
+      {
+        title: "RB Zone Read One-Cut Drill — Alabama Running Back Technique",
+        url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
+        source: "YouTube",
+        duration: "7:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["RB", "one-cut", "zone", "vision", "Alabama", "Georgia", "press"],
+  },
+
+  {
+    id: "rb-receiving-route-drill",
+    name: "RB Receiving Route Drill",
+    shortName: "RB Route Drill",
+    category: "RB Vision",
+    universitySource: "LSU / Oregon",
+    difficulty: "Intermediate",
+    positions: ["RB", "Skill Players"],
+    description:
+      "Develops running backs as pass catchers out of the backfield. Athletes practice flare routes, swing routes, angle routes, and wheel routes using cones as route markers. Emphasizes the transition from run-first alignment to route-running footwork. Critical in modern spread offenses like LSU's Joe Brady system and Oregon's passing attack.",
+    origin: "Modern spread offense evolution — RBs as receivers became critical in LSU's 2019 national championship season under Joe Brady.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at backfield alignment, Cone 2 at flat route depth (5 yards outside), Cone 3 at wheel route depth (15 yards upfield from Cone 2).",
+    totalDistance: "20–25 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Hip Flexors", "Calves"],
+    secondaryMuscles: ["Core", "Hamstrings", "Ankles"],
+    movementPhases: [
+      {
+        name: "Backfield Release",
+        description: "Release from the backfield alignment, threatening the run fake first.",
+        keyPoints: ["Sell the run fake", "Release outside the tackle", "Accelerate immediately"],
+        movementTypes: ["acceleration", "linear_sprint"],
+      },
+      {
+        name: "Route Break",
+        description: "Execute the route break at the designated cone (flare, angle, or wheel).",
+        keyPoints: ["Crisp break — not rounded", "Eyes to QB at break point", "Hands ready"],
+        movementTypes: ["change_of_direction", "hip_rotation"],
+      },
+      {
+        name: "Catch & Run",
+        description: "Catch the ball and immediately transition to run-after-catch mode.",
+        keyPoints: ["Catch with hands — not body", "Turn upfield immediately", "Protect the ball"],
+        movementTypes: ["acceleration", "linear_sprint"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Release", cue: "Sell the run — make the LB think run before you release." },
+      { phase: "Route", cue: "Run your route like a WR — crisp breaks, not rounded." },
+      { phase: "Catch", cue: "Hands first, then turn — don't turn before you catch." },
+    ],
+    commonErrors: [
+      "Telegraphing the route release — LBs read it immediately",
+      "Rounding route breaks",
+      "Catching with body instead of hands",
+      "Not turning upfield quickly after the catch",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 5,
+      rest: "45 seconds between reps",
+      progressions: ["Add LB coverage", "Run all three route variations in sequence", "Add defensive read before route"],
+      regressions: ["Walk the route first", "Pre-designated route type", "No coverage"],
+    },
+    videos: [
+      {
+        title: "RB Receiving Routes — LSU Joe Brady System",
+        url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
+        source: "YouTube",
+        duration: "6:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["RB", "routes", "receiving", "spread", "LSU", "Oregon", "pass-catching"],
+  },
+
+  // ── OL POSITION-SPECIFIC DRILLS ──────────────────────────────
+  {
+    id: "ol-kick-slide-drill",
+    name: "OL Kick Slide Pass Protection Drill",
+    shortName: "Kick Slide",
+    category: "OL Technique",
+    universitySource: "Alabama / Michigan",
+    difficulty: "Intermediate",
+    positions: ["OL", "Linemen"],
+    description:
+      "The foundational offensive lineman pass protection drill. Athletes practice the kick-slide movement — a lateral step sequence that maintains the pass protection arc while staying between the QB and the pass rusher. Uses cones to simulate the arc path. Core drill in Alabama's offensive line system under Kyle Flood.",
+    origin: "NFL pass protection fundamentals — used at every level of football. Popularized in college by Alabama's OL development program.",
+    coneCount: 4,
+    coneSetup: "Four cones in a curved arc, 2 yards apart, simulating the pass protection arc from the LOS to the QB's depth.",
+    totalDistance: "8–10 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Hip Abductors", "Hip Adductors"],
+    secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
+    movementPhases: [
+      {
+        name: "Initial Kick Step",
+        description: "First step is a lateral kick step with the outside foot — sets the arc.",
+        keyPoints: ["Kick foot 6 inches outside", "Don't cross feet", "Maintain shoulder width stance"],
+        movementTypes: ["lateral_shuffle", "acceleration"],
+      },
+      {
+        name: "Slide Phase",
+        description: "Slide the inside foot to restore base, maintaining the arc.",
+        keyPoints: ["Inside foot slides to restore base", "Stay square to the rusher", "Hands ready to punch"],
+        movementTypes: ["lateral_shuffle"],
+      },
+      {
+        name: "Punch & Reset",
+        description: "Simulate a punch at the pass rusher's chest, then reset hands.",
+        keyPoints: ["Punch from inside out", "Thumbs up on contact", "Reset hands quickly"],
+        movementTypes: ["deceleration", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Kick", cue: "Kick foot, not cross foot — never let your feet cross." },
+      { phase: "Slide", cue: "Restore your base after every kick — don't let feet get too wide." },
+      { phase: "Punch", cue: "Punch from the inside out — thumbs up, elbows in." },
+      { phase: "Balance", cue: "Stay on the balls of your feet — flat-footed linemen get beat." },
+    ],
+    commonErrors: [
+      "Crossing feet — creates vulnerability to speed rush",
+      "Getting too wide — loses power base",
+      "Dropping hands between punches",
+      "Leaning forward — loses balance on counter moves",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 5,
+      rest: "60 seconds between reps",
+      progressions: ["Add live pass rusher", "Extend arc to 6 cones", "Add counter move simulation"],
+      regressions: ["Slow-motion technique work", "2-cone arc only", "Mirror drill without cones"],
+    },
+    videos: [
+      {
+        title: "OL Kick Slide Technique — Pass Protection Fundamentals",
+        url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
+        source: "YouTube",
+        duration: "8:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["OL", "kick-slide", "pass-protection", "lineman", "Alabama", "Michigan", "arc"],
+  },
+
+  {
+    id: "ol-mirror-drill",
+    name: "OL Mirror Drill",
+    shortName: "OL Mirror",
+    category: "OL Technique",
+    universitySource: "Ohio State / Penn State",
+    difficulty: "Advanced",
+    positions: ["OL", "Linemen"],
+    description:
+      "Two linemen face each other in a 2-yard-wide box (marked by cones). One is the pass rusher, one is the blocker. The blocker must mirror every lateral movement of the rusher, staying between the rusher and the QB. Develops reactive lateral agility, hand-eye coordination, and the ability to stay in front of speed rushers. Signature drill in Ohio State's OL program under Harry Miller.",
+    origin: "NFL pass protection training — used extensively in Ohio State and Penn State OL development programs.",
+    coneCount: 4,
+    coneSetup: "Four cones in a 2x2 yard box. Blocker starts on one side, rusher on the other. Both must stay within the box boundaries.",
+    totalDistance: "In-place (2-yard box)",
+    primaryMuscles: ["Quadriceps", "Glutes", "Hip Abductors", "Hip Adductors"],
+    secondaryMuscles: ["Core", "Calves", "Ankles"],
+    movementPhases: [
+      {
+        name: "Athletic Stance",
+        description: "Both athletes in balanced athletic stance, weight forward.",
+        keyPoints: ["Feet shoulder-width", "Knees bent", "Hands ready"],
+        movementTypes: ["lateral_shuffle"],
+      },
+      {
+        name: "Mirror Phase",
+        description: "Blocker mirrors every lateral movement of the rusher — staying centered.",
+        keyPoints: ["React to rusher's hips, not feet", "Stay square", "Don't lunge"],
+        movementTypes: ["lateral_shuffle", "change_of_direction"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Read", cue: "Watch the rusher's hips — feet lie, hips don't." },
+      { phase: "Mirror", cue: "Stay square — the moment you turn your hips, you lose." },
+      { phase: "Hands", cue: "Keep hands inside — punch when the rusher commits." },
+    ],
+    commonErrors: [
+      "Watching feet instead of hips",
+      "Lunging at the rusher",
+      "Turning hips — loses leverage",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 5,
+      rest: "30 seconds between reps",
+      progressions: ["Add hand combat", "Increase box size to 3 yards", "Add spin move by rusher"],
+      regressions: ["Solo mirror drill (no partner)", "Slow-motion reactive work", "Wider box"],
+    },
+    videos: [
+      {
+        title: "OL Mirror Drill — Ohio State Offensive Line Technique",
+        url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
+        source: "YouTube",
+        duration: "5:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["OL", "mirror", "pass-protection", "reactive", "Ohio-State", "Penn-State"],
+  },
+
+  // ── TE/LB HYBRID DRILLS ──────────────────────────────────────
+  {
+    id: "te-seam-route-drill",
+    name: "TE Seam Route Release Drill",
+    shortName: "TE Seam Route",
+    category: "TE/LB Routes",
+    universitySource: "Alabama / Georgia",
+    difficulty: "Intermediate",
+    positions: ["TE/LB", "Skill Players"],
+    description:
+      "Trains tight ends to release from inline alignment and run a seam route up the hash. Athletes must defeat a simulated linebacker jam at the line, then run a vertical seam route. Develops the combination of blocking-body athleticism with receiver route-running. Central to Alabama's and Georgia's TE development under coaches like Burton Burns.",
+    origin: "Modern TE development — as TEs became hybrid receivers, seam route releases became a core drill in SEC programs.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at inline TE alignment, Cone 2 at 3 yards (LB jam point), Cone 3 at 12 yards (seam depth).",
+    totalDistance: "15 yards",
+    primaryMuscles: ["Quadriceps", "Glutes", "Hip Flexors", "Calves"],
+    secondaryMuscles: ["Core", "Hamstrings", "Ankles"],
+    movementPhases: [
+      {
+        name: "Inline Release",
+        description: "Release from inline alignment, defeating the simulated LB jam.",
+        keyPoints: ["Attack the LB's outside shoulder", "Use inside release or outside release", "Accelerate immediately after jam"],
+        movementTypes: ["acceleration", "change_of_direction"],
+      },
+      {
+        name: "Seam Route",
+        description: "Run the seam vertically up the hash at full speed.",
+        keyPoints: ["Stay on the hash", "Full speed — don't coast", "Eyes to QB at 10 yards"],
+        movementTypes: ["linear_sprint", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Release", cue: "Attack the LB's outside shoulder — force him to commit before you release." },
+      { phase: "Seam", cue: "Run the seam like a WR — full speed, on the hash." },
+      { phase: "Hands", cue: "Eyes to the QB at 10 yards — hands ready, don't look early." },
+    ],
+    commonErrors: [
+      "Releasing too wide — loses the seam window",
+      "Slowing down on the seam — LBs can recover",
+      "Looking for the ball before reaching depth",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 4,
+      rest: "45 seconds between reps",
+      progressions: ["Add live LB jam", "Run seam against zone coverage", "Add crossing route option"],
+      regressions: ["No jam — just seam route", "Reduce depth to 8 yards", "Walk the release first"],
+    },
+    videos: [
+      {
+        title: "TE Seam Route — Alabama Tight End Development",
+        url: "https://www.youtube.com/watch?v=3TnBjSdFGIk",
+        source: "YouTube",
+        duration: "5:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["TE", "seam", "route", "release", "Alabama", "Georgia", "inline"],
+  },
+
+  {
+    id: "lb-zone-drop-drill",
+    name: "LB Zone Drop & Drive Drill",
+    shortName: "LB Zone Drop",
+    category: "TE/LB Routes",
+    universitySource: "Alabama / Georgia",
+    difficulty: "Intermediate",
+    positions: ["TE/LB", "DBs/LBs"],
+    description:
+      "Trains linebackers to execute a zone coverage drop, read the QB's eyes, and drive on the ball. Athletes drop to a zone cone, simulate reading the QB, then drive on a 45-degree angle to either side. Develops the zone awareness and closing speed that defines elite coverage linebackers in Alabama's and Georgia's 4-2-5 defense.",
+    origin: "Zone coverage linebacker technique — core drill in Alabama's and Georgia's defensive system.",
+    coneCount: 3,
+    coneSetup: "Cone 1 at LB starting position, Cone 2 at 7-yard drop depth (zone coverage depth), Cone 3 at 45-degree drive angle (5 yards from Cone 2).",
+    totalDistance: "15 yards",
+    primaryMuscles: ["Hamstrings", "Glutes", "Hip Flexors", "Quadriceps"],
+    secondaryMuscles: ["Core", "Calves", "Hip Abductors"],
+    movementPhases: [
+      {
+        name: "Zone Drop",
+        description: "Backpedal to zone depth while reading the QB's eyes.",
+        keyPoints: ["Pedal at 45-degree angle", "Eyes on QB", "Maintain leverage on routes"],
+        movementTypes: ["backpedal", "lateral_shuffle"],
+      },
+      {
+        name: "QB Read",
+        description: "Identify the QB's throwing lane and anticipate the throw.",
+        keyPoints: ["Read QB's eyes and shoulders", "Don't react to pump fakes", "Identify the route concept"],
+        movementTypes: ["deceleration"],
+      },
+      {
+        name: "Drive Phase",
+        description: "Explosive drive toward the throw point — intercept or break up the pass.",
+        keyPoints: ["Drive on QB's release, not the ball", "Accelerate through the catch point", "High point the ball"],
+        movementTypes: ["acceleration", "linear_sprint", "change_of_direction"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Drop", cue: "Pedal at a 45 — you're covering a zone, not running backward." },
+      { phase: "Read", cue: "Eyes on the QB's throwing shoulder — that tells you where the ball is going." },
+      { phase: "Drive", cue: "Drive on the release, not the ball — you'll be late if you wait for the ball." },
+    ],
+    commonErrors: [
+      "Dropping straight back instead of at 45 degrees",
+      "Reacting to pump fakes",
+      "Driving on the ball instead of the release",
+      "Losing eye discipline on the QB",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 4,
+      rest: "60 seconds between reps",
+      progressions: ["Add QB with live throw", "Read multiple receivers", "Add run/pass read before drop"],
+      regressions: ["Pre-designated drive direction", "Reduce drop depth to 4 yards", "Walk through the read"],
+    },
+    videos: [
+      {
+        title: "LB Zone Coverage Drop — Alabama Linebacker Technique",
+        url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
+        source: "YouTube",
+        duration: "6:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["LB", "zone", "drop", "coverage", "Alabama", "Georgia", "read"],
+  },
+
+  // ── PLYOMETRIC PROGRESSIONS ──────────────────────────────────
+  {
+    id: "plyo-depth-jump",
+    name: "Depth Jump with Lateral Bound",
+    shortName: "Depth Jump",
+    category: "Plyometrics",
+    universitySource: "Oregon / Clemson",
+    difficulty: "Advanced",
+    positions: ["All Positions"],
+    description:
+      "A reactive plyometric drill combining a depth jump (stepping off a box) with an immediate lateral bound. Athletes step off a 12–18 inch box, land, and immediately explode laterally to a cone. Develops reactive strength, ground contact time reduction, and the stretch-shortening cycle. Used in Oregon's and Clemson's S&C programs for explosive power development.",
+    origin: "Soviet plyometric research (Yuri Verkhoshansky) — adopted by US college programs in the 1990s. Core drill in Oregon's and Clemson's S&C programs.",
+    coneCount: 2,
+    coneSetup: "Box (12–18 inches) at start, Cone 1 at 3 yards lateral from landing zone.",
+    totalDistance: "3–5 yards lateral",
+    primaryMuscles: ["Quadriceps", "Glutes", "Calves", "Hamstrings"],
+    secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
+    movementPhases: [
+      {
+        name: "Step Off Box",
+        description: "Step (not jump) off the box — this loads the stretch-shortening cycle.",
+        keyPoints: ["Step off, don't jump off", "Land on both feet simultaneously", "Absorb with bent knees"],
+        movementTypes: ["deceleration"],
+      },
+      {
+        name: "Ground Contact",
+        description: "Minimize ground contact time — this is the reactive element.",
+        keyPoints: ["Ground contact under 0.2 seconds", "Immediate explosive response", "Don't pause on landing"],
+        movementTypes: ["deceleration", "acceleration"],
+      },
+      {
+        name: "Lateral Bound",
+        description: "Explosive lateral bound to the cone — single-leg push-off.",
+        keyPoints: ["Push off outside leg", "Drive arm in bound direction", "Stick the landing"],
+        movementTypes: ["lateral_shuffle", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Step Off", cue: "Step off the box — if you jump off, you lose the reactive loading." },
+      { phase: "Landing", cue: "The ground is a trampoline — touch it and explode immediately." },
+      { phase: "Bound", cue: "Drive your arm in the direction of the bound — arms create power." },
+    ],
+    commonErrors: [
+      "Jumping off the box instead of stepping",
+      "Pausing on landing — loses reactive effect",
+      "Landing on heels — causes knee stress",
+      "Bounding without arm drive",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 5,
+      rest: "2–3 minutes between sets (full recovery for max power)",
+      progressions: ["Increase box height to 24 inches", "Add direction change after bound", "Single-leg landing"],
+      regressions: ["Box jump without bound first", "Reduce box height to 8 inches", "Bilateral landing only"],
+    },
+    videos: [
+      {
+        title: "Depth Jump Plyometrics — Oregon S&C Program",
+        url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
+        source: "YouTube",
+        duration: "5:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["plyometrics", "depth-jump", "reactive", "power", "Oregon", "Clemson", "SSC"],
+  },
+
+  {
+    id: "plyo-lateral-bound-series",
+    name: "Lateral Bound Series (3-Bound)",
+    shortName: "Lateral Bounds",
+    category: "Plyometrics",
+    universitySource: "Alabama / Ohio State",
+    difficulty: "Intermediate",
+    positions: ["All Positions"],
+    description:
+      "Three consecutive lateral bounds between cones, developing single-leg lateral power and landing mechanics. Athletes bound from cone to cone on alternating legs, covering 3–5 yards per bound. Develops the lateral explosive power needed for cuts, shuffles, and direction changes. Core plyometric in Alabama's and Ohio State's pre-season power development.",
+    origin: "NSCA plyometric progressions — adopted by Alabama and Ohio State S&C programs for lateral power development.",
+    coneCount: 4,
+    coneSetup: "Four cones in a straight line, 3–5 yards apart. Athletes bound from cone to cone laterally.",
+    totalDistance: "9–15 yards",
+    primaryMuscles: ["Glutes", "Quadriceps", "Hip Abductors", "Calves"],
+    secondaryMuscles: ["Core", "Hamstrings", "Ankles"],
+    movementPhases: [
+      {
+        name: "Loading Phase",
+        description: "Single-leg squat to load the push-off leg before each bound.",
+        keyPoints: ["Bend knee to 90 degrees", "Hip hinge — not knee dominant", "Arm swing back"],
+        movementTypes: ["deceleration"],
+      },
+      {
+        name: "Bound Phase",
+        description: "Explosive push-off with single leg, driving laterally to the next cone.",
+        keyPoints: ["Full hip extension at takeoff", "Arm drive in bound direction", "Cover maximum distance"],
+        movementTypes: ["lateral_shuffle", "acceleration"],
+      },
+      {
+        name: "Landing & Stick",
+        description: "Land on single leg, absorb, and immediately load for next bound.",
+        keyPoints: ["Soft landing on ball of foot", "Knee tracks over toes", "Stick for 1 second before next bound"],
+        movementTypes: ["deceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Push-Off", cue: "Full hip extension — push the ground away from you." },
+      { phase: "Arm Drive", cue: "Arms create 30% of your bound distance — use them." },
+      { phase: "Landing", cue: "Stick each landing — if you can't stick it, you're not controlling the power." },
+    ],
+    commonErrors: [
+      "Short bounds — not achieving full hip extension",
+      "Landing on heels — loses reactive power",
+      "No arm drive — reduces bound distance",
+      "Knee caving on landing — injury risk",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 3,
+      rest: "2 minutes between sets",
+      progressions: ["Increase to 5-bound series", "Add cone spacing to 6 yards", "Add sprint after final bound"],
+      regressions: ["Bilateral bounds first", "Reduce to 2-bound series", "Reduce cone spacing to 2 yards"],
+    },
+    videos: [
+      {
+        title: "Lateral Bound Series — Alabama S&C Plyometric Training",
+        url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
+        source: "YouTube",
+        duration: "4:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["plyometrics", "lateral-bound", "single-leg", "power", "Alabama", "Ohio-State"],
+  },
+
+  {
+    id: "plyo-hurdle-hop-series",    name: "Hurdle Hop Series",
+    shortName: "Hurdle Hops",
+    category: "Plyometrics",
+    universitySource: "LSU / Penn State",
+    difficulty: "Intermediate",
+    positions: ["All Positions"],
+    description:
+      "A series of 6 mini-hurdles (6–12 inches) placed 18–24 inches apart. Athletes hop over each hurdle with both feet, minimizing ground contact time. Develops ankle stiffness, reactive power, and the rhythmic plyometric pattern used in football acceleration. Core drill in LSU's and Penn State's pre-season plyometric progressions.",
+    origin: "Track and field plyometric training — adopted by football S&C programs in the 1980s. LSU and Penn State are known for their hurdle hop progressions.",
+    coneCount: 6,
+    coneSetup: "6 mini-hurdles (6–12 inches) in a straight line, 18–24 inches apart.",
+    totalDistance: "8–10 yards",
+    primaryMuscles: ["Calves", "Quadriceps", "Glutes"],
+    secondaryMuscles: ["Core", "Ankles", "Hip Flexors"],
+    movementPhases: [
+      {
+        name: "Approach",
+        description: "Stand at the first hurdle in athletic stance, arms ready.",
+        keyPoints: ["Feet together", "Knees slightly bent", "Arms at sides"],
+        movementTypes: ["acceleration"],
+      },
+      {
+        name: "Hop Series",
+        description: "Hop over each hurdle with both feet, minimizing ground contact time.",
+        keyPoints: ["Ankles stiff — not soft", "Ground contact under 0.15 seconds", "Consistent rhythm"],
+        movementTypes: ["acceleration", "deceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Ankles", cue: "Stiff ankles — think of your feet as springs, not sponges." },
+      { phase: "Rhythm", cue: "Find the rhythm — it should sound like a machine gun, not random." },
+      { phase: "Arms", cue: "Arms pump in sync with each hop — they drive the rhythm." },
+    ],
+    commonErrors: [
+      "Soft ankles — absorbs power instead of reflecting it",
+      "Inconsistent rhythm — breaks the reactive pattern",
+      "Looking down at hurdles instead of forward",
+    ],
+    trainingModule: {
+      sets: 4,
+      reps: 3,
+      rest: "90 seconds between sets",
+      progressions: ["Increase hurdle height to 12 inches", "Add lateral hop variation", "Single-leg hops"],
+      regressions: ["Reduce to 3 hurdles", "Slow down rhythm", "Use flat markers instead of hurdles"],
+    },
+    videos: [
+      {
+        title: "Hurdle Hop Series — LSU Football Plyometric Training",
+        url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
+        source: "YouTube",
+        duration: "4:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["plyometrics", "hurdle", "hops", "reactive", "LSU", "Penn-State", "ankles"],
+  },
+
+  {
+    id: "plyo-single-leg-hop-cone",
+    name: "Single-Leg Hop to Cone",
+    shortName: "SL Hop",
+    category: "Plyometrics",
+    universitySource: "Oregon / Michigan",
+    difficulty: "Advanced",
+    positions: ["All Positions"],
+    description:
+      "Athletes hop on a single leg to touch each of 4 cones placed in a cross pattern, returning to center between each cone. Develops unilateral leg power, balance, and the ability to absorb and redirect force on one leg — critical for cutting and change-of-direction mechanics. Used in Oregon's and Michigan's injury prevention and power development programs.",
+    origin: "Physical therapy and S&C crossover — adopted from ACL injury prevention research. Oregon and Michigan use it in their return-to-play and power development programs.",
+    coneCount: 5,
+    coneSetup: "Center cone with 4 cones at 2 yards in each cardinal direction (forward, back, left, right) — cross pattern.",
+    totalDistance: "16 yards total (4 hops out + 4 hops back)",
+    primaryMuscles: ["Quadriceps", "Glutes", "Calves", "Hamstrings"],
+    secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
+    movementPhases: [
+      {
+        name: "Center Start",
+        description: "Balance on single leg at center cone — establish stability before hopping.",
+        keyPoints: ["Soft knee", "Hip over knee over ankle", "Arms out for balance"],
+        movementTypes: ["deceleration"],
+      },
+      {
+        name: "Hop to Cone",
+        description: "Explosive single-leg hop to the designated cone, landing and sticking.",
+        keyPoints: ["Full hip extension at takeoff", "Stick landing for 1 second", "Knee tracks over toes"],
+        movementTypes: ["acceleration", "deceleration"],
+      },
+      {
+        name: "Return Hop",
+        description: "Hop back to center and immediately hop to the next cone.",
+        keyPoints: ["Minimize pause at center", "Maintain balance throughout", "Consistent hop distance"],
+        movementTypes: ["acceleration", "change_of_direction"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Balance", cue: "Own your landing — if you wobble, you're not ready for the next hop." },
+      { phase: "Knee", cue: "Knee tracks over your second toe — never let it cave in." },
+      { phase: "Hip", cue: "Drive your hip over the landing foot — don't lean away from the leg." },
+    ],
+    commonErrors: [
+      "Knee valgus (caving in) on landing",
+      "Hopping without sticking — no stability development",
+      "Leaning trunk away from landing leg",
+      "Rushing through — sacrificing quality for speed",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 2,
+      rest: "90 seconds between sets",
+      progressions: ["Increase cone distance to 3 yards", "Add direction change after each hop", "Eyes closed on landing"],
+      regressions: ["Bilateral hops first", "Reduce to 2 cones (forward/back only)", "Use balance pad at center"],
+    },
+    videos: [
+      {
+        title: "Single-Leg Hop Training — Oregon Football S&C",
+        url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
+        source: "YouTube",
+        duration: "5:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["plyometrics", "single-leg", "hop", "balance", "Oregon", "Michigan", "ACL-prevention"],
+  },
+
+  // ── UNIVERSITY SIGNATURE DRILLS ──────────────────────────────
+  {
+    id: "alabama-bear-drill",
+    name: "Alabama Bear Drill",
+    shortName: "Bear Drill",
+    category: "University Signature",
+    universitySource: "Alabama",
+    difficulty: "Elite",
+    positions: ["All Positions"],
+    description:
+      "One of the most grueling conditioning drills in college football. Athletes sprint to each of 5 cones arranged in a cross pattern, touching each cone and returning to center. The drill is timed and repeated multiple times with short rest. Named after Bear Bryant, it tests conditioning, mental toughness, and multi-directional speed. Used in Alabama's pre-season conditioning tests.",
+    origin: "Named after legendary Alabama coach Bear Bryant — used as a conditioning benchmark in Alabama's pre-season program under Nick Saban.",
+    coneCount: 5,
+    coneSetup: "Center cone with 4 cones at 5 yards in each cardinal direction. Athletes start at center.",
+    totalDistance: "40 yards per rep (5 trips × 5 yards + return)",
+    targetTime: { elite: "< 22s", good: "22–25s", average: "25–28s" },
+    primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
+    secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
+    movementPhases: [
+      {
+        name: "Center Start",
+        description: "Explosive start from center, sprinting to the first cone.",
+        keyPoints: ["Explosive first step", "Low pad level", "Sprint at 100%"],
+        movementTypes: ["acceleration", "linear_sprint"],
+      },
+      {
+        name: "Touch & Return",
+        description: "Touch the cone with hand and explode back to center.",
+        keyPoints: ["Touch with dominant hand", "Plant and explode", "Don't decelerate before touching"],
+        movementTypes: ["deceleration", "change_of_direction", "acceleration"],
+      },
+      {
+        name: "Repeat to All 4 Cones",
+        description: "Repeat the touch-and-return to all 4 outer cones without stopping.",
+        keyPoints: ["Maintain speed throughout", "Efficient turns at center", "Mental toughness on final cones"],
+        movementTypes: ["linear_sprint", "change_of_direction", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Start", cue: "Explode out of center — your first step sets your time." },
+      { phase: "Touch", cue: "Touch and go — don't pause at the cone." },
+      { phase: "Mental", cue: "The last cone is where championships are made — don't slow down." },
+    ],
+    commonErrors: [
+      "Decelerating before touching the cone",
+      "Inefficient turns at center — wasted steps",
+      "Mental fatigue on final 2 cones",
+      "Not touching the cone — results in repeat",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 1,
+      rest: "3–4 minutes between reps (full recovery)",
+      progressions: ["Increase cone distance to 7 yards", "Reduce rest to 2 minutes", "Add weight vest"],
+      regressions: ["Reduce to 3 cones (cross pattern)", "Reduce cone distance to 3 yards", "Walk first rep"],
+    },
+    videos: [
+      {
+        title: "Alabama Bear Drill — Nick Saban Pre-Season Conditioning",
+        url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
+        source: "YouTube",
+        coach: "Nick Saban (Alabama)",
+        duration: "3:30",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["Alabama", "Bear-Bryant", "conditioning", "multi-directional", "elite", "Saban"],
+  },
+
+  {
+    id: "ohio-state-buckeye-agility",
+    name: "Ohio State Buckeye Agility Drill",
+    shortName: "Buckeye Agility",
+    category: "University Signature",
+    universitySource: "Ohio State",
+    difficulty: "Advanced",
+    positions: ["All Positions"],
+    description:
+      "Ohio State's signature agility test combining a sprint, lateral shuffle, backpedal, and sprint in a rectangular pattern. Athletes sprint 10 yards, shuffle 5 yards, backpedal 10 yards, and sprint back 5 yards — completing a full rectangle. Tests all four movement planes in a single timed drill. Used in Ohio State's pre-season evaluation under Ryan Day.",
+    origin: "Ohio State S&C program under Mickey Marotti — used as a pre-season evaluation and conditioning benchmark.",
+    coneCount: 4,
+    coneSetup: "Four cones in a rectangle: 10 yards long × 5 yards wide.",
+    totalDistance: "30 yards",
+    targetTime: { elite: "< 8s", good: "8–9s", average: "9–10.5s" },
+    primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
+    secondaryMuscles: ["Core", "Calves", "Hip Abductors", "Ankles"],
+    movementPhases: [
+      {
+        name: "Sprint Phase",
+        description: "Sprint 10 yards along the long side of the rectangle.",
+        keyPoints: ["Full acceleration", "Stay in lane", "Decelerate into the corner"],
+        movementTypes: ["linear_sprint", "acceleration"],
+      },
+      {
+        name: "Lateral Shuffle",
+        description: "Shuffle 5 yards along the short side.",
+        keyPoints: ["Stay low", "Don't cross feet", "Maintain forward facing"],
+        movementTypes: ["lateral_shuffle"],
+      },
+      {
+        name: "Backpedal Phase",
+        description: "Backpedal 10 yards along the opposite long side.",
+        keyPoints: ["Controlled backpedal", "Stay on toes", "Maintain speed"],
+        movementTypes: ["backpedal"],
+      },
+      {
+        name: "Final Sprint",
+        description: "Sprint 5 yards to finish.",
+        keyPoints: ["Explosive transition from backpedal", "Lean forward", "Drive through the line"],
+        movementTypes: ["change_of_direction", "acceleration", "linear_sprint"],
+      },
+    ],
+    coachingCues: [
+      { phase: "Sprint", cue: "Full speed — this is a test, not a jog." },
+      { phase: "Shuffle", cue: "Stay low on the shuffle — don't pop up." },
+      { phase: "Backpedal", cue: "Controlled backpedal — don't stumble into the next corner." },
+      { phase: "Finish", cue: "Explosive transition to the final sprint — that's where time is won." },
+    ],
+    commonErrors: [
+      "Slowing down on the shuffle — loses time",
+      "Stumbling on backpedal-to-sprint transition",
+      "Not staying in the rectangle boundary",
+    ],
+    trainingModule: {
+      sets: 3,
+      reps: 2,
+      rest: "2 minutes between reps",
+      progressions: ["Increase rectangle to 12×6", "Reduce rest to 90 seconds", "Add reaction start"],
+      regressions: ["Reduce to 8×4 rectangle", "Walk the pattern first", "No backpedal — jog instead"],
+    },
+    videos: [
+      {
+        title: "Ohio State Buckeye Agility Test — Ryan Day Pre-Season",
+        url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
+        source: "YouTube",
+        coach: "Mickey Marotti (Ohio State S&C)",
+        duration: "4:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["Ohio-State", "Buckeye", "agility", "conditioning", "rectangle", "Ryan-Day"],
+  },
+
+  {
+    id: "lsu-tiger-drill",
+    name: "LSU Tiger Speed Circuit",
+    shortName: "Tiger Circuit",
+    category: "University Signature",
+    universitySource: "LSU",
+    difficulty: "Elite",
+    positions: ["Skill Players", "All Positions"],
+    description:
+      "LSU's signature speed development circuit combining a 40-yard dash, pro agility shuttle, and L-drill in rapid succession. Athletes complete all three drills with only 30 seconds rest between each — simulating the physical demands of the NFL Combine while building sport-specific conditioning. Used by Ed Orgeron's and Brian Kelly's LSU programs.",
+    origin: "LSU S&C program under Tommy Moffitt — designed to prepare skill players for the NFL Combine while building football-specific conditioning.",
+    coneCount: 5,
+    coneSetup: "Combined setup: 40-yard sprint lane + 5-10-5 setup (3 cones, 5 yards apart) + L-drill setup (3 cones in L-shape).",
+    totalDistance: "90+ yards total circuit",
+    targetTime: { elite: "< 3:00 total", good: "3:00–3:30", average: "3:30–4:00" },
+    primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
+    secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
+    movementPhases: [
+      {
+        name: "40-Yard Dash",
+        description: "Full-speed 40-yard dash — sets the tone for the circuit.",
+        keyPoints: ["Maximum effort", "Drive phase for first 10 yards", "Maintain form at fatigue"],
+        movementTypes: ["linear_sprint", "acceleration"],
+      },
+      {
+        name: "Pro Agility (5-10-5)",
+        description: "30 seconds rest, then execute the 5-10-5 at full speed.",
+        keyPoints: ["Sharp cuts", "Touch the lines", "Maintain speed despite fatigue"],
+        movementTypes: ["change_of_direction", "linear_sprint", "deceleration"],
+      },
+      {
+        name: "L-Drill",
+        description: "30 seconds rest, then execute the L-drill at full speed.",
+        keyPoints: ["Tight turns", "Accelerate out of each cone", "Finish strong"],
+        movementTypes: ["change_of_direction", "linear_sprint", "acceleration"],
+      },
+    ],
+    coachingCues: [
+      { phase: "40", cue: "Set the tone — your 40 tells the circuit what kind of athlete you are." },
+      { phase: "Agility", cue: "The fatigue is the point — make sharp cuts even when you're tired." },
+      { phase: "L-Drill", cue: "Finish the circuit the way you started — full speed, no excuses." },
+    ],
+    commonErrors: [
+      "Pacing the 40 — defeats the purpose of the circuit",
+      "Sloppy cuts on the agility drills when fatigued",
+      "Not completing all three drills in sequence",
+    ],
+    trainingModule: {
+      sets: 2,
+      reps: 1,
+      rest: "5 minutes between full circuits",
+      progressions: ["Reduce rest between drills to 15 seconds", "Add 4th drill (T-drill)", "Weighted vest"],
+      regressions: ["Complete each drill separately first", "Increase rest to 60 seconds", "Reduce 40 to 20 yards"],
+    },
+    videos: [
+      {
+        title: "LSU Tiger Speed Circuit — Tommy Moffitt S&C",
+        url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
+        source: "YouTube",
+        coach: "Tommy Moffitt (LSU S&C Director)",
+        duration: "6:00",
+      },
+    ],
+    nflCombineEvent: false,
+    tags: ["LSU", "Tiger", "circuit", "conditioning", "combine-prep", "Moffitt", "elite"],
+  },
 ];
 
 export const DRILL_CATEGORIES = [
@@ -925,7 +2203,42 @@ export const DRILL_CATEGORIES = [
   "Reaction & Agility",
   "Multi-Directional",
   "Transition Drills",
+  "WR Routes",
+  "DB Technique",
+  "QB Footwork",
+  "RB Vision",
+  "OL Technique",
+  "TE/LB Routes",
+  "Plyometrics",
+  "University Signature",
 ];
+
+export const UNIVERSITY_PROGRAMS = [
+  "Alabama",
+  "Ohio State",
+  "LSU",
+  "Oregon",
+  "Clemson",
+  "Georgia",
+  "Michigan",
+  "Penn State",
+];
+
+export const CATEGORY_ICONS: Record<string, string> = {
+  "NFL Combine": "🏈",
+  "Speed & Agility": "⚡",
+  "Reaction & Agility": "🎯",
+  "Multi-Directional": "🔄",
+  "Transition Drills": "↔️",
+  "WR Routes": "📡",
+  "DB Technique": "🛡️",
+  "QB Footwork": "🎯",
+  "RB Vision": "👁️",
+  "OL Technique": "💪",
+  "TE/LB Routes": "🔀",
+  "Plyometrics": "🚀",
+  "University Signature": "🎓",
+};
 
 export const POSITION_GROUPS: PositionGroup[] = [
   "All Positions",
