@@ -52,6 +52,12 @@ const CANVAS_W = 800;
 const CANVAS_H = 520;
 const BASE_SPEED_PX_PER_SEC = 180;
 
+// Basketball video backgrounds (CDN URLs)
+const BASKETBALL_VIDEOS = [
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/basketball-bg-1_3d6c356d.mp4",
+  "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/basketball-bg-2_40a1e57f.mp4",
+];
+
 function pct(val: number, total: number) {
   return (val / 100) * total;
 }
@@ -297,12 +303,33 @@ export default function DrillCanvas({
     ? `brightness(${lighting.brightness}%) contrast(${lighting.contrast}%)`
     : undefined;
 
+  // Pick a stable video index for this session
+  const videoIndex = useRef(Math.floor(Math.random() * BASKETBALL_VIDEOS.length));
+
   return (
     <div className="relative w-full h-full" style={{ filter: cssFilter, transition: "filter 0.5s ease" }}>
+      {/* Basketball video background */}
+      {landscape === "basketball" && (
+        <video
+          key={BASKETBALL_VIDEOS[videoIndex.current]}
+          src={BASKETBALL_VIDEOS[videoIndex.current]}
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full"
+          style={{
+            objectFit: "cover",
+            objectPosition: "center",
+            zIndex: 0,
+            opacity: 0.72,
+          }}
+        />
+      )}
       <svg
         viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
         className="w-full h-full"
-        style={{ background: "transparent" }}
+        style={{ background: "transparent", position: "relative", zIndex: 1 }}
       >
         <defs>
           <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -348,8 +375,11 @@ export default function DrillCanvas({
           </radialGradient>
         </defs>
 
-        {/* Field Landscape */}
-        <FieldLandscape landscape={landscape} opacity={0.9} />
+        {/* Field Landscape — reduced opacity when basketball video is active */}
+        <FieldLandscape
+          landscape={landscape}
+          opacity={landscape === "basketball" ? 0.28 : 0.9}
+        />
 
         {/* Lighting ambient color overlay */}
         {lighting && lighting.ambientOpacity > 0 && (
