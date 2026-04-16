@@ -151,7 +151,7 @@ export default function Home() {
   // Sidebar scroll
   const activeCardRef = useRef<HTMLDivElement>(null);
 
-  // On mount: restore state from URL share params
+  // On mount: restore state from URL share params OR ?drill= deep-link
   useEffect(() => {
     if (hasShareParams()) {
       const s = decodeShareState();
@@ -166,6 +166,18 @@ export default function Home() {
       if (s.showLabels === false) setShowLabels(false);
       clearShareParams();
       toast.success("Drill loaded from shared link!");
+    } else {
+      // Handle ?drill= deep-link from Drills Intelligence page
+      const params = new URLSearchParams(window.location.search);
+      const drillParam = params.get("drill");
+      if (drillParam) {
+        const drill = DRILLS.find((d) => d.id === drillParam);
+        if (drill) {
+          setSelectedDrill(drill);
+          setAnimKey((k) => k + 1);
+          toast.success(`\u25b6 ${drill.name} loaded on field!`, { icon: "\ud83c\udfc8" });
+        }
+      }
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

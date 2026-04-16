@@ -33,6 +33,7 @@ import {
   type DifficultyLevel,
   type PositionGroup,
 } from "@/lib/footballDrillsData";
+import { buildSimulatorUrl, canSimulate } from "@/lib/drillBridge";
 
 // ── Helpers ──────────────────────────────────────────────────
 function DifficultyBadge({ level }: { level: DifficultyLevel }) {
@@ -113,6 +114,9 @@ function UniversityBadge({ source }: { source: string }) {
 // ── Drill Detail Panel ────────────────────────────────────────
 function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: () => void }) {
   const [activeTab, setActiveTab] = useState<"overview" | "movement" | "coaching" | "training" | "videos">("overview");
+  const [, navigate] = useLocation();
+  const simulatorUrl = buildSimulatorUrl(drill.id);
+  const simulatable = canSimulate(drill.id);
 
   const tabs = [
     { id: "overview", label: "Overview", icon: BookOpen },
@@ -155,9 +159,27 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
               </div>
             )}
           </div>
-          <button onClick={onClose} className="text-[#555] hover:text-white transition-colors flex-shrink-0 mt-1">
-            <ChevronRight size={18} />
-          </button>
+          <div className="flex flex-col items-end gap-2 flex-shrink-0">
+            {simulatable && simulatorUrl && (
+              <button
+                onClick={() => navigate(simulatorUrl)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
+                style={{
+                  background: "linear-gradient(135deg, #AAFF00 0%, #88cc00 100%)",
+                  color: "#000",
+                  boxShadow: "0 0 16px rgba(170,255,0,0.4)",
+                  fontFamily: "Barlow Condensed, sans-serif",
+                  letterSpacing: "0.08em",
+                }}
+              >
+                <Play size={11} fill="currentColor" />
+                Simulate
+              </button>
+            )}
+            <button onClick={onClose} className="text-[#555] hover:text-white transition-colors">
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
         {/* Target time row */}
@@ -443,13 +465,16 @@ function DrillListCard({
   drill,
   isSelected,
   onClick,
+  onSimulate,
 }: {
   drill: FootballDrill;
   isSelected: boolean;
   onClick: () => void;
+  onSimulate?: () => void;
 }) {
   const allMovements = Array.from(new Set(drill.movementPhases.flatMap(p => p.movementTypes)));
   const catIcon = CATEGORY_ICONS[drill.category] ?? "📋";
+  const simulatable = canSimulate(drill.id);
 
   return (
     <motion.div
@@ -499,7 +524,7 @@ function DrillListCard({
         )}
       </div>
 
-      <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between">
         <div className="flex gap-1">
           {drill.positions.slice(0, 2).map(pos => (
             <span key={pos} className="text-[9px] px-1.5 py-0.5 rounded"
@@ -508,9 +533,21 @@ function DrillListCard({
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-1 text-[10px]" style={{ color: "#ef4444" }}>
-          <Video size={9} />
-          <span>{drill.videos.length} videos</span>
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 text-[10px]" style={{ color: "#ef4444" }}>
+            <Video size={9} />
+            <span>{drill.videos.length}</span>
+          </div>
+          {simulatable && onSimulate && (
+            <button
+              onClick={e => { e.stopPropagation(); onSimulate(); }}
+              className="flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider transition-all hover:scale-105"
+              style={{ background: "#AAFF0022", border: "1px solid #AAFF0055", color: "#AAFF00" }}
+            >
+              <Play size={8} fill="currentColor" />
+              Run
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
@@ -754,6 +791,10 @@ export default function DrillsIntelligence() {
                 drill={drill}
                 isSelected={selectedDrill?.id === drill.id}
                 onClick={() => setSelectedDrill(selectedDrill?.id === drill.id ? null : drill)}
+                onSimulate={() => {
+                  const url = buildSimulatorUrl(drill.id);
+                  if (url) navigate(url);
+                }}
               />
             ))}
           </AnimatePresence>
