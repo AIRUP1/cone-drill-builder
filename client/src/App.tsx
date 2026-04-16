@@ -7,7 +7,8 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import LandingPage from "./pages/LandingPage";
 import Pricing from "./pages/Pricing";
-import DrillsIntelligence from "./pages/DrillsIntelligence";
+import DrillsIntelligence from "@/pages/DrillsIntelligence";
+import FootworkKing from "@/pages/FootworkKing";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path={"/simulator"} component={Home} />
       <Route path={"/pricing"} component={Pricing} />
       <Route path={"/drills"} component={DrillsIntelligence} />
+      <Route path={"/footwork-king"} component={FootworkKing} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

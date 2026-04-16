@@ -455,7 +455,7 @@ export default function LandingPage() {
         </div>
 
         <button
-          onClick={handleLaunch}
+          onClick={() => handleLaunch()}
           disabled={launching}
           className="flex items-center gap-2 bg-[#aaff00] text-black font-black text-sm px-5 py-2 rounded-lg hover:bg-[#ccff44] transition-all active:scale-95 disabled:opacity-80 shadow-[0_0_16px_rgba(170,255,0,0.35)]"
         >
@@ -698,7 +698,7 @@ export default function LandingPage() {
           ].map((d, i) => (
             <button
               key={i}
-              onClick={handleLaunch}
+              onClick={() => handleLaunch()}
               className="px-3 py-1 rounded-full text-[10px] font-bold border transition-all hover:scale-105"
               style={{
                 borderColor: d.color + "40",
@@ -710,7 +710,7 @@ export default function LandingPage() {
             </button>
           ))}
           <button
-            onClick={handleLaunch}
+            onClick={() => handleLaunch()}
             className="px-3 py-1 rounded-full text-[10px] font-bold border border-white/15 text-gray-400 hover:text-white transition-all"
           >
             +10 more →
