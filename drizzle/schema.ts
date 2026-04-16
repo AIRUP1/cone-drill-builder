@@ -116,3 +116,38 @@ export const paymentHistory = mysqlTable("payment_history", {
 
 export type PaymentHistory = typeof paymentHistory.$inferSelect;
 export type InsertPaymentHistory = typeof paymentHistory.$inferInsert;
+
+/**
+ * Social video links — stores YouTube, TikTok, Instagram, Google Drive links
+ * saved by coaches for drills. No file bytes stored here — just the URL + metadata.
+ */
+export const socialVideoLinks = mysqlTable("social_video_links", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Saver's openId (nullable for anonymous) */
+  saverOpenId: varchar("saverOpenId", { length: 64 }),
+  /** Human-readable title */
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Original URL as pasted by the user */
+  url: text("url").notNull(),
+  /** Detected platform: youtube | tiktok | instagram | google_drive | vimeo | direct | unknown */
+  platform: varchar("platform", { length: 32 }).notNull().default("unknown"),
+  /** Platform-specific video/post ID */
+  platformVideoId: varchar("platformVideoId", { length: 256 }),
+  /** Computed embed URL (null if not embeddable) */
+  embedUrl: text("embedUrl"),
+  /** Thumbnail URL if available */
+  thumbnailUrl: text("thumbnailUrl"),
+  /** Sport category e.g. Football, Basketball */
+  sport: varchar("sport", { length: 64 }),
+  /** Drill name or ID this video demonstrates */
+  drillName: varchar("drillName", { length: 128 }),
+  /** Optional coaching notes */
+  notes: text("notes"),
+  /** Trainer/coach name (e.g. Footwork King) */
+  trainerName: varchar("trainerName", { length: 128 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type SocialVideoLink = typeof socialVideoLinks.$inferSelect;
+export type InsertSocialVideoLink = typeof socialVideoLinks.$inferInsert;

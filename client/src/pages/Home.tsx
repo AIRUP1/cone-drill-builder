@@ -692,6 +692,23 @@ export default function Home() {
             <span>👑</span>
             <span className="hidden sm:inline">FK Method</span>
           </button>
+          {/* Video Links nav button */}
+          <button
+            onClick={() => navigate("/video-links")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(59,130,246,0.08)",
+              border: "1px solid rgba(59,130,246,0.3)",
+              color: "#60a5fa",
+            }}
+          >
+            <Video size={12} />
+            <span className="hidden sm:inline">Videos</span>
+          </button>
           {/* Share link button — moved to floating panel top-right */}
         </div>
       </header>
