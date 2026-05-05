@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -708,6 +708,23 @@ export default function Home() {
           >
             <Video size={12} />
             <span className="hidden sm:inline">Videos</span>
+          </button>
+          {/* Documents nav button */}
+          <button
+            onClick={() => navigate("/documents")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(251,146,60,0.08)",
+              border: "1px solid rgba(251,146,60,0.3)",
+              color: "#fb923c",
+            }}
+          >
+            <FolderOpen size={12} />
+            <span className="hidden sm:inline">Docs</span>
           </button>
           {/* Share link button — moved to floating panel top-right */}
         </div>

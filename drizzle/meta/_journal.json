@@ -29,6 +29,13 @@
       "when": 1776347676599,
       "tag": "0003_little_trish_tilby",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1777975085156,
+      "tag": "0004_spooky_red_wolf",
+      "breakpoints": true
     }
   ]
 }

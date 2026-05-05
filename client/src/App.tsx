@@ -10,6 +10,7 @@ import Pricing from "./pages/Pricing";
 import DrillsIntelligence from "@/pages/DrillsIntelligence";
 import FootworkKing from "@/pages/FootworkKing";
 import SocialVideoLinks from "@/pages/SocialVideoLinks";
+import Documents from "@/pages/Documents";
 
 function Router() {
   return (
@@ -20,6 +21,7 @@ function Router() {
       <Route path={"/drills"} component={DrillsIntelligence} />
       <Route path={"/footwork-king"} component={FootworkKing} />
       <Route path={"/video-links"} component={SocialVideoLinks} />
+      <Route path={"/documents"} component={Documents} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

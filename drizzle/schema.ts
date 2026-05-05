@@ -151,3 +151,56 @@ export const socialVideoLinks = mysqlTable("social_video_links", {
 
 export type SocialVideoLink = typeof socialVideoLinks.$inferSelect;
 export type InsertSocialVideoLink = typeof socialVideoLinks.$inferInsert;
+
+/**
+ * Documents — stores uploaded PDFs, playbooks, drill sheets, images, and other files.
+ * File bytes live in S3; this table holds metadata and organizational info.
+ */
+export const documents = mysqlTable("documents", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Uploader's openId (nullable for anonymous) */
+  uploaderOpenId: varchar("uploaderOpenId", { length: 64 }),
+  /** Human-readable document title */
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Optional description or summary */
+  description: text("description"),
+  /** S3 object key for the file */
+  s3Key: varchar("s3Key", { length: 512 }).notNull(),
+  /** Public CDN URL for the file */
+  fileUrl: text("fileUrl").notNull(),
+  /** Original filename as uploaded */
+  originalFilename: varchar("originalFilename", { length: 255 }).notNull(),
+  /** MIME type e.g. application/pdf, image/png */
+  mimeType: varchar("mimeType", { length: 128 }).notNull(),
+  /** File size in bytes */
+  fileSizeBytes: bigint("fileSizeBytes", { mode: "number" }),
+  /** Document category */
+  category: mysqlEnum("category", [
+    "playbook",
+    "drill_sheet",
+    "training_plan",
+    "scouting_report",
+    "technique_guide",
+    "image",
+    "other"
+  ]).default("other").notNull(),
+  /** Sport this document relates to */
+  sport: varchar("sport", { length: 64 }),
+  /** Drill name or ID this document relates to */
+  drillName: varchar("drillName", { length: 128 }),
+  /** Position group e.g. WR, DB, QB */
+  positionGroup: varchar("positionGroup", { length: 64 }),
+  /** Coach or source name */
+  sourceName: varchar("sourceName", { length: 128 }),
+  /** University or organization */
+  organization: varchar("organization", { length: 128 }),
+  /** Tags as comma-separated string */
+  tags: text("tags"),
+  /** Whether this document is publicly visible */
+  isPublic: int("isPublic").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Document = typeof documents.$inferSelect;
+export type InsertDocument = typeof documents.$inferInsert;
