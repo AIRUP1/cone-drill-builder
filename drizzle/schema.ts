@@ -204,3 +204,44 @@ export const documents = mysqlTable("documents", {
 
 export type Document = typeof documents.$inferSelect;
 export type InsertDocument = typeof documents.$inferInsert;
+
+/**
+ * In-app notifications — custom alerts, reminders, and announcements.
+ * Supports user-specific and broadcast (null recipientOpenId) notifications.
+ */
+export const notifications = mysqlTable("notifications", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Recipient's openId — null means broadcast to all users */
+  recipientOpenId: varchar("recipientOpenId", { length: 64 }),
+  /** Sender's openId — null means system-generated */
+  senderOpenId: varchar("senderOpenId", { length: 64 }),
+  /** Notification type for icon/color theming */
+  type: mysqlEnum("type", [
+    "drill_reminder",
+    "training_alert",
+    "team_announcement",
+    "video_ready",
+    "document_shared",
+    "achievement",
+    "system",
+  ]).default("system").notNull(),
+  /** Short notification title */
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Full notification message body */
+  message: text("message").notNull(),
+  /** Optional deep-link URL within the app */
+  linkUrl: varchar("linkUrl", { length: 512 }),
+  /** Optional link label text */
+  linkLabel: varchar("linkLabel", { length: 128 }),
+  /** Whether the recipient has read this notification */
+  isRead: int("isRead").default(0).notNull(),
+  /** Whether this is a broadcast (shown to all users) */
+  isBroadcast: int("isBroadcast").default(0).notNull(),
+  /** Scheduled delivery time (null = immediate) */
+  scheduledAt: timestamp("scheduledAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Notification = typeof notifications.$inferSelect;
+export type InsertNotification = typeof notifications.$inferInsert;

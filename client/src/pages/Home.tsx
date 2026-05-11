@@ -42,6 +42,7 @@ import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } 
 import { toast } from "sonner";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import NotificationBell from "@/components/NotificationBell";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -727,6 +728,8 @@ export default function Home() {
             <span className="hidden sm:inline">Docs</span>
           </button>
           {/* Share link button — moved to floating panel top-right */}
+          {/* Notification Bell */}
+          <NotificationBell />
         </div>
       </header>
 
