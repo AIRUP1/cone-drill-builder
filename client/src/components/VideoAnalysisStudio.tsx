@@ -169,8 +169,8 @@ export default function VideoAnalysisStudio({
       toast.error("Please upload a video file (MP4, WebM, MOV, AVI)");
       return;
     }
-    if (file.size > 50 * 1024 * 1024) {
-      toast.error("Video must be under 50MB");
+    if (file.size > 120 * 1024 * 1024) {
+      toast.error("Video must be under 120MB");
       return;
     }
     setVideoFile(file);
@@ -383,7 +383,7 @@ export default function VideoAnalysisStudio({
                   <span style={{ color: "#8B5CF6" }}>browse</span>
                 </p>
                 <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.25)" }}>
-                  MP4, WebM, MOV, AVI · Max 50MB
+                  MP4, WebM, MOV, AVI · Max 120MB
                 </p>
               </div>
             ) : (
@@ -480,7 +480,7 @@ export default function VideoAnalysisStudio({
               style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.2)", color: "#EF4444" }}
             >
               <AlertCircle size={12} className="flex-shrink-0 mt-0.5" />
-              <span>Analysis failed. Ensure the video is under 50MB and in a supported format.</span>
+              <span>Analysis failed. Ensure the video is under 120MB and in a supported format.</span>
             </div>
           )}
         </div>

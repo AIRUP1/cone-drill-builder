@@ -34,9 +34,9 @@ async function startServer() {
   // Stripe webhook must receive raw body BEFORE json middleware
   app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), handleStripeWebhook);
 
-  // Configure body parser with larger size limit for file uploads
-  app.use(express.json({ limit: "50mb" }));
-  app.use(express.urlencoded({ limit: "50mb", extended: true }));
+  // Configure body parser with larger size limit for file uploads (120MB video support)
+  app.use(express.json({ limit: "130mb" }));
+  app.use(express.urlencoded({ limit: "130mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
   // tRPC API

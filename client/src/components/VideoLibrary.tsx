@@ -114,7 +114,7 @@ function UploadZone({
           <p className="text-[10px] text-center" style={{ color: "rgba(255,255,255,0.5)" }}>
             Drop video or <span style={{ color: "#8B5CF6" }}>click to upload</span>
             <br />
-            <span style={{ color: "rgba(255,255,255,0.3)" }}>MP4 · WebM · MOV · AVI · Max 50MB</span>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>MP4 · WebM · MOV · AVI · Max 120MB</span>
           </p>
         </>
       )}
@@ -419,8 +419,8 @@ export default function VideoLibrary() {
   });
 
   const handleUpload = useCallback(async (file: File) => {
-    if (file.size > 50 * 1024 * 1024) {
-      toast.error("Video must be under 50MB");
+    if (file.size > 120 * 1024 * 1024) {
+      toast.error("Video must be under 120MB");
       return;
     }
 
