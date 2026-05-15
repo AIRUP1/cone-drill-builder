@@ -20,3 +20,13 @@
 - [x] Enforce landscape orientation / maximize field canvas size
 - [x] Add field/court type label overlay on canvas
 - [x] Build drill list dropdown menu for quick drill selection
+
+## Media Gallery Feature (May 2026)
+- [x] Add media_items table to drizzle/schema.ts and run pnpm db:push
+- [x] Create server/mediaRouter.ts with upload/list/get/update/delete/stats procedures
+- [x] Register mediaRouter in server/routers.ts
+- [x] Build client/src/pages/MediaGallery.tsx with drag-and-drop upload, camera capture, grid view, lightbox, filters, edit modal, delete confirm, stats bar
+- [x] Add /media-gallery route to client/src/App.tsx
+- [x] Add "Media" nav button (Camera icon) to simulator header in Home.tsx
+- [x] Write vitest tests for media router (server/media.test.ts — 45 tests)
+- [x] All 112 tests passing across 6 test files

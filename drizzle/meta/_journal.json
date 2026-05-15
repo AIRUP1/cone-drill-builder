@@ -43,6 +43,13 @@
       "when": 1778497245814,
       "tag": "0005_parallel_smiling_tiger",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1778889150129,
+      "tag": "0006_empty_warhawk",
+      "breakpoints": true
     }
   ]
 }

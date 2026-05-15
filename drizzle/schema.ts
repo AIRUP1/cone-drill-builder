@@ -245,3 +245,37 @@ export const notifications = mysqlTable("notifications", {
 
 export type Notification = typeof notifications.$inferSelect;
 export type InsertNotification = typeof notifications.$inferInsert;
+
+/**
+ * Media Gallery — photos and videos uploaded by coaches.
+ * Supports device upload and camera capture; bytes live in S3.
+ */
+export const mediaItems = mysqlTable("media_items", {
+  id: int("id").autoincrement().primaryKey(),
+  uploaderOpenId: varchar("uploaderOpenId", { length: 64 }),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  /** 'photo' | 'video' */
+  mediaType: varchar("mediaType", { length: 16 }).notNull().default("photo"),
+  s3Key: varchar("s3Key", { length: 512 }).notNull(),
+  fileUrl: text("fileUrl").notNull(),
+  thumbnailUrl: text("thumbnailUrl"),
+  originalFilename: varchar("originalFilename", { length: 255 }).notNull(),
+  mimeType: varchar("mimeType", { length: 128 }).notNull(),
+  fileSizeBytes: bigint("fileSizeBytes", { mode: "number" }),
+  durationSeconds: int("durationSeconds"),
+  width: int("width"),
+  height: int("height"),
+  sport: varchar("sport", { length: 64 }),
+  drillName: varchar("drillName", { length: 128 }),
+  positionGroup: varchar("positionGroup", { length: 64 }),
+  tags: text("tags"),
+  /** 'upload' | 'camera' */
+  captureSource: varchar("captureSource", { length: 32 }).default("upload"),
+  isPublic: int("isPublic").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type MediaItem = typeof mediaItems.$inferSelect;
+export type InsertMediaItem = typeof mediaItems.$inferInsert;

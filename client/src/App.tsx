@@ -11,6 +11,7 @@ import DrillsIntelligence from "@/pages/DrillsIntelligence";
 import FootworkKing from "@/pages/FootworkKing";
 import SocialVideoLinks from "@/pages/SocialVideoLinks";
 import Documents from "@/pages/Documents";
+import MediaGallery from "@/pages/MediaGallery";
 
 function Router() {
   return (
@@ -22,6 +23,7 @@ function Router() {
       <Route path={"/footwork-king"} component={FootworkKing} />
       <Route path={"/video-links"} component={SocialVideoLinks} />
       <Route path={"/documents"} component={Documents} />
+      <Route path={"/media-gallery"} component={MediaGallery} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
