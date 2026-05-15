@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
+import { TRPCError } from "@trpc/server";
 import { getDb } from "./db";
 import { documents, type Document } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
@@ -129,6 +130,15 @@ export const documentsRouter = router({
     .mutation(async ({ input, ctx }) => {
       // Decode base64 to buffer
       const buffer = Buffer.from(input.fileBase64, "base64");
+
+      // Enforce 50MB limit for documents/images
+      const MAX_DOC_BYTES = 50 * 1024 * 1024;
+      if (buffer.byteLength > MAX_DOC_BYTES) {
+        throw new TRPCError({
+          code: "PAYLOAD_TOO_LARGE",
+          message: `File exceeds the 50MB document upload limit (${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB received).`,
+        });
+      }
 
       // Build a safe S3 key
       const ext = input.originalFilename.split(".").pop() ?? "bin";

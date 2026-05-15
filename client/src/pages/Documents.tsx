@@ -109,7 +109,13 @@ function UploadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (
 
   const uploadMutation = trpc.documents.upload.useMutation();
 
+  const MAX_DOC_SIZE = 50 * 1024 * 1024; // 50MB
+
   const handleFile = (f: File) => {
+    if (f.size > MAX_DOC_SIZE) {
+      toast.error(`File is too large. Documents and images must be under 50MB.`);
+      return;
+    }
     setFile(f);
     if (!title) setTitle(f.name.replace(/\.[^.]+$/, "").replace(/[-_]/g, " "));
     // Auto-detect category from MIME
@@ -227,7 +233,7 @@ function UploadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (
               <>
                 <Upload size={32} className="mx-auto mb-2 text-gray-500" />
                 <p className="text-gray-300 font-medium">Drop file here or click to browse</p>
-                <p className="text-gray-500 text-sm mt-1">PDF, Word, Excel, PowerPoint, Images, Video</p>
+                <p className="text-gray-500 text-sm mt-1">PDF, Word, Excel, PowerPoint, Images · <span className="text-yellow-400/80">Max 50MB</span></p>
               </>
             )}
           </div>
