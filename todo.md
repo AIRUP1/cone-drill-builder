@@ -66,3 +66,10 @@
 - [x] Ensure cone positions and athlete animation remain correct under all transforms
 - [x] All 172 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Bug Fixes (May 2026)
+- [x] Fix NotificationBell: gate unreadCount query behind isAuthenticated to prevent redirect loops for unauthenticated users
+- [x] Fix CanvasViewport: prevent drag-pan from starting when clicking on interactive elements (buttons, links, inputs)
+- [x] Fix MediaGallery: enforce strict client-side file size limits (photos ≤10MB, videos ≤50MB) with clear error messages before base64 encoding
+- [x] All 172 tests passing, TypeScript: 0 errors
+- [x] Dev server restarted to clear stale Vite cache

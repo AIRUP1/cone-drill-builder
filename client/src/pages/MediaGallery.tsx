@@ -1,6 +1,6 @@
 /**
  * Media Gallery — Cone Drill Builder
- * Upload photos (≤50MB) and videos (≤120MB) from device or camera.
+ * Upload photos (≤10MB) and videos (≤50MB) from device or camera.
  * Grid view with lightbox/player, sport/type/drill filters, metadata editing, delete.
  */
 import { useState, useRef, useCallback, useEffect } from "react";
@@ -127,8 +127,10 @@ export default function MediaGallery() {
       const isVideo = file.type.startsWith("video/");
       const isPhoto = file.type.startsWith("image/");
       if (!isVideo && !isPhoto) { toast.error(`Unsupported file type: ${file.type}`); continue; }
-      const maxBytes = isVideo ? 120 * 1024 * 1024 : 50 * 1024 * 1024;
-      const limitLabel = isVideo ? "120MB" : "50MB";
+      // Conservative limits to prevent browser memory issues with base64 encoding
+      // (base64 expands file size ~1.37x in memory; large videos can crash the tab)
+      const maxBytes = isVideo ? 50 * 1024 * 1024 : 10 * 1024 * 1024;
+      const limitLabel = isVideo ? "50MB" : "10MB";
       if (file.size > maxBytes) { toast.error(`${file.name} exceeds the ${limitLabel} limit`); continue; }
 
       setIsUploading(true);
@@ -284,7 +286,7 @@ export default function MediaGallery() {
               </div>
               <div>
                 <p className="font-semibold text-white">Drag &amp; drop or click to upload</p>
-                <p className="text-sm text-white/50 mt-1">Photos up to 50MB · Videos up to 120MB</p>
+                <p className="text-sm text-white/50 mt-1">Photos up to 10MB · Videos up to 50MB</p>
               </div>
               <div className="flex gap-3 mt-2">
                 <button

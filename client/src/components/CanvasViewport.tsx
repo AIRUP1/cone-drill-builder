@@ -102,10 +102,14 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     zoomAt(delta, e.clientX, e.clientY);
   }, [zoomAt]);
 
-  // ── Mouse drag pan ────────────────────────────────────────────────────────────
+  // ── Mouse drag pan ───────────────────────────────────────────────────────
 
   const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
-    // Only pan on middle-click or when holding space (or always when not over a button)
+    // Don't start drag when clicking on interactive elements (buttons, inputs, links, etc.)
+    const target = e.target as HTMLElement;
+    const isInteractive = target.closest('button, a, input, textarea, select, [role="button"], [data-no-drag]');
+    if (isInteractive) return;
+
     if (e.button === 1 || e.button === 0) {
       setIsDragging(true);
       dragStart.current = { x: e.clientX, y: e.clientY, ox: view.offsetX, oy: view.offsetY };

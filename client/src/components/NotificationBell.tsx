@@ -268,13 +268,18 @@ export default function NotificationBell() {
 
   const utils = trpc.useUtils();
 
+  // Auth guard — only poll when the user is authenticated to prevent redirect loops
+  const { data: meData } = trpc.auth.me.useQuery(undefined, { retry: false });
+  const isAuthenticated = !!meData; // auth.me returns the user object directly (or null)
+
   const { data: countData } = trpc.notifications.unreadCount.useQuery(undefined, {
-    refetchInterval: 30000, // poll every 30s
+    enabled: isAuthenticated,
+    refetchInterval: isAuthenticated ? 30000 : false,
   });
 
   const { data: notifList, isLoading } = trpc.notifications.list.useQuery(
     { limit: 50, unreadOnly },
-    { enabled: open }
+    { enabled: isAuthenticated && open }
   );
 
   const markRead = trpc.notifications.markRead.useMutation({
