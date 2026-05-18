@@ -52,7 +52,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
   const dragStart = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const lastTouches = useRef<{ x: number; y: number; dist: number } | null>(null);
 
-  // ── Zoom helpers ─────────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const zoomAt = useCallback((delta: number, cx?: number, cy?: number) => {
     setView(prev => {
@@ -72,7 +72,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
   const zoomIn = useCallback(() => zoomAt(ZOOM_STEP), [zoomAt]);
   const zoomOut = useCallback(() => zoomAt(-ZOOM_STEP), [zoomAt]);
 
-  // ── Rotation ─────────────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const rotateCW = useCallback(() => {
     setIsTransitioning(true);
@@ -86,7 +86,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     setTimeout(() => setIsTransitioning(false), 400);
   }, []);
 
-  // ── Reset ─────────────────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const resetView = useCallback(() => {
     setIsTransitioning(true);
@@ -94,7 +94,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     setTimeout(() => setIsTransitioning(false), 400);
   }, []);
 
-  // ── Scroll wheel zoom ─────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const handleWheel = useCallback((e: WheelEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -102,7 +102,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     zoomAt(delta, e.clientX, e.clientY);
   }, [zoomAt]);
 
-  // ── Mouse drag pan ───────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
     // Don't start drag when clicking on interactive elements (buttons, inputs, links, etc.)
@@ -133,7 +133,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     dragStart.current = null;
   }, []);
 
-  // ── Touch gestures (pan + pinch-zoom) ────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const handleTouchStart = useCallback((e: TouchEvent<HTMLDivElement>) => {
     if (e.touches.length === 1) {
@@ -181,7 +181,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     lastTouches.current = null;
   }, []);
 
-  // ── Keyboard shortcuts ────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -196,7 +196,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     return () => window.removeEventListener("keydown", handleKey);
   }, [zoomIn, zoomOut, resetView, rotateCW, rotateCCW]);
 
-  // ── Transform string ─────────────────────────────────────────────────────────
+  // ── Mouse drag pan ──────────────────────────────────────────────────────────
 
   const transform = `translate(${view.offsetX}px, ${view.offsetY}px) scale(${view.scale}) rotate(${view.rotation}deg)`;
   const transition = isTransitioning ? "transform 0.35s cubic-bezier(0.4,0,0.2,1)" : "none";

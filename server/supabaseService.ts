@@ -514,3 +514,110 @@ export async function getAppStats(ownerSeed: string) {
     aiChatSessions: aiSessions.count ?? 0,
   };
 }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// HUDL IMPORTS — stored in `documents` table with metadata.type = 'hudl_import'
+// ═══════════════════════════════════════════════════════════════════════════════
+
+export interface HudlImportRecord {
+  id: string;
+  hudlId: string;
+  hudlUrl: string;
+  itemType: "video" | "highlight" | "profile_clip";
+  title: string;
+  description?: string;
+  thumbnailUrl?: string;
+  videoUrl?: string;
+  athleteName?: string;
+  teamName?: string;
+  sport?: string;
+  duration?: number;
+  uploadedAt?: string;
+  tags: string[];
+  createdAt: string;
+}
+
+export async function saveHudlImport(
+  item: Omit<HudlImportRecord, "id" | "createdAt">,
+  ownerSeed: string
+): Promise<string> {
+  const sb = getSupabase() as any;
+  const ownerUUID = stableUUID(ownerSeed);
+  const { data, error } = await sb
+    .from("documents")
+    .insert({
+      tenant_id: ownerUUID,
+      owner: ownerUUID,
+      title: item.title,
+      content: item.description || item.title,
+      metadata: {
+        type: "hudl_import",
+        hudlId: item.hudlId,
+        hudlUrl: item.hudlUrl,
+        itemType: item.itemType,
+        thumbnailUrl: item.thumbnailUrl,
+        videoUrl: item.videoUrl,
+        athleteName: item.athleteName,
+        teamName: item.teamName,
+        sport: item.sport,
+        duration: item.duration,
+        uploadedAt: item.uploadedAt,
+        tags: item.tags,
+      },
+      created_at: new Date().toISOString(),
+    })
+    .select("id")
+    .single();
+  if (error) throw new Error("Failed to save Hudl import: " + error.message);
+  return (data as any).id;
+}
+
+export async function listHudlImports(
+  ownerSeed: string,
+  filters?: { sport?: string; itemType?: string }
+): Promise<HudlImportRecord[]> {
+  const sb = getSupabase() as any;
+  const ownerUUID = stableUUID(ownerSeed);
+  const { data, error } = await sb
+    .from("documents")
+    .select("*")
+    .eq("tenant_id", ownerUUID)
+    .eq("metadata->>type", "hudl_import")
+    .order("created_at", { ascending: false })
+    .limit(100);
+  if (error) throw new Error("Failed to list Hudl imports: " + error.message);
+
+  let rows: HudlImportRecord[] = (data || []).map((row: any) => ({
+    id: row.id,
+    hudlId: row.metadata?.hudlId || "",
+    hudlUrl: row.metadata?.hudlUrl || "",
+    itemType: (row.metadata?.itemType || "video") as HudlImportRecord["itemType"],
+    title: row.title,
+    description: row.content !== row.title ? row.content : undefined,
+    thumbnailUrl: row.metadata?.thumbnailUrl,
+    videoUrl: row.metadata?.videoUrl,
+    athleteName: row.metadata?.athleteName,
+    teamName: row.metadata?.teamName,
+    sport: row.metadata?.sport,
+    duration: row.metadata?.duration,
+    uploadedAt: row.metadata?.uploadedAt,
+    tags: row.metadata?.tags || [],
+    createdAt: row.created_at,
+  }));
+
+  if (filters?.sport) rows = rows.filter((r) => r.sport === filters.sport);
+  if (filters?.itemType) rows = rows.filter((r) => r.itemType === filters.itemType);
+  return rows;
+}
+
+export async function deleteHudlImport(id: string, ownerSeed: string): Promise<void> {
+  const sb = getSupabase() as any;
+  const ownerUUID = stableUUID(ownerSeed);
+  const { error } = await sb
+    .from("documents")
+    .delete()
+    .eq("id", id)
+    .eq("tenant_id", ownerUUID)
+    .eq("metadata->>type", "hudl_import");
+  if (error) throw new Error("Failed to delete Hudl import: " + error.message);
+}

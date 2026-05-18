@@ -14,6 +14,7 @@ import Documents from "@/pages/Documents";
 import MediaGallery from "@/pages/MediaGallery";
 import AICoach from "@/pages/AICoach";
 import SupabaseDashboard from "@/pages/SupabaseDashboard";
+import HudlImporter from "@/pages/HudlImporter";
 
 function Router() {
   return (
@@ -28,6 +29,7 @@ function Router() {
       <Route path={"/media-gallery"} component={MediaGallery} />
       <Route path={"/ai-coach"} component={AICoach} />
       <Route path={"/supabase"} component={SupabaseDashboard} />
+      <Route path={"/hudl"} component={HudlImporter} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

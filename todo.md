@@ -73,3 +73,19 @@
 - [x] Fix MediaGallery: enforce strict client-side file size limits (photos ≤10MB, videos ≤50MB) with clear error messages before base64 encoding
 - [x] All 172 tests passing, TypeScript: 0 errors
 - [x] Dev server restarted to clear stale Vite cache
+
+## Hudl + Headless Browser Integration (May 2026)
+- [x] Install playwright npm package (server-side only) and chromium browser
+- [x] Verify headless Chromium works in sandbox environment
+- [x] Build server/hudlRouter.ts: scrapeShareLink, scrapeLibrary, saveImport, listImports, deleteImport procedures
+- [x] Implement Playwright scraper for Hudl share links (public metadata extraction)
+- [x] Implement authenticated Playwright scraper for Hudl library (login + film list)
+- [x] Extend supabaseService.ts: saveHudlImport(), listHudlImports(), deleteHudlImport() helpers
+- [x] Persist all scraped Hudl data to Supabase via saveHudlImport()
+- [x] Build client/src/pages/HudlImporter.tsx: URL input, scrape progress, results grid, import-to-Supabase
+- [x] Add /hudl route to App.tsx
+- [x] Add "Hudl" nav button (Film icon, orange) to simulator header (Home.tsx)
+- [x] Fix CanvasViewport unicode character error (pre-transform Vite error at line 105)
+- [x] Write vitest tests for Hudl integration (server/hudl.test.ts — 40 tests)
+- [x] All 212 tests passing across 9 test files, TypeScript: 0 errors
+- [x] Save checkpoint

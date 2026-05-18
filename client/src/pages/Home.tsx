@@ -762,6 +762,23 @@ export default function Home() {
             <Sparkles size={12} />
             <span className="hidden sm:inline">AI Coach</span>
           </button>
+          {/* Hudl Importer nav button */}
+          <button
+            onClick={() => navigate("/hudl")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(249,115,22,0.08)",
+              border: "1px solid rgba(249,115,22,0.3)",
+              color: "#fb923c",
+            }}
+          >
+            <Film size={12} />
+            <span className="hidden sm:inline">Hudl</span>
+          </button>
           {/* Share link button — moved to floating panel top-right */}
           {/* Notification Bell */}
           <NotificationBell />
