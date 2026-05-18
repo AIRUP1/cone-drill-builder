@@ -30,3 +30,28 @@
 - [x] Add "Media" nav button (Camera icon) to simulator header in Home.tsx
 - [x] Write vitest tests for media router (server/media.test.ts — 45 tests)
 - [x] All 112 tests passing across 6 test files
+
+## Claude LLM + Web Browser Integration (May 2026)
+- [x] Install Anthropic SDK and add ANTHROPIC_API_KEY secret
+- [x] Build server/claudeRouter.ts: chat procedure with Claude claude-3-5-sonnet, tool_use for web_search + web_scrape
+- [x] Implement web_search tool using DuckDuckGo HTML scrape (server-side fetch + cheerio)
+- [x] Implement web_scrape tool using server-side fetch + cheerio HTML parsing
+- [x] Register claudeRouter in server/routers.ts
+- [x] Build client/src/pages/AICoach.tsx: full chat UI with tool-use status indicators, source citations, suggested prompts
+- [x] Add /ai-coach route to App.tsx
+- [x] Add "AI Coach" nav button (Sparkles icon) to simulator header (Home.tsx)
+- [x] Write vitest tests for claudeRouter logic (server/claude.test.ts — 37 tests)
+- [x] All 149 tests passing across 7 test files, TypeScript: 0 errors
+- [x] Save checkpoint
+
+## Full Supabase Integration (May 2026)
+- [x] Audit existing Supabase schema (jeralidshbssjdbuwjpa.supabase.co)
+- [x] Map all features to existing Supabase tables (documents, messages, social_posts, media_logs)
+- [x] Build server/supabaseService.ts with unified CRUD helpers for all features
+- [x] Build server/supabaseRouter.ts: tRPC sub-routers for drills/media/documents/notifications/social/ai (trpc.sb.*)
+- [x] Register supabaseRouter as `sb` in server/routers.ts
+- [x] Build client/src/pages/SupabaseDashboard.tsx: unified view of all Supabase-backed data
+- [x] Add /supabase route to App.tsx
+- [x] Write vitest tests for supabaseRouter (server/supabase.test.ts — 23 tests)
+- [x] All 172 tests passing across 8 test files, TypeScript: 0 errors
+- [x] Save checkpoint

@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -743,6 +743,23 @@ export default function Home() {
           >
             <Camera size={12} />
             <span className="hidden sm:inline">Media</span>
+          </button>
+          {/* AI Coach nav button */}
+          <button
+            onClick={() => navigate("/ai-coach")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(139,92,246,0.08)",
+              border: "1px solid rgba(139,92,246,0.3)",
+              color: "#a78bfa",
+            }}
+          >
+            <Sparkles size={12} />
+            <span className="hidden sm:inline">AI Coach</span>
           </button>
           {/* Share link button — moved to floating panel top-right */}
           {/* Notification Bell */}

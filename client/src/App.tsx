@@ -12,6 +12,8 @@ import FootworkKing from "@/pages/FootworkKing";
 import SocialVideoLinks from "@/pages/SocialVideoLinks";
 import Documents from "@/pages/Documents";
 import MediaGallery from "@/pages/MediaGallery";
+import AICoach from "@/pages/AICoach";
+import SupabaseDashboard from "@/pages/SupabaseDashboard";
 
 function Router() {
   return (
@@ -24,6 +26,8 @@ function Router() {
       <Route path={"/video-links"} component={SocialVideoLinks} />
       <Route path={"/documents"} component={Documents} />
       <Route path={"/media-gallery"} component={MediaGallery} />
+      <Route path={"/ai-coach"} component={AICoach} />
+      <Route path={"/supabase"} component={SupabaseDashboard} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
