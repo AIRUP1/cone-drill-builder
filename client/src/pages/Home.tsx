@@ -38,7 +38,6 @@ import PositionDrillsToolbox from "@/components/PositionDrillsToolbox";
 import type { PositionDrill, FootballPosition } from "@/lib/footballPositionDrills";
 import LightingControl, { LIGHTING_PRESETS, type LightingConfig } from "@/components/LightingControl";
 import DayNightToggle from "@/components/DayNightToggle";
-import CanvasViewport from "@/components/CanvasViewport";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
@@ -854,8 +853,7 @@ export default function Home() {
 
         {/* ===== FIELD CANVAS (full workspace) ===== */}
         {appMode === "library" ? (
-          <CanvasViewport className="absolute inset-0">
-            <div className="absolute inset-0">
+          <div className="absolute inset-0">
               <DrillCanvas
                 key={animKey}
                 drill={selectedDrill}
@@ -889,8 +887,7 @@ export default function Home() {
                   </div>
                 </div>
               )}
-            </div>
-          </CanvasViewport>
+          </div>
         ) : (
           <div className="absolute inset-0" style={{ backgroundImage: `url(${FIELD_BG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
             <div className="absolute inset-0" style={{ background: "rgba(8,12,16,0.78)" }} />
