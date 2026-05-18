@@ -116,3 +116,25 @@
 - [x] Write vitest tests for courses (server/courses.test.ts -- 52 tests)
 - [x] All 264 tests passing across 10 test files, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Preventative Injuries Module (May 2026)
+- [x] Add `injury_protocols` and `injury_log` tables to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/injuryRouter.ts: list/get/create/update/delete protocols + risk assessment + user injury log
+- [x] Register injuryRouter in server/routers.ts
+- [x] Seed 9 injury prevention protocols (ankle, ACL, knee, hamstring, hip, lower back, shoulder, Achilles, general warm-up)
+- [x] Build client/src/pages/PreventativeInjuries.tsx: body map navigation, protocol cards, exercise library
+- [x] PreventativeInjuries: Interactive 3D rotating body diagram (Three.js) with clickable muscle groups
+- [x] PreventativeInjuries: Protocol detail modal with exercises, sets/reps, coaching cues, risk level, drill safety tips, warning signs
+- [x] PreventativeInjuries: Risk Assessment quiz (5-question form → risk score + personalized recommendations)
+- [x] PreventativeInjuries: Injury log for authenticated users (track past injuries, current status)
+- [x] PreventativeInjuries: Drill safety tips embedded in each protocol modal
+- [x] Add /injuries route to client/src/App.tsx
+- [x] Add "Injuries" nav button (ShieldCheck icon, red accent) to simulator header in Home.tsx
+- [x] Write vitest tests for injuryRouter (server/injury.test.ts -- 38 tests)
+- [x] All 302 tests passing (11 test files), TypeScript: 0 errors
+- [x] Save checkpoint
+- [x] Myofascial definitions panel: glossary of 30 myofascial terms with anatomy descriptions
+- [x] Interactive rotating 3D muscle/bone diagram using Three.js / @react-three/fiber
+- [x] Diagram: front/back/side/3/4 view toggle with animated rotation
+- [x] Diagram: clickable muscle/bone hotspots that filter protocol panel
+- [x] Diagram: highlight active muscle group when hovering body-part cards

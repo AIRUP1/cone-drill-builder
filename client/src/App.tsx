@@ -16,6 +16,7 @@ import AICoach from "@/pages/AICoach";
 import SupabaseDashboard from "@/pages/SupabaseDashboard";
 import HudlImporter from "@/pages/HudlImporter";
 import CoachesCourses from "@/pages/CoachesCourses";
+import PreventativeInjuries from "@/pages/PreventativeInjuries";
 
 function Router() {
   return (
@@ -32,6 +33,7 @@ function Router() {
       <Route path={"/supabase"} component={SupabaseDashboard} />
       <Route path={"/hudl"} component={HudlImporter} />
       <Route path={"/courses"} component={CoachesCourses} />
+      <Route path={"/injuries"} component={PreventativeInjuries} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

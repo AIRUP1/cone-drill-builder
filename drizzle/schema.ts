@@ -357,3 +357,75 @@ export const courseProgress = mysqlTable("course_progress", {
 
 export type CourseProgress = typeof courseProgress.$inferSelect;
 export type InsertCourseProgress = typeof courseProgress.$inferInsert;
+// ─── Injury Prevention ────────────────────────────────────────────────────────
+
+/**
+ * Injury prevention protocols — body-part-specific exercise programs
+ * covering warm-up, strengthening, mobility, and drill safety guidelines.
+ */
+export const injuryProtocols = mysqlTable("injury_protocols", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Protocol title */
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Short summary */
+  description: text("description"),
+  /** Primary body part: ankle, knee, hip, hamstring, groin, lower_back, shoulder, acl, general */
+  bodyPart: varchar("bodyPart", { length: 64 }).notNull(),
+  /** Risk level: low, moderate, high, critical */
+  riskLevel: mysqlEnum("riskLevel", ["low", "moderate", "high", "critical"]).default("moderate").notNull(),
+  /** Phase: prevention, prehab, rehab, return_to_play */
+  phase: mysqlEnum("phase", ["prevention", "prehab", "rehab", "return_to_play"]).default("prevention").notNull(),
+  /** Sport specificity: All Sports, Football, Soccer, Basketball, etc. */
+  sport: varchar("sport", { length: 64 }).default("All Sports"),
+  /** JSON array of exercises [{name, sets, reps, duration, cue, videoUrl}] */
+  exercises: text("exercises").notNull(),
+  /** Drill safety tips related to this body part */
+  drillSafetyTips: text("drillSafetyTips"),
+  /** Warning signs to watch for */
+  warningSigns: text("warningSigns"),
+  /** Estimated protocol duration in minutes */
+  durationMinutes: int("durationMinutes"),
+  /** Frequency recommendation e.g. "3x per week" */
+  frequency: varchar("frequency", { length: 64 }),
+  /** Equipment needed */
+  equipment: varchar("equipment", { length: 255 }),
+  /** Author openId (null = system seed) */
+  authorOpenId: varchar("authorOpenId", { length: 64 }),
+  /** Whether to show in public library */
+  isPublic: int("isPublic").default(1).notNull(),
+  /** Sort order */
+  sortOrder: int("sortOrder").default(99).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type InjuryProtocol = typeof injuryProtocols.$inferSelect;
+export type InsertInjuryProtocol = typeof injuryProtocols.$inferInsert;
+
+/**
+ * User injury log — tracks past and current injuries for authenticated users.
+ */
+export const injuryLog = mysqlTable("injury_log", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Body part affected */
+  bodyPart: varchar("bodyPart", { length: 64 }).notNull(),
+  /** Injury type / description */
+  injuryType: varchar("injuryType", { length: 255 }).notNull(),
+  /** Severity: mild, moderate, severe */
+  severity: mysqlEnum("severity", ["mild", "moderate", "severe"]).default("mild").notNull(),
+  /** Current status: active, recovering, resolved */
+  status: mysqlEnum("status", ["active", "recovering", "resolved"]).default("active").notNull(),
+  /** Date of injury (stored as UTC timestamp) */
+  injuryDate: timestamp("injuryDate").notNull(),
+  /** Date resolved (nullable) */
+  resolvedDate: timestamp("resolvedDate"),
+  /** Notes from the athlete */
+  notes: text("notes"),
+  /** Linked protocol ID (optional) */
+  protocolId: int("protocolId"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type InjuryLog = typeof injuryLog.$inferSelect;
+export type InsertInjuryLog = typeof injuryLog.$inferInsert;
