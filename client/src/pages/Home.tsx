@@ -38,6 +38,7 @@ import PositionDrillsToolbox from "@/components/PositionDrillsToolbox";
 import type { PositionDrill, FootballPosition } from "@/lib/footballPositionDrills";
 import LightingControl, { LIGHTING_PRESETS, type LightingConfig } from "@/components/LightingControl";
 import DayNightToggle from "@/components/DayNightToggle";
+import CanvasViewport from "@/components/CanvasViewport";
 import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } from "@/lib/shareLink";
 import { toast } from "sonner";
 import { useLocation } from "wouter";
@@ -836,41 +837,43 @@ export default function Home() {
 
         {/* ===== FIELD CANVAS (full workspace) ===== */}
         {appMode === "library" ? (
-          <div className="absolute inset-0">
-            <DrillCanvas
-              key={animKey}
-              drill={selectedDrill}
-              isPlaying={isPlaying}
-              speed={speed}
-              onAnimationComplete={handleAnimComplete}
-              showPath={showPath}
-              showLabels={showLabels}
-              autoPlayMode={autoPlayAll}
-              activeEquipment={activeEquipment}
-              landscape={landscape}
-              lighting={lighting}
-            />
-            <FieldEquipmentPlacer
-              items={placedEquipment}
-              onChange={setPlacedEquipment}
-              activeType={activeEquipType}
-              canvasW={800}
-              canvasH={520}
-              enabled={equipPlaceActive}
-            />
-            {!selectedDrill && (
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <div className="text-center">
-                  <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
-                    style={{ background: "rgba(170,255,0,0.06)", border: "1px solid rgba(170,255,0,0.2)" }}>
-                    <span style={{ fontSize: "36px" }}>🔺</span>
+          <CanvasViewport className="absolute inset-0">
+            <div className="absolute inset-0">
+              <DrillCanvas
+                key={animKey}
+                drill={selectedDrill}
+                isPlaying={isPlaying}
+                speed={speed}
+                onAnimationComplete={handleAnimComplete}
+                showPath={showPath}
+                showLabels={showLabels}
+                autoPlayMode={autoPlayAll}
+                activeEquipment={activeEquipment}
+                landscape={landscape}
+                lighting={lighting}
+              />
+              <FieldEquipmentPlacer
+                items={placedEquipment}
+                onChange={setPlacedEquipment}
+                activeType={activeEquipType}
+                canvasW={800}
+                canvasH={520}
+                enabled={equipPlaceActive}
+              />
+              {!selectedDrill && (
+                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                  <div className="text-center">
+                    <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4"
+                      style={{ background: "rgba(170,255,0,0.06)", border: "1px solid rgba(170,255,0,0.2)" }}>
+                      <span style={{ fontSize: "36px" }}>🔺</span>
+                    </div>
+                    <p className="text-lg" style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, color: "rgba(170,255,0,0.7)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Select a Drill</p>
+                    <p className="text-xs text-muted-foreground mt-1">Open Drill Library to begin</p>
                   </div>
-                  <p className="text-lg" style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, color: "rgba(170,255,0,0.7)", letterSpacing: "0.08em", textTransform: "uppercase" }}>Select a Drill</p>
-                  <p className="text-xs text-muted-foreground mt-1">Open Drill Library to begin</p>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          </CanvasViewport>
         ) : (
           <div className="absolute inset-0" style={{ backgroundImage: `url(${FIELD_BG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
             <div className="absolute inset-0" style={{ background: "rgba(8,12,16,0.78)" }} />

@@ -55,3 +55,14 @@
 - [x] Write vitest tests for supabaseRouter (server/supabase.test.ts — 23 tests)
 - [x] All 172 tests passing across 8 test files, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Canvas Landscape Rotation + Zoom + Pan (May 2026)
+- [x] Audit DrillCanvas.tsx to understand current SVG/canvas transform structure
+- [x] Add zoom state (scale 0.25x–4x) with scroll-wheel and pinch-to-zoom support
+- [x] Add pan/drag state with mouse drag and touch drag support
+- [x] Add landscape rotation state (0°, 90°, 180°, 270°) with smooth CSS transition
+- [x] Add control toolbar: Zoom In (+), Zoom Out (-), Rotate CW, Rotate CCW, Reset View buttons
+- [x] Keyboard shortcuts: +/- for zoom, R/Shift+R for rotation, 0 for reset
+- [x] Ensure cone positions and athlete animation remain correct under all transforms
+- [x] All 172 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
