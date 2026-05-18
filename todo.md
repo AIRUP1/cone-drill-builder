@@ -99,3 +99,20 @@
 - [x] Update index.css: safe area insets, touch targets, landscape/portrait media queries, overscroll-behavior
 - [x] All 212 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Coaches Courses -- Audio/Video Streams & Books (May 2026)
+- [x] Add `courses` and `course_progress` tables to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/coursesRouter.ts: list/get/create/update/delete/progress procedures
+- [x] Register coursesRouter in server/routers.ts
+- [x] Seed 12 sample courses (5 video, 4 audio, 3 book) auto-seeded on first request
+- [x] Build client/src/pages/CoachesCourses.tsx: tabbed layout (All / Video / Audio / Books)
+- [x] CoachesCourses: CourseCard component with thumbnail, title, instructor, duration, type badge, progress bar
+- [x] CoachesCourses: CoursePlayer modal -- YouTube embed for video, HTML5 audio player with visualizer, Markdown book reader
+- [x] CoachesCourses: Progress tracking -- mark as started/completed, progress bar per course (auth-gated)
+- [x] CoachesCourses: Search + filter by media type, level (Beginner/Intermediate/Advanced/Elite)
+- [x] CoachesCourses: Featured/Hero banner section at top
+- [x] Add /courses route to client/src/App.tsx
+- [x] Add "Courses" nav button (GraduationCap icon, lime green) to simulator header in Home.tsx
+- [x] Write vitest tests for courses (server/courses.test.ts -- 52 tests)
+- [x] All 264 tests passing across 10 test files, TypeScript: 0 errors
+- [x] Save checkpoint

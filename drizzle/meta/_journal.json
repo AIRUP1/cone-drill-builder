@@ -50,6 +50,13 @@
       "when": 1778889150129,
       "tag": "0006_empty_warhawk",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1779139011363,
+      "tag": "0007_yellow_darkstar",
+      "breakpoints": true
     }
   ]
 }

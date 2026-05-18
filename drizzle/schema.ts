@@ -279,3 +279,81 @@ export const mediaItems = mysqlTable("media_items", {
 
 export type MediaItem = typeof mediaItems.$inferSelect;
 export type InsertMediaItem = typeof mediaItems.$inferInsert;
+
+/**
+ * Coaches Courses -- structured learning content for coaches.
+ * Supports three media types: video streams, audio streams, and books/reading materials.
+ * File bytes (audio/video) live in S3 or external URLs; book content can be inline text or S3 PDF.
+ */
+export const courses = mysqlTable("courses", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Author/instructor openId (null = system/admin content) */
+  authorOpenId: varchar("authorOpenId", { length: 64 }),
+  /** Course title */
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Short description shown on card */
+  description: text("description"),
+  /** Full course content / chapter text (for books) */
+  content: text("content"),
+  /** Media type: video | audio | book */
+  mediaType: mysqlEnum("mediaType", ["video", "audio", "book"]).notNull().default("video"),
+  /** Instructor/author display name */
+  instructorName: varchar("instructorName", { length: 128 }),
+  /** Instructor title or credential */
+  instructorTitle: varchar("instructorTitle", { length: 128 }),
+  /** Thumbnail/cover image URL */
+  thumbnailUrl: text("thumbnailUrl"),
+  /** Primary media URL (stream URL, S3 URL, or external link) */
+  mediaUrl: text("mediaUrl"),
+  /** S3 key if media is stored internally */
+  s3Key: varchar("s3Key", { length: 512 }),
+  /** Duration in seconds (for audio/video) */
+  durationSeconds: int("durationSeconds"),
+  /** Number of pages (for books) */
+  pageCount: int("pageCount"),
+  /** Sport category */
+  sport: varchar("sport", { length: 64 }),
+  /** Skill level */
+  level: mysqlEnum("level", ["beginner", "intermediate", "advanced", "elite"]).default("beginner").notNull(),
+  /** Subject category */
+  category: varchar("category", { length: 64 }).default("general").notNull(),
+  /** Tags as comma-separated string */
+  tags: text("tags"),
+  /** Whether this course is featured/highlighted */
+  isFeatured: int("isFeatured").default(0).notNull(),
+  /** Whether this course is publicly visible */
+  isPublic: int("isPublic").default(1).notNull(),
+  /** Sort order for display */
+  sortOrder: int("sortOrder").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Course = typeof courses.$inferSelect;
+export type InsertCourse = typeof courses.$inferInsert;
+
+/**
+ * Course progress -- tracks each user's progress through each course.
+ */
+export const courseProgress = mysqlTable("course_progress", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Course ID */
+  courseId: int("courseId").notNull(),
+  /** Progress status */
+  status: mysqlEnum("status", ["not_started", "in_progress", "completed"]).default("not_started").notNull(),
+  /** Playback position in seconds (for audio/video) */
+  positionSeconds: int("positionSeconds").default(0).notNull(),
+  /** Last page read (for books) */
+  lastPage: int("lastPage").default(0).notNull(),
+  /** Completion percentage 0-100 */
+  progressPercent: int("progressPercent").default(0).notNull(),
+  /** Timestamp when course was completed */
+  completedAt: timestamp("completedAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type CourseProgress = typeof courseProgress.$inferSelect;
+export type InsertCourseProgress = typeof courseProgress.$inferInsert;

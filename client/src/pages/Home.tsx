@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -781,6 +781,23 @@ export default function Home() {
           >
             <Film size={12} />
             <span className="hidden sm:inline">Hudl</span>
+          </button>
+          {/* Coaches Courses nav button */}
+          <button
+            onClick={() => navigate("/courses")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(170,255,0,0.08)",
+              border: "1px solid rgba(170,255,0,0.25)",
+              color: "#AAFF00",
+            }}
+          >
+            <GraduationCap size={12} />
+            <span className="hidden sm:inline">Courses</span>
           </button>
           {/* Share link button -- moved to floating panel top-right */}
           {/* Notification Bell */}
