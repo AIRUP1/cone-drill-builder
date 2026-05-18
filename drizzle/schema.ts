@@ -429,3 +429,47 @@ export const injuryLog = mysqlTable("injury_log", {
 });
 export type InjuryLog = typeof injuryLog.$inferSelect;
 export type InsertInjuryLog = typeof injuryLog.$inferInsert;
+
+// ─── Hydration Tracker ────────────────────────────────────────────────────────
+
+/**
+ * Hydration log — each row is one drink/intake event for a user.
+ */
+export const hydrationLog = mysqlTable("hydration_log", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Amount consumed in fluid ounces */
+  amountOz: int("amountOz").notNull(),
+  /** Optional note (e.g. "sports drink", "coffee") */
+  note: varchar("note", { length: 255 }),
+  /** UTC timestamp of when the drink was logged */
+  loggedAt: timestamp("loggedAt").defaultNow().notNull(),
+});
+export type HydrationLog = typeof hydrationLog.$inferSelect;
+export type InsertHydrationLog = typeof hydrationLog.$inferInsert;
+
+/**
+ * Per-user hydration settings — daily goal, reminder interval, weight, activity level.
+ */
+export const hydrationSettings = mysqlTable("hydration_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId — one row per user */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull().unique(),
+  /** Daily water goal in fluid ounces (default 64 oz / 8 cups) */
+  dailyGoalOz: int("dailyGoalOz").default(64).notNull(),
+  /** Body weight in lbs (used for smart goal calculation) */
+  weightLbs: int("weightLbs").default(150).notNull(),
+  /** Activity level: sedentary, moderate, active, athlete */
+  activityLevel: mysqlEnum("activityLevel", ["sedentary", "moderate", "active", "athlete"]).default("moderate").notNull(),
+  /** Reminder interval in minutes (20, 30, 45, 60, 90) */
+  reminderIntervalMin: int("reminderIntervalMin").default(30).notNull(),
+  /** Whether browser notifications are enabled */
+  notificationsEnabled: mysqlEnum("notificationsEnabled", ["yes", "no"]).default("no").notNull(),
+  /** Preferred unit: oz or ml */
+  unit: mysqlEnum("unit", ["oz", "ml"]).default("oz").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type HydrationSettings = typeof hydrationSettings.$inferSelect;
+export type InsertHydrationSettings = typeof hydrationSettings.$inferInsert;

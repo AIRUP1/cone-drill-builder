@@ -138,3 +138,25 @@
 - [x] Diagram: front/back/side/3/4 view toggle with animated rotation
 - [x] Diagram: clickable muscle/bone hotspots that filter protocol panel
 - [x] Diagram: highlight active muscle group when hovering body-part cards
+
+## Hydration & Water Alert App (May 2026)
+- [x] Add `hydration_log` and `hydration_settings` tables to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/hydrationRouter.ts: log intake, get today's log, get history, upsert settings, get stats
+- [x] Register hydrationRouter in server/routers.ts
+- [x] Build client/src/pages/Hydration.tsx: full hydration dashboard
+- [x] Hydration: Live alert banner — pulsing "Time to Drink!" notification when interval has elapsed
+- [x] Hydration: Browser Notification API integration (request permission, fire native OS notification)
+- [x] Hydration: Daily intake progress ring/bar (oz consumed vs. daily goal)
+- [x] Hydration: Quick-add buttons (+8oz, +12oz, +16oz, +24oz, custom)
+- [x] Hydration: Smart goal calculator (body weight × 0.5 oz + activity bonus)
+- [x] Hydration: Reminder interval setting (every 15/20/30/45/60/90 min)
+- [x] Hydration: Hydration status indicator (Dehydrated / Low / Getting There / Good / Optimal / Over-hydrated)
+- [x] Hydration: 7-day intake history chart (Recharts bar chart with color-coded bars)
+- [x] Hydration: Athlete tips panel (pre/during/post workout hydration guidelines + warning signs)
+- [x] Hydration: Urine color hydration guide (8-color visual scale)
+- [x] Hydration: Electrolyte reminder card in tips tab
+- [x] Add /hydration route to client/src/App.tsx
+- [x] Add "Hydration" nav button (Droplets icon, cyan accent) to simulator header in Home.tsx
+- [x] Write vitest tests for hydrationRouter (server/hydration.test.ts — 55 tests)
+- [x] All 357 tests passing (12 test files), TypeScript: 0 errors
+- [x] Save checkpoint
