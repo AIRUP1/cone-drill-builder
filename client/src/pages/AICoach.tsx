@@ -1,5 +1,5 @@
 /**
- * AI Coach — Cone Drill Builder
+ * AI Coach -- Cone Drill Builder
  * Claude claude-3-5-sonnet powered sports performance assistant with live web browsing.
  * Coaches can ask drill questions; Claude searches the web and returns cited answers.
  */
@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { Link } from "wouter";
 import { useAuth } from "@/_core/hooks/useAuth";
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// -- Types ---------------------------------------------------------------------
 
 type Role = "user" | "assistant" | "system";
 
@@ -28,7 +28,7 @@ interface Message {
   timestamp: Date;
 }
 
-// ── Suggested prompts ─────────────────────────────────────────────────────────
+// -- Suggested prompts ---------------------------------------------------------
 
 const SUGGESTED_PROMPTS = [
   { icon: "🏈", text: "What are the best 5-10-5 shuttle drill coaching cues for NFL Combine prep?" },
@@ -39,7 +39,7 @@ const SUGGESTED_PROMPTS = [
   { icon: "📊", text: "Find sports science research on deceleration mechanics and injury prevention" },
 ];
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 
 function genId() {
   return Math.random().toString(36).slice(2, 10);
@@ -61,7 +61,7 @@ function renderMarkdown(text: string) {
     if (line.startsWith("- ") || line.startsWith("* ")) {
       return (
         <div key={i} className="flex gap-2 my-0.5">
-          <span className="text-emerald-400 mt-1 shrink-0">•</span>
+          <span className="text-emerald-400 mt-1 shrink-0">*</span>
           <span>{inlineFormat(line.slice(2))}</span>
         </div>
       );
@@ -76,7 +76,7 @@ function renderMarkdown(text: string) {
         </div>
       );
     }
-    // Empty line → spacer
+    // Empty line -> spacer
     if (line.trim() === "") return <div key={i} className="h-2" />;
     // Normal paragraph
     return <p key={i} className="my-0.5 leading-relaxed">{inlineFormat(line)}</p>;
@@ -106,7 +106,7 @@ function inlineFormat(text: string) {
   });
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
+// -- Component -----------------------------------------------------------------
 
 export default function AICoach() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -201,7 +201,7 @@ export default function AICoach() {
 
   return (
     <div className="flex flex-col h-screen bg-[#080d16] text-white overflow-hidden">
-      {/* ── Header ── */}
+      {/* -- Header -- */}
       <header className="shrink-0 border-b border-white/10 bg-[#0a0f1a]/95 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-3 flex items-center gap-4">
           <Link href="/simulator">
@@ -217,7 +217,7 @@ export default function AICoach() {
             </div>
             <div>
               <h1 className="text-sm font-bold tracking-tight leading-none">AI Coach</h1>
-              <p className="text-[10px] text-white/40 leading-none mt-0.5">Claude claude-3-5-sonnet · Web Research</p>
+              <p className="text-[10px] text-white/40 leading-none mt-0.5">Claude claude-3-5-sonnet . Web Research</p>
             </div>
           </div>
 
@@ -245,7 +245,7 @@ export default function AICoach() {
         </div>
       </header>
 
-      {/* ── Messages ── */}
+      {/* -- Messages -- */}
       <div className="flex-1 overflow-y-auto">
         <div className="max-w-4xl mx-auto px-4 py-6">
           {/* Welcome / empty state */}
@@ -264,7 +264,7 @@ export default function AICoach() {
                   <h2 className="text-2xl font-bold mb-2">AI Drill Coach</h2>
                   <p className="text-white/50 max-w-md text-sm leading-relaxed">
                     Powered by Claude claude-3-5-sonnet with live web browsing. Ask about drills, training science,
-                    coaching cues, or anything sports performance — I'll research the web for you.
+                    coaching cues, or anything sports performance -- I'll research the web for you.
                   </p>
                 </div>
 
@@ -317,7 +317,7 @@ export default function AICoach() {
         </div>
       </div>
 
-      {/* ── Input bar ── */}
+      {/* -- Input bar -- */}
       <div className="shrink-0 border-t border-white/10 bg-[#0a0f1a]/95 backdrop-blur-sm">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className={`flex gap-3 items-end rounded-2xl border transition-all p-3
@@ -354,7 +354,7 @@ export default function AICoach() {
   );
 }
 
-// ── MessageBubble ─────────────────────────────────────────────────────────────
+// -- MessageBubble -------------------------------------------------------------
 
 function MessageBubble({
   msg,

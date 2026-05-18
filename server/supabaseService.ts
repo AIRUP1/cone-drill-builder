@@ -1,19 +1,19 @@
 /**
- * Supabase Service — Unified data layer for all Cone Drill Builder capabilities.
+ * Supabase Service -- Unified data layer for all Cone Drill Builder capabilities.
  *
  * Project: jeralidshbssjdbuwjpa.supabase.co
  *
  * Table mapping (using existing Supabase schema):
- * ┌─────────────────────┬──────────────────┬─────────────────────────────────────────┐
- * │ App Feature         │ Supabase Table   │ Discriminator                           │
- * ├─────────────────────┼──────────────────┼─────────────────────────────────────────┤
- * │ Custom Drills       │ documents        │ metadata.type = 'cone_drill'            │
- * │ Coach Documents     │ documents        │ metadata.type = 'coach_document'        │
- * │ AI Chat Sessions    │ documents        │ metadata.type = 'ai_chat'               │
- * │ Media Items         │ media_logs       │ type = 'cone_drill_media'               │
- * │ Notifications Log   │ messages         │ direction = 'notification'              │
- * │ Social Links        │ social_posts     │ status = 'active' | 'inactive'          │
- * └─────────────────────┴──────────────────┴─────────────────────────────────────────┘
+ * +---------------------+------------------+-----------------------------------------+
+ * | App Feature         | Supabase Table   | Discriminator                           |
+ * +---------------------+------------------+-----------------------------------------+
+ * | Custom Drills       | documents        | metadata.type = 'cone_drill'            |
+ * | Coach Documents     | documents        | metadata.type = 'coach_document'        |
+ * | AI Chat Sessions    | documents        | metadata.type = 'ai_chat'               |
+ * | Media Items         | media_logs       | type = 'cone_drill_media'               |
+ * | Notifications Log   | messages         | direction = 'notification'              |
+ * | Social Links        | social_posts     | status = 'active' | 'inactive'          |
+ * +---------------------+------------------+-----------------------------------------+
  *
  * All records use a stable UUID derived from the user's open_id as the owner/tenant.
  */
@@ -21,7 +21,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "crypto";
 
-// ── Client ────────────────────────────────────────────────────────────────────
+// -- Client --------------------------------------------------------------------
 
 let _client: ReturnType<typeof createClient> | null = null;
 
@@ -46,7 +46,7 @@ export function stableUUID(seed: string): string {
   ].join("-");
 }
 
-// ── Namespace UUIDs (fixed seeds for each feature) ────────────────────────────
+// -- Namespace UUIDs (fixed seeds for each feature) ----------------------------
 export const NS = {
   DRILLS:    stableUUID("namespace:cone_drills"),
   DOCS:      stableUUID("namespace:coach_documents"),
@@ -56,7 +56,7 @@ export const NS = {
   SOCIAL:    stableUUID("namespace:social_links"),
 };
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// -- Types ---------------------------------------------------------------------
 
 export interface DrillRecord {
   id: string;
@@ -135,16 +135,16 @@ export interface AIChatSession {
   updatedAt: string;
 }
 
-// ── Helper: safe JSON parse ───────────────────────────────────────────────────
+// -- Helper: safe JSON parse ---------------------------------------------------
 
 function safeJSON<T>(str: string | null | undefined, fallback: T): T {
   if (!str) return fallback;
   try { return JSON.parse(str) as T; } catch { return fallback; }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// DRILLS — stored in `documents` table
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// DRILLS -- stored in `documents` table
+// ===============================================================================
 
 export async function saveDrill(drill: Omit<DrillRecord, "id" | "createdAt" | "updatedAt">, ownerSeed: string, existingId?: string): Promise<string> {
   const sb = getSupabase() as any;
@@ -206,9 +206,9 @@ export async function deleteDrill(id: string, ownerSeed: string): Promise<void> 
   if (error) throw new Error("Failed to delete drill: " + error.message);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// MEDIA — stored in `media_logs` table
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// MEDIA -- stored in `media_logs` table
+// ===============================================================================
 
 export async function saveMediaItem(media: Omit<MediaRecord, "id" | "createdAt">, ownerSeed: string): Promise<string> {
   const sb = getSupabase() as any;
@@ -278,9 +278,9 @@ export async function updateMediaItem(id: string, updates: Partial<Pick<MediaRec
   if (error) throw new Error("Failed to update media: " + error.message);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// DOCUMENTS — stored in `documents` table with type='coach_document'
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// DOCUMENTS -- stored in `documents` table with type='coach_document'
+// ===============================================================================
 
 export async function saveDocument(doc: Omit<DocumentRecord, "id" | "createdAt" | "updatedAt">, ownerSeed: string, existingId?: string): Promise<string> {
   const sb = getSupabase() as any;
@@ -329,9 +329,9 @@ export async function deleteDocument(id: string, ownerSeed: string): Promise<voi
   if (error) throw new Error("Failed to delete document: " + error.message);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// NOTIFICATIONS — stored in `messages` table
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// NOTIFICATIONS -- stored in `messages` table
+// ===============================================================================
 
 export async function saveNotification(notif: Omit<NotificationRecord, "id" | "createdAt">, ownerSeed: string): Promise<string> {
   const sb = getSupabase() as any;
@@ -372,9 +372,9 @@ export async function markNotificationRead(id: string, ownerSeed: string): Promi
   await sb.from("messages").update({ metadata: { ...meta, read: true } }).eq("id", id);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// SOCIAL LINKS — stored in `social_posts` table
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// SOCIAL LINKS -- stored in `social_posts` table
+// ===============================================================================
 
 export async function saveSocialLink(link: Omit<SocialLinkRecord, "id" | "createdAt" | "updatedAt">, ownerSeed: string, existingId?: string): Promise<string> {
   const sb = getSupabase() as any;
@@ -424,9 +424,9 @@ export async function deleteSocialLink(id: string, ownerSeed: string): Promise<v
   if (error) throw new Error("Failed to delete social link: " + error.message);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// AI CHAT SESSIONS — stored in `documents` table with type='ai_chat'
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// AI CHAT SESSIONS -- stored in `documents` table with type='ai_chat'
+// ===============================================================================
 
 export async function saveAIChatSession(session: { title: string; messages: AIChatSession["messages"] }, ownerSeed: string, existingId?: string | null): Promise<string> {
   const sb = getSupabase() as any;
@@ -488,9 +488,9 @@ export async function deleteAIChatSession(id: string, ownerSeed: string): Promis
   if (error) throw new Error("Failed to delete AI session: " + error.message);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// STATS — aggregate counts across all features
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// STATS -- aggregate counts across all features
+// ===============================================================================
 
 export async function getAppStats(ownerSeed: string) {
   const sb = getSupabase() as any;
@@ -515,9 +515,9 @@ export async function getAppStats(ownerSeed: string) {
   };
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// HUDL IMPORTS — stored in `documents` table with metadata.type = 'hudl_import'
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// HUDL IMPORTS -- stored in `documents` table with metadata.type = 'hudl_import'
+// ===============================================================================
 
 export interface HudlImportRecord {
   id: string;

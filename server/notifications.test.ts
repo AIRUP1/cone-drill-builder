@@ -3,7 +3,7 @@
  */
 import { describe, it, expect } from "vitest";
 
-// ── Schema validation tests ───────────────────────────────────────────────────
+// -- Schema validation tests ---------------------------------------------------
 
 describe("Notification types", () => {
   const VALID_TYPES = [
@@ -33,7 +33,7 @@ describe("Notification types", () => {
   });
 });
 
-// ── Notification data validation ─────────────────────────────────────────────
+// -- Notification data validation ---------------------------------------------
 
 describe("Notification data validation", () => {
   const validateNotification = (n: {
@@ -82,7 +82,7 @@ describe("Notification data validation", () => {
   });
 });
 
-// ── Unread count logic ────────────────────────────────────────────────────────
+// -- Unread count logic --------------------------------------------------------
 
 describe("Unread count logic", () => {
   const countUnread = (notifications: Array<{ isRead: number }>) =>
@@ -114,7 +114,7 @@ describe("Unread count logic", () => {
   });
 });
 
-// ── Time ago formatting ───────────────────────────────────────────────────────
+// -- Time ago formatting -------------------------------------------------------
 
 describe("Time ago formatting", () => {
   const timeAgo = (date: Date): string => {

@@ -1,5 +1,5 @@
 // ============================================================
-// VideoEmbed — Universal multi-platform video embed component
+// VideoEmbed -- Universal multi-platform video embed component
 // Supports: YouTube, TikTok, Instagram, Google Drive, Vimeo, Direct
 // ============================================================
 import { useState } from "react";
@@ -10,7 +10,7 @@ interface VideoEmbedProps {
   url: string;
   title?: string;
   className?: string;
-  /** Aspect ratio: "16/9" | "9/16" | "1/1" — defaults to 16/9 */
+  /** Aspect ratio: "16/9" | "9/16" | "1/1" -- defaults to 16/9 */
   aspectRatio?: "16/9" | "9/16" | "1/1";
   showPlatformBadge?: boolean;
 }
@@ -151,7 +151,7 @@ export default function VideoEmbed({
   );
 }
 
-// ── Compact link card for lists ───────────────────────────────
+// -- Compact link card for lists -------------------------------
 export function VideoLinkCard({
   url,
   title,
@@ -202,7 +202,7 @@ export function VideoLinkCard({
             className="p-1.5 rounded text-gray-500 hover:text-red-400 hover:bg-gray-700 transition-colors"
             title="Remove"
           >
-            ×
+            x
           </button>
         )}
       </div>
@@ -210,7 +210,7 @@ export function VideoLinkCard({
   );
 }
 
-// ── Video link input with platform detection ──────────────────
+// -- Video link input with platform detection ------------------
 export function VideoLinkInput({
   onAdd,
   placeholder = "Paste YouTube, TikTok, Instagram, or Google Drive link...",

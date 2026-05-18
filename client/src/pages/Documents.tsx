@@ -1,14 +1,14 @@
 // ============================================================
-// Documents — File & Document Management
+// Documents -- File & Document Management
 // Design: Dark tactical, matching simulator aesthetic
 // Features:
-//   • Drag-and-drop + click upload (PDF, images, docs)
-//   • Category/sport/position filters
-//   • Inline PDF preview, image lightbox
-//   • Search across title, tags, organization
-//   • Edit metadata (title, category, sport, drill, tags)
-//   • Delete with confirmation
-//   • Stats bar (total docs, categories, sports)
+//   * Drag-and-drop + click upload (PDF, images, docs)
+//   * Category/sport/position filters
+//   * Inline PDF preview, image lightbox
+//   * Search across title, tags, organization
+//   * Edit metadata (title, category, sport, drill, tags)
+//   * Delete with confirmation
+//   * Stats bar (total docs, categories, sports)
 // ============================================================
 
 import { useState, useRef, useCallback } from "react";
@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 
-// ── types ─────────────────────────────────────────────────────────────────────
+// -- types ---------------------------------------------------------------------
 
 type DocCategory = "playbook" | "drill_sheet" | "training_plan" | "scouting_report" | "technique_guide" | "image" | "other";
 
@@ -49,7 +49,7 @@ interface DocRecord {
   createdAt: Date;
 }
 
-// ── constants ─────────────────────────────────────────────────────────────────
+// -- constants -----------------------------------------------------------------
 
 const CATEGORIES: { value: DocCategory | "all"; label: string; icon: React.ReactNode; color: string }[] = [
   { value: "all", label: "All Files", icon: <FolderOpen size={14} />, color: "text-gray-400" },
@@ -77,7 +77,7 @@ const CATEGORY_COLORS: Record<DocCategory, string> = {
 };
 
 function formatBytes(bytes: number | null): string {
-  if (!bytes) return "—";
+  if (!bytes) return "--";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -90,7 +90,7 @@ function getFileIcon(mimeType: string) {
   return <FileText size={20} className="text-blue-400" />;
 }
 
-// ── Upload Modal ──────────────────────────────────────────────────────────────
+// -- Upload Modal --------------------------------------------------------------
 
 function UploadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: () => void }) {
   const [dragging, setDragging] = useState(false);
@@ -233,7 +233,7 @@ function UploadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (
               <>
                 <Upload size={32} className="mx-auto mb-2 text-gray-500" />
                 <p className="text-gray-300 font-medium">Drop file here or click to browse</p>
-                <p className="text-gray-500 text-sm mt-1">PDF, Word, Excel, PowerPoint, Images · <span className="text-yellow-400/80">Max 50MB</span></p>
+                <p className="text-gray-500 text-sm mt-1">PDF, Word, Excel, PowerPoint, Images . <span className="text-yellow-400/80">Max 50MB</span></p>
               </>
             )}
           </div>
@@ -363,7 +363,7 @@ function UploadModal({ onClose, onSuccess }: { onClose: () => void; onSuccess: (
   );
 }
 
-// ── Preview Modal ─────────────────────────────────────────────────────────────
+// -- Preview Modal -------------------------------------------------------------
 
 function PreviewModal({ doc, onClose }: { doc: DocRecord; onClose: () => void }) {
   const isImage = doc.mimeType.startsWith("image/");
@@ -433,7 +433,7 @@ function PreviewModal({ doc, onClose }: { doc: DocRecord; onClose: () => void })
             <div className="flex flex-col items-center justify-center h-full gap-4 text-gray-400">
               <FileText size={64} className="opacity-30" />
               <p className="text-lg font-medium text-white">{doc.originalFilename}</p>
-              <p className="text-sm">{doc.mimeType} · {formatBytes(doc.fileSizeBytes)}</p>
+              <p className="text-sm">{doc.mimeType} . {formatBytes(doc.fileSizeBytes)}</p>
               <a
                 href={doc.fileUrl}
                 target="_blank"
@@ -461,7 +461,7 @@ function PreviewModal({ doc, onClose }: { doc: DocRecord; onClose: () => void })
   );
 }
 
-// ── Document Card ─────────────────────────────────────────────────────────────
+// -- Document Card -------------------------------------------------------------
 
 function DocCard({ doc, onPreview, onDelete }: {
   doc: DocRecord;
@@ -567,7 +567,7 @@ function DocCard({ doc, onPreview, onDelete }: {
   );
 }
 
-// ── Main Page ─────────────────────────────────────────────────────────────────
+// -- Main Page -----------------------------------------------------------------
 
 export default function Documents() {
   const [, navigate] = useLocation();
@@ -741,7 +741,7 @@ export default function Documents() {
               <p className="text-sm text-gray-400">
                 <span className="text-white font-bold">{docs.length}</span> document{docs.length !== 1 ? "s" : ""}
                 {activeCategory !== "all" && ` in ${activeCategory.replace("_", " ")}`}
-                {activeSport && ` · ${activeSport}`}
+                {activeSport && ` . ${activeSport}`}
                 {search && ` matching "${search}"`}
               </p>
             </div>

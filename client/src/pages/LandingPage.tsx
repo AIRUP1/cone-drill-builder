@@ -1,13 +1,13 @@
 // ============================================================
-// LandingPage — Cone Drill Builder
+// LandingPage -- Cone Drill Builder
 // REDESIGN: Full-bleed landscape field hero
-//   • Viewport-filling football field SVG as hero background
-//   • Title + CTA overlaid center-field
-//   • Drill/feature cards arranged around field perimeter
-//   • Left column: 3 feature cards
-//   • Right column: 3 feature cards
-//   • Bottom row: sport pills
-//   • Sticky top nav
+//   * Viewport-filling football field SVG as hero background
+//   * Title + CTA overlaid center-field
+//   * Drill/feature cards arranged around field perimeter
+//   * Left column: 3 feature cards
+//   * Right column: 3 feature cards
+//   * Bottom row: sport pills
+//   * Sticky top nav
 // ============================================================
 
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,7 +21,7 @@ import { useState, useEffect } from "react";
 import type { LightingMode } from "@/components/LightingControl";
 import { LIGHTING_PRESETS } from "@/components/LightingControl";
 
-// ── Sport data ──────────────────────────────────────────────
+// -- Sport data ----------------------------------------------
 const SPORTS = [
   { name: "Football", icon: "🏈", color: "#22c55e", drills: 16 },
   { name: "Soccer", icon: "⚽", color: "#3b82f6", drills: 18 },
@@ -34,7 +34,7 @@ const SPORTS = [
   { name: "Track", icon: "🏃", color: "#fb923c", drills: 1 },
 ];
 
-// ── Left-side feature cards ──────────────────────────────────
+// -- Left-side feature cards ----------------------------------
 const LEFT_FEATURES = [
   {
     icon: <Play size={18} />,
@@ -46,7 +46,7 @@ const LEFT_FEATURES = [
     icon: <Layers size={18} />,
     color: "#3b82f6",
     title: "10 Field Surfaces",
-    desc: "Auto-switching SVG fields — Football, Soccer, Basketball, Hockey, Tennis, and more.",
+    desc: "Auto-switching SVG fields -- Football, Soccer, Basketball, Hockey, Tennis, and more.",
   },
   {
     icon: <Zap size={18} />,
@@ -56,13 +56,13 @@ const LEFT_FEATURES = [
   },
 ];
 
-// ── Right-side feature cards ─────────────────────────────────
+// -- Right-side feature cards ---------------------------------
 const RIGHT_FEATURES = [
   {
     icon: <TrendingUp size={18} />,
     color: "#a855f7",
     title: "Progression System",
-    desc: "Beginner → Elite training plans with weekly schedules and session tracking.",
+    desc: "Beginner -> Elite training plans with weekly schedules and session tracking.",
   },
   {
     icon: <Video size={18} />,
@@ -78,7 +78,7 @@ const RIGHT_FEATURES = [
   },
 ];
 
-// ── Stats bar ────────────────────────────────────────────────
+// -- Stats bar ------------------------------------------------
 const STATS = [
   { value: "20+", label: "DRILLS" },
   { value: "9", label: "SPORTS" },
@@ -87,7 +87,7 @@ const STATS = [
   { value: "4", label: "LEVELS" },
 ];
 
-// ── Animated cone positions on the field (decorative) ───────
+// -- Animated cone positions on the field (decorative) -------
 const DEMO_CONES = [
   { x: "30%", y: "35%", delay: 0 },
   { x: "50%", y: "55%", delay: 0.3 },
@@ -97,9 +97,9 @@ const DEMO_CONES = [
   { x: "62%", y: "62%", delay: 1.5 },
 ];
 
-// ── Football field SVG (landscape, full-bleed) ───────────────
+// -- Football field SVG (landscape, full-bleed) ---------------
 function FootballFieldSVG() {
-  // Fixed viewBox — field fills the entire SVG edge to edge
+  // Fixed viewBox -- field fills the entire SVG edge to edge
   const W = 1200;
   const H = 600;
   const lc = "rgba(255,255,255,0.5)";
@@ -142,7 +142,7 @@ function FootballFieldSVG() {
         </filter>
       </defs>
 
-      {/* Background — solid field green */}
+      {/* Background -- solid field green */}
       <rect width={W} height={H} fill={surface} />
 
       {/* Field surface */}
@@ -208,7 +208,7 @@ function FootballFieldSVG() {
         />
       ))}
 
-      {/* Side lines — only draw if field has margins */}
+      {/* Side lines -- only draw if field has margins */}
 
       {/* Hash marks */}
       {Array.from({ length: 10 }, (_, i) =>
@@ -225,7 +225,7 @@ function FootballFieldSVG() {
         ))
       )}
 
-      {/* Yard numbers — top and bottom */}
+      {/* Yard numbers -- top and bottom */}
       {[10, 20, 30, 40, 50, 40, 30, 20, 10].map((num, i) => (
         <g key={i}>
           <text
@@ -279,7 +279,7 @@ function FootballFieldSVG() {
   );
 }
 
-// ── Animated athlete path (decorative) ──────────────────────
+// -- Animated athlete path (decorative) ----------------------
 function AnimatedAthletePath() {
   const [progress, setProgress] = useState(0);
 
@@ -290,14 +290,14 @@ function AnimatedAthletePath() {
     return () => clearInterval(interval);
   }, []);
 
-  // Path: B→A→C→B (5-10-5 style across center field)
+  // Path: B->A->C->B (5-10-5 style across center field)
   const cones = [
     { x: 30, y: 50 },  // A
     { x: 50, y: 50 },  // B (start)
     { x: 70, y: 50 },  // C
   ];
 
-  // Segments: B→A, A→C, C→B
+  // Segments: B->A, A->C, C->B
   const segments = [
     { from: cones[1], to: cones[0] },
     { from: cones[0], to: cones[2] },
@@ -354,7 +354,7 @@ function AnimatedAthletePath() {
   );
 }
 
-// ── Feature card ─────────────────────────────────────────────
+// -- Feature card ---------------------------------------------
 function FeatureCard({
   icon, color, title, desc, delay = 0
 }: {
@@ -393,8 +393,8 @@ function FeatureCard({
   );
 }
 
-// ── Main component ───────────────────────────────────────────
-// ── Lighting mode metadata ───────────────────────────────────
+// -- Main component -------------------------------------------
+// -- Lighting mode metadata -----------------------------------
 const LIGHTING_META: Record<LightingMode, { label: string; icon: React.ReactNode; accent: string; desc: string; fieldFilter: string }> = {
   day:     { label: "Day",     icon: <Sun size={14} />,     accent: "#FFD700", desc: "Bright natural sunlight",  fieldFilter: "brightness(110%) contrast(100%)" },
   dusk:    { label: "Dusk",    icon: <SunDim size={14} />,  accent: "#FF6B35", desc: "Golden hour warmth",       fieldFilter: "brightness(80%) contrast(105%) sepia(30%)" },
@@ -422,7 +422,7 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#050d05] text-white overflow-x-hidden flex flex-col">
-      {/* ── Sticky Nav ─────────────────────────────────────── */}
+      {/* -- Sticky Nav --------------------------------------- */}
       <nav
         className="relative z-50 flex items-center justify-between px-5 py-3 border-b border-white/10"
         style={{ background: "rgba(5,13,5,0.92)", backdropFilter: "blur(12px)" }}
@@ -464,10 +464,10 @@ export default function LandingPage() {
         </button>
       </nav>
 
-      {/* ── Hero: Full-bleed landscape field ───────────────── */}
+      {/* -- Hero: Full-bleed landscape field ----------------- */}
       <section className="relative flex-1 flex flex-col" style={{ minHeight: "calc(100vh - 53px)" }}>
 
-        {/* Field background — absolutely fills the section, edge to edge, with live lighting filter */}
+        {/* Field background -- absolutely fills the section, edge to edge, with live lighting filter */}
         <div
           className="absolute inset-0 z-0 overflow-hidden"
           style={{
@@ -483,17 +483,17 @@ export default function LandingPage() {
           <AnimatedAthletePath />
         </div>
 
-        {/* ── Three-column layout over the field ─────────── */}
+        {/* -- Three-column layout over the field ----------- */}
         <div className="relative z-20 flex flex-1 items-stretch">
 
-          {/* LEFT column — feature cards, overlaid on field */}
+          {/* LEFT column -- feature cards, overlaid on field */}
           <div className="hidden lg:flex flex-col justify-center gap-3 px-4 py-8 w-72 xl:w-80 flex-shrink-0" style={{zIndex:20}}>
             {LEFT_FEATURES.map((f, i) => (
               <FeatureCard key={i} {...f} delay={0.4 + i * 0.1} />
             ))}
           </div>
 
-          {/* CENTER — title + CTA */}
+          {/* CENTER -- title + CTA */}
           <div className="flex-1 flex flex-col items-center justify-center text-center px-4 py-12">
 
             {/* Badge */}
@@ -540,7 +540,7 @@ export default function LandingPage() {
             >
               Design, simulate, and analyze change-of-direction drills.
               <br />
-              AI-powered video analysis · Animated athlete simulation
+              AI-powered video analysis . Animated athlete simulation
             </motion.p>
 
             {/* CTA buttons */}
@@ -584,7 +584,7 @@ export default function LandingPage() {
               </button>
             </motion.div>
 
-            {/* ── Lighting preset selector ────────────────────────────────────────────────────────────────── */}
+            {/* -- Lighting preset selector ------------------------------------------------------------------ */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -597,7 +597,7 @@ export default function LandingPage() {
                   className="text-[9px] font-bold tracking-wide"
                   style={{ color: LIGHTING_META[lightingMode].accent, fontFamily: "'Barlow Condensed', sans-serif" }}
                 >
-                  — {LIGHTING_META[lightingMode].desc}
+                  -- {LIGHTING_META[lightingMode].desc}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -632,7 +632,7 @@ export default function LandingPage() {
               </div>
             </motion.div>
 
-            {/* Sport pills — cycling highlight */}
+            {/* Sport pills -- cycling highlight */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -667,7 +667,7 @@ export default function LandingPage() {
             </motion.div>
           </div>
 
-          {/* RIGHT column — feature cards, overlaid on field */}
+          {/* RIGHT column -- feature cards, overlaid on field */}
           <div className="hidden lg:flex flex-col justify-center gap-3 px-4 py-8 w-72 xl:w-80 flex-shrink-0" style={{zIndex:20}}>
             {RIGHT_FEATURES.map((f, i) => (
               <FeatureCard key={i} {...f} delay={0.4 + i * 0.1} />
@@ -675,7 +675,7 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* ── Bottom strip: drill type badges ────────────── */}
+        {/* -- Bottom strip: drill type badges -------------- */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -713,26 +713,26 @@ export default function LandingPage() {
             onClick={() => handleLaunch()}
             className="px-3 py-1 rounded-full text-[10px] font-bold border border-white/15 text-gray-400 hover:text-white transition-all"
           >
-            +10 more →
+            +10 more &rarr;
           </button>
         </motion.div>
       </section>
 
-      {/* ── Mobile feature cards (shown below hero on small screens) ── */}
+      {/* -- Mobile feature cards (shown below hero on small screens) -- */}
       <section className="lg:hidden px-4 py-8 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#050d05]">
         {[...LEFT_FEATURES, ...RIGHT_FEATURES].map((f, i) => (
           <FeatureCard key={i} {...f} delay={0} />
         ))}
       </section>
 
-      {/* ── Footer strip ───────────────────────────────────── */}
+      {/* -- Footer strip ------------------------------------- */}
       <footer className="border-t border-white/10 px-6 py-4 flex items-center justify-between text-xs text-gray-600"
         style={{ background: "rgba(5,13,5,0.95)" }}>
         <div className="flex items-center gap-2">
           <div className="w-5 h-5 bg-[#aaff00] rounded flex items-center justify-center">
             <Target size={10} className="text-black" />
           </div>
-          <span>Cone Drill Builder — Change of Direction Simulator</span>
+          <span>Cone Drill Builder -- Change of Direction Simulator</span>
         </div>
         <div className="flex items-center gap-4">
           <button onClick={() => navigate("/simulator")} className="hover:text-white transition-colors">Simulator</button>

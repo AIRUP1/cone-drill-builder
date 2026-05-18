@@ -1,5 +1,5 @@
 // ============================================================
-// CONE DRILL BUILDER — Drill Data Library
+// CONE DRILL BUILDER -- Drill Data Library
 // All cone change of direction drills with cone positions,
 // athlete paths, sport tags, and coaching points
 // ============================================================
@@ -28,8 +28,8 @@ export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
 
 export interface ConePosition {
   id: string;
-  x: number; // 0–100 percent of canvas width
-  y: number; // 0–100 percent of canvas height
+  x: number; // 0-100 percent of canvas width
+  y: number; // 0-100 percent of canvas height
   label: string;
 }
 
@@ -63,14 +63,14 @@ export interface Drill {
 }
 
 // ============================================================
-// DRILL LIBRARY — 20 drills across all sports
+// DRILL LIBRARY -- 20 drills across all sports
 // Canvas coordinate system: 0,0 = top-left, 100,100 = bottom-right
 // ============================================================
 
 export const DRILLS: Drill[] = [
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 1. PRO AGILITY (5-10-5 Shuttle)
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "pro-agility-5-10-5",
     name: "Pro Agility Shuttle (5-10-5)",
@@ -93,7 +93,7 @@ export const DRILLS: Drill[] = [
       "The gold standard combine drill. Start straddling the middle cone, sprint 5 yards to one side, touch the line, sprint 10 yards to the opposite side, touch, then sprint 5 yards back through the middle.",
     coachingPoints: [
       "Stay low in athletic stance at the start",
-      "Touch the line with your hand — don't just reach with your foot",
+      "Touch the line with your hand -- don't just reach with your foot",
       "Plant your outside foot and drive off it to change direction",
       "Keep your hips low through every direction change",
       "Lean into the first step of each sprint",
@@ -102,15 +102,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "20 yards",
       coneCount: 3,
       directionChanges: 2,
-      estimatedTime: "4.2–5.0 sec",
+      estimatedTime: "4.2-5.0 sec",
     },
     fieldDimensions: "10 yards wide",
     color: "#AAFF00",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 2. L-DRILL (3-Cone Drill)
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "l-drill-3-cone",
     name: "L-Drill (3-Cone)",
@@ -136,7 +136,7 @@ export const DRILLS: Drill[] = [
       "The NFL Combine L-Drill tests the ability to change direction in a tight space. Sprint 5 yards, come back, then navigate the L-shape around all three cones.",
     coachingPoints: [
       "Touch cone A with your hand on the first return",
-      "Stay tight around each cone — don't round the corners",
+      "Stay tight around each cone -- don't round the corners",
       "Use a crossover step when turning around cone B",
       "Accelerate out of each cut immediately",
       "Keep your eyes up and body low",
@@ -145,15 +145,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "30 yards",
       coneCount: 3,
       directionChanges: 5,
-      estimatedTime: "6.5–8.0 sec",
+      estimatedTime: "6.5-8.0 sec",
     },
-    fieldDimensions: "5 × 5 yards",
+    fieldDimensions: "5 x 5 yards",
     color: "#FF6B35",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 3. T-DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "t-drill",
     name: "T-Drill",
@@ -181,22 +181,22 @@ export const DRILLS: Drill[] = [
       "Never cross your feet during the lateral shuffle",
       "Touch each cone with your hand",
       "Keep your hips square and face forward during shuffles",
-      "Backpedal — do not turn and run back",
+      "Backpedal -- do not turn and run back",
       "Stay in a low athletic position throughout",
     ],
     metrics: {
       totalDistance: "40 yards",
       coneCount: 4,
       directionChanges: 4,
-      estimatedTime: "8.0–10.0 sec",
+      estimatedTime: "8.0-10.0 sec",
     },
-    fieldDimensions: "10 × 10 yards",
+    fieldDimensions: "10 x 10 yards",
     color: "#4ECDC4",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 4. ILLINOIS AGILITY TEST
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "illinois-agility",
     name: "Illinois Agility Test",
@@ -237,15 +237,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~60 meters",
       coneCount: 8,
       directionChanges: 7,
-      estimatedTime: "15–18 sec",
+      estimatedTime: "15-18 sec",
     },
-    fieldDimensions: "10 × 5 meters",
+    fieldDimensions: "10 x 5 meters",
     color: "#A855F7",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 5. X-DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "x-drill",
     name: "X-Drill",
@@ -279,15 +279,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~50 yards",
       coneCount: 4,
       directionChanges: 4,
-      estimatedTime: "10–14 sec",
+      estimatedTime: "10-14 sec",
     },
-    fieldDimensions: "10 × 10 yards",
+    fieldDimensions: "10 x 10 yards",
     color: "#F59E0B",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 6. CLOVERLEAF DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "cloverleaf",
     name: "Cloverleaf Drill",
@@ -318,7 +318,7 @@ export const DRILLS: Drill[] = [
     coachingPoints: [
       "Explode from center cone each time",
       "Touch each outer cone with your hand",
-      "Keep the center cone tight — don't drift",
+      "Keep the center cone tight -- don't drift",
       "Vary the order to add reaction element",
       "Maintain consistent acceleration on every rep",
     ],
@@ -326,15 +326,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~40 yards",
       coneCount: 5,
       directionChanges: 8,
-      estimatedTime: "12–16 sec",
+      estimatedTime: "12-16 sec",
     },
     fieldDimensions: "5 yards radius",
     color: "#EC4899",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 7. W-DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "w-drill",
     name: "W-Drill",
@@ -361,7 +361,7 @@ export const DRILLS: Drill[] = [
     coachingPoints: [
       "Lean forward and sprint hard to each top cone",
       "Plant your outside foot to redirect back down",
-      "Maintain forward lean — don't sit back",
+      "Maintain forward lean -- don't sit back",
       "Drive your knees up on each sprint",
       "Keep your eyes on the next cone",
     ],
@@ -369,15 +369,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~35 yards",
       coneCount: 5,
       directionChanges: 3,
-      estimatedTime: "6–9 sec",
+      estimatedTime: "6-9 sec",
     },
-    fieldDimensions: "15 × 10 yards",
+    fieldDimensions: "15 x 10 yards",
     color: "#06B6D4",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 8. Z-DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "z-drill",
     name: "Z-Drill (Lateral Shuffle)",
@@ -410,15 +410,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~25 yards",
       coneCount: 4,
       directionChanges: 2,
-      estimatedTime: "5–7 sec",
+      estimatedTime: "5-7 sec",
     },
-    fieldDimensions: "10 × 10 yards",
+    fieldDimensions: "10 x 10 yards",
     color: "#84CC16",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 9. 5-CONE STAR DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "5-cone-star",
     name: "5-Cone Star Drill",
@@ -454,21 +454,21 @@ export const DRILLS: Drill[] = [
       "Decelerate under control at each outer cone",
       "Touch each outer cone",
       "Can be done in order or randomly for reaction training",
-      "Focus on acceleration — not just speed",
+      "Focus on acceleration -- not just speed",
     ],
     metrics: {
       totalDistance: "~50 yards",
       coneCount: 6,
       directionChanges: 10,
-      estimatedTime: "15–20 sec",
+      estimatedTime: "15-20 sec",
     },
     fieldDimensions: "5 yards radius",
     color: "#F97316",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 10. NEBRASKA AGILITY DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "nebraska-agility",
     name: "Nebraska Agility Drill",
@@ -501,15 +501,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~20 yards",
       coneCount: 3,
       directionChanges: 3,
-      estimatedTime: "4–6 sec",
+      estimatedTime: "4-6 sec",
     },
     fieldDimensions: "10 yards wide",
     color: "#EF4444",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 11. 4-CONE BOX DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "4-cone-box",
     name: "4-Cone Box Drill",
@@ -534,7 +534,7 @@ export const DRILLS: Drill[] = [
       "Four cones in a square. Sprint, backpedal, and shuffle around the box using all movement types. A foundational multi-directional drill for all sports.",
     coachingPoints: [
       "Sprint the first side at full speed",
-      "Shuffle laterally — keep feet shoulder-width apart",
+      "Shuffle laterally -- keep feet shoulder-width apart",
       "Backpedal with a slight forward lean",
       "Touch each cone as you pass",
       "Reverse direction on the next rep",
@@ -543,15 +543,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~40 yards",
       coneCount: 4,
       directionChanges: 4,
-      estimatedTime: "8–12 sec",
+      estimatedTime: "8-12 sec",
     },
-    fieldDimensions: "10 × 10 yards",
+    fieldDimensions: "10 x 10 yards",
     color: "#8B5CF6",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 12. CHANGE OF PACE DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "change-of-pace",
     name: "Change of Pace Drill",
@@ -583,21 +583,21 @@ export const DRILLS: Drill[] = [
       "Maintain low body position throughout",
       "Use crossover run between cones D and E",
       "Sprint hard between cones E and F",
-      "Backpedal to finish — don't turn and run",
+      "Backpedal to finish -- don't turn and run",
     ],
     metrics: {
       totalDistance: "~50 yards",
       coneCount: 6,
       directionChanges: 5,
-      estimatedTime: "12–16 sec",
+      estimatedTime: "12-16 sec",
     },
-    fieldDimensions: "15 × 15 yards",
+    fieldDimensions: "15 x 15 yards",
     color: "#14B8A6",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 13. CIRCLE DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "circle-drill",
     name: "Circle Drill",
@@ -633,15 +633,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~30 yards",
       coneCount: 4,
       directionChanges: 3,
-      estimatedTime: "6–8 sec",
+      estimatedTime: "6-8 sec",
     },
     fieldDimensions: "15 yards wide",
     color: "#F43F5E",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 14. SPRINT-SHUFFLE-SPRINT (Run-Shuffle-Run)
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "run-shuffle-run",
     name: "Sprint-Shuffle-Sprint",
@@ -674,15 +674,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~25 yards",
       coneCount: 4,
       directionChanges: 2,
-      estimatedTime: "4–6 sec",
+      estimatedTime: "4-6 sec",
     },
     fieldDimensions: "20 yards wide",
     color: "#22D3EE",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 15. FOUR-CORNER DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "four-corner",
     name: "Four-Corner Drill",
@@ -704,7 +704,7 @@ export const DRILLS: Drill[] = [
     ],
     startCone: "A",
     description:
-      "Sprint, carioca, shuffle, and backpedal around a 5×5 yard square. Each side uses a different movement type, making it one of the most comprehensive footwork drills.",
+      "Sprint, carioca, shuffle, and backpedal around a 5x5 yard square. Each side uses a different movement type, making it one of the most comprehensive footwork drills.",
     coachingPoints: [
       "Sprint first side at maximum effort",
       "Carioca: cross your feet in front and behind alternately",
@@ -716,15 +716,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~20 yards",
       coneCount: 4,
       directionChanges: 4,
-      estimatedTime: "6–9 sec",
+      estimatedTime: "6-9 sec",
     },
-    fieldDimensions: "5 × 5 yards",
+    fieldDimensions: "5 x 5 yards",
     color: "#A3E635",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 16. STAGGERED SHUTTLE
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "staggered-shuttle",
     name: "Staggered Shuttle",
@@ -757,15 +757,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~15 yards",
       coneCount: 3,
       directionChanges: 3,
-      estimatedTime: "3–4 sec",
+      estimatedTime: "3-4 sec",
     },
     fieldDimensions: "5 yards each side",
     color: "#FB923C",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 17. LATERAL CONE HOPS
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "lateral-cone-hops",
     name: "Lateral Cone Hops",
@@ -801,15 +801,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~15 yards",
       coneCount: 4,
       directionChanges: 3,
-      estimatedTime: "4–6 sec",
+      estimatedTime: "4-6 sec",
     },
     fieldDimensions: "5 yards between cones",
     color: "#34D399",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 18. BASKETBALL DEFENSIVE SLIDE
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "basketball-defensive-slide",
     name: "Defensive Slide Drill",
@@ -832,7 +832,7 @@ export const DRILLS: Drill[] = [
     description:
       "A fundamental defensive footwork drill. Shuffle laterally between cones while maintaining a low defensive stance. The foundation of on-ball defense in basketball.",
     coachingPoints: [
-      "Stay in a low defensive stance — hips below knees",
+      "Stay in a low defensive stance -- hips below knees",
       "Never cross your feet",
       "Keep your arms out in defensive position",
       "Push off the back foot to initiate each shuffle",
@@ -842,15 +842,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~30 yards",
       coneCount: 3,
       directionChanges: 4,
-      estimatedTime: "8–12 sec",
+      estimatedTime: "8-12 sec",
     },
     fieldDimensions: "15 yards wide",
     color: "#F59E0B",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 19. SOCCER DRIBBLE SLALOM
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "soccer-slalom",
     name: "Soccer Slalom Drill",
@@ -875,7 +875,7 @@ export const DRILLS: Drill[] = [
     description:
       "Five cones in a slalom/zigzag pattern. Weave through each cone at maximum speed. Used in soccer to develop close-control dribbling and tight change of direction.",
     coachingPoints: [
-      "Approach each cone at an angle — not straight on",
+      "Approach each cone at an angle -- not straight on",
       "Use the outside of your foot to cut around each cone",
       "Keep the ball close to your feet",
       "Lean your body into each turn",
@@ -885,15 +885,15 @@ export const DRILLS: Drill[] = [
       totalDistance: "~25 yards",
       coneCount: 5,
       directionChanges: 4,
-      estimatedTime: "5–8 sec",
+      estimatedTime: "5-8 sec",
     },
     fieldDimensions: "5 yards between cones",
     color: "#10B981",
   },
 
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   // 20. TENNIS SPIDER DRILL
-  // ─────────────────────────────────────────────────────────
+  // ---------------------------------------------------------
   {
     id: "tennis-spider",
     name: "Tennis Spider Drill",
@@ -935,16 +935,16 @@ export const DRILLS: Drill[] = [
       totalDistance: "~80 yards",
       coneCount: 6,
       directionChanges: 10,
-      estimatedTime: "20–28 sec",
+      estimatedTime: "20-28 sec",
     },
     fieldDimensions: "Court-width",
     color: "#FBBF24",
   },
 ];
 
-// ─────────────────────────────────────────────────────────
+// ---------------------------------------------------------
 // SPORT COLORS
-// ─────────────────────────────────────────────────────────
+// ---------------------------------------------------------
 export const SPORT_COLORS: Record<Sport, string> = {
   "All Sports": "#AAFF00",
   Football: "#F97316",

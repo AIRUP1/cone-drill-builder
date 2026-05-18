@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from "vitest";
 
-// ── Message validation ────────────────────────────────────────────────────────
+// -- Message validation --------------------------------------------------------
 
 describe("Message validation", () => {
   const VALID_ROLES = ["user", "assistant"] as const;
@@ -60,7 +60,7 @@ describe("Message validation", () => {
   });
 });
 
-// ── Tool definitions ──────────────────────────────────────────────────────────
+// -- Tool definitions ----------------------------------------------------------
 
 describe("Claude tool definitions", () => {
   const TOOLS = [
@@ -111,7 +111,7 @@ describe("Claude tool definitions", () => {
   });
 });
 
-// ── System prompt ─────────────────────────────────────────────────────────────
+// -- System prompt -------------------------------------------------------------
 
 describe("System prompt content", () => {
   const SYSTEM_PROMPT = `You are an elite sports performance AI Coach integrated into the Cone Drill Builder platform. You specialize in:
@@ -144,7 +144,7 @@ describe("System prompt content", () => {
   });
 });
 
-// ── Web search result parsing ─────────────────────────────────────────────────
+// -- Web search result parsing -------------------------------------------------
 
 describe("Web search result formatting", () => {
   const formatSearchResults = (results: Array<{ title: string; url: string; snippet: string }>) => {
@@ -191,7 +191,7 @@ describe("Web search result formatting", () => {
   });
 });
 
-// ── Web scrape content truncation ─────────────────────────────────────────────
+// -- Web scrape content truncation ---------------------------------------------
 
 describe("Web scrape content handling", () => {
   const MAX_CONTENT_LENGTH = 6000;
@@ -218,7 +218,7 @@ describe("Web scrape content handling", () => {
   });
 });
 
-// ── Agentic loop safety ───────────────────────────────────────────────────────
+// -- Agentic loop safety -------------------------------------------------------
 
 describe("Agentic loop safety limits", () => {
   const MAX_ITERATIONS = 6;
@@ -255,7 +255,7 @@ describe("Agentic loop safety limits", () => {
   });
 });
 
-// ── Conversation history building ─────────────────────────────────────────────
+// -- Conversation history building ---------------------------------------------
 
 describe("Conversation history building", () => {
   type Msg = { role: string; content: string; isLoading?: boolean };
@@ -298,7 +298,7 @@ describe("Conversation history building", () => {
   });
 });
 
-// ── Suggested prompts ─────────────────────────────────────────────────────────
+// -- Suggested prompts ---------------------------------------------------------
 
 describe("Suggested prompts", () => {
   const SUGGESTED_PROMPTS = [

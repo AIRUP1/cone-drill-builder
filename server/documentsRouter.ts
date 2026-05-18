@@ -1,5 +1,5 @@
 /**
- * Documents Router — file/document management for coaches.
+ * Documents Router -- file/document management for coaches.
  * Handles upload (multipart via express), list, get, update, delete.
  */
 import { z } from "zod";
@@ -10,7 +10,7 @@ import { documents, type Document } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { storagePut } from "./storage";
 
-// ── helpers ──────────────────────────────────────────────────────────────────
+// -- helpers ------------------------------------------------------------------
 
 function randomSuffix() {
   return Math.random().toString(36).slice(2, 8);
@@ -22,7 +22,7 @@ function mimeToCategory(mime: string): "playbook" | "drill_sheet" | "training_pl
   return "other";
 }
 
-// ── query helpers ─────────────────────────────────────────────────────────────
+// -- query helpers -------------------------------------------------------------
 
 async function listDocuments(opts: {
   uploaderOpenId?: string;
@@ -58,7 +58,7 @@ async function listDocuments(opts: {
   });
 }
 
-// ── router ────────────────────────────────────────────────────────────────────
+// -- router --------------------------------------------------------------------
 
 export const documentsRouter = router({
   /** List all public documents (optionally filtered) */
@@ -107,7 +107,7 @@ export const documentsRouter = router({
       return doc;
     }),
 
-  /** Upload a document — accepts base64-encoded file data */
+  /** Upload a document -- accepts base64-encoded file data */
   upload: publicProcedure
     .input(z.object({
       title: z.string().min(1).max(255),

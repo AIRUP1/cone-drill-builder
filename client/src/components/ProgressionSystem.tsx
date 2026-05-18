@@ -1,6 +1,6 @@
 // ============================================================
-// ProgressionSystem — Training Progression Planner
-// Design: Sports Command Center — Dark Tactical Dashboard
+// ProgressionSystem -- Training Progression Planner
+// Design: Sports Command Center -- Dark Tactical Dashboard
 // Shows: Level selector, weekly schedule, drill queue,
 //        session tracker, volume/rest guidelines
 // ============================================================
@@ -77,7 +77,7 @@ export default function ProgressionSystem({
 
   return (
     <div className="flex flex-col h-full overflow-hidden">
-      {/* ── Level Selector ── */}
+      {/* -- Level Selector -- */}
       <div
         className="flex-shrink-0 px-3 py-2.5 border-b"
         style={{ borderColor: "rgba(255,255,255,0.06)" }}
@@ -126,7 +126,7 @@ export default function ProgressionSystem({
         </div>
       </div>
 
-      {/* ── Sub-tabs ── */}
+      {/* -- Sub-tabs -- */}
       <div
         className="flex-shrink-0 flex border-b"
         style={{ borderColor: "rgba(255,255,255,0.06)" }}
@@ -153,7 +153,7 @@ export default function ProgressionSystem({
       <div className="flex-1 overflow-y-auto">
         <AnimatePresence mode="wait">
 
-          {/* ── OVERVIEW TAB ── */}
+          {/* -- OVERVIEW TAB -- */}
           {activeTab === "overview" && (
             <motion.div
               key="overview"
@@ -181,7 +181,7 @@ export default function ProgressionSystem({
                   { icon: <Calendar size={11} />, label: "Volume", value: plan.weeklyVolume },
                   { icon: <Clock size={11} />, label: "Rest/Rep", value: plan.restBetweenReps },
                   { icon: <RotateCcw size={11} />, label: "Rest/Drill", value: plan.restBetweenDrills },
-                  { icon: <Flame size={11} />, label: "Sets × Reps", value: `${plan.setsPerDrill} × ${plan.repsPerSet}` },
+                  { icon: <Flame size={11} />, label: "Sets x Reps", value: `${plan.setsPerDrill} x ${plan.repsPerSet}` },
                 ].map((stat) => (
                   <div
                     key={stat.label}
@@ -326,7 +326,7 @@ export default function ProgressionSystem({
             </motion.div>
           )}
 
-          {/* ── SCHEDULE TAB ── */}
+          {/* -- SCHEDULE TAB -- */}
           {activeTab === "schedule" && (
             <motion.div
               key="schedule"
@@ -472,7 +472,7 @@ export default function ProgressionSystem({
             </motion.div>
           )}
 
-          {/* ── DRILLS TAB ── */}
+          {/* -- DRILLS TAB -- */}
           {activeTab === "drills" && (
             <motion.div
               key="drills"

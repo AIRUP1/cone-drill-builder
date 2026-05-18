@@ -1,10 +1,10 @@
 // ============================================================
-// FootworkKing — Rischad Whitfield Integration Page
+// FootworkKing -- Rischad Whitfield Integration Page
 // Features:
-//   • Coach profile card with philosophy
-//   • Position-filtered video library (YouTube embeds)
-//   • Drill cards linked to simulator
-//   • "Footwork King Method" movement principles
+//   * Coach profile card with philosophy
+//   * Position-filtered video library (YouTube embeds)
+//   * Drill cards linked to simulator
+//   * "Footwork King Method" movement principles
 // ============================================================
 
 import { useState } from "react";
@@ -24,7 +24,7 @@ import {
   type FKVideo,
 } from "@/lib/footworkKingData";
 
-// ── Video Card ───────────────────────────────────────────────
+// -- Video Card -----------------------------------------------
 function VideoCard({ video, onPlay }: { video: FKVideo; onPlay: (v: FKVideo) => void }) {
   const color = FK_POSITION_COLORS[video.position];
   const icon = FK_POSITION_ICONS[video.position];
@@ -94,7 +94,7 @@ function VideoCard({ video, onPlay }: { video: FKVideo; onPlay: (v: FKVideo) => 
   );
 }
 
-// ── Video Modal ──────────────────────────────────────────────
+// -- Video Modal ----------------------------------------------
 function VideoModal({ video, onClose }: { video: FKVideo; onClose: () => void }) {
   const color = FK_POSITION_COLORS[video.position];
   const isPlaylist = video.youtubeId.startsWith("PL");
@@ -178,7 +178,7 @@ function VideoModal({ video, onClose }: { video: FKVideo; onClose: () => void })
   );
 }
 
-// ── Main Page ────────────────────────────────────────────────
+// -- Main Page ------------------------------------------------
 export default function FootworkKing() {
   const [, navigate] = useLocation();
   const [activePosition, setActivePosition] = useState<FKPosition>("All Positions");
@@ -198,7 +198,7 @@ export default function FootworkKing() {
         )}
       </AnimatePresence>
 
-      {/* ── Top Nav ─────────────────────────────────────────── */}
+      {/* -- Top Nav ------------------------------------------- */}
       <nav className="sticky top-0 z-30 bg-[#050d05]/95 backdrop-blur-md border-b border-white/8 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <button
@@ -236,7 +236,7 @@ export default function FootworkKing() {
         </div>
       </nav>
 
-      {/* ── Hero Banner ─────────────────────────────────────── */}
+      {/* -- Hero Banner --------------------------------------- */}
       <div className="relative overflow-hidden bg-gradient-to-br from-[#0d1a0d] via-[#050d05] to-[#0a1a0a] border-b border-white/8">
         {/* Background pattern */}
         <div className="absolute inset-0 opacity-5">
@@ -343,7 +343,7 @@ export default function FootworkKing() {
             >
               <div className="max-w-6xl mx-auto px-6 py-6">
                 <h3 className="text-[#aaff00] font-bold text-sm mb-4 flex items-center gap-2">
-                  <Target size={14} /> The Footwork King Method — Core Principles
+                  <Target size={14} /> The Footwork King Method -- Core Principles
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {FK_COACH.philosophy.map((p, i) => (
@@ -364,7 +364,7 @@ export default function FootworkKing() {
         </AnimatePresence>
       </div>
 
-      {/* ── Main Content ─────────────────────────────────────── */}
+      {/* -- Main Content --------------------------------------- */}
       <div className="max-w-6xl mx-auto px-4 py-8">
 
         {/* Section header */}
@@ -375,7 +375,7 @@ export default function FootworkKing() {
               Video Library
             </h2>
             <p className="text-gray-500 text-xs mt-0.5">
-              Curated from @Footwork_King — {FK_VIDEOS.length} videos across {FK_POSITIONS.length - 1} positions
+              Curated from @Footwork_King -- {FK_VIDEOS.length} videos across {FK_POSITIONS.length - 1} positions
             </p>
           </div>
           <div className="flex items-center gap-2 text-xs text-gray-500">

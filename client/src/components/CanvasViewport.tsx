@@ -1,24 +1,24 @@
 /**
- * CanvasViewport — wraps the drill field canvas with:
- *   • Scroll-wheel zoom (0.25× – 4×)
- *   • Pinch-to-zoom (touch)
- *   • Mouse-drag pan
- *   • Touch-drag pan
- *   • Landscape rotation (0° / 90° / 180° / 270°)
- *   • Floating control toolbar (zoom in/out, rotate CW/CCW, reset)
- *   • Smooth CSS transitions on all transforms
+ * CanvasViewport -- wraps the drill field canvas with:
+ *   * Scroll-wheel zoom (0.25x - 4x)
+ *   * Pinch-to-zoom (touch)
+ *   * Mouse-drag pan
+ *   * Touch-drag pan
+ *   * Landscape rotation (0deg / 90deg / 180deg / 270deg)
+ *   * Floating control toolbar (zoom in/out, rotate CW/CCW, reset)
+ *   * Smooth CSS transitions on all transforms
  */
 import { useRef, useState, useCallback, useEffect, type ReactNode, type WheelEvent, type MouseEvent, type TouchEvent } from "react";
 import { ZoomIn, ZoomOut, RotateCw, RotateCcw, Maximize2, Move } from "lucide-react";
 
-// ── Constants ─────────────────────────────────────────────────────────────────
+// -- Constants -----------------------------------------------------------------
 
 const MIN_SCALE = 0.25;
 const MAX_SCALE = 4.0;
 const ZOOM_STEP = 0.15;
 const ROTATION_STEP = 90; // degrees
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// -- Types ---------------------------------------------------------------------
 
 interface ViewState {
   scale: number;
@@ -32,7 +32,7 @@ interface CanvasViewportProps {
   className?: string;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 
 function clamp(val: number, min: number, max: number) {
   return Math.min(max, Math.max(min, val));
@@ -42,7 +42,7 @@ function fmtScale(s: number) {
   return Math.round(s * 100) + "%";
 }
 
-// ── Component ─────────────────────────────────────────────────────────────────
+// -- Component -----------------------------------------------------------------
 
 export default function CanvasViewport({ children, className = "" }: CanvasViewportProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -52,7 +52,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
   const dragStart = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null);
   const lastTouches = useRef<{ x: number; y: number; dist: number } | null>(null);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const zoomAt = useCallback((delta: number, cx?: number, cy?: number) => {
     setView(prev => {
@@ -72,7 +72,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
   const zoomIn = useCallback(() => zoomAt(ZOOM_STEP), [zoomAt]);
   const zoomOut = useCallback(() => zoomAt(-ZOOM_STEP), [zoomAt]);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const rotateCW = useCallback(() => {
     setIsTransitioning(true);
@@ -86,7 +86,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     setTimeout(() => setIsTransitioning(false), 400);
   }, []);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const resetView = useCallback(() => {
     setIsTransitioning(true);
@@ -94,7 +94,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     setTimeout(() => setIsTransitioning(false), 400);
   }, []);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const handleWheel = useCallback((e: WheelEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -102,7 +102,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     zoomAt(delta, e.clientX, e.clientY);
   }, [zoomAt]);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const handleMouseDown = useCallback((e: MouseEvent<HTMLDivElement>) => {
     // Don't start drag when clicking on interactive elements (buttons, inputs, links, etc.)
@@ -133,7 +133,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     dragStart.current = null;
   }, []);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const handleTouchStart = useCallback((e: TouchEvent<HTMLDivElement>) => {
     if (e.touches.length === 1) {
@@ -181,7 +181,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     lastTouches.current = null;
   }, []);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -196,7 +196,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
     return () => window.removeEventListener("keydown", handleKey);
   }, [zoomIn, zoomOut, resetView, rotateCW, rotateCCW]);
 
-  // ── Mouse drag pan ──────────────────────────────────────────────────────────
+  // -- Mouse drag pan ----------------------------------------------------------
 
   const transform = `translate(${view.offsetX}px, ${view.offsetY}px) scale(${view.scale}) rotate(${view.rotation}deg)`;
   const transition = isTransitioning ? "transform 0.35s cubic-bezier(0.4,0,0.2,1)" : "none";
@@ -223,7 +223,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
         {children}
       </div>
 
-      {/* ── Control Toolbar ── */}
+      {/* -- Control Toolbar -- */}
       <div
         className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 px-2 py-1.5 rounded-2xl"
         style={{
@@ -270,7 +270,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
           onClick={resetView}
           title="Click to reset rotation"
         >
-          {view.rotation}°
+          {view.rotation}deg
         </span>
 
         {/* Rotate CW */}
@@ -287,7 +287,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
         </ToolbarBtn>
       </div>
 
-      {/* ── Pan hint (shows briefly on first load) ── */}
+      {/* -- Pan hint (shows briefly on first load) -- */}
       {view.scale === 1 && view.offsetX === 0 && view.offsetY === 0 && view.rotation === 0 && (
         <div
           className="absolute top-3 left-1/2 -translate-x-1/2 z-40 flex items-center gap-1.5 px-3 py-1 rounded-full pointer-events-none opacity-40"
@@ -295,7 +295,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
         >
           <Move className="w-3 h-3" style={{ color: "rgba(170,255,0,0.7)" }} />
           <span className="text-xs" style={{ color: "rgba(170,255,0,0.7)", fontFamily: "Barlow Condensed, sans-serif" }}>
-            Drag to pan · Scroll to zoom · Toolbar to rotate
+            Drag to pan | Scroll to zoom | Toolbar to rotate
           </span>
         </div>
       )}
@@ -303,7 +303,7 @@ export default function CanvasViewport({ children, className = "" }: CanvasViewp
   );
 }
 
-// ── ToolbarBtn ────────────────────────────────────────────────────────────────
+// -- ToolbarBtn ----------------------------------------------------------------
 
 function ToolbarBtn({
   onClick,

@@ -1,7 +1,7 @@
 /**
- * Supabase Dashboard — unified view of all Supabase-backed capabilities.
+ * Supabase Dashboard -- unified view of all Supabase-backed capabilities.
  * Shows stats, custom drills, AI chat sessions, documents, social links,
- * notifications, and media items — all sourced from Supabase.
+ * notifications, and media items -- all sourced from Supabase.
  */
 import { useState, useCallback } from "react";
 import { trpc } from "@/lib/trpc";
@@ -14,7 +14,7 @@ import {
   BarChart3, Clock, Tag, Globe,
 } from "lucide-react";
 
-// ── helpers ───────────────────────────────────────────────────────────────────
+// -- helpers -------------------------------------------------------------------
 
 const OWNER_SEED = "anonymous"; // In a real app this would come from auth context
 
@@ -29,11 +29,11 @@ function fmtSize(bytes: number) {
   return (bytes / 1024 / 1024).toFixed(1) + " MB";
 }
 
-// ── types ─────────────────────────────────────────────────────────────────────
+// -- types ---------------------------------------------------------------------
 
 type ActiveTab = "overview" | "drills" | "media" | "documents" | "social" | "notifications" | "ai";
 
-// ── StatCard ─────────────────────────────────────────────────────────────────
+// -- StatCard -----------------------------------------------------------------
 
 function StatCard({ icon: Icon, label, value, color }: { icon: any; label: string; value: number; color: string }) {
   return (
@@ -49,13 +49,13 @@ function StatCard({ icon: Icon, label, value, color }: { icon: any; label: strin
   );
 }
 
-// ── Main Component ─────────────────────────────────────────────────────────────
+// -- Main Component -------------------------------------------------------------
 
 export default function SupabaseDashboard() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
   const [ownerSeed] = useState(OWNER_SEED);
 
-  // ── Queries ──────────────────────────────────────────────────────────────────
+  // -- Queries ------------------------------------------------------------------
 
   const ping = trpc.sb.ping.useQuery(undefined, { refetchInterval: 30000 });
   const stats = trpc.sb.stats.useQuery({ ownerSeed });
@@ -66,7 +66,7 @@ export default function SupabaseDashboard() {
   const notifs = trpc.sb.notifications.list.useQuery({ ownerSeed }, { enabled: activeTab === "notifications" });
   const aiSessions = trpc.sb.ai.listSessions.useQuery({ ownerSeed }, { enabled: activeTab === "ai" });
 
-  // ── Mutations ─────────────────────────────────────────────────────────────────
+  // -- Mutations -----------------------------------------------------------------
 
   const utils = trpc.useUtils();
 
@@ -99,7 +99,7 @@ export default function SupabaseDashboard() {
     onError: (e) => toast.error(e.message),
   });
 
-  // ── Save test drill ───────────────────────────────────────────────────────────
+  // -- Save test drill -----------------------------------------------------------
 
   const saveDrill = trpc.sb.drills.save.useMutation({
     onSuccess: () => { utils.sb.drills.list.invalidate(); utils.sb.stats.invalidate(); toast.success("Test drill saved to Supabase!"); },
@@ -117,7 +117,7 @@ export default function SupabaseDashboard() {
     });
   }, [saveDrill, ownerSeed]);
 
-  // ── Tabs ──────────────────────────────────────────────────────────────────────
+  // -- Tabs ----------------------------------------------------------------------
 
   const TABS: { id: ActiveTab; label: string; icon: any }[] = [
     { id: "overview", label: "Overview", icon: BarChart3 },
@@ -152,7 +152,7 @@ export default function SupabaseDashboard() {
               {ping.isLoading ? "Checking..." : isConnected ? "Connected" : "Disconnected"}
             </div>
             <Link href="/">
-              <button className="text-xs text-gray-400 hover:text-white transition-colors">← Back</button>
+              <button className="text-xs text-gray-400 hover:text-white transition-colors">&larr; Back</button>
             </Link>
           </div>
         </div>
@@ -178,7 +178,7 @@ export default function SupabaseDashboard() {
 
       <div className="max-w-7xl mx-auto px-4 py-6">
 
-        {/* ── OVERVIEW TAB ── */}
+        {/* -- OVERVIEW TAB -- */}
         {activeTab === "overview" && (
           <div className="space-y-6">
             <div>
@@ -218,7 +218,7 @@ export default function SupabaseDashboard() {
                 ].map(item => (
                   <div key={item.feature} className="bg-gray-800/50 rounded-lg p-3">
                     <p className={`text-sm font-medium ${item.color}`}>{item.feature}</p>
-                    <p className="text-xs text-gray-300 mt-0.5">→ <code className="text-gray-200">{item.table}</code></p>
+                    <p className="text-xs text-gray-300 mt-0.5"><span>&rarr;</span> <code className="text-gray-200">{item.table}</code></p>
                     <p className="text-xs text-gray-500 mt-0.5">{item.discriminator}</p>
                   </div>
                 ))}
@@ -270,7 +270,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── DRILLS TAB ── */}
+        {/* -- DRILLS TAB -- */}
         {activeTab === "drills" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -321,7 +321,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── MEDIA TAB ── */}
+        {/* -- MEDIA TAB -- */}
         {activeTab === "media" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -362,7 +362,7 @@ export default function SupabaseDashboard() {
                     </div>
                     <div className="p-2">
                       <p className="text-xs font-medium text-white truncate">{item.title}</p>
-                      <p className="text-xs text-gray-500">{item.sport || "—"} · {fmtSize(item.fileSize)}</p>
+                      <p className="text-xs text-gray-500">{item.sport || "--"} . {fmtSize(item.fileSize)}</p>
                     </div>
                   </div>
                 ))}
@@ -371,7 +371,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── DOCUMENTS TAB ── */}
+        {/* -- DOCUMENTS TAB -- */}
         {activeTab === "documents" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -412,7 +412,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── SOCIAL TAB ── */}
+        {/* -- SOCIAL TAB -- */}
         {activeTab === "social" && (
           <div className="space-y-4">
             <h2 className="text-lg font-bold">Social Links in Supabase</h2>
@@ -447,7 +447,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── NOTIFICATIONS TAB ── */}
+        {/* -- NOTIFICATIONS TAB -- */}
         {activeTab === "notifications" && (
           <div className="space-y-4">
             <h2 className="text-lg font-bold">Notifications Log in Supabase</h2>
@@ -482,7 +482,7 @@ export default function SupabaseDashboard() {
           </div>
         )}
 
-        {/* ── AI SESSIONS TAB ── */}
+        {/* -- AI SESSIONS TAB -- */}
         {activeTab === "ai" && (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -509,7 +509,7 @@ export default function SupabaseDashboard() {
                       <MessageSquare className="w-4 h-4 text-emerald-400" />
                       <div>
                         <p className="text-sm font-medium text-white">{session.title}</p>
-                        <p className="text-xs text-gray-500">{session.messageCount} messages · {fmtDate(session.updatedAt)}</p>
+                        <p className="text-xs text-gray-500">{session.messageCount} messages . {fmtDate(session.updatedAt)}</p>
                       </div>
                     </div>
                     <button onClick={() => deleteAI.mutate({ id: session.id, ownerSeed })} className="text-gray-600 hover:text-red-400 transition-colors">

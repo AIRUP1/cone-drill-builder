@@ -1,12 +1,12 @@
 // ============================================================
-// Video Router — Upload, Storage & AI Analysis
+// Video Router -- Upload, Storage & AI Analysis
 // Handles:
-//   1. uploadAndSave  — upload video to S3 + save metadata to SQL
-//   2. listVideos     — fetch all stored videos from SQL
-//   3. updateVideo    — update title/notes/sport/drill metadata
-//   4. deleteVideo    — remove from S3 + SQL
-//   5. analyzeVideo   — send stored video URL to LLM for drill analysis
-//   6. analyzeFrame   — analyze a single image frame
+//   1. uploadAndSave  -- upload video to S3 + save metadata to SQL
+//   2. listVideos     -- fetch all stored videos from SQL
+//   3. updateVideo    -- update title/notes/sport/drill metadata
+//   4. deleteVideo    -- remove from S3 + SQL
+//   5. analyzeVideo   -- send stored video URL to LLM for drill analysis
+//   6. analyzeFrame   -- analyze a single image frame
 // ============================================================
 
 import { z } from "zod";
@@ -18,7 +18,7 @@ import { getDb } from "./db";
 import { videoUploads } from "../drizzle/schema";
 import { nanoid } from "nanoid";
 
-// ── AI Analysis JSON Schema ──────────────────────────────────
+// -- AI Analysis JSON Schema ----------------------------------
 const ANALYSIS_SCHEMA = {
   name: "video_drill_analysis",
   strict: true,
@@ -98,7 +98,7 @@ const ANALYSIS_SCHEMA = {
 
 export const videoRouter = router({
 
-  // ── 1. Upload video to S3 + save record to SQL ─────────────
+  // -- 1. Upload video to S3 + save record to SQL -------------
   uploadAndSave: publicProcedure
     .input(
       z.object({
@@ -155,7 +155,7 @@ export const videoRouter = router({
       return { success: true, video: rows[0] };
     }),
 
-  // ── 2. List all stored videos ───────────────────────────────
+  // -- 2. List all stored videos -------------------------------
   listVideos: publicProcedure
     .input(
       z.object({
@@ -184,7 +184,7 @@ export const videoRouter = router({
       return { videos: filtered };
     }),
 
-  // ── 3. Update video metadata ────────────────────────────────
+  // -- 3. Update video metadata --------------------------------
   updateVideo: publicProcedure
     .input(
       z.object({
@@ -210,7 +210,7 @@ export const videoRouter = router({
       return { success: true };
     }),
 
-  // ── 4. Delete video from SQL (S3 key retained for safety) ──
+  // -- 4. Delete video from SQL (S3 key retained for safety) --
   deleteVideo: publicProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input }) => {
@@ -221,7 +221,7 @@ export const videoRouter = router({
       return { success: true };
     }),
 
-  // ── 5. AI analysis of a stored video URL ───────────────────
+  // -- 5. AI analysis of a stored video URL -------------------
   analyzeVideo: publicProcedure
     .input(
       z.object({
@@ -263,7 +263,7 @@ Focus on: exact movement types, direction change mechanics, cone placement patte
       return { success: true, analysis };
     }),
 
-  // ── 6. Analyze a single image frame ────────────────────────
+  // -- 6. Analyze a single image frame ------------------------
   analyzeFrame: publicProcedure
     .input(z.object({ imageUrl: z.string(), context: z.string().optional() }))
     .mutation(async ({ input }) => {

@@ -1,5 +1,5 @@
 /**
- * NotificationBell — floating bell icon with unread badge and dropdown panel.
+ * NotificationBell -- floating bell icon with unread badge and dropdown panel.
  * Shows personal + broadcast notifications, allows marking read and deleting.
  * Includes a "New Notification" form for creating custom alerts.
  */
@@ -14,7 +14,7 @@ import { trpc } from "@/lib/trpc";
 import { useLocation } from "wouter";
 import { toast } from "sonner";
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// -- Types ---------------------------------------------------------------------
 
 type NotifType =
   | "drill_reminder"
@@ -57,7 +57,7 @@ function timeAgo(date: Date | string): string {
   return `${days}d ago`;
 }
 
-// ── Create Notification Form ──────────────────────────────────────────────────
+// -- Create Notification Form --------------------------------------------------
 
 function CreateNotifForm({ onClose }: { onClose: () => void }) {
   const [title, setTitle] = useState("");
@@ -163,7 +163,7 @@ function CreateNotifForm({ onClose }: { onClose: () => void }) {
   );
 }
 
-// ── Notification Item ─────────────────────────────────────────────────────────
+// -- Notification Item ---------------------------------------------------------
 
 function NotifItem({
   notif,
@@ -258,7 +258,7 @@ function NotifItem({
   );
 }
 
-// ── Main Bell Component ───────────────────────────────────────────────────────
+// -- Main Bell Component -------------------------------------------------------
 
 export default function NotificationBell() {
   const [open, setOpen] = useState(false);
@@ -268,7 +268,7 @@ export default function NotificationBell() {
 
   const utils = trpc.useUtils();
 
-  // Auth guard — only poll when the user is authenticated to prevent redirect loops
+  // Auth guard -- only poll when the user is authenticated to prevent redirect loops
   const { data: meData } = trpc.auth.me.useQuery(undefined, { retry: false });
   const isAuthenticated = !!meData; // auth.me returns the user object directly (or null)
 
@@ -441,7 +441,7 @@ export default function NotificationBell() {
                     onClick={() => setShowCreate(true)}
                     className="text-xs text-[#b0ff4b] hover:underline"
                   >
-                    Create your first notification →
+                    Create your first notification &rarr;
                   </button>
                 </div>
               ) : (
@@ -461,7 +461,7 @@ export default function NotificationBell() {
               <div className="px-4 py-2 border-t border-white/10 flex-shrink-0">
                 <p className="text-[10px] text-gray-600 text-center">
                   {notifications.length} notification{notifications.length !== 1 ? "s" : ""}
-                  {unreadCount > 0 ? ` · ${unreadCount} unread` : " · all read"}
+                  {unreadCount > 0 ? ` . ${unreadCount} unread` : " . all read"}
                 </p>
               </div>
             )}

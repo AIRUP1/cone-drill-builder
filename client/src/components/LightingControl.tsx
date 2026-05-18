@@ -1,6 +1,6 @@
 // ============================================================
-// LightingControl — Field Lighting Adjustment Panel
-// Modes: Day · Dusk · Stadium · Night
+// LightingControl -- Field Lighting Adjustment Panel
+// Modes: Day . Dusk . Stadium . Night
 // Controls: Brightness, Contrast, Ambient Color, Glow Intensity
 // ============================================================
 
@@ -12,12 +12,12 @@ export type LightingMode = "day" | "dusk" | "stadium" | "night";
 
 export interface LightingConfig {
   mode: LightingMode;
-  brightness: number;       // 0–200 (100 = normal)
-  contrast: number;         // 50–150
+  brightness: number;       // 0-200 (100 = normal)
+  contrast: number;         // 50-150
   ambientColor: string;     // CSS color overlay
-  ambientOpacity: number;   // 0–0.6
-  glowIntensity: number;    // 0–3
-  shadowIntensity: number;  // 0–1
+  ambientOpacity: number;   // 0-0.6
+  glowIntensity: number;    // 0-3
+  shadowIntensity: number;  // 0-1
 }
 
 export const LIGHTING_PRESETS: Record<LightingMode, LightingConfig> = {
@@ -200,7 +200,7 @@ export default function LightingControl({ config, onChange }: LightingControlPro
                 max={100}
                 accent={meta.accent}
                 onChange={(v) => updateField("glowIntensity", parseFloat((v / 33.3).toFixed(2)))}
-                displayValue={config.glowIntensity.toFixed(1) + "×"}
+                displayValue={config.glowIntensity.toFixed(1) + "x"}
               />
               <SliderRow
                 label="Ambient"
@@ -235,7 +235,7 @@ export default function LightingControl({ config, onChange }: LightingControlPro
   );
 }
 
-// ── Reusable slider row ──────────────────────────────────────
+// -- Reusable slider row --------------------------------------
 function SliderRow({
   label, value, min, max, accent, onChange, displayValue,
 }: {

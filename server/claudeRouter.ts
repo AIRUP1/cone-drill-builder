@@ -16,7 +16,7 @@ import {
   type ChatMessage,
 } from "./supabaseClient";
 
-// ── Anthropic client ──────────────────────────────────────────────────────────
+// -- Anthropic client ----------------------------------------------------------
 
 function getAnthropicClient() {
   const apiKey = process.env.ANTHROPIC_API_KEY;
@@ -24,10 +24,10 @@ function getAnthropicClient() {
   return new Anthropic({ apiKey });
 }
 
-// ── Web tools ─────────────────────────────────────────────────────────────────
+// -- Web tools -----------------------------------------------------------------
 
 /**
- * DuckDuckGo Instant Answer API — no API key required.
+ * DuckDuckGo Instant Answer API -- no API key required.
  * Returns top organic results as title + URL + snippet.
  */
 async function webSearch(query: string): Promise<Array<{ title: string; url: string; snippet: string }>> {
@@ -54,7 +54,7 @@ async function webSearch(query: string): Promise<Array<{ title: string; url: str
       const title = $(el).find(".result__title").text().trim();
       const snippet = $(el).find(".result__snippet").text().trim();
       const href = $(el).find(".result__url").attr("href") || $(el).find("a.result__a").attr("href") || "";
-      // DDG wraps URLs — extract the real URL from the uddg param
+      // DDG wraps URLs -- extract the real URL from the uddg param
       let url = href;
       try {
         const u = new URL(href, "https://html.duckduckgo.com");
@@ -83,7 +83,7 @@ async function webScrape(url: string): Promise<{ url: string; title: string; con
       },
       signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) return { url, title: "", content: `HTTP ${res.status} — could not fetch page.` };
+    if (!res.ok) return { url, title: "", content: `HTTP ${res.status} -- could not fetch page.` };
     const html = await res.text();
     const $ = cheerio.load(html);
 
@@ -99,7 +99,7 @@ async function webScrape(url: string): Promise<{ url: string; title: string; con
   }
 }
 
-// ── Tool definitions for Claude ───────────────────────────────────────────────
+// -- Tool definitions for Claude -----------------------------------------------
 
 const TOOLS: Anthropic.Tool[] = [
   {
@@ -110,7 +110,7 @@ const TOOLS: Anthropic.Tool[] = [
       properties: {
         query: {
           type: "string",
-          description: "The search query. Be specific — include sport, drill name, or coaching concept.",
+          description: "The search query. Be specific -- include sport, drill name, or coaching concept.",
         },
       },
       required: ["query"],
@@ -132,7 +132,7 @@ const TOOLS: Anthropic.Tool[] = [
   },
 ];
 
-// ── System prompt ─────────────────────────────────────────────────────────────
+// -- System prompt -------------------------------------------------------------
 
 const SYSTEM_PROMPT = `You are an elite sports performance AI Coach integrated into the Cone Drill Builder platform. You specialize in:
 - Change-of-direction (COD) drills: 5-10-5 Shuttle, L-Drill, T-Drill, Pro Agility, Box Drill, and more
@@ -142,8 +142,8 @@ const SYSTEM_PROMPT = `You are an elite sports performance AI Coach integrated i
 - Coaching cues, movement phases, common errors, and progressions/regressions
 
 You have access to two web tools:
-1. **web_search** — search the web for current coaching research, drill videos, and sports science
-2. **web_scrape** — read the full content of a specific page for detailed information
+1. **web_search** -- search the web for current coaching research, drill videos, and sports science
+2. **web_scrape** -- read the full content of a specific page for detailed information
 
 When answering questions:
 - Use web_search proactively to find current, accurate information
@@ -153,14 +153,14 @@ When answering questions:
 - Keep responses focused, structured, and practical
 - Format responses with clear headings and bullet points where helpful`;
 
-// ── Message schema ────────────────────────────────────────────────────────────
+// -- Message schema ------------------------------------------------------------
 
 const MessageSchema = z.object({
   role: z.enum(["user", "assistant"]),
   content: z.string(),
 });
 
-// ── Router ────────────────────────────────────────────────────────────────────
+// -- Router --------------------------------------------------------------------
 
 export const claudeRouter = router({
   /**
@@ -261,7 +261,7 @@ export const claudeRouter = router({
           continue;
         }
 
-        // Unexpected stop reason — extract whatever text we have
+        // Unexpected stop reason -- extract whatever text we have
         finalText = response.content
           .filter((b): b is Anthropic.TextBlock => b.type === "text")
           .map((b) => b.text)
@@ -345,7 +345,7 @@ export const claudeRouter = router({
     }),
 
   /**
-   * Quick single-turn drill lookup — no conversation history, optimized for speed.
+   * Quick single-turn drill lookup -- no conversation history, optimized for speed.
    */
   quickLookup: publicProcedure
     .input(z.object({

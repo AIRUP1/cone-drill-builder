@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { parseVideoLink, isVideoLink, getPlatformBadgeClass } from "./videoLinkParser";
 
 describe("parseVideoLink", () => {
-  // ── YouTube ──────────────────────────────────────────────────
+  // -- YouTube --------------------------------------------------
   it("parses standard YouTube watch URL", () => {
     const result = parseVideoLink("https://www.youtube.com/watch?v=dQw4w9WgXcQ");
     expect(result.platform).toBe("youtube");
@@ -30,7 +30,7 @@ describe("parseVideoLink", () => {
     expect(result.videoId).toBe("dQw4w9WgXcQ");
   });
 
-  // ── TikTok ───────────────────────────────────────────────────
+  // -- TikTok ---------------------------------------------------
   it("parses TikTok video URL", () => {
     const result = parseVideoLink("https://www.tiktok.com/@footworkking/video/7123456789012345678");
     expect(result.platform).toBe("tiktok");
@@ -45,7 +45,7 @@ describe("parseVideoLink", () => {
     expect(result.openExternal).toBe(true);
   });
 
-  // ── Instagram ────────────────────────────────────────────────
+  // -- Instagram ------------------------------------------------
   it("parses Instagram post URL", () => {
     const result = parseVideoLink("https://www.instagram.com/p/CxABCDEFGHI/");
     expect(result.platform).toBe("instagram");
@@ -59,7 +59,7 @@ describe("parseVideoLink", () => {
     expect(result.videoId).toBe("CxABCDEFGHI");
   });
 
-  // ── Google Drive ─────────────────────────────────────────────
+  // -- Google Drive ---------------------------------------------
   it("parses Google Drive file URL", () => {
     const result = parseVideoLink("https://drive.google.com/file/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms/view");
     expect(result.platform).toBe("google_drive");
@@ -74,7 +74,7 @@ describe("parseVideoLink", () => {
     expect(result.videoId).toBe("1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgVE2upms");
   });
 
-  // ── Vimeo ────────────────────────────────────────────────────
+  // -- Vimeo ----------------------------------------------------
   it("parses Vimeo URL", () => {
     const result = parseVideoLink("https://vimeo.com/123456789");
     expect(result.platform).toBe("vimeo");
@@ -83,7 +83,7 @@ describe("parseVideoLink", () => {
     expect(result.embedUrl).toContain("player.vimeo.com/video/123456789");
   });
 
-  // ── Direct video ─────────────────────────────────────────────
+  // -- Direct video ---------------------------------------------
   it("parses direct MP4 URL", () => {
     const result = parseVideoLink("https://example.com/video/drill.mp4");
     expect(result.platform).toBe("direct");
@@ -96,7 +96,7 @@ describe("parseVideoLink", () => {
     expect(result.platform).toBe("direct");
   });
 
-  // ── Unknown ───────────────────────────────────────────────────
+  // -- Unknown ---------------------------------------------------
   it("returns unknown for unrecognized URLs", () => {
     const result = parseVideoLink("https://example.com/some-random-page");
     expect(result.platform).toBe("unknown");

@@ -1,10 +1,10 @@
 /**
- * Supabase client — server-side only.
+ * Supabase client -- server-side only.
  * Uses the service role key for full DB access.
  * Project: jeralidshbssjdbuwjpa.supabase.co
  *
  * Existing tables used:
- *   documents — id(uuid), tenant_id(uuid), owner(uuid), title(text),
+ *   documents -- id(uuid), tenant_id(uuid), owner(uuid), title(text),
  *               content(text), metadata(jsonb), embedding, created_at, updated_at
  *
  * We repurpose the `documents` table for AI chat sessions:
@@ -27,7 +27,7 @@ export function getSupabaseClient() {
   return _client;
 }
 
-// ── Types ─────────────────────────────────────────────────────────────────────
+// -- Types ---------------------------------------------------------------------
 
 export interface ChatMessage {
   role: "user" | "assistant";
@@ -45,14 +45,14 @@ export interface ChatSession {
   updatedAt: string;
 }
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 
 /**
  * Derive a stable UUID from a string (open_id or "anonymous").
  * Uses a simple deterministic mapping so the same user always maps to the same UUID.
  */
 export function stableUUID(seed: string): string {
-  // Simple hash → UUID v4 format (not cryptographically secure, just stable)
+  // Simple hash -> UUID v4 format (not cryptographically secure, just stable)
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
     hash = (Math.imul(31, hash) + seed.charCodeAt(i)) | 0;
@@ -62,7 +62,7 @@ export function stableUUID(seed: string): string {
   return `${h.slice(0, 8)}-${h2.slice(0, 4)}-4${h2.slice(5, 8)}-8${h.slice(1, 4)}-${h2}${h.slice(0, 4)}`;
 }
 
-// ── CRUD operations ───────────────────────────────────────────────────────────
+// -- CRUD operations -----------------------------------------------------------
 
 /** Save or update a chat session in Supabase documents table. */
 export async function saveChatSession(

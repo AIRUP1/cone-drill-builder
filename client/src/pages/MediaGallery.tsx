@@ -1,6 +1,6 @@
 /**
- * Media Gallery — Cone Drill Builder
- * Upload photos (≤10MB) and videos (≤50MB) from device or camera.
+ * Media Gallery -- Cone Drill Builder
+ * Upload photos (<=10MB) and videos (<=50MB) from device or camera.
  * Grid view with lightbox/player, sport/type/drill filters, metadata editing, delete.
  */
 import { useState, useRef, useCallback, useEffect } from "react";
@@ -14,7 +14,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
-// ─── helpers ────────────────────────────────────────────────────────────────
+// --- helpers ----------------------------------------------------------------
 
 function formatBytes(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
@@ -37,25 +37,25 @@ function fileToBase64(file: File): Promise<string> {
 const SPORTS = ["All", "Football", "Basketball", "Soccer", "Hockey", "Tennis", "Baseball", "Track", "Volleyball", "Lacrosse", "Rugby"];
 const MEDIA_TYPES = ["all", "photo", "video"] as const;
 
-// ─── component ──────────────────────────────────────────────────────────────
+// --- component --------------------------------------------------------------
 
 export default function MediaGallery() {
-  // ── filters ──
+  // -- filters --
   const [mediaTypeFilter, setMediaTypeFilter] = useState<"all" | "photo" | "video">("all");
   const [sportFilter, setSportFilter] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // ── upload state ──
+  // -- upload state --
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
 
-  // ── lightbox / player ──
+  // -- lightbox / player --
   const [lightboxId, setLightboxId] = useState<number | null>(null);
 
-  // ── edit modal ──
+  // -- edit modal --
   const [editItem, setEditItem] = useState<any | null>(null);
   const [editTitle, setEditTitle] = useState("");
   const [editSport, setEditSport] = useState("");
@@ -63,16 +63,16 @@ export default function MediaGallery() {
   const [editTags, setEditTags] = useState("");
   const [editDesc, setEditDesc] = useState("");
 
-  // ── delete confirm ──
+  // -- delete confirm --
   const [deleteId, setDeleteId] = useState<number | null>(null);
 
-  // ── camera webcam ──
+  // -- camera webcam --
   const [showWebcam, setShowWebcam] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
 
-  // ── tRPC ──
+  // -- tRPC --
   const utils = trpc.useUtils();
   const { data: listData, isLoading } = trpc.media.list.useQuery({ mediaType: mediaTypeFilter, limit: 200 });
   const { data: statsData } = trpc.media.stats.useQuery();
@@ -103,7 +103,7 @@ export default function MediaGallery() {
     onError: (err) => toast.error(err.message),
   });
 
-  // ── derived list ──
+  // -- derived list --
   const allItems = listData?.items ?? [];
   const filteredItems = allItems.filter((item) => {
     if (sportFilter !== "All" && item.sport !== sportFilter) return false;
@@ -121,7 +121,7 @@ export default function MediaGallery() {
   const lightboxItem = lightboxId !== null ? allItems.find((i) => i.id === lightboxId) ?? null : null;
   const lightboxIndex = lightboxItem ? filteredItems.findIndex((i) => i.id === lightboxId) : -1;
 
-  // ── upload handler ──
+  // -- upload handler --
   const handleFiles = useCallback(async (files: FileList | File[], source: "upload" | "camera" = "upload") => {
     for (const file of Array.from(files)) {
       const isVideo = file.type.startsWith("video/");
@@ -154,14 +154,14 @@ export default function MediaGallery() {
     }
   }, [uploadMutation]);
 
-  // ── drag & drop ──
+  // -- drag & drop --
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
     if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
   }, [handleFiles]);
 
-  // ── webcam capture ──
+  // -- webcam capture --
   const startWebcam = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -199,7 +199,7 @@ export default function MediaGallery() {
   // cleanup on unmount
   useEffect(() => () => { streamRef.current?.getTracks().forEach((t) => t.stop()); }, []);
 
-  // ── edit helpers ──
+  // -- edit helpers --
   const openEdit = (item: any) => {
     setEditItem(item);
     setEditTitle(item.title);
@@ -221,7 +221,7 @@ export default function MediaGallery() {
     });
   };
 
-  // ── lightbox nav ──
+  // -- lightbox nav --
   const lightboxPrev = () => {
     if (lightboxIndex > 0) setLightboxId(filteredItems[lightboxIndex - 1].id);
   };
@@ -229,10 +229,10 @@ export default function MediaGallery() {
     if (lightboxIndex < filteredItems.length - 1) setLightboxId(filteredItems[lightboxIndex + 1].id);
   };
 
-  // ─── render ────────────────────────────────────────────────────────────────
+  // --- render ----------------------------------------------------------------
   return (
     <div className="min-h-screen bg-[#0a0f1a] text-white">
-      {/* ── Header ── */}
+      {/* -- Header -- */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0a0f1a]/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
           <Link href="/simulator">
@@ -265,7 +265,7 @@ export default function MediaGallery() {
       </header>
 
       <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
-        {/* ── Upload Zone ── */}
+        {/* -- Upload Zone -- */}
         <div
           className={`relative rounded-2xl border-2 border-dashed transition-all duration-200 p-8 text-center cursor-pointer
             ${isDragging ? "border-emerald-400 bg-emerald-400/10" : "border-white/20 hover:border-white/40 bg-white/5"}`}
@@ -286,7 +286,7 @@ export default function MediaGallery() {
               </div>
               <div>
                 <p className="font-semibold text-white">Drag &amp; drop or click to upload</p>
-                <p className="text-sm text-white/50 mt-1">Photos up to 10MB · Videos up to 50MB</p>
+                <p className="text-sm text-white/50 mt-1">Photos up to 10MB . Videos up to 50MB</p>
               </div>
               <div className="flex gap-3 mt-2">
                 <button
@@ -343,7 +343,7 @@ export default function MediaGallery() {
           />
         </div>
 
-        {/* ── Filters ── */}
+        {/* -- Filters -- */}
         <div className="flex flex-wrap gap-3 items-center">
           {/* type tabs */}
           <div className="flex rounded-lg overflow-hidden border border-white/10">
@@ -382,7 +382,7 @@ export default function MediaGallery() {
           <span className="text-xs text-white/40 ml-auto">{filteredItems.length} items</span>
         </div>
 
-        {/* ── Grid ── */}
+        {/* -- Grid -- */}
         {isLoading ? (
           <div className="flex justify-center py-20">
             <Loader2 size={36} className="text-emerald-400 animate-spin" />
@@ -390,7 +390,7 @@ export default function MediaGallery() {
         ) : filteredItems.length === 0 ? (
           <div className="flex flex-col items-center gap-4 py-20 text-white/40">
             <Film size={48} />
-            <p className="text-lg">No media yet — upload your first photo or video!</p>
+            <p className="text-lg">No media yet -- upload your first photo or video!</p>
           </div>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
@@ -407,7 +407,7 @@ export default function MediaGallery() {
         )}
       </div>
 
-      {/* ── Webcam Modal ── */}
+      {/* -- Webcam Modal -- */}
       <AnimatePresence>
         {showWebcam && (
           <motion.div
@@ -438,7 +438,7 @@ export default function MediaGallery() {
         )}
       </AnimatePresence>
 
-      {/* ── Lightbox ── */}
+      {/* -- Lightbox -- */}
       <AnimatePresence>
         {lightboxItem && (
           <motion.div
@@ -453,8 +453,8 @@ export default function MediaGallery() {
               <div>
                 <p className="font-semibold text-white">{lightboxItem.title}</p>
                 <p className="text-xs text-white/50">
-                  {lightboxItem.sport && `${lightboxItem.sport} · `}
-                  {lightboxItem.drillName && `${lightboxItem.drillName} · `}
+                  {lightboxItem.sport && `${lightboxItem.sport} . `}
+                  {lightboxItem.drillName && `${lightboxItem.drillName} . `}
                   {formatBytes(lightboxItem.fileSizeBytes ?? 0)}
                 </p>
               </div>
@@ -519,7 +519,7 @@ export default function MediaGallery() {
         )}
       </AnimatePresence>
 
-      {/* ── Edit Modal ── */}
+      {/* -- Edit Modal -- */}
       <AnimatePresence>
         {editItem && (
           <motion.div
@@ -587,7 +587,7 @@ export default function MediaGallery() {
         )}
       </AnimatePresence>
 
-      {/* ── Delete Confirm ── */}
+      {/* -- Delete Confirm -- */}
       <AnimatePresence>
         {deleteId !== null && (
           <motion.div
@@ -632,7 +632,7 @@ export default function MediaGallery() {
   );
 }
 
-// ─── MediaCard ───────────────────────────────────────────────────────────────
+// --- MediaCard ---------------------------------------------------------------
 
 function MediaCard({
   item,

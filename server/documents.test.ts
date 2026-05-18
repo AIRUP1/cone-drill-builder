@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 
-// ── helpers mirrored from documentsRouter ────────────────────────────────────
+// -- helpers mirrored from documentsRouter ------------------------------------
 
 const VALID_CATEGORIES = [
   "playbook",
@@ -23,7 +23,7 @@ function isValidCategory(cat: string): cat is DocCategory {
 }
 
 function formatBytes(bytes: number | null): string {
-  if (!bytes) return "—";
+  if (!bytes) return "--";
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
@@ -56,9 +56,9 @@ function buildS3Key(uploaderOpenId: string, filename: string): string {
   return `documents/${uploaderOpenId}/${safe}-${suffix}`;
 }
 
-// ── tests ─────────────────────────────────────────────────────────────────────
+// -- tests ---------------------------------------------------------------------
 
-describe("Documents — category validation", () => {
+describe("Documents -- category validation", () => {
   it("accepts all valid categories", () => {
     for (const cat of VALID_CATEGORIES) {
       expect(isValidCategory(cat)).toBe(true);
@@ -72,10 +72,10 @@ describe("Documents — category validation", () => {
   });
 });
 
-describe("Documents — formatBytes", () => {
+describe("Documents -- formatBytes", () => {
   it("returns dash for null/zero", () => {
-    expect(formatBytes(null)).toBe("—");
-    expect(formatBytes(0)).toBe("—");
+    expect(formatBytes(null)).toBe("--");
+    expect(formatBytes(0)).toBe("--");
   });
 
   it("formats bytes correctly", () => {
@@ -91,7 +91,7 @@ describe("Documents — formatBytes", () => {
   });
 });
 
-describe("Documents — MIME type detection", () => {
+describe("Documents -- MIME type detection", () => {
   it("detects image types", () => {
     expect(detectCategory("image/png")).toBe("image");
     expect(detectCategory("image/jpeg")).toBe("image");
@@ -121,7 +121,7 @@ describe("Documents — MIME type detection", () => {
   });
 });
 
-describe("Documents — S3 key generation", () => {
+describe("Documents -- S3 key generation", () => {
   it("builds a valid S3 key", () => {
     const key = buildS3Key("user123", "playbook.pdf");
     expect(key).toMatch(/^documents\/user123\/playbook\.pdf-[a-z0-9]+$/);

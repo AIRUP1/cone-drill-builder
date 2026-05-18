@@ -1,13 +1,13 @@
 // ============================================================
-// Home — Cone Drill Builder Application
-// Design: Sports Command Center — Dark Tactical Dashboard
+// Home -- Cone Drill Builder Application
+// Design: Sports Command Center -- Dark Tactical Dashboard
 // Features:
-//   • Drill Library with sport/search filtering
-//   • Full simulation of every drill with animated athlete
-//   • Auto-Play All Drills mode
-//   • Equipment overlays: Hurdles, Ladder, Bands, Sled, Prowler
-//   • Progression System: Beginner → Elite training plans
-//   • Custom Builder mode
+//   * Drill Library with sport/search filtering
+//   * Full simulation of every drill with animated athlete
+//   * Auto-Play All Drills mode
+//   * Equipment overlays: Hurdles, Ladder, Bands, Sled, Prowler
+//   * Progression System: Beginner -> Elite training plans
+//   * Custom Builder mode
 // ============================================================
 
 import { useState, useCallback, useEffect, useRef } from "react";
@@ -122,7 +122,7 @@ export default function Home() {
   const [shareUrl, setShareUrl] = useState<string>("");
   const [shareCopied, setShareCopied] = useState(false);
 
-  // Lighting — default to night; overridden by ?lighting= URL param from landing page
+  // Lighting -- default to night; overridden by ?lighting= URL param from landing page
   const [lighting, setLighting] = useState<LightingConfig>(() => {
     const params = new URLSearchParams(window.location.search);
     const lp = params.get("lighting") as import("@/components/LightingControl").LightingMode | null;
@@ -318,7 +318,7 @@ export default function Home() {
   return (
     <div className="h-screen flex flex-col overflow-hidden" style={{ background: "#0A0D12" }}>
 
-      {/* ── TOP NAV ── */}
+      {/* -- TOP NAV -- */}
       <header
         className="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b"
         style={{ borderColor: "rgba(170,255,0,0.1)", background: "rgba(10,13,18,0.98)" }}
@@ -386,7 +386,7 @@ export default function Home() {
           </button>
         </div>
 
-        {/* Right controls — minimal in new layout, main controls are floating panels */}
+        {/* Right controls -- minimal in new layout, main controls are floating panels */}
         <div className="flex items-center gap-2">
           {/* Active equipment badges */}
           {activeEquipment.length > 0 && (
@@ -412,7 +412,7 @@ export default function Home() {
             </div>
           )}
 
-          {/* Old drill dropdown — kept for legacy ref but hidden; new floating panel replaces it */}
+          {/* Old drill dropdown -- kept for legacy ref but hidden; new floating panel replaces it */}
           <div className="relative hidden" ref={drillDropdownRef}>
             <button
               onClick={() => setDrillDropdownOpen((v) => !v)}
@@ -509,7 +509,7 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Sport filter pills — all sports */}
+                    {/* Sport filter pills -- all sports */}
                     <div className="flex gap-1 flex-wrap">
                       {ALL_SPORTS.map((sport) => {
                         const sc = SPORT_COLORS[sport];
@@ -623,7 +623,7 @@ export default function Home() {
                                 </span>
                                 <span className="flex-1" />
                                 <span className="text-[8px]" style={{ color: isActive ? drill.color : "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed" }}>
-                                  🔺{drill.metrics.coneCount} · {drill.metrics.directionChanges}↩
+                                  🔺{drill.metrics.coneCount} . {drill.metrics.directionChanges}↩
                                 </span>
                               </div>
                             </button>
@@ -639,7 +639,7 @@ export default function Home() {
                     style={{ borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.3)" }}
                   >
                     <span className="text-[9px]" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>
-                      {filteredDrills.length} drills shown · Click to load on field
+                      {filteredDrills.length} drills shown . Click to load on field
                     </span>
                     <button
                       onClick={handleToggleAutoPlay}
@@ -779,13 +779,13 @@ export default function Home() {
             <Film size={12} />
             <span className="hidden sm:inline">Hudl</span>
           </button>
-          {/* Share link button — moved to floating panel top-right */}
+          {/* Share link button -- moved to floating panel top-right */}
           {/* Notification Bell */}
           <NotificationBell />
         </div>
       </header>
 
-      {/* ── AUTO-PLAY PROGRESS BAR ── */}
+      {/* -- AUTO-PLAY PROGRESS BAR -- */}
       <AnimatePresence>
         {autoPlayAll && (
           <motion.div
@@ -849,7 +849,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {/* ── MAIN LAYOUT ── — Field-centered with floating panels */}
+      {/* -- MAIN LAYOUT -- -- Field-centered with floating panels */}
       <div className="flex-1 relative overflow-hidden" ref={floatingPanelRef}>
 
         {/* ===== FIELD CANVAS (full workspace) ===== */}
@@ -903,7 +903,7 @@ export default function Home() {
         {/* ===== TOP-LEFT FLOATING PANELS (Drill Library + Environments) ===== */}
         <div className="absolute top-3 left-3 z-30 flex flex-col gap-2">
 
-          {/* — DRILL LIBRARY BUTTON + PANEL — */}
+          {/* -- DRILL LIBRARY BUTTON + PANEL -- */}
           <div className="relative">
             <button
               onClick={() => toggleFloating("drills")}
@@ -1004,7 +1004,7 @@ export default function Home() {
                                 </span>
                                 <span className="px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: diffColor+"18", color: diffColor, border: `1px solid ${diffColor}30`, fontFamily: "Barlow Condensed, sans-serif" }}>{drill.difficulty.slice(0,3).toUpperCase()}</span>
                                 <span className="flex-1" />
-                                <span className="text-[8px]" style={{ color: isActive ? drill.color : "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed" }}>🔺{drill.metrics.coneCount} · {drill.metrics.directionChanges}↩</span>
+                                <span className="text-[8px]" style={{ color: isActive ? drill.color : "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed" }}>🔺{drill.metrics.coneCount} . {drill.metrics.directionChanges}↩</span>
                               </div>
                             </button>
                           );
@@ -1014,7 +1014,7 @@ export default function Home() {
                   </div>
                   {/* Footer */}
                   <div className="flex-shrink-0 flex items-center justify-between px-4 py-2" style={{ borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.3)" }}>
-                    <span className="text-[9px]" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>{filteredDrills.length} drills · Click to load on field</span>
+                    <span className="text-[9px]" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>{filteredDrills.length} drills . Click to load on field</span>
                     <button onClick={handleToggleAutoPlay}
                       className="flex items-center gap-1.5 px-2.5 py-1 rounded text-[10px] font-bold transition-all"
                       style={{ background: autoPlayAll ? "rgba(170,255,0,0.12)" : "rgba(255,255,255,0.04)", border: `1px solid ${autoPlayAll ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.1)"}`, color: autoPlayAll ? "#AAFF00" : "rgba(255,255,255,0.4)", fontFamily: "Barlow Condensed, sans-serif" }}>
@@ -1026,7 +1026,7 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          {/* — ENVIRONMENTS BUTTON + PANEL — */}
+          {/* -- ENVIRONMENTS BUTTON + PANEL -- */}
           <div className="relative">
             <button
               onClick={() => toggleFloating("environments")}
@@ -1212,7 +1212,7 @@ export default function Home() {
                       onDrillDetected={(drillName) => {
                         const match = DRILLS.find((d) => d.name.toLowerCase().includes(drillName.toLowerCase()) || drillName.toLowerCase().includes(d.shortName?.toLowerCase() ?? ""));
                         if (match) { handleSelectDrill(match); setFloatingPanel("details"); toast.success(`Loaded: ${match.name}`); }
-                        else { toast.info(`Detected: ${drillName} — not in library, try Custom Builder`); }
+                        else { toast.info(`Detected: ${drillName} -- not in library, try Custom Builder`); }
                       }} />
                   )}
                   {floatingPanel === "football" && (
@@ -1221,7 +1221,7 @@ export default function Home() {
                         setLandscape("football"); setLandscapeAuto(false); setAppMode("library");
                         const match = DRILLS.find(d => d.name.toLowerCase().includes(drill.name.toLowerCase().split(" ")[0]) || drill.name.toLowerCase().includes(d.shortName?.toLowerCase() ?? ""));
                         if (match) { handleSelectDrill(match); setFloatingPanel("details"); toast.success(`Loaded: ${match.name} (${position.name})`); }
-                        else { toast.info(`${drill.name} — ${position.name} drill. Set up ${drill.coneCount} cones!`); }
+                        else { toast.info(`${drill.name} -- ${position.name} drill. Set up ${drill.coneCount} cones!`); }
                       }} />
                   )}
                 </div>
@@ -1273,7 +1273,7 @@ export default function Home() {
                 <button key={s} onClick={() => setSpeed(s)}
                   className="px-1.5 py-0.5 rounded-md text-xs transition-all"
                   style={{ background: speed === s ? "rgba(170,255,0,0.15)" : "transparent", border: `1px solid ${speed === s ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.08)"}`, color: speed === s ? "#AAFF00" : "rgba(255,255,255,0.35)", fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, fontSize: "11px" }}>
-                  {s}×
+                  {s}x
                 </button>
               ))}
             </div>

@@ -1,6 +1,6 @@
 // ============================================================
 // Stripe Payment Router
-// Cone Drill Builder — Checkout, Webhooks, Subscriptions
+// Cone Drill Builder -- Checkout, Webhooks, Subscriptions
 // ============================================================
 
 import Stripe from "stripe";
@@ -15,7 +15,7 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
   apiVersion: "2026-03-25.dahlia",
 });
 
-// ── DB helpers ──────────────────────────────────────────────
+// -- DB helpers ----------------------------------------------
 
 async function getOrCreateSubscription(userOpenId: string) {
   const db = await getDb();
@@ -77,7 +77,7 @@ async function logPayment(
   });
 }
 
-// ── tRPC Router ─────────────────────────────────────────────
+// -- tRPC Router ---------------------------------------------
 
 export const stripeRouter = router({
   /** Get the current user's subscription status */
@@ -130,7 +130,7 @@ export const stripeRouter = router({
               ? { interval: "month" }
               : { interval: "year" },
           product_data: {
-            name: `Cone Drill Builder — ${plan.name} (${input.billing})`,
+            name: `Cone Drill Builder -- ${plan.name} (${input.billing})`,
           },
         });
         resolvedPriceId = stripePrice.id;
@@ -179,7 +179,7 @@ export const stripeRouter = router({
   }),
 });
 
-// ── Stripe Webhook Handler (raw Express route) ───────────────
+// -- Stripe Webhook Handler (raw Express route) ---------------
 
 export async function handleStripeWebhook(
   req: import("express").Request,

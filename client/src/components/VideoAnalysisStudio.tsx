@@ -1,6 +1,6 @@
 // ============================================================
 // VideoAnalysisStudio
-// Upload a training video → AI analyzes movement patterns →
+// Upload a training video -> AI analyzes movement patterns ->
 // Returns: drill type, cone positions, coaching cues, key moments
 // Also supports image frame analysis and copy-paste share link
 // ============================================================
@@ -16,7 +16,7 @@ import {
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 
-// ─── Types ────────────────────────────────────────────────────
+// --- Types ----------------------------------------------------
 interface MovementPhase {
   phase: string;
   movement: string;
@@ -60,7 +60,7 @@ interface VideoAnalysisStudioProps {
   shareUrl?: string;
 }
 
-// ─── Movement color map ───────────────────────────────────────
+// --- Movement color map ---------------------------------------
 const MOVEMENT_COLORS: Record<string, string> = {
   Sprint: "#AAFF00",
   Backpedal: "#F59E0B",
@@ -79,7 +79,7 @@ const IMPORTANCE_COLORS = {
   low: "#6B7280",
 };
 
-// ─── Mini cone diagram from analysis ─────────────────────────
+// --- Mini cone diagram from analysis -------------------------
 function ConeDiagramPreview({ cones }: { cones: ConePosition[] }) {
   if (!cones.length) return null;
   return (
@@ -146,7 +146,7 @@ function ConeDiagramPreview({ cones }: { cones: ConePosition[] }) {
   );
 }
 
-// ─── Main Component ───────────────────────────────────────────
+// --- Main Component -------------------------------------------
 export default function VideoAnalysisStudio({
   onDrillDetected,
   shareUrl,
@@ -257,17 +257,17 @@ export default function VideoAnalysisStudio({
       analysis.athleteSummary,
       ``,
       `PERFORMANCE METRICS`,
-      `• Distance: ${analysis.performanceMetrics.estimatedDistance}`,
-      `• Direction Changes: ${analysis.performanceMetrics.directionChanges}`,
-      `• Dominant Movement: ${analysis.performanceMetrics.dominantMovement}`,
-      `• Intensity: ${analysis.performanceMetrics.intensityLevel}`,
+      `* Distance: ${analysis.performanceMetrics.estimatedDistance}`,
+      `* Direction Changes: ${analysis.performanceMetrics.directionChanges}`,
+      `* Dominant Movement: ${analysis.performanceMetrics.dominantMovement}`,
+      `* Intensity: ${analysis.performanceMetrics.intensityLevel}`,
       ``,
       `COACHING CUES`,
       ...analysis.coachingCues.map((c, i) => `${i + 1}. ${c}`),
       ``,
       `MOVEMENT BREAKDOWN`,
       ...analysis.movementBreakdown.map(
-        (m) => `[${m.timestamp}] ${m.phase} — ${m.movement}: ${m.description}`
+        (m) => `[${m.timestamp}] ${m.phase} -- ${m.movement}: ${m.description}`
       ),
     ].join("\n");
 
@@ -293,7 +293,7 @@ export default function VideoAnalysisStudio({
     setExpandedSection(expandedSection === section ? null : section);
   };
 
-  // ─── Render ────────────────────────────────────────────────
+  // --- Render ------------------------------------------------
   return (
     <div
       className="flex flex-col h-full overflow-hidden"
@@ -383,7 +383,7 @@ export default function VideoAnalysisStudio({
                   <span style={{ color: "#8B5CF6" }}>browse</span>
                 </p>
                 <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.25)" }}>
-                  MP4, WebM, MOV, AVI · Max 120MB
+                  MP4, WebM, MOV, AVI . Max 120MB
                 </p>
               </div>
             ) : (
@@ -400,7 +400,7 @@ export default function VideoAnalysisStudio({
                       {videoFile.name}
                     </p>
                     <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.35)" }}>
-                      {(videoFile.size / 1024 / 1024).toFixed(1)} MB · {videoFile.type}
+                      {(videoFile.size / 1024 / 1024).toFixed(1)} MB . {videoFile.type}
                     </p>
                   </div>
                   <button
@@ -618,7 +618,7 @@ export default function VideoAnalysisStudio({
                               </span>
                             </div>
                             <p className="text-[10px]" style={{ color: "rgba(255,255,255,0.5)" }}>
-                              <span style={{ color: "rgba(255,255,255,0.7)" }}>{m.phase}</span> — {m.description}
+                              <span style={{ color: "rgba(255,255,255,0.7)" }}>{m.phase}</span> -- {m.description}
                             </p>
                           </div>
                         </div>

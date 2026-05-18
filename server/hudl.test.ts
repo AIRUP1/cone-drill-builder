@@ -1,5 +1,5 @@
 /**
- * hudl.test.ts — Unit tests for Hudl integration
+ * hudl.test.ts -- Unit tests for Hudl integration
  *
  * Tests cover:
  *  - URL pattern matching (video, highlight, profile)
@@ -11,7 +11,7 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// ── URL Pattern Tests ────────────────────────────────────────────────────────
+// -- URL Pattern Tests --------------------------------------------------------
 
 const HUDL_VIDEO_PATTERN = /hudl\.com\/video\/(\d+)\/(\d+)\/([a-f0-9]+)/i;
 const HUDL_HIGHLIGHT_PATTERN = /hudl\.com\/athlete\/(\d+)\/highlights\/([a-f0-9]+)/i;
@@ -65,7 +65,7 @@ describe("Hudl URL Pattern Matching", () => {
   });
 });
 
-// ── Duration Parsing Tests ───────────────────────────────────────────────────
+// -- Duration Parsing Tests ---------------------------------------------------
 
 function parseDuration(durationStr: string | undefined): number | undefined {
   if (!durationStr) return undefined;
@@ -110,7 +110,7 @@ describe("Duration Parsing", () => {
   });
 });
 
-// ── Sport Detection Tests ────────────────────────────────────────────────────
+// -- Sport Detection Tests ----------------------------------------------------
 
 const SPORT_KEYWORDS = [
   "football", "basketball", "soccer", "baseball", "hockey",
@@ -149,7 +149,7 @@ describe("Sport Detection", () => {
   });
 });
 
-// ── HudlItem Shape Validation ────────────────────────────────────────────────
+// -- HudlItem Shape Validation ------------------------------------------------
 
 interface HudlItem {
   hudlId: string;
@@ -212,7 +212,7 @@ describe("HudlItem Shape", () => {
   });
 });
 
-// ── Supabase Service Mock Tests ───────────────────────────────────────────────
+// -- Supabase Service Mock Tests -----------------------------------------------
 
 vi.mock("../server/supabaseService", () => ({
   saveHudlImport: vi.fn().mockResolvedValue("mock-id-123"),
@@ -282,7 +282,7 @@ describe("Supabase Hudl Service (mocked)", () => {
   });
 });
 
-// ── Input Validation Tests ────────────────────────────────────────────────────
+// -- Input Validation Tests ----------------------------------------------------
 
 import { z } from "zod";
 

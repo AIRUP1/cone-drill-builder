@@ -2,7 +2,7 @@
 // Football Position-Specific Drill Library
 // Researched from NFL coaching resources, combine prep guides,
 // and position-specific training programs.
-// 9 Positions × 5-8 Drills each = 65+ total drills
+// 9 Positions x 5-8 Drills each = 65+ total drills
 // ============================================================
 
 export type DifficultyLevel = "Beginner" | "Intermediate" | "Advanced" | "Elite";
@@ -40,9 +40,9 @@ export interface FootballPosition {
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp";
 
 export const FOOTBALL_POSITIONS: FootballPosition[] = [
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // QUARTERBACK
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "qb",
     name: "Quarterback",
@@ -57,7 +57,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         id: "qb-pocket-escape-flat",
         name: "Flat Pocket Escape",
         coneCount: 6,
-        setup: "6 cones arranged in a rectangular pocket shape (2 wide × 3 deep), 3 yards wide × 5 yards deep. Target net 15 yards downfield.",
+        setup: "6 cones arranged in a rectangular pocket shape (2 wide x 3 deep), 3 yards wide x 5 yards deep. Target net 15 yards downfield.",
         execution: [
           "Take a 3-step drop from behind the pocket cones",
           "Verbalize your read progression while moving within the pocket",
@@ -69,7 +69,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Pocket awareness", "Lateral escape under pressure", "Throwing on the run", "Ball security"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Maintain a wide base — never click heels together",
+          "Maintain a wide base -- never click heels together",
           "Initiate side-to-side movement with the back foot",
           "The step up must be violent and decisive",
           "Dip the ball slightly when stepping up to protect from swatting",
@@ -81,7 +81,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         duration: "30-45 sec",
         reps: "5 reps each direction",
         imageUrl: `${CDN}/drill-qb-pocket_b9d7545c.jpg`,
-        diagramDescription: "6 cones in 2×3 rectangle forming pocket. QB starts behind, moves inside pocket, escapes laterally."
+        diagramDescription: "6 cones in 2x3 rectangle forming pocket. QB starts behind, moves inside pocket, escapes laterally."
       },
       {
         id: "qb-pocket-escape-depth",
@@ -98,7 +98,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Escaping interior pressure", "Creating throwing lanes", "Momentum reset", "Downhill throwing"],
         difficulty: "Advanced",
         coachingCues: [
-          "Never throw at a backward angle — always get downhill first",
+          "Never throw at a backward angle -- always get downhill first",
           "Get the front shoulder closed to the target before release",
           "Keep the elbow high on touch throws",
           "Round the cone tightly to minimize distance lost"
@@ -125,7 +125,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Constant throwing readiness", "Quick reaction time", "Throwing from various platforms", "Pocket presence"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Always maintain a good base — be ready to throw at any moment",
+          "Always maintain a good base -- be ready to throw at any moment",
           "Do NOT anticipate the clap; react to it",
           "Eyes stay downfield throughout all movement",
           "Snap the hips into the throw regardless of foot position"
@@ -167,7 +167,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         id: "qb-12cone-pocket",
         name: "12-Cone Pocket Movement",
         coneCount: 12,
-        setup: "12 cones arranged in a large rectangular pocket (4 wide × 3 deep), 5 yards wide × 8 yards deep. Simulates a full offensive line pocket.",
+        setup: "12 cones arranged in a large rectangular pocket (4 wide x 3 deep), 5 yards wide x 8 yards deep. Simulates a full offensive line pocket.",
         execution: [
           "Take a 5-step drop from behind the pocket",
           "Move through the full pocket, hitting all 4 quadrants",
@@ -179,7 +179,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Full pocket navigation", "Spatial awareness", "Multi-directional footwork", "Pressure recognition"],
         difficulty: "Advanced",
         coachingCues: [
-          "Treat each cone as a defender — never run into them",
+          "Treat each cone as a defender -- never run into them",
           "Keep the eyes downfield even while navigating the pocket",
           "Use small, choppy steps inside the pocket",
           "Explode out of the pocket with a decisive step"
@@ -189,14 +189,14 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         duration: "60-90 sec",
         reps: "3-4 reps",
         imageUrl: `${CDN}/drill-qb-pocket_b9d7545c.jpg`,
-        diagramDescription: "12 cones in 4×3 grid forming large pocket. QB navigates all quadrants then escapes."
+        diagramDescription: "12 cones in 4x3 grid forming large pocket. QB navigates all quadrants then escapes."
       }
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // RUNNING BACK
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "rb",
     name: "Running Back",
@@ -223,11 +223,11 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Burst and acceleration", "Cutting mechanics", "Ball security", "Change of direction"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Sprint to the outside of each cone — don't cut early",
+          "Sprint to the outside of each cone -- don't cut early",
           "Plant off the outside foot for maximum power",
           "Keep the ball on the outside of the cone at all times",
           "Cover the tip of the ball with your hand",
-          "Explode out of each cut — don't decelerate"
+          "Explode out of each cut -- don't decelerate"
         ],
         variations: ["Add a defender at the end", "Vary cone spacing", "Combine with a pass at the finish"],
         movementTypes: ["Sprint", "Cut"],
@@ -347,9 +347,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // WIDE RECEIVER
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "wr",
     name: "Wide Receiver",
@@ -362,7 +362,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     drills: [
       {
         id: "wr-box-drill-45",
-        name: "Box Drill — 45° Cut",
+        name: "Box Drill -- 45deg Cut",
         coneCount: 4,
         setup: "4 cones in a box, 5 yards apart. WR starts at one corner facing the adjacent corner.",
         execution: [
@@ -408,7 +408,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Maintain a low center of gravity on direction changes",
           "Explode out of the backpedal with a powerful first step",
           "Drive the arms hard on acceleration",
-          "Don't round the transition — be sharp and decisive"
+          "Don't round the transition -- be sharp and decisive"
         ],
         variations: ["Shuffle instead of backpedal", "Vary cone distances", "Add ball catch at each cone"],
         movementTypes: ["Sprint", "Backpedal"],
@@ -433,7 +433,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Intermediate",
         coachingCues: [
           "Drive off the line with explosive power",
-          "Make sharp cuts at full speed — don't slow down",
+          "Make sharp cuts at full speed -- don't slow down",
           "Keep shoulders square until the break point",
           "Snap your head around quickly to find the ball",
           "Round cones tightly"
@@ -463,7 +463,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Attack the cornerback's outside shoulder",
           "Use a quick jab step to set up the release",
           "Violent hands on the swim or rip technique",
-          "Accelerate hard after the release — don't coast",
+          "Accelerate hard after the release -- don't coast",
           "Snap head back immediately to find the ball"
         ],
         variations: ["Swim release", "Rip release", "Speed release (outside)", "Add live DB"],
@@ -503,9 +503,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // TIGHT END
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "te",
     name: "Tight End",
@@ -559,7 +559,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Pass blocking footwork", "Lateral movement", "Base maintenance", "Balance"],
         difficulty: "Beginner",
         coachingCues: [
-          "Keep a wide base — feet shoulder-width apart",
+          "Keep a wide base -- feet shoulder-width apart",
           "Never cross your feet",
           "Stay low with bent knees",
           "Keep hands inside and ready to punch",
@@ -586,7 +586,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Angle route mechanics", "Plant and cut technique", "Acceleration after cut", "Hands"],
         difficulty: "Beginner",
         coachingCues: [
-          "Don't round the route — be sharp at the cut point",
+          "Don't round the route -- be sharp at the cut point",
           "Plant the outside foot hard",
           "Drive off the plant foot explosively",
           "Snap head back immediately after the cut",
@@ -614,7 +614,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Intermediate",
         coachingCues: [
           "Secure the ball immediately after the catch",
-          "Make decisive cuts — don't hesitate",
+          "Make decisive cuts -- don't hesitate",
           "Keep a low pad level through the obstacle course",
           "Accelerate after every cut",
           "Protect the ball with two hands through contact"
@@ -628,9 +628,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // OFFENSIVE LINEMAN
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "ol",
     name: "Offensive Lineman",
@@ -657,10 +657,10 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Beginner",
         coachingCues: [
           "Never cross your feet",
-          "Stay low — bend at the knees, not the waist",
+          "Stay low -- bend at the knees, not the waist",
           "Keep a flat back throughout",
           "Hands inside and ready to punch",
-          "Short, quick steps — don't overstride"
+          "Short, quick steps -- don't overstride"
         ],
         variations: ["Add resistance band", "Increase speed", "Add hand punch at each cone"],
         movementTypes: ["Shuffle"],
@@ -684,10 +684,10 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Pulling technique", "Hip opening", "Lead blocking", "Acceleration"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Open the hips fully on the pull — don't false step",
+          "Open the hips fully on the pull -- don't false step",
           "Gain depth behind the line before turning upfield",
           "Keep a flat back when rounding the corner",
-          "Accelerate to the block — don't slow down",
+          "Accelerate to the block -- don't slow down",
           "Strike the block target with inside hands"
         ],
         variations: ["Pull left and right", "Add a defender at the block point", "Trap block variation"],
@@ -712,7 +712,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Reactive footwork", "Lateral quickness", "Base maintenance", "Hand readiness"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Stay in your base — don't stand up",
+          "Stay in your base -- don't stand up",
           "React immediately to the coach's signal",
           "Keep hands inside and ready",
           "Short, quick shuffle steps",
@@ -740,10 +740,10 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Combo blocking", "Block release technique", "Climbing to second level", "Hand placement"],
         difficulty: "Advanced",
         coachingCues: [
-          "Fire off the ball — don't wait",
+          "Fire off the ball -- don't wait",
           "Drive the DL for at least 2 steps before releasing",
           "Release with inside hand first",
-          "Accelerate to the linebacker — don't drift",
+          "Accelerate to the linebacker -- don't drift",
           "Strike the LB with inside hands"
         ],
         variations: ["Add live defenders", "Vary release timing", "Zone vs. man blocking"],
@@ -755,9 +755,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // DEFENSIVE LINEMAN
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "dl",
     name: "Defensive Lineman",
@@ -782,11 +782,11 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["First-step explosion", "Pass rush technique", "Block defeat", "Motor"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Explode off the ball — don't wait for the snap",
+          "Explode off the ball -- don't wait for the snap",
           "Short, powerful first step",
           "Keep a low pad level through the engagement",
           "Violent hands on the block defeat move",
-          "Finish every rep — don't stop at the cone"
+          "Finish every rep -- don't stop at the cone"
         ],
         variations: ["Swim move", "Rip move", "Bull rush", "Add live blocker"],
         movementTypes: ["Sprint", "Cut"],
@@ -810,9 +810,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Gap control", "Lateral quickness", "Pad level", "Reaction time"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Stay low — pad level wins",
+          "Stay low -- pad level wins",
           "Keep shoulders square to the line of scrimmage",
-          "Quick shuffle steps — don't cross feet",
+          "Quick shuffle steps -- don't cross feet",
           "React immediately to the signal",
           "Maintain a wide base throughout"
         ],
@@ -838,7 +838,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Advanced",
         coachingCues: [
           "Initiate the spin with the inside arm",
-          "Keep a tight spin — don't drift wide",
+          "Keep a tight spin -- don't drift wide",
           "Come out of the spin with eyes on the QB",
           "Accelerate immediately after the spin",
           "Don't lose pad level through the spin"
@@ -865,7 +865,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Multi-directional quickness", "Lateral movement", "Conditioning", "Footwork"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Sprint hard to Cone 2 — don't jog",
+          "Sprint hard to Cone 2 -- don't jog",
           "Low center of gravity on all shuffles",
           "Touch the ground at each end cone",
           "Keep shoulders square on the shuffle",
@@ -880,16 +880,16 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // LINEBACKER
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "lb",
     name: "Linebacker",
     abbreviation: "LB",
     color: "#14b8a6",
     emoji: "🎯",
-    description: "The defensive quarterbacks. LBs must diagnose plays instantly, drop into coverage, blitz effectively, and fill run gaps — all while reading the QB's eyes.",
+    description: "The defensive quarterbacks. LBs must diagnose plays instantly, drop into coverage, blitz effectively, and fill run gaps -- all while reading the QB's eyes.",
     keyAttributes: ["Drop Coverage", "Blitz Timing", "Pursuit Angles", "Run Fits", "Zone Recognition"],
     imageUrl: `${CDN}/drill-lb-combine_77d146a1.jpg`,
     drills: [
@@ -912,7 +912,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Stay in a linebacker stance throughout",
           "Transition from sprint to backpedal with a hip flip",
           "Keep eyes on the QB during the backpedal",
-          "React to the coach's signal — don't anticipate",
+          "React to the coach's signal -- don't anticipate",
           "Maintain a low center of gravity"
         ],
         variations: ["Add ball reaction at the end", "Vary W-pattern width", "Add a receiver to cover"],
@@ -939,7 +939,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Beginner",
         coachingCues: [
           "Stay low in your linebacker stance",
-          "Quick shuffle steps — no crossing feet",
+          "Quick shuffle steps -- no crossing feet",
           "Explode out of each corner",
           "Keep eyes up throughout",
           "Maintain a wide base on all shuffles"
@@ -969,7 +969,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Attack the gap with maximum speed",
           "Keep a low pad level through the line",
           "Finish every rep with a sack motion",
-          "Don't tip the blitz — stay disciplined pre-snap"
+          "Don't tip the blitz -- stay disciplined pre-snap"
         ],
         variations: ["A-gap blitz", "B-gap blitz", "Add a blocker to defeat", "Stunt variation"],
         movementTypes: ["Sprint", "Cut"],
@@ -992,11 +992,11 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Pursuit angles", "Reaction to ball direction", "Closing speed", "Tackling position"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Take the correct angle — don't chase the ball carrier's heels",
+          "Take the correct angle -- don't chase the ball carrier's heels",
           "Aim for where the ball carrier will be, not where they are",
           "Sprint at maximum speed to the interception point",
           "Arrive in a good tackling position",
-          "Never over-pursue — stay in your lane"
+          "Never over-pursue -- stay in your lane"
         ],
         variations: ["Vary ball carrier speed", "Add a cutback option", "Combine with a tackle bag"],
         movementTypes: ["Sprint", "Cut"],
@@ -1008,9 +1008,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // DEFENSIVE BACK
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "db",
     name: "Defensive Back",
@@ -1039,7 +1039,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         coachingCues: [
           "Stay on the balls of your feet during the backpedal",
           "Keep hips low and shoulders slightly forward",
-          "React to the signal — don't anticipate",
+          "React to the signal -- don't anticipate",
           "Flip the hips explosively on the break",
           "Drive the near arm hard on the break",
           "Locate the ball immediately after the break"
@@ -1066,7 +1066,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Lateral quickness", "Hip mobility", "Shuffle technique", "Change of direction"],
         difficulty: "Intermediate",
         coachingCues: [
-          "Stay low — don't stand up on the shuffle",
+          "Stay low -- don't stand up on the shuffle",
           "Keep shoulders square to the line of scrimmage",
           "Quick, choppy shuffle steps",
           "Never cross your feet",
@@ -1082,7 +1082,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         id: "db-man-coverage",
         name: "Man Coverage Mirror Drill",
         coneCount: 4,
-        setup: "4 cones marking a 5×10 yard zone. DB starts at one end, coach/receiver at the other.",
+        setup: "4 cones marking a 5x10 yard zone. DB starts at one end, coach/receiver at the other.",
         execution: [
           "Start in a press coverage stance facing the receiver",
           "Mirror the receiver's movements within the cone zone",
@@ -1093,11 +1093,11 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Man coverage technique", "Mirroring", "Leverage", "Ball reaction"],
         difficulty: "Advanced",
         coachingCues: [
-          "Maintain proper leverage — don't get beat inside",
+          "Maintain proper leverage -- don't get beat inside",
           "Stay in phase with the receiver",
           "Keep your eyes on the receiver's hips, not their head",
-          "React to the hips — that's where the cut comes from",
-          "Break hard on the ball — don't wait"
+          "React to the hips -- that's where the cut comes from",
+          "Break hard on the ball -- don't wait"
         ],
         variations: ["Press coverage", "Off coverage", "Add a live QB throwing", "Vary receiver routes"],
         movementTypes: ["Backpedal", "Shuffle", "Sprint", "Cut"],
@@ -1149,9 +1149,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         difficulty: "Advanced",
         coachingCues: [
           "Plant the inside foot hard at the speed turn",
-          "Open the hips fully — don't half-turn",
+          "Open the hips fully -- don't half-turn",
           "Drive the arms hard out of the speed turn",
-          "Accelerate immediately — don't coast",
+          "Accelerate immediately -- don't coast",
           "Locate the ball as soon as you turn"
         ],
         variations: ["Left and right speed turns", "Add a thrown ball", "Combine with a press release"],
@@ -1163,9 +1163,9 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
     ]
   },
 
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   // KICKER / PUNTER
-  // ─────────────────────────────────────────────
+  // ---------------------------------------------
   {
     id: "kp",
     name: "Kicker / Punter",
@@ -1191,7 +1191,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Approach consistency", "Plant foot placement", "Step timing", "Rhythm"],
         difficulty: "Beginner",
         coachingCues: [
-          "Consistent approach steps — same length every rep",
+          "Consistent approach steps -- same length every rep",
           "Plant foot must be beside the ball, not behind it",
           "Keep the head down through contact",
           "Follow through toward the target",
@@ -1222,7 +1222,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Keep the plant foot pointed at the target",
           "Follow through toward the target cone",
           "Consistent contact point on the ball",
-          "Don't try to steer the ball with the leg — use the approach"
+          "Don't try to steer the ball with the leg -- use the approach"
         ],
         variations: ["Kickoff directional", "Field goal directional", "Vary distances"],
         movementTypes: ["Sprint"],
@@ -1248,7 +1248,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
           "Plant foot must land at Cone 2 every rep",
           "Toes of plant foot point toward the target",
           "Keep the knee of the plant leg slightly bent",
-          "Don't lean back — stay over the ball",
+          "Don't lean back -- stay over the ball",
           "Follow through completely to Cone 3"
         ],
         variations: ["Video analysis of plant foot", "Add a holder for field goal simulation", "Vary ball placement"],
@@ -1272,7 +1272,7 @@ export const FOOTBALL_POSITIONS: FootballPosition[] = [
         trainingFocus: ["Drop consistency", "Approach timing", "Contact point", "Follow-through"],
         difficulty: "Beginner",
         coachingCues: [
-          "Drop the ball — don't throw it down",
+          "Drop the ball -- don't throw it down",
           "Release the ball at the same point every rep",
           "Keep the ball slightly tilted nose-down",
           "Contact the ball at the same height every rep",

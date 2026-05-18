@@ -1,5 +1,5 @@
 // ============================================================
-// videoLinkParser — Multi-platform video link parser
+// videoLinkParser -- Multi-platform video link parser
 // Supports: YouTube, TikTok, Instagram, Google Drive, Vimeo
 // Returns embed URLs, thumbnails, and platform metadata
 // ============================================================
@@ -21,7 +21,7 @@ export interface ParsedVideoLink {
   platformIcon: string; // emoji
 }
 
-// ── YouTube ──────────────────────────────────────────────────
+// -- YouTube --------------------------------------------------
 function parseYouTube(url: string): ParsedVideoLink | null {
   // Matches: youtube.com/watch?v=, youtu.be/, youtube.com/shorts/, youtube.com/embed/
   const patterns = [
@@ -48,7 +48,7 @@ function parseYouTube(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── TikTok ───────────────────────────────────────────────────
+// -- TikTok ---------------------------------------------------
 function parseTikTok(url: string): ParsedVideoLink | null {
   // Matches: tiktok.com/@user/video/123, vm.tiktok.com/xxx
   const match = url.match(/tiktok\.com\/@[^/]+\/video\/(\d+)/);
@@ -89,7 +89,7 @@ function parseTikTok(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── Instagram ────────────────────────────────────────────────
+// -- Instagram ------------------------------------------------
 function parseInstagram(url: string): ParsedVideoLink | null {
   // Matches: instagram.com/p/xxx, instagram.com/reel/xxx, instagram.com/tv/xxx
   const match = url.match(/instagram\.com\/(?:p|reel|tv)\/([a-zA-Z0-9_-]+)/);
@@ -112,7 +112,7 @@ function parseInstagram(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── Google Drive ─────────────────────────────────────────────
+// -- Google Drive ---------------------------------------------
 function parseGoogleDrive(url: string): ParsedVideoLink | null {
   // Matches: drive.google.com/file/d/xxx/view, drive.google.com/open?id=xxx
   const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -136,7 +136,7 @@ function parseGoogleDrive(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── Vimeo ────────────────────────────────────────────────────
+// -- Vimeo ----------------------------------------------------
 function parseVimeo(url: string): ParsedVideoLink | null {
   const match = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
   if (match) {
@@ -157,7 +157,7 @@ function parseVimeo(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── Direct video URL ─────────────────────────────────────────
+// -- Direct video URL -----------------------------------------
 function parseDirectVideo(url: string): ParsedVideoLink | null {
   if (/\.(mp4|webm|mov|avi|mkv)(\?.*)?$/i.test(url)) {
     return {
@@ -176,7 +176,7 @@ function parseDirectVideo(url: string): ParsedVideoLink | null {
   return null;
 }
 
-// ── Main parser ───────────────────────────────────────────────
+// -- Main parser -----------------------------------------------
 export function parseVideoLink(url: string): ParsedVideoLink {
   const trimmed = url.trim();
 
@@ -194,7 +194,7 @@ export function parseVideoLink(url: string): ParsedVideoLink {
     if (result) return result;
   }
 
-  // Unknown platform — just open externally
+  // Unknown platform -- just open externally
   return {
     platform: "unknown",
     originalUrl: trimmed,

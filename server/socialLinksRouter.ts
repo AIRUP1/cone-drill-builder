@@ -1,5 +1,5 @@
 // ============================================================
-// socialLinksRouter — tRPC procedures for social video links
+// socialLinksRouter -- tRPC procedures for social video links
 // Handles: save, list, delete, update for YouTube/TikTok/Instagram links
 // ============================================================
 import { z } from "zod";
@@ -9,7 +9,7 @@ import { socialVideoLinks } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 
 export const socialLinksRouter = router({
-  // ── 1. Save a new social video link ──────────────────────────
+  // -- 1. Save a new social video link --------------------------
   saveLink: publicProcedure
     .input(
       z.object({
@@ -47,7 +47,7 @@ export const socialLinksRouter = router({
       return { success: true, id: (result as { insertId?: number })?.insertId };
     }),
 
-  // ── 2. List all saved links (with optional filters) ──────────
+  // -- 2. List all saved links (with optional filters) ----------
   listLinks: publicProcedure
     .input(
       z.object({
@@ -77,7 +77,7 @@ export const socialLinksRouter = router({
       return { links: filtered };
     }),
 
-  // ── 3. Update a saved link's metadata ────────────────────────
+  // -- 3. Update a saved link's metadata ------------------------
   updateLink: publicProcedure
     .input(
       z.object({
@@ -105,7 +105,7 @@ export const socialLinksRouter = router({
       return { success: true };
     }),
 
-  // ── 4. Delete a saved link ────────────────────────────────────
+  // -- 4. Delete a saved link ------------------------------------
   deleteLink: publicProcedure
     .input(z.object({ id: z.number() }))
     .mutation(async ({ input }) => {

@@ -5,12 +5,12 @@
  */
 import { describe, it, expect } from "vitest";
 
-// ── Constants ─────────────────────────────────────────────────────────────────
+// -- Constants -----------------------------------------------------------------
 
 const MAX_PHOTO_BYTES = 50 * 1024 * 1024;   // 50 MB
 const MAX_VIDEO_BYTES = 120 * 1024 * 1024;  // 120 MB
 
-// ── Size validation ───────────────────────────────────────────────────────────
+// -- Size validation -----------------------------------------------------------
 
 describe("Media size validation", () => {
   const validateSize = (bytes: number, mediaType: "photo" | "video") => {
@@ -51,7 +51,7 @@ describe("Media size validation", () => {
   });
 });
 
-// ── MIME type detection ───────────────────────────────────────────────────────
+// -- MIME type detection -------------------------------------------------------
 
 describe("Media type detection from MIME", () => {
   const detectMediaType = (mimeType: string): "photo" | "video" | "unknown" => {
@@ -93,7 +93,7 @@ describe("Media type detection from MIME", () => {
   });
 });
 
-// ── Metadata validation ───────────────────────────────────────────────────────
+// -- Metadata validation -------------------------------------------------------
 
 describe("Media metadata validation", () => {
   const validateMetadata = (input: {
@@ -161,7 +161,7 @@ describe("Media metadata validation", () => {
   });
 });
 
-// ── Stats aggregation ─────────────────────────────────────────────────────────
+// -- Stats aggregation ---------------------------------------------------------
 
 describe("Media stats aggregation", () => {
   type MediaItem = { mediaType: string; fileSizeBytes: number | null };
@@ -210,7 +210,7 @@ describe("Media stats aggregation", () => {
   });
 });
 
-// ── S3 key generation ─────────────────────────────────────────────────────────
+// -- S3 key generation ---------------------------------------------------------
 
 describe("S3 key generation", () => {
   const buildS3Key = (mediaType: "photo" | "video", filename: string, suffix: string) => {
@@ -242,7 +242,7 @@ describe("S3 key generation", () => {
   });
 });
 
-// ── Capture source validation ─────────────────────────────────────────────────
+// -- Capture source validation -------------------------------------------------
 
 describe("Capture source validation", () => {
   const VALID_SOURCES = ["upload", "camera"] as const;
@@ -260,7 +260,7 @@ describe("Capture source validation", () => {
   });
 });
 
-// ── Filter logic ──────────────────────────────────────────────────────────────
+// -- Filter logic --------------------------------------------------------------
 
 describe("Media gallery filter logic", () => {
   type MediaItem = {
@@ -350,7 +350,7 @@ describe("Media gallery filter logic", () => {
   });
 });
 
-// ── formatBytes helper ────────────────────────────────────────────────────────
+// -- formatBytes helper --------------------------------------------------------
 
 describe("formatBytes helper", () => {
   const formatBytes = (bytes: number) => {

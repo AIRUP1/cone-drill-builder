@@ -1,14 +1,14 @@
 // ============================================================
-// Drills Intelligence — Football Drill Research Hub
+// Drills Intelligence -- Football Drill Research Hub
 // Sources: NFL Combine, Performance Lab of CA, GoRout,
 //          King Sports Training, ExRx.net, NSCA
 // Features:
-//   • Full drill database with movement analysis
-//   • Video resource links from top coaches
-//   • Training modules (sets/reps/rest/progressions)
-//   • Muscle group visualization
-//   • Coaching cues by phase
-//   • Filter by category, difficulty, position
+//   * Full drill database with movement analysis
+//   * Video resource links from top coaches
+//   * Training modules (sets/reps/rest/progressions)
+//   * Muscle group visualization
+//   * Coaching cues by phase
+//   * Filter by category, difficulty, position
 // ============================================================
 
 import { useState, useMemo } from "react";
@@ -35,7 +35,7 @@ import {
 } from "@/lib/footballDrillsData";
 import { buildSimulatorUrl, canSimulate } from "@/lib/drillBridge";
 
-// ── Helpers ──────────────────────────────────────────────────
+// -- Helpers --------------------------------------------------
 function DifficultyBadge({ level }: { level: DifficultyLevel }) {
   const color = DIFFICULTY_COLORS[level];
   return (
@@ -80,7 +80,7 @@ function MuscleBar({ muscle, primary }: { muscle: string; primary: boolean }) {
   );
 }
 
-// ── University Badge ─────────────────────────────────────────
+// -- University Badge -----------------------------------------
 function UniversityBadge({ source }: { source: string }) {
   const colors: Record<string, { bg: string; border: string; text: string }> = {
     Alabama: { bg: "#9e000022", border: "#9e000055", text: "#ff4444" },
@@ -111,7 +111,7 @@ function UniversityBadge({ source }: { source: string }) {
   );
 }
 
-// ── Drill Detail Panel ────────────────────────────────────────
+// -- Drill Detail Panel ----------------------------------------
 function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: () => void }) {
   const [activeTab, setActiveTab] = useState<"overview" | "movement" | "coaching" | "training" | "videos">("overview");
   const [, navigate] = useLocation();
@@ -152,7 +152,7 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
               </span>
             </div>
             <h2 className="text-lg font-bold text-white leading-tight">{drill.name}</h2>
-            <p className="text-xs text-[#666] mt-0.5">{drill.coneCount} cones · {drill.totalDistance}</p>
+            <p className="text-xs text-[#666] mt-0.5">{drill.coneCount} cones . {drill.totalDistance}</p>
             {drill.universitySource && (
               <div className="mt-1.5">
                 <UniversityBadge source={drill.universitySource} />
@@ -428,7 +428,7 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
                         <div className="flex items-center gap-2 mt-1">
                           <span className="text-[10px] text-[#555]">{video.source}</span>
                           {video.duration && (
-                            <span className="text-[10px] text-[#555]">· {video.duration}</span>
+                            <span className="text-[10px] text-[#555]">. {video.duration}</span>
                           )}
                           <ExternalLink size={9} className="text-[#555] ml-auto" />
                         </div>
@@ -449,7 +449,7 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
                   className="flex items-center gap-2 text-xs text-[#3b82f6] hover:text-[#60a5fa] transition-colors"
                 >
                   <ExternalLink size={11} />
-                  View on ExRx.net — Speed & Agility Database
+                  View on ExRx.net -- Speed & Agility Database
                 </a>
               </div>
             )}
@@ -460,7 +460,7 @@ function DrillDetailPanel({ drill, onClose }: { drill: FootballDrill; onClose: (
   );
 }
 
-// ── Drill Card (list item) ────────────────────────────────────
+// -- Drill Card (list item) ------------------------------------
 function DrillListCard({
   drill,
   isSelected,
@@ -554,7 +554,7 @@ function DrillListCard({
   );
 }
 
-// ── Main Page ─────────────────────────────────────────────────
+// -- Main Page -------------------------------------------------
 export default function DrillsIntelligence() {
   const [, navigate] = useLocation();
   const [selectedDrill, setSelectedDrill] = useState<FootballDrill | null>(FOOTBALL_DRILLS[0]);

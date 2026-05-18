@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-// ── Mock the Supabase client ──────────────────────────────────────────────────
+// -- Mock the Supabase client --------------------------------------------------
 
 vi.mock("./supabaseClient", () => ({
   getSupabaseClient: vi.fn(() => ({
@@ -22,7 +22,7 @@ vi.mock("./supabaseClient", () => ({
   })),
 }));
 
-// ── stableUUID helper ─────────────────────────────────────────────────────────
+// -- stableUUID helper ---------------------------------------------------------
 
 describe("stableUUID", () => {
   it("should return a consistent UUID for the same seed", async () => {
@@ -58,7 +58,7 @@ describe("stableUUID", () => {
   });
 });
 
-// ── supabaseRouter structure ──────────────────────────────────────────────────
+// -- supabaseRouter structure --------------------------------------------------
 
 describe("supabaseRouter structure", () => {
   it("should export supabaseRouter", async () => {
@@ -124,7 +124,7 @@ describe("supabaseRouter structure", () => {
   });
 });
 
-// ── supabaseService helpers ───────────────────────────────────────────────────
+// -- supabaseService helpers ---------------------------------------------------
 
 describe("supabaseService exports", () => {
   it("should export all required CRUD helpers", async () => {
@@ -155,7 +155,7 @@ describe("supabaseService exports", () => {
   });
 });
 
-// ── Input validation ──────────────────────────────────────────────────────────
+// -- Input validation ----------------------------------------------------------
 
 describe("supabaseRouter input validation", () => {
   it("drills.save requires a non-empty name", async () => {
@@ -229,7 +229,7 @@ describe("supabaseRouter input validation", () => {
   });
 });
 
-// ── getOwnerSeed fallback ─────────────────────────────────────────────────────
+// -- getOwnerSeed fallback -----------------------------------------------------
 
 describe("owner seed fallback", () => {
   it("stableUUID produces same output for anonymous seed", async () => {

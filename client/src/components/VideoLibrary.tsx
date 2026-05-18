@@ -1,13 +1,13 @@
 // ============================================================
-// VideoLibrary — Training Video Storage & Playback
+// VideoLibrary -- Training Video Storage & Playback
 // Features:
-//   • Drag-drop or click-to-upload video files
-//   • Upload progress bar with chunked base64 encoding
-//   • Video grid with thumbnails, sport/drill tags, duration
-//   • Inline video player with full controls
-//   • Metadata editor: title, sport, drill, notes
-//   • Delete confirmation
-//   • Filter by sport or drill name
+//   * Drag-drop or click-to-upload video files
+//   * Upload progress bar with chunked base64 encoding
+//   * Video grid with thumbnails, sport/drill tags, duration
+//   * Inline video player with full controls
+//   * Metadata editor: title, sport, drill, notes
+//   * Delete confirmation
+//   * Filter by sport or drill name
 // ============================================================
 
 import { useState, useRef, useCallback, useEffect } from "react";
@@ -50,7 +50,7 @@ function formatSize(bytes: number | null | undefined): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-// ── Upload Zone ──────────────────────────────────────────────
+// -- Upload Zone ----------------------------------------------
 function UploadZone({
   onUpload,
   isUploading,
@@ -114,7 +114,7 @@ function UploadZone({
           <p className="text-[10px] text-center" style={{ color: "rgba(255,255,255,0.5)" }}>
             Drop video or <span style={{ color: "#8B5CF6" }}>click to upload</span>
             <br />
-            <span style={{ color: "rgba(255,255,255,0.3)" }}>MP4 · WebM · MOV · AVI · Max 120MB</span>
+            <span style={{ color: "rgba(255,255,255,0.3)" }}>MP4 . WebM . MOV . AVI . Max 120MB</span>
           </p>
         </>
       )}
@@ -122,7 +122,7 @@ function UploadZone({
   );
 }
 
-// ── Video Card ───────────────────────────────────────────────
+// -- Video Card -----------------------------------------------
 function VideoCard({
   video,
   onPlay,
@@ -324,7 +324,7 @@ function VideoCard({
   );
 }
 
-// ── Inline Video Player Modal ────────────────────────────────
+// -- Inline Video Player Modal --------------------------------
 function VideoPlayerModal({ video, onClose }: { video: VideoRecord; onClose: () => void }) {
   return (
     <motion.div
@@ -395,7 +395,7 @@ function VideoPlayerModal({ video, onClose }: { video: VideoRecord; onClose: () 
   );
 }
 
-// ── Main VideoLibrary Component ──────────────────────────────
+// -- Main VideoLibrary Component ------------------------------
 export default function VideoLibrary() {
   const [filterSport, setFilterSport] = useState("");
   const [filterDrill, setFilterDrill] = useState("");
@@ -551,7 +551,7 @@ export default function VideoLibrary() {
           <div className="flex flex-col items-center justify-center h-24 gap-2">
             <Film size={24} style={{ color: "rgba(139,92,246,0.3)" }} />
             <p className="text-[11px]" style={{ color: "rgba(255,255,255,0.3)" }}>
-              {videos.length === 0 ? "No videos yet — upload one above" : "No videos match your filter"}
+              {videos.length === 0 ? "No videos yet -- upload one above" : "No videos match your filter"}
             </p>
           </div>
         ) : (

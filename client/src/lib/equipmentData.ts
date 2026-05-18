@@ -1,7 +1,7 @@
 // ============================================================
-// equipmentData.ts — Training Equipment & Progression System
+// equipmentData.ts -- Training Equipment & Progression System
 // Equipment: Hurdles, Agility Ladder, Resistance Bands, Sled, Prowler
-// Progression: Beginner → Intermediate → Advanced → Elite
+// Progression: Beginner -> Intermediate -> Advanced -> Elite
 // ============================================================
 
 export type EquipmentType = "hurdles" | "ladder" | "bands" | "sled" | "prowler";
@@ -65,7 +65,7 @@ export interface ProgressionPlan {
   weeklySchedule: DaySchedule[];
 }
 
-// ── EQUIPMENT CATALOG ──────────────────────────────────────
+// -- EQUIPMENT CATALOG --------------------------------------
 
 export const EQUIPMENT_CATALOG: Equipment[] = [
   {
@@ -75,7 +75,7 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
     icon: "🏃",
     color: "#F59E0B",
     description:
-      "Mini speed hurdles (6–12 inch) placed between cones to enforce high knee drive and quick ground contact. Develops stride pattern and hip flexor power.",
+      "Mini speed hurdles (6-12 inch) placed between cones to enforce high knee drive and quick ground contact. Develops stride pattern and hip flexor power.",
     benefits: [
       "Improves hip flexor strength and range of motion",
       "Enforces high knee drive mechanics",
@@ -83,10 +83,10 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
       "Increases stride frequency and power",
     ],
     coachingCues: [
-      "Drive knees above hurdle height — don't shuffle under",
+      "Drive knees above hurdle height -- don't shuffle under",
       "Land on the ball of the foot, not the heel",
       "Keep arms pumping in opposition to legs",
-      "Eyes forward — don't look down at hurdles",
+      "Eyes forward -- don't look down at hurdles",
       "Minimize ground contact time between hurdles",
     ],
     loadOptions: ["6-inch", "9-inch", "12-inch", "15-inch", "18-inch"],
@@ -108,8 +108,8 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
     coachingCues: [
       "Stay on the balls of your feet throughout",
       "Keep hips low and knees slightly bent",
-      "Arms should match leg rhythm — don't let them freeze",
-      "Eyes up — trust your feet, not your eyes",
+      "Arms should match leg rhythm -- don't let them freeze",
+      "Eyes up -- trust your feet, not your eyes",
       "Accelerate out of the last rung at full speed",
     ],
     loadOptions: [
@@ -135,16 +135,16 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
       "Trains resisted sprint mechanics",
     ],
     coachingCues: [
-      "Lean into the band — don't fight it upright",
+      "Lean into the band -- don't fight it upright",
       "Drive elbows back aggressively to overcome resistance",
-      "Short, powerful ground contacts — don't overstride",
+      "Short, powerful ground contacts -- don't overstride",
       "Maintain forward shin angle on first steps",
       "On release, immediately accelerate to top speed",
     ],
     loadOptions: [
-      "Light (10–15 lbs)",
-      "Medium (20–30 lbs)",
-      "Heavy (35–50 lbs)",
+      "Light (10-15 lbs)",
+      "Medium (20-30 lbs)",
+      "Heavy (35-50 lbs)",
       "Variable (partner-held)",
     ],
   },
@@ -163,11 +163,11 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
       "Increases ground force production",
     ],
     coachingCues: [
-      "Maintain 45° forward lean — body as one unit",
+      "Maintain 45deg forward lean -- body as one unit",
       "Drive through the ground, not into it",
       "Full hip extension on every push step",
-      "Short, powerful strides — not long shuffling steps",
-      "Keep head neutral — don't look up or down",
+      "Short, powerful strides -- not long shuffling steps",
+      "Keep head neutral -- don't look up or down",
     ],
     loadOptions: [
       "10% BW (Speed)",
@@ -194,8 +194,8 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
     coachingCues: [
       "Low handles: max forward lean, drive through hips",
       "High handles: more upright, focus on leg drive",
-      "Push through the ground — imagine pushing the earth away",
-      "Breathe rhythmically — exhale on each push",
+      "Push through the ground -- imagine pushing the earth away",
+      "Breathe rhythmically -- exhale on each push",
       "Maintain consistent stride length throughout",
     ],
     loadOptions: [
@@ -208,10 +208,10 @@ export const EQUIPMENT_CATALOG: Equipment[] = [
   },
 ];
 
-// ── EQUIPMENT OVERLAYS (per drill) ────────────────────────
+// -- EQUIPMENT OVERLAYS (per drill) ------------------------
 
 export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
-  // 5-10-5 Shuttle — Hurdles between cones
+  // 5-10-5 Shuttle -- Hurdles between cones
   {
     drillId: "5-10-5",
     equipment: "hurdles",
@@ -221,7 +221,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 70, y: 50, rotation: 90 },
     ],
   },
-  // 5-10-5 Shuttle — Ladder along path
+  // 5-10-5 Shuttle -- Ladder along path
   {
     drillId: "5-10-5",
     equipment: "ladder",
@@ -234,19 +234,19 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 65, y: 50 },
     ],
   },
-  // 5-10-5 Shuttle — Sled
+  // 5-10-5 Shuttle -- Sled
   {
     drillId: "5-10-5",
     equipment: "sled",
     positions: [{ type: "sled-start", x: 50, y: 50 }],
   },
-  // 5-10-5 Shuttle — Bands
+  // 5-10-5 Shuttle -- Bands
   {
     drillId: "5-10-5",
     equipment: "bands",
     positions: [{ type: "band-anchor", x: 50, y: 70 }],
   },
-  // L-Drill — Hurdles
+  // L-Drill -- Hurdles
   {
     drillId: "l-drill",
     equipment: "hurdles",
@@ -256,7 +256,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 40, y: 30, rotation: 90 },
     ],
   },
-  // L-Drill — Ladder
+  // L-Drill -- Ladder
   {
     drillId: "l-drill",
     equipment: "ladder",
@@ -267,13 +267,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 20, y: 42 },
     ],
   },
-  // L-Drill — Prowler
+  // L-Drill -- Prowler
   {
     drillId: "l-drill",
     equipment: "prowler",
     positions: [{ type: "prowler-start", x: 20, y: 80 }],
   },
-  // T-Drill — Hurdles
+  // T-Drill -- Hurdles
   {
     drillId: "t-drill",
     equipment: "hurdles",
@@ -284,7 +284,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 70, y: 30, rotation: 90 },
     ],
   },
-  // T-Drill — Ladder
+  // T-Drill -- Ladder
   {
     drillId: "t-drill",
     equipment: "ladder",
@@ -295,13 +295,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 50, y: 35 },
     ],
   },
-  // T-Drill — Bands
+  // T-Drill -- Bands
   {
     drillId: "t-drill",
     equipment: "bands",
     positions: [{ type: "band-anchor", x: 50, y: 85 }],
   },
-  // Illinois Agility — Hurdles
+  // Illinois Agility -- Hurdles
   {
     drillId: "illinois",
     equipment: "hurdles",
@@ -311,7 +311,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 50, y: 70, rotation: 0 },
     ],
   },
-  // Illinois Agility — Ladder
+  // Illinois Agility -- Ladder
   {
     drillId: "illinois",
     equipment: "ladder",
@@ -321,13 +321,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 20, y: 40 },
     ],
   },
-  // Illinois Agility — Sled
+  // Illinois Agility -- Sled
   {
     drillId: "illinois",
     equipment: "sled",
     positions: [{ type: "sled-start", x: 20, y: 80 }],
   },
-  // Box Drill — Hurdles
+  // Box Drill -- Hurdles
   {
     drillId: "box-drill",
     equipment: "hurdles",
@@ -338,7 +338,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 70, y: 70, rotation: 225 },
     ],
   },
-  // Box Drill — Ladder
+  // Box Drill -- Ladder
   {
     drillId: "box-drill",
     equipment: "ladder",
@@ -349,13 +349,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 60, y: 45 },
     ],
   },
-  // Box Drill — Bands
+  // Box Drill -- Bands
   {
     drillId: "box-drill",
     equipment: "bands",
     positions: [{ type: "band-anchor", x: 50, y: 85 }],
   },
-  // Star Drill — Hurdles
+  // Star Drill -- Hurdles
   {
     drillId: "star-drill",
     equipment: "hurdles",
@@ -366,13 +366,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 65, y: 65, rotation: 225 },
     ],
   },
-  // Star Drill — Bands
+  // Star Drill -- Bands
   {
     drillId: "star-drill",
     equipment: "bands",
     positions: [{ type: "band-anchor", x: 50, y: 50 }],
   },
-  // W-Drill — Hurdles
+  // W-Drill -- Hurdles
   {
     drillId: "w-drill",
     equipment: "hurdles",
@@ -383,7 +383,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 70, y: 55, rotation: 90 },
     ],
   },
-  // W-Drill — Ladder
+  // W-Drill -- Ladder
   {
     drillId: "w-drill",
     equipment: "ladder",
@@ -394,25 +394,25 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "ladder-rung", x: 44, y: 75 },
     ],
   },
-  // 4-Corner — Prowler
+  // 4-Corner -- Prowler
   {
     drillId: "4-corner",
     equipment: "prowler",
     positions: [{ type: "prowler-start", x: 30, y: 70 }],
   },
-  // 4-Corner — Sled
+  // 4-Corner -- Sled
   {
     drillId: "4-corner",
     equipment: "sled",
     positions: [{ type: "sled-start", x: 30, y: 70 }],
   },
-  // 4-Corner — Bands
+  // 4-Corner -- Bands
   {
     drillId: "4-corner",
     equipment: "bands",
     positions: [{ type: "band-anchor", x: 50, y: 85 }],
   },
-  // Nebraska — Hurdles
+  // Nebraska -- Hurdles
   {
     drillId: "nebraska",
     equipment: "hurdles",
@@ -423,13 +423,13 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 80, y: 50, rotation: 90 },
     ],
   },
-  // Nebraska — Sled
+  // Nebraska -- Sled
   {
     drillId: "nebraska",
     equipment: "sled",
     positions: [{ type: "sled-start", x: 15, y: 50 }],
   },
-  // Z-Drill — Hurdles
+  // Z-Drill -- Hurdles
   {
     drillId: "z-drill",
     equipment: "hurdles",
@@ -439,7 +439,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 70, y: 70, rotation: 315 },
     ],
   },
-  // Soccer Slalom — Hurdles
+  // Soccer Slalom -- Hurdles
   {
     drillId: "soccer-slalom",
     equipment: "hurdles",
@@ -450,7 +450,7 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
       { type: "hurdle", x: 80, y: 25, rotation: 0 },
     ],
   },
-  // Soccer Slalom — Ladder
+  // Soccer Slalom -- Ladder
   {
     drillId: "soccer-slalom",
     equipment: "ladder",
@@ -464,43 +464,43 @@ export const EQUIPMENT_OVERLAYS: EquipmentOverlay[] = [
   },
 ];
 
-// ── DRILL-EQUIPMENT COMBOS ─────────────────────────────────
+// -- DRILL-EQUIPMENT COMBOS ---------------------------------
 
 export const DRILL_EQUIPMENT_COMBOS: DrillEquipmentCombos[] = [
   {
     drillId: "5-10-5",
     combos: [
-      { level: "Beginner", equipment: [], description: "Bodyweight only — master the pattern", benefit: "Technique" },
-      { level: "Intermediate", equipment: ["ladder"], description: "Ladder approach — foot speed focus", benefit: "Coordination" },
-      { level: "Advanced", equipment: ["hurdles", "bands"], description: "Hurdles + bands — power & drive", benefit: "Power" },
-      { level: "Elite", equipment: ["sled", "bands"], description: "Sled push + bands — max overload", benefit: "Strength-Speed" },
+      { level: "Beginner", equipment: [], description: "Bodyweight only -- master the pattern", benefit: "Technique" },
+      { level: "Intermediate", equipment: ["ladder"], description: "Ladder approach -- foot speed focus", benefit: "Coordination" },
+      { level: "Advanced", equipment: ["hurdles", "bands"], description: "Hurdles + bands -- power & drive", benefit: "Power" },
+      { level: "Elite", equipment: ["sled", "bands"], description: "Sled push + bands -- max overload", benefit: "Strength-Speed" },
     ],
   },
   {
     drillId: "l-drill",
     combos: [
-      { level: "Beginner", equipment: [], description: "Bodyweight — learn the L pattern", benefit: "Technique" },
-      { level: "Intermediate", equipment: ["ladder"], description: "Ladder entry — foot speed", benefit: "Coordination" },
+      { level: "Beginner", equipment: [], description: "Bodyweight -- learn the L pattern", benefit: "Technique" },
+      { level: "Intermediate", equipment: ["ladder"], description: "Ladder entry -- foot speed", benefit: "Coordination" },
       { level: "Advanced", equipment: ["hurdles", "bands"], description: "Hurdles + resistance bands", benefit: "Power" },
-      { level: "Elite", equipment: ["prowler", "bands"], description: "Prowler push + bands — elite load", benefit: "Max Power" },
+      { level: "Elite", equipment: ["prowler", "bands"], description: "Prowler push + bands -- elite load", benefit: "Max Power" },
     ],
   },
   {
     drillId: "t-drill",
     combos: [
-      { level: "Beginner", equipment: [], description: "Bodyweight — T-pattern mastery", benefit: "Technique" },
-      { level: "Intermediate", equipment: ["ladder"], description: "Ladder stem — foot speed", benefit: "Coordination" },
-      { level: "Advanced", equipment: ["bands"], description: "Resistance bands — lateral power", benefit: "Power" },
-      { level: "Elite", equipment: ["hurdles", "bands"], description: "Hurdles + bands — full overload", benefit: "Elite COD" },
+      { level: "Beginner", equipment: [], description: "Bodyweight -- T-pattern mastery", benefit: "Technique" },
+      { level: "Intermediate", equipment: ["ladder"], description: "Ladder stem -- foot speed", benefit: "Coordination" },
+      { level: "Advanced", equipment: ["bands"], description: "Resistance bands -- lateral power", benefit: "Power" },
+      { level: "Elite", equipment: ["hurdles", "bands"], description: "Hurdles + bands -- full overload", benefit: "Elite COD" },
     ],
   },
   {
     drillId: "illinois",
     combos: [
-      { level: "Beginner", equipment: [], description: "Bodyweight — learn the weave", benefit: "Technique" },
+      { level: "Beginner", equipment: [], description: "Bodyweight -- learn the weave", benefit: "Technique" },
       { level: "Intermediate", equipment: ["hurdles"], description: "Hurdles through weave cones", benefit: "Coordination" },
-      { level: "Advanced", equipment: ["hurdles", "bands"], description: "Hurdles + bands — full load", benefit: "Power" },
-      { level: "Elite", equipment: ["sled", "hurdles"], description: "Sled + hurdles — max complexity", benefit: "Elite Agility" },
+      { level: "Advanced", equipment: ["hurdles", "bands"], description: "Hurdles + bands -- full load", benefit: "Power" },
+      { level: "Elite", equipment: ["sled", "hurdles"], description: "Sled + hurdles -- max complexity", benefit: "Elite Agility" },
     ],
   },
   {
@@ -523,16 +523,16 @@ export const DRILL_EQUIPMENT_COMBOS: DrillEquipmentCombos[] = [
   },
 ];
 
-// ── PROGRESSION PLANS ─────────────────────────────────────
+// -- PROGRESSION PLANS -------------------------------------
 
 export const PROGRESSION_PLANS: ProgressionPlan[] = [
   {
     level: "Beginner",
     description:
-      "Foundation phase focusing on movement pattern mastery, body awareness, and basic change of direction mechanics. No external load — perfect technique before adding resistance.",
-    weeklyVolume: "2–3 sessions/week",
-    restBetweenReps: "60–90 sec",
-    restBetweenDrills: "3–4 min",
+      "Foundation phase focusing on movement pattern mastery, body awareness, and basic change of direction mechanics. No external load -- perfect technique before adding resistance.",
+    weeklyVolume: "2-3 sessions/week",
+    restBetweenReps: "60-90 sec",
+    restBetweenDrills: "3-4 min",
     setsPerDrill: 2,
     repsPerSet: 3,
     equipmentRecommendations: [],
@@ -566,8 +566,8 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
     description:
       "Development phase adding foot speed tools (agility ladder) and basic hurdle work. Athletes should demonstrate clean mechanics before progressing. Introduces sport-specific patterns.",
     weeklyVolume: "3 sessions/week",
-    restBetweenReps: "45–60 sec",
-    restBetweenDrills: "2–3 min",
+    restBetweenReps: "45-60 sec",
+    restBetweenDrills: "2-3 min",
     setsPerDrill: 3,
     repsPerSet: 4,
     equipmentRecommendations: ["ladder", "hurdles"],
@@ -600,8 +600,8 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
     level: "Advanced",
     description:
       "Performance phase integrating resistance bands and sled work. Athletes develop explosive power through overloaded COD patterns. High intensity with full recovery between sets.",
-    weeklyVolume: "3–4 sessions/week",
-    restBetweenReps: "30–45 sec",
+    weeklyVolume: "3-4 sessions/week",
+    restBetweenReps: "30-45 sec",
     restBetweenDrills: "2 min",
     setsPerDrill: 4,
     repsPerSet: 4,
@@ -634,7 +634,7 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
         focus: "Power Complex",
         drillIds: ["t-drill", "box-drill"],
         equipment: ["sled", "bands"],
-        notes: "Sled push into immediate COD drill. Contrast method: heavy → light → free.",
+        notes: "Sled push into immediate COD drill. Contrast method: heavy -> light -> free.",
       },
     ],
   },
@@ -642,8 +642,8 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
     level: "Elite",
     description:
       "Peak performance phase with maximum equipment complexity. Prowler pushes, heavy sled loads, and multi-equipment combinations develop elite-level power, speed, and conditioning.",
-    weeklyVolume: "4–5 sessions/week",
-    restBetweenReps: "20–30 sec",
+    weeklyVolume: "4-5 sessions/week",
+    restBetweenReps: "20-30 sec",
     restBetweenDrills: "90 sec",
     setsPerDrill: 5,
     repsPerSet: 5,
@@ -662,7 +662,7 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
         focus: "Speed-Strength",
         drillIds: ["illinois", "nebraska"],
         equipment: ["sled", "hurdles"],
-        notes: "Heavy sled (30% BW) + hurdles. Contrast: sled set → free set → time trial.",
+        notes: "Heavy sled (30% BW) + hurdles. Contrast: sled set -> free set -> time trial.",
       },
       {
         day: "Wednesday",
@@ -676,7 +676,7 @@ export const PROGRESSION_PLANS: ProgressionPlan[] = [
         focus: "Complex Agility",
         drillIds: ["star-drill", "cloverleaf", "x-drill"],
         equipment: ["hurdles", "bands", "ladder"],
-        notes: "Full equipment complex. Ladder entry → hurdles → band resistance. Elite conditioning.",
+        notes: "Full equipment complex. Ladder entry -> hurdles -> band resistance. Elite conditioning.",
       },
       {
         day: "Saturday",

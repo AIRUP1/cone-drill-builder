@@ -1,13 +1,13 @@
 // ============================================================
-// FieldEquipmentPlacer — Interactive Equipment Placement on Field
-// Design: Sports Command Center — Dark Tactical Dashboard
+// FieldEquipmentPlacer -- Interactive Equipment Placement on Field
+// Design: Sports Command Center -- Dark Tactical Dashboard
 // Features:
-//   • Click toolbar item to select equipment type
-//   • Click on field canvas to place equipment
-//   • Drag placed items to reposition
-//   • Rotate with R key or rotate button
-//   • Delete with X button or Delete key
-//   • SVG-drawn: Agility Ladder, Hurdles (set of 3/5), Sled, Prowler, Resistance Band
+//   * Click toolbar item to select equipment type
+//   * Click on field canvas to place equipment
+//   * Drag placed items to reposition
+//   * Rotate with R key or rotate button
+//   * Delete with X button or Delete key
+//   * SVG-drawn: Agility Ladder, Hurdles (set of 3/5), Sled, Prowler, Resistance Band
 // ============================================================
 
 import { useState, useRef, useCallback, useEffect } from "react";
@@ -18,7 +18,7 @@ export type FieldEquipmentType = "ladder" | "hurdle" | "sled" | "prowler" | "ban
 export interface PlacedEquipment {
   id: string;
   type: FieldEquipmentType;
-  x: number; // 0–100 percent of canvas
+  x: number; // 0-100 percent of canvas
   y: number;
   rotation: number; // degrees
 }
@@ -44,7 +44,7 @@ const EQUIP_META: Record<FieldEquipmentType, { label: string; color: string; ico
 let idCounter = 1;
 function genId() { return `eq-${Date.now()}-${idCounter++}`; }
 
-// ── SVG Equipment Renderers ──────────────────────────────────
+// -- SVG Equipment Renderers ----------------------------------
 
 function AgilityLadder({ color }: { color: string }) {
   const rungs = 8;
@@ -228,7 +228,7 @@ function EquipmentSVG({ type, color }: { type: FieldEquipmentType; color: string
   }
 }
 
-// ── Main Component ───────────────────────────────────────────
+// -- Main Component -------------------------------------------
 
 export default function FieldEquipmentPlacer({
   items,
@@ -388,7 +388,7 @@ export default function FieldEquipmentPlacer({
                   onClick={(e) => { e.stopPropagation(); deleteItem(item.id); }}
                 >
                   <circle r="12" fill="rgba(220,38,38,0.15)" stroke="rgba(220,38,38,0.6)" strokeWidth="1.5" />
-                  <text x="0" y="4" fill="#DC2626" fontSize="13" textAnchor="middle">×</text>
+                  <text x="0" y="4" fill="#DC2626" fontSize="13" textAnchor="middle">x</text>
                 </g>
               </g>
             )}
@@ -399,7 +399,7 @@ export default function FieldEquipmentPlacer({
   );
 }
 
-// ── Equipment Toolbar ────────────────────────────────────────
+// -- Equipment Toolbar ----------------------------------------
 
 interface EquipmentToolbarProps {
   activeType: FieldEquipmentType | null;
@@ -512,7 +512,7 @@ export function EquipmentToolbar({
           className="flex-shrink-0 text-[9px] ml-1 hidden sm:block"
           style={{ color: "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed, sans-serif" }}
         >
-          Click field to place · Drag to move · R to rotate · Del to remove
+          Click field to place . Drag to move . R to rotate . Del to remove
         </span>
       )}
     </div>

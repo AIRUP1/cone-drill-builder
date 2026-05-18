@@ -1,17 +1,17 @@
 /**
- * Supabase Router — unified tRPC procedures backed by Supabase.
+ * Supabase Router -- unified tRPC procedures backed by Supabase.
  *
  * Exposes all app capabilities through Supabase:
- *   sb.drills.*       — custom cone drill save/load/delete
- *   sb.media.*        — photo/video metadata sync
- *   sb.documents.*    — coach documents save/load/delete
- *   sb.notifications.*— notification log
- *   sb.social.*       — social media links
- *   sb.ai.*           — AI chat session history
- *   sb.stats          — aggregate stats across all features
+ *   sb.drills.*       -- custom cone drill save/load/delete
+ *   sb.media.*        -- photo/video metadata sync
+ *   sb.documents.*    -- coach documents save/load/delete
+ *   sb.notifications.*-- notification log
+ *   sb.social.*       -- social media links
+ *   sb.ai.*           -- AI chat session history
+ *   sb.stats          -- aggregate stats across all features
  *
  * Existing MySQL routers continue to work unchanged (dual-write strategy).
- * These procedures are additive — they don't replace existing endpoints.
+ * These procedures are additive -- they don't replace existing endpoints.
  */
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
@@ -28,7 +28,7 @@ import {
 } from "./supabaseService";
 import { storagePut } from "./storage";
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// -- Helpers -------------------------------------------------------------------
 
 function randomSuffix() {
   return Math.random().toString(36).slice(2, 8);
@@ -39,7 +39,7 @@ function getOwnerSeed(ctx: any): string {
   return ctx?.user?.openId ?? "anonymous";
 }
 
-// ── Shared input schemas ──────────────────────────────────────────────────────
+// -- Shared input schemas ------------------------------------------------------
 
 const ConeSchema = z.object({
   id: z.string(), x: z.number(), y: z.number(), label: z.string(),
@@ -48,9 +48,9 @@ const PathSchema = z.object({
   from: z.string(), to: z.string(), type: z.string(),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // DRILLS sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const drillsRouter = router({
   /** Save a custom drill to Supabase. */
@@ -95,9 +95,9 @@ const drillsRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // MEDIA sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const mediaRouter = router({
   /** Upload a photo/video to S3 and sync metadata to Supabase. */
@@ -173,9 +173,9 @@ const mediaRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // DOCUMENTS sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const documentsRouter = router({
   /** Save a coach document to Supabase. */
@@ -217,9 +217,9 @@ const documentsRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // NOTIFICATIONS sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const notificationsRouter = router({
   /** Log a notification to Supabase. */
@@ -255,9 +255,9 @@ const notificationsRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // SOCIAL LINKS sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const socialRouter = router({
   /** Save a social link. */
@@ -298,9 +298,9 @@ const socialRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // AI CHAT sub-router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const aiRouter = router({
   /** Save an AI chat session. */
@@ -354,9 +354,9 @@ const aiRouter = router({
     }),
 });
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // ROOT Supabase router
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 export const supabaseRouter = router({
   drills: drillsRouter,
@@ -374,7 +374,7 @@ export const supabaseRouter = router({
       return getAppStats(seed);
     }),
 
-  /** Health check — verifies Supabase connection. */
+  /** Health check -- verifies Supabase connection. */
   ping: publicProcedure.query(async () => {
     try {
       const { getSupabase } = await import("./supabaseService");

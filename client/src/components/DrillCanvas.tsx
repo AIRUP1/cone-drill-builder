@@ -1,15 +1,15 @@
 // ============================================================
-// DrillCanvas — Fully upgraded simulation engine
+// DrillCanvas -- Fully upgraded simulation engine
 // Features:
-//   • Per-segment duration proportional to distance
-//   • Direction-aware athlete body (rotates toward movement)
-//   • Smooth cubic bezier curves for multi-turn drills
-//   • Full persistent trail with fade
-//   • Cone flash/highlight on touch
-//   • Segment progress indicator
-//   • Movement-type dash patterns on paths
-//   • Completion overlay with stats
-//   • Equipment overlays: hurdles, ladder, bands, sled, prowler
+//   * Per-segment duration proportional to distance
+//   * Direction-aware athlete body (rotates toward movement)
+//   * Smooth cubic bezier curves for multi-turn drills
+//   * Full persistent trail with fade
+//   * Cone flash/highlight on touch
+//   * Segment progress indicator
+//   * Movement-type dash patterns on paths
+//   * Completion overlay with stats
+//   * Equipment overlays: hurdles, ladder, bands, sled, prowler
 // ============================================================
 
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -375,7 +375,7 @@ export default function DrillCanvas({
           </radialGradient>
         </defs>
 
-        {/* Field Landscape — reduced opacity when basketball video is active */}
+        {/* Field Landscape -- reduced opacity when basketball video is active */}
         <FieldLandscape
           landscape={landscape}
           opacity={landscape === "basketball" ? 0.28 : 0.9}
@@ -392,7 +392,7 @@ export default function DrillCanvas({
           />
         )}
 
-        {/* ── EQUIPMENT OVERLAYS ── */}
+        {/* -- EQUIPMENT OVERLAYS -- */}
         {equipmentOverlays.map((overlay) => {
           const color = EQUIP_COLORS[overlay.equipment];
           return overlay.positions.map((item, idx) => {
@@ -527,7 +527,7 @@ export default function DrillCanvas({
           });
         })}
 
-        {/* ── ALL PATH SEGMENTS ── */}
+        {/* -- ALL PATH SEGMENTS -- */}
         {showPath && drill && drill.path.map((seg, i) => {
           const fromCone = getCone(seg.from);
           const toCone = getCone(seg.to);
@@ -601,7 +601,7 @@ export default function DrillCanvas({
           );
         })}
 
-        {/* ── PERSISTENT TRAIL ── */}
+        {/* -- PERSISTENT TRAIL -- */}
         {trail.length > 1 && (
           <path
             d={buildTrailPath()}
@@ -614,7 +614,7 @@ export default function DrillCanvas({
           />
         )}
 
-        {/* ── CONES ── */}
+        {/* -- CONES -- */}
         {cones.map((cone) => {
           const cx = pct(cone.x, CANVAS_W);
           const cy = pct(cone.y, CANVAS_H);
@@ -656,7 +656,7 @@ export default function DrillCanvas({
           );
         })}
 
-        {/* ── CHUCKY ATHLETE AVATAR ── */}
+        {/* -- CHUCKY ATHLETE AVATAR -- */}
         {drill && (() => {
           const isSprinting = drill.path[athlete.segmentIndex]?.movement === "Sprint";
           const isMoving = isPlaying && !isComplete;
@@ -692,7 +692,7 @@ export default function DrillCanvas({
               {/* Shadow under Chucky */}
               <ellipse cx="0" cy="22" rx={halfSize * 0.7} ry="7"
                 fill="rgba(0,0,0,0.45)" />
-              {/* Chucky image — rotates to face direction of movement */}
+              {/* Chucky image -- rotates to face direction of movement */}
               <g transform={`rotate(${isMoving ? athlete.angle - 90 : -90})`}>
                 <image
                   href="https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/chucky-avatar-VirJVTrKtPcChNgbYyuvY3.webp"
@@ -728,7 +728,7 @@ export default function DrillCanvas({
           );
         })()}
 
-        {/* ── PROGRESS BAR ── */}
+        {/* -- PROGRESS BAR -- */}
         {isPlaying && !isComplete && totalDuration > 0 && (
           <g>
             <rect x="40" y={CANVAS_H - 16} width={CANVAS_W - 80} height="3"
@@ -744,7 +744,7 @@ export default function DrillCanvas({
           </g>
         )}
 
-        {/* ── SEGMENT INDICATOR ── */}
+        {/* -- SEGMENT INDICATOR -- */}
         {isPlaying && !isComplete && drill && (
           <g>
             <rect x="30" y="30" width="120" height="20" rx="3"
@@ -753,13 +753,13 @@ export default function DrillCanvas({
               fill="rgba(170,255,0,0.8)" fontSize="10"
               fontFamily="Barlow Condensed, sans-serif" fontWeight="700" letterSpacing="0.06em">
               SEG {athlete.segmentIndex + 1}/{drill.path.length}
-              {" · "}
+              {" . "}
               {drill.path[athlete.segmentIndex]?.movement?.toUpperCase()}
             </text>
           </g>
         )}
 
-        {/* ── EQUIPMENT LEGEND (top-right) ── */}
+        {/* -- EQUIPMENT LEGEND (top-right) -- */}
         {activeEquipment.length > 0 && (
           <g>
             {activeEquipment.map((eId, idx) => {
@@ -786,7 +786,7 @@ export default function DrillCanvas({
           </g>
         )}
 
-        {/* ── COMPLETION OVERLAY ── */}
+        {/* -- COMPLETION OVERLAY -- */}
         {isComplete && drill && (
           <g>
             <rect x={CANVAS_W / 2 - 140} y={CANVAS_H / 2 - 40} width="280" height="80"
@@ -801,7 +801,7 @@ export default function DrillCanvas({
               fill="rgba(255,255,255,0.6)" fontSize="12"
               fontFamily="Barlow Condensed, sans-serif" fontWeight="600"
               textAnchor="middle" letterSpacing="0.06em">
-              {drill.metrics.coneCount} CONES · {drill.metrics.directionChanges} CUTS · {elapsedSec.toFixed(1)}s
+              {drill.metrics.coneCount} CONES . {drill.metrics.directionChanges} CUTS . {elapsedSec.toFixed(1)}s
             </text>
           </g>
         )}

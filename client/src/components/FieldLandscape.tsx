@@ -1,17 +1,17 @@
 // ============================================================
-// FieldLandscape — Sport-Specific Field/Court SVG Renderer
-// Design: Sports Command Center — Dark Tactical Dashboard
+// FieldLandscape -- Sport-Specific Field/Court SVG Renderer
+// Design: Sports Command Center -- Dark Tactical Dashboard
 // Surfaces:
-//   • Football Field (NFL/NCAA)
-//   • Soccer Pitch (FIFA)
-//   • Basketball Court (NBA)
-//   • Tennis Court (hard/clay/grass)
-//   • Hockey Rink (NHL)
-//   • Track & Field
-//   • Lacrosse Field
-//   • Rugby Pitch
-//   • Baseball Diamond
-//   • Generic Turf (multi-sport)
+//   * Football Field (NFL/NCAA)
+//   * Soccer Pitch (FIFA)
+//   * Basketball Court (NBA)
+//   * Tennis Court (hard/clay/grass)
+//   * Hockey Rink (NHL)
+//   * Track & Field
+//   * Lacrosse Field
+//   * Rugby Pitch
+//   * Baseball Diamond
+//   * Generic Turf (multi-sport)
 // ============================================================
 
 import type { Sport } from "@/lib/drillData";
@@ -109,7 +109,7 @@ export default function FieldLandscape({ landscape, opacity = 1 }: FieldLandscap
   );
 }
 
-// ── FOOTBALL FIELD ──────────────────────────────────────────
+// -- FOOTBALL FIELD ------------------------------------------
 function FootballField({ colors }: { colors: typeof LANDSCAPE_COLORS.football }) {
   const lc = colors.lines;
   // Alternating dark/light yard stripes
@@ -176,7 +176,7 @@ function FootballField({ colors }: { colors: typeof LANDSCAPE_COLORS.football })
   );
 }
 
-// ── SOCCER PITCH ────────────────────────────────────────────
+// -- SOCCER PITCH --------------------------------------------
 function SoccerPitch({ colors }: { colors: typeof LANDSCAPE_COLORS.soccer }) {
   const lc = colors.lines;
   // Alternating grass stripes
@@ -230,7 +230,7 @@ function SoccerPitch({ colors }: { colors: typeof LANDSCAPE_COLORS.soccer }) {
   );
 }
 
-// ── BASKETBALL COURT ────────────────────────────────────────
+// -- BASKETBALL COURT ----------------------------------------
 function BasketballCourt({ colors }: { colors: typeof LANDSCAPE_COLORS.basketball }) {
   const lc = colors.lines;
   // Wood grain stripes
@@ -287,7 +287,7 @@ function BasketballCourt({ colors }: { colors: typeof LANDSCAPE_COLORS.basketbal
   );
 }
 
-// ── TENNIS COURT ────────────────────────────────────────────
+// -- TENNIS COURT --------------------------------------------
 function TennisCourt({ colors }: { colors: typeof LANDSCAPE_COLORS.tennis }) {
   const lc = colors.lines;
   return (
@@ -332,7 +332,7 @@ function TennisCourt({ colors }: { colors: typeof LANDSCAPE_COLORS.tennis }) {
   );
 }
 
-// ── HOCKEY RINK ─────────────────────────────────────────────
+// -- HOCKEY RINK ---------------------------------------------
 function HockeyRink({ colors }: { colors: typeof LANDSCAPE_COLORS.hockey }) {
   const lc = colors.lines;
   return (
@@ -381,7 +381,7 @@ function HockeyRink({ colors }: { colors: typeof LANDSCAPE_COLORS.hockey }) {
   );
 }
 
-// ── TRACK & FIELD ───────────────────────────────────────────
+// -- TRACK & FIELD -------------------------------------------
 function TrackField({ colors }: { colors: typeof LANDSCAPE_COLORS.track }) {
   const lc = colors.lines;
   return (
@@ -425,7 +425,7 @@ function TrackField({ colors }: { colors: typeof LANDSCAPE_COLORS.track }) {
   );
 }
 
-// ── LACROSSE FIELD ──────────────────────────────────────────
+// -- LACROSSE FIELD ------------------------------------------
 function LacrosseField({ colors }: { colors: typeof LANDSCAPE_COLORS.lacrosse }) {
   const lc = colors.lines;
   const stripes = [];
@@ -461,7 +461,7 @@ function LacrosseField({ colors }: { colors: typeof LANDSCAPE_COLORS.lacrosse })
   );
 }
 
-// ── RUGBY PITCH ─────────────────────────────────────────────
+// -- RUGBY PITCH ---------------------------------------------
 function RugbyPitch({ colors }: { colors: typeof LANDSCAPE_COLORS.rugby }) {
   const lc = colors.lines;
   const stripes = [];
@@ -505,7 +505,7 @@ function RugbyPitch({ colors }: { colors: typeof LANDSCAPE_COLORS.rugby }) {
   );
 }
 
-// ── BASEBALL DIAMOND ────────────────────────────────────────
+// -- BASEBALL DIAMOND ----------------------------------------
 function BaseballDiamond({ colors }: { colors: typeof LANDSCAPE_COLORS.baseball }) {
   const lc = colors.lines;
   const cx = W * 0.5;
@@ -559,7 +559,7 @@ function BaseballDiamond({ colors }: { colors: typeof LANDSCAPE_COLORS.baseball 
   );
 }
 
-// ── GENERIC TURF ────────────────────────────────────────────
+// -- GENERIC TURF --------------------------------------------
 function GenericTurf({ colors }: { colors: typeof LANDSCAPE_COLORS.turf }) {
   const lc = colors.lines;
   const stripes = [];

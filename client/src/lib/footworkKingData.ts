@@ -1,5 +1,5 @@
 // ============================================================
-// Footwork King — Rischad Whitfield Integration
+// Footwork King -- Rischad Whitfield Integration
 // Source: YouTube @Footwork_King (10.9K subscribers)
 // "Movement Efficiency and Technique is 🔑"
 // ============================================================
@@ -50,14 +50,14 @@ export const FK_COACH = {
   philosophy: [
     "Movement Efficiency over raw athleticism",
     "Position-specific footwork progressions",
-    "Technique before speed — master the movement first",
+    "Technique before speed -- master the movement first",
     "Visual cues reinforce key concepts",
     "Feet + Function is the foundation of football performance",
   ],
 };
 
 export const FK_VIDEOS: FKVideo[] = [
-  // ── NFL STARS ──────────────────────────────────────────────
+  // -- NFL STARS ----------------------------------------------
   {
     id: "fk-nfl-elite-training",
     title: "How NFL Players Train to Become ELITE: Meet the Footwork King",
@@ -67,7 +67,7 @@ export const FK_VIDEOS: FKVideo[] = [
     duration: "5:12",
     views: "2.8M",
     description:
-      "NFL.com feature on Rischad Whitfield — how NFL stars train with the Footwork King to improve movement efficiency, footwork mechanics, and on-field production.",
+      "NFL.com feature on Rischad Whitfield -- how NFL stars train with the Footwork King to improve movement efficiency, footwork mechanics, and on-field production.",
     focalPoints: [
       "Movement efficiency over raw speed",
       "Position-specific footwork progressions",
@@ -77,11 +77,11 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-nfl-playlist",
-    title: "NFL Footwork King — Full Playlist",
+    title: "NFL Footwork King -- Full Playlist",
     url: "https://www.youtube.com/playlist?list=PLR3csRcE_Ai8X8Z9x06jfQjUUxcvCosQL",
     youtubeId: "PLR3csRcE_Ai8X8Z9x06jfQjUUxcvCosQL",
     position: "NFL Stars",
-    description: "Complete NFL Footwork King playlist — all NFL player training sessions with Rischad Whitfield.",
+    description: "Complete NFL Footwork King playlist -- all NFL player training sessions with Rischad Whitfield.",
     focalPoints: ["NFL player training", "Position-specific sessions", "Movement efficiency"],
     tags: ["NFL", "playlist", "all-positions"],
   },
@@ -92,7 +92,7 @@ export const FK_VIDEOS: FKVideo[] = [
     youtubeId: "8Qp4ey1xzPc",
     position: "All Positions",
     description:
-      "Rischad Whitfield breaks down his three golden rules of footwork — the core principles behind every drill in his system.",
+      "Rischad Whitfield breaks down his three golden rules of footwork -- the core principles behind every drill in his system.",
     focalPoints: [
       "Three golden rules of footwork",
       "Foundation principles for all positions",
@@ -101,7 +101,7 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["fundamentals", "philosophy", "all-positions", "golden-rules"],
   },
 
-  // ── RUNNING BACK ───────────────────────────────────────────
+  // -- RUNNING BACK -------------------------------------------
   {
     id: "fk-rb-movement-efficiency",
     title: "Footwork King | Running Back Drills | Movement Efficiency and Technique",
@@ -113,7 +113,7 @@ export const FK_VIDEOS: FKVideo[] = [
       "Comprehensive RB drill session covering inside running mechanics, vision, cut ability, and movement efficiency. Focal points: Can they pick and slide? Do they have the vision to be quick to hole? Do they show the ability to cut?",
     focalPoints: [
       "Inside runner: pick and slide technique",
-      "Vision — quick to the hole",
+      "Vision -- quick to the hole",
       "Cut ability and change of direction",
       "Movement efficiency for RBs",
     ],
@@ -121,13 +121,13 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-rb-footwork-mechanics",
-    title: "Running Back Footwork Mechanics — Technique, Fundamentals & Agility",
+    title: "Running Back Footwork Mechanics -- Technique, Fundamentals & Agility",
     url: "https://www.youtube.com/watch?v=tvnf6APGJPg",
     youtubeId: "tvnf6APGJPg",
     position: "Running Back",
     views: "12K",
     description:
-      "Running back footwork mechanics drill series — technique, fundamentals, and agility. Full progression from stance through cut moves.",
+      "Running back footwork mechanics drill series -- technique, fundamentals, and agility. Full progression from stance through cut moves.",
     focalPoints: [
       "RB stance and start mechanics",
       "Footwork fundamentals",
@@ -137,7 +137,7 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-rb-footwork-mechanics-2",
-    title: "Running Back Footwork Mechanics — Full Session",
+    title: "Running Back Footwork Mechanics -- Full Session",
     url: "https://www.youtube.com/watch?v=qZXXVPDuSwY",
     youtubeId: "qZXXVPDuSwY",
     position: "Running Back",
@@ -158,7 +158,7 @@ export const FK_VIDEOS: FKVideo[] = [
     youtubeId: "JkmY1bH166s",
     position: "Running Back",
     description:
-      "Footwork King trains a Tennessee Titans running back — NFL-level RB footwork session with position-specific movement drills.",
+      "Footwork King trains a Tennessee Titans running back -- NFL-level RB footwork session with position-specific movement drills.",
     focalPoints: [
       "NFL-level RB training",
       "Tennessee Titans session",
@@ -168,7 +168,7 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-rb-avoid-tackles",
-    title: "Running Backs — Make Tacklers Miss and Eliminate Head-On Collisions",
+    title: "Running Backs -- Make Tacklers Miss and Eliminate Head-On Collisions",
     url: "https://www.youtube.com/watch?v=bjqBi6qUysc",
     youtubeId: "bjqBi6qUysc",
     position: "Running Back",
@@ -183,16 +183,16 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["RB", "cone-drill", "tackle-avoidance", "4-cone"],
   },
 
-  // ── WIDE RECEIVER ──────────────────────────────────────────
+  // -- WIDE RECEIVER ------------------------------------------
   {
     id: "fk-wr-elite",
-    title: "Wide Receivers That Command Attention — The Elite WR",
+    title: "Wide Receivers That Command Attention -- The Elite WR",
     url: "https://www.youtube.com/watch?v=GTv0uwtjpVI",
     youtubeId: "GTv0uwtjpVI",
     position: "Wide Receiver",
     views: "2K",
     description:
-      "Footwork King breaks down what separates elite wide receivers — the WRs that command attention from defenses every down. Drills most WRs can't do.",
+      "Footwork King breaks down what separates elite wide receivers -- the WRs that command attention from defenses every down. Drills most WRs can't do.",
     focalPoints: [
       "Elite WR movement characteristics",
       "Drills most WRs can't do",
@@ -207,7 +207,7 @@ export const FK_VIDEOS: FKVideo[] = [
     youtubeId: "YpkXzSK_vtU",
     position: "Wide Receiver",
     description:
-      "Moving well on the field is about more than just the footwork itself — it's about the mechanics behind the movement. Full sequence breakdown.",
+      "Moving well on the field is about more than just the footwork itself -- it's about the mechanics behind the movement. Full sequence breakdown.",
     focalPoints: [
       "Mechanics behind the footwork",
       "Movement sequence breakdown",
@@ -217,7 +217,7 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-wr-handwork",
-    title: "Quick and Effective Handwork — Strike Point Accuracy for WRs and CBs",
+    title: "Quick and Effective Handwork -- Strike Point Accuracy for WRs and CBs",
     url: "https://www.youtube.com/watch?v=fX796nuG18Y",
     youtubeId: "fX796nuG18Y",
     position: "Wide Receiver",
@@ -233,7 +233,7 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["WR", "CB", "handwork", "release", "hand-speed"],
   },
 
-  // ── CORNERBACK / DEFENSIVE BACK ────────────────────────────
+  // -- CORNERBACK / DEFENSIVE BACK ----------------------------
   {
     id: "fk-cb-joe-haden",
     title: "Footwork King Training Joe Haden | Cornerback | Pittsburgh Steelers",
@@ -251,13 +251,13 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-cb-press-types",
-    title: "Focal Point: 3 Types of CB/Defenders — Press, Quick-Jam, Soft-Press",
+    title: "Focal Point: 3 Types of CB/Defenders -- Press, Quick-Jam, Soft-Press",
     url: "https://www.youtube.com/watch?v=h8NtbHKBdQk",
     youtubeId: "h8NtbHKBdQk",
     position: "Cornerback",
     views: "2.6K",
     description:
-      "Footwork King breaks down the three types of cornerback/defender coverage techniques: Press, Quick-Jam, and Soft-Press — with footwork mechanics for each.",
+      "Footwork King breaks down the three types of cornerback/defender coverage techniques: Press, Quick-Jam, and Soft-Press -- with footwork mechanics for each.",
     focalPoints: [
       "Press coverage footwork",
       "Quick-jam technique",
@@ -268,13 +268,13 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-cb-movements",
-    title: "Cornerbacks — Movements and Techniques Needed to Excel at the Position",
+    title: "Cornerbacks -- Movements and Techniques Needed to Excel at the Position",
     url: "https://www.youtube.com/watch?v=fX796nuG18Y",
     youtubeId: "fX796nuG18Y",
     position: "Cornerback",
     views: "2.6K",
     description:
-      "Complete cornerback movement and technique breakdown — all the movements and techniques needed to be proficient and excel at the CB position.",
+      "Complete cornerback movement and technique breakdown -- all the movements and techniques needed to be proficient and excel at the CB position.",
     focalPoints: [
       "CB movement requirements",
       "Technique proficiency",
@@ -283,15 +283,15 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["CB", "movements", "techniques", "position-excellence"],
   },
 
-  // ── LINEBACKER ─────────────────────────────────────────────
+  // -- LINEBACKER ---------------------------------------------
   {
     id: "fk-lb-pass-coverage",
-    title: "Footwork King | Linebacker Drills — Movement Efficiency in Pass Coverage",
+    title: "Footwork King | Linebacker Drills -- Movement Efficiency in Pass Coverage",
     url: "https://www.youtube.com/watch?v=h8NtbHKBdQk",
     youtubeId: "h8NtbHKBdQk",
     position: "Linebacker",
     description:
-      "Linebacker drill series focused on movement efficiency and technique in pass coverage — footwork mechanics for LBs dropping into coverage.",
+      "Linebacker drill series focused on movement efficiency and technique in pass coverage -- footwork mechanics for LBs dropping into coverage.",
     focalPoints: [
       "LB pass coverage footwork",
       "Movement efficiency for linebackers",
@@ -301,7 +301,7 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-lb-denzel-perryman",
-    title: "LB Drills with Denzel Perryman — Reaction, Footwork & Technique",
+    title: "LB Drills with Denzel Perryman -- Reaction, Footwork & Technique",
     url: "https://www.youtube.com/watch?v=W9KF71SHGv0",
     youtubeId: "W9KF71SHGv0",
     position: "Linebacker",
@@ -315,7 +315,7 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["LB", "NFL", "Denzel-Perryman", "reaction", "Nike"],
   },
 
-  // ── QUARTERBACK ────────────────────────────────────────────
+  // -- QUARTERBACK --------------------------------------------
   {
     id: "fk-qb-footwork",
     title: "The Best Quarterback Footwork Drills",
@@ -323,7 +323,7 @@ export const FK_VIDEOS: FKVideo[] = [
     youtubeId: "JK4TYT10eRA",
     position: "Quarterback",
     description:
-      "Footwork King breaks down the best QB footwork drills — drop mechanics, pocket movement, and throwing platform footwork.",
+      "Footwork King breaks down the best QB footwork drills -- drop mechanics, pocket movement, and throwing platform footwork.",
     focalPoints: [
       "QB drop mechanics",
       "Pocket movement footwork",
@@ -332,7 +332,7 @@ export const FK_VIDEOS: FKVideo[] = [
     tags: ["QB", "footwork", "drops", "pocket-movement"],
   },
 
-  // ── ALL POSITIONS ──────────────────────────────────────────
+  // -- ALL POSITIONS ------------------------------------------
   {
     id: "fk-cod-hecostix",
     title: "Footwork King HECOstix COD Drills",
@@ -350,13 +350,13 @@ export const FK_VIDEOS: FKVideo[] = [
   },
   {
     id: "fk-feet-function",
-    title: "Feet + Function — Visual Cues That Reinforce Key Concepts",
+    title: "Feet + Function -- Visual Cues That Reinforce Key Concepts",
     url: "https://www.youtube.com/watch?v=YpkXzSK_vtU",
     youtubeId: "YpkXzSK_vtU",
     position: "All Positions",
     views: "2.1K",
     description:
-      "Feet + Function is the key. Footwork King demonstrates visual cues that reinforce key concepts for all positions — the foundation of movement efficiency.",
+      "Feet + Function is the key. Footwork King demonstrates visual cues that reinforce key concepts for all positions -- the foundation of movement efficiency.",
     focalPoints: [
       "Feet + Function principle",
       "Visual cue reinforcement",
@@ -372,7 +372,7 @@ export const FK_VIDEOS: FKVideo[] = [
     position: "All Positions",
     views: "9.5K",
     description:
-      "Movement and coordination drill series — developing the coordination foundation that underlies all position-specific footwork.",
+      "Movement and coordination drill series -- developing the coordination foundation that underlies all position-specific footwork.",
     focalPoints: [
       "Movement coordination foundation",
       "Multi-directional coordination",

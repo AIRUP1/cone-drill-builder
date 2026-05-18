@@ -1,11 +1,11 @@
 /**
- * HudlImporter — Cone Drill Builder
+ * HudlImporter -- Cone Drill Builder
  * Import Hudl highlight clips and game film into the Cone Drill Builder library.
  *
  * Modes:
- *  1. Share Link Parser — paste any public Hudl URL to extract metadata
- *  2. Authenticated Library Scrape — log in to Hudl to scrape your full library
- *  3. Saved Imports — browse and manage all Hudl imports saved to Supabase
+ *  1. Share Link Parser -- paste any public Hudl URL to extract metadata
+ *  2. Authenticated Library Scrape -- log in to Hudl to scrape your full library
+ *  3. Saved Imports -- browse and manage all Hudl imports saved to Supabase
  */
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,7 +19,7 @@ import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { Link } from "wouter";
 
-// ── Types ────────────────────────────────────────────────────────────────────
+// -- Types --------------------------------------------------------------------
 
 type TabType = "parse" | "scrape" | "library";
 
@@ -40,7 +40,7 @@ interface ScrapedItem {
   rawMeta: Record<string, string>;
 }
 
-// ── Helpers ──────────────────────────────────────────────────────────────────
+// -- Helpers ------------------------------------------------------------------
 
 function formatDuration(seconds?: number) {
   if (!seconds) return null;
@@ -70,7 +70,7 @@ function SportBadge({ sport }: { sport?: string }) {
   );
 }
 
-// ── ItemCard ─────────────────────────────────────────────────────────────────
+// -- ItemCard -----------------------------------------------------------------
 
 function ItemCard({
   item,
@@ -215,17 +215,17 @@ function ItemCard({
   );
 }
 
-// ── Main Component ────────────────────────────────────────────────────────────
+// -- Main Component ------------------------------------------------------------
 
 export default function HudlImporter() {
   const [activeTab, setActiveTab] = useState<TabType>("parse");
 
-  // ── Parse tab state ──
+  // -- Parse tab state --
   const [shareUrl, setShareUrl] = useState("");
   const [parsedItem, setParsedItem] = useState<ScrapedItem | null>(null);
   const [parsedImported, setParsedImported] = useState(false);
 
-  // ── Scrape tab state ──
+  // -- Scrape tab state --
   const [scrapeEmail, setScrapeEmail] = useState("");
   const [scrapePassword, setScrapePassword] = useState("");
   const [scrapeTargetUrl, setScrapeTargetUrl] = useState("");
@@ -233,12 +233,12 @@ export default function HudlImporter() {
   const [importedIds, setImportedIds] = useState<Set<string>>(new Set());
   const [importingId, setImportingId] = useState<string | null>(null);
 
-  // ── Library tab state ──
+  // -- Library tab state --
   const [sportFilter, setSportFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
-  // ── tRPC ──
+  // -- tRPC --
   const utils = trpc.useUtils();
 
   const parseMutation = trpc.hudl.parseShareLink.useMutation({
@@ -287,7 +287,7 @@ export default function HudlImporter() {
       itemType: typeFilter !== "all" ? (typeFilter as any) : undefined,
     });
 
-  // ── Handlers ──
+  // -- Handlers --
 
   const handleParse = useCallback(() => {
     if (!shareUrl.trim()) return;
@@ -324,7 +324,7 @@ export default function HudlImporter() {
     }
   }, [saveMutation]);
 
-  // ── Render ────────────────────────────────────────────────────────────────
+  // -- Render ----------------------------------------------------------------
 
   const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
     { id: "parse", label: "Share Link", icon: <Link2 size={14} /> },
@@ -394,7 +394,7 @@ export default function HudlImporter() {
 
       <div className="max-w-6xl mx-auto px-4 py-6">
         <AnimatePresence mode="wait">
-          {/* ── Parse Share Link Tab ── */}
+          {/* -- Parse Share Link Tab -- */}
           {activeTab === "parse" && (
             <motion.div
               key="parse"
@@ -526,7 +526,7 @@ export default function HudlImporter() {
             </motion.div>
           )}
 
-          {/* ── Authenticated Scrape Tab ── */}
+          {/* -- Authenticated Scrape Tab -- */}
           {activeTab === "scrape" && (
             <motion.div
               key="scrape"
@@ -566,7 +566,7 @@ export default function HudlImporter() {
                       type="password"
                       value={scrapePassword}
                       onChange={(e) => setScrapePassword(e.target.value)}
-                      placeholder="••••••••"
+                      placeholder="********"
                       className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-orange-400/50 transition-colors"
                     />
                   </div>
@@ -574,7 +574,7 @@ export default function HudlImporter() {
 
                 <div className="mb-4">
                   <label className="text-xs text-white/50 mb-1 block">
-                    Target URL <span className="text-white/30">(optional — defaults to your home library)</span>
+                    Target URL <span className="text-white/30">(optional -- defaults to your home library)</span>
                   </label>
                   <input
                     type="url"
@@ -643,7 +643,7 @@ export default function HudlImporter() {
             </motion.div>
           )}
 
-          {/* ── Saved Library Tab ── */}
+          {/* -- Saved Library Tab -- */}
           {activeTab === "library" && (
             <motion.div
               key="library"

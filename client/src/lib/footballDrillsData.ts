@@ -93,11 +93,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["All Positions"],
     description:
       "The most iconic NFL Combine drill. Athletes start at the middle cone, sprint 5 yards to one side, reverse direction and sprint 10 yards to the opposite side, then sprint 5 yards back through the start. Tests explosive acceleration, deceleration, and change-of-direction ability.",
-    origin: "NFL Scouting Combine — used since the 1980s to evaluate lateral quickness and COD speed.",
+    origin: "NFL Scouting Combine -- used since the 1980s to evaluate lateral quickness and COD speed.",
     coneCount: 3,
     coneSetup: "Three cones in a straight line, 5 yards apart (total span: 10 yards).",
     totalDistance: "20 yards",
-    targetTime: { elite: "< 4.0s", good: "4.0–4.3s", average: "4.3–4.6s" },
+    targetTime: { elite: "< 4.0s", good: "4.0-4.3s", average: "4.3-4.6s" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Ankles"],
     movementPhases: [
@@ -127,27 +127,27 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Start", cue: "Explode off your fingertips — think of a sprinter's starting block." },
-      { phase: "Plant", cue: "Chop your feet 2–3 steps before the cone to set your plant foot." },
-      { phase: "Cut", cue: "Sink your hips on the cut — don't cut upright or you'll lose speed." },
-      { phase: "Arms", cue: "Opposite arm drives forward on every cut — arms create momentum." },
-      { phase: "Finish", cue: "Run THROUGH the line, not TO it — accelerate the last 2 yards." },
+      { phase: "Start", cue: "Explode off your fingertips -- think of a sprinter's starting block." },
+      { phase: "Plant", cue: "Chop your feet 2-3 steps before the cone to set your plant foot." },
+      { phase: "Cut", cue: "Sink your hips on the cut -- don't cut upright or you'll lose speed." },
+      { phase: "Arms", cue: "Opposite arm drives forward on every cut -- arms create momentum." },
+      { phase: "Finish", cue: "Run THROUGH the line, not TO it -- accelerate the last 2 yards." },
     ],
     commonErrors: [
-      "Cutting upright — leads to slipping and lost speed",
-      "Not touching the line — results in DQ at combine",
+      "Cutting upright -- leads to slipping and lost speed",
+      "Not touching the line -- results in DQ at combine",
       "Crossing feet on the cut instead of planting",
-      "Decelerating 2–3 yards before the finish",
+      "Decelerating 2-3 yards before the finish",
       "Starting with wrong foot forward for dominant side",
     ],
     trainingModule: {
       sets: 4,
       reps: 3,
-      rest: "90–120 seconds between reps, 3 min between sets",
+      rest: "90-120 seconds between reps, 3 min between sets",
       progressions: [
         "Add resistance band around waist",
-        "Weighted vest (5–10 lbs)",
-        "Reaction start — coach signals direction",
+        "Weighted vest (5-10 lbs)",
+        "Reaction start -- coach signals direction",
       ],
       regressions: [
         "Walk through the pattern first",
@@ -157,7 +157,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Pro Agility 5-10-5 — Full Technique Breakdown",
+        title: "Pro Agility 5-10-5 -- Full Technique Breakdown",
         url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
         source: "YouTube",
         coach: "Trevor Theismann",
@@ -171,7 +171,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
         duration: "4:12",
       },
       {
-        title: "How To Improve Your Pro Agility for Football — NFL Combine",
+        title: "How To Improve Your Pro Agility for Football -- NFL Combine",
         url: "https://www.youtube.com/watch?v=SVG8Qmp1sy0",
         source: "YouTube",
         duration: "5:30",
@@ -196,12 +196,12 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["All Positions"],
     description:
-      "The L-Drill tests an athlete's ability to change direction at high speed in a small space. Athletes sprint 5 yards, return, then navigate an L-shaped pattern around three cones — requiring sprinting, stopping, backpedaling, and sharp cuts in rapid succession.",
-    origin: "NFL Scouting Combine — one of the primary tests for skill position players and defensive backs.",
+      "The L-Drill tests an athlete's ability to change direction at high speed in a small space. Athletes sprint 5 yards, return, then navigate an L-shaped pattern around three cones -- requiring sprinting, stopping, backpedaling, and sharp cuts in rapid succession.",
+    origin: "NFL Scouting Combine -- one of the primary tests for skill position players and defensive backs.",
     coneCount: 3,
     coneSetup: "Three cones forming an L-shape: Cone A at start, Cone B 5 yards ahead, Cone C 5 yards to the right of Cone B.",
     totalDistance: "30 yards",
-    targetTime: { elite: "< 6.5s", good: "6.5–7.0s", average: "7.0–7.5s" },
+    targetTime: { elite: "< 6.5s", good: "6.5-7.0s", average: "7.0-7.5s" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Ankles", "Lower Back"],
     movementPhases: [
@@ -226,19 +226,19 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "L-Pattern Return",
         description: "Navigate back from Cone C around Cone B to Cone A.",
-        keyPoints: ["Tight turns — don't drift wide", "Stay on the balls of your feet", "Accelerate out of each turn"],
+        keyPoints: ["Tight turns -- don't drift wide", "Stay on the balls of your feet", "Accelerate out of each turn"],
         movementTypes: ["change_of_direction", "crossover_run", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Cone B Touch", cue: "Touch with the hand closest to the cone — saves 0.1–0.2 seconds." },
-      { phase: "L-Turn", cue: "Lean your shoulder into the turn — your body should be at 45° through the curve." },
+      { phase: "Cone B Touch", cue: "Touch with the hand closest to the cone -- saves 0.1-0.2 seconds." },
+      { phase: "L-Turn", cue: "Lean your shoulder into the turn -- your body should be at 45deg through the curve." },
       { phase: "Footwork", cue: "Use crossover steps (not shuffle) around the L-turn for maximum speed." },
-      { phase: "Eyes", cue: "Look ahead to Cone C while still approaching Cone B — anticipate the turn." },
-      { phase: "Finish", cue: "Sprint THROUGH Cone A — don't coast to the finish." },
+      { phase: "Eyes", cue: "Look ahead to Cone C while still approaching Cone B -- anticipate the turn." },
+      { phase: "Finish", cue: "Sprint THROUGH Cone A -- don't coast to the finish." },
     ],
     commonErrors: [
-      "Wide turns around the L — adds distance and time",
+      "Wide turns around the L -- adds distance and time",
       "Slowing down too early before Cone B",
       "Using wrong hand to touch the line",
       "Standing upright during the L-turn",
@@ -247,7 +247,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     trainingModule: {
       sets: 4,
       reps: 2,
-      rest: "2–3 minutes between reps",
+      rest: "2-3 minutes between reps",
       progressions: [
         "Add a reactive start (coach signals)",
         "Blindfolded approach to first cone",
@@ -261,7 +261,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "L Drill — 3 Cone Drill Technique | NFL Combine Training",
+        title: "L Drill -- 3 Cone Drill Technique | NFL Combine Training",
         url: "https://www.youtube.com/watch?v=_KtUvR2zcNU",
         source: "YouTube",
         duration: "4:22",
@@ -274,7 +274,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
         duration: "2:45",
       },
       {
-        title: "NFL Combine Drills: How to Crush the 3 Cone Drill — Izell Reese",
+        title: "NFL Combine Drills: How to Crush the 3 Cone Drill -- Izell Reese",
         url: "https://www.youtube.com/watch?v=-jDfMe_tuXU",
         source: "YouTube",
         coach: "Izell Reese",
@@ -300,11 +300,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["All Positions"],
     description:
       "A classic multi-directional agility drill forming a T-shape. Athletes sprint forward, shuffle laterally in both directions, then backpedal to start. Widely used by university programs to test lateral quickness, forward sprint, and backpedal ability in a single drill.",
-    origin: "University strength & conditioning programs — used by Alabama, Ohio State, and most D1 programs.",
+    origin: "University strength & conditioning programs -- used by Alabama, Ohio State, and most D1 programs.",
     coneCount: 4,
     coneSetup: "Cone A at start, Cone B 10 yards ahead, Cone C 5 yards left of B, Cone D 5 yards right of B (total top width: 10 yards).",
     totalDistance: "40 yards",
-    targetTime: { elite: "< 8.5s", good: "8.5–9.5s", average: "9.5–10.5s" },
+    targetTime: { elite: "< 8.5s", good: "8.5-9.5s", average: "9.5-10.5s" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Abductors"],
     secondaryMuscles: ["Calves", "Core", "Hip Adductors", "Ankles"],
     movementPhases: [
@@ -323,7 +323,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Right Shuffle",
         description: "Lateral shuffle from Cone C across to Cone D (10 yards), touch the cone.",
-        keyPoints: ["Maintain shuffle — no crossover", "Drive off inside foot", "Stay square to the line"],
+        keyPoints: ["Maintain shuffle -- no crossover", "Drive off inside foot", "Stay square to the line"],
         movementTypes: ["lateral_shuffle"],
       },
       {
@@ -340,11 +340,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Shuffle", cue: "Keep your nose over your toes — don't let your hips drift back." },
-      { phase: "Touch", cue: "Bend at the knees to touch the cone — not at the waist." },
-      { phase: "Backpedal", cue: "Short, quick steps — don't reach back with your feet." },
+      { phase: "Shuffle", cue: "Keep your nose over your toes -- don't let your hips drift back." },
+      { phase: "Touch", cue: "Bend at the knees to touch the cone -- not at the waist." },
+      { phase: "Backpedal", cue: "Short, quick steps -- don't reach back with your feet." },
       { phase: "Transition", cue: "Open your hips fully when transitioning from shuffle to backpedal." },
-      { phase: "Width", cue: "Stay in your athletic stance — feet shoulder-width apart throughout the shuffle." },
+      { phase: "Width", cue: "Stay in your athletic stance -- feet shoulder-width apart throughout the shuffle." },
     ],
     commonErrors: [
       "Crossing feet during the lateral shuffle",
@@ -356,11 +356,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     trainingModule: {
       sets: 3,
       reps: 4,
-      rest: "60–90 seconds between reps",
+      rest: "60-90 seconds between reps",
       progressions: [
         "Increase cone distance to 6 yards on each side",
         "Add a ball catch at Cone B",
-        "Reactive T-drill — coach points direction",
+        "Reactive T-drill -- coach points direction",
       ],
       regressions: [
         "Reduce top width to 3 yards per side",
@@ -370,14 +370,14 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "T Drill — Football Agility Training",
+        title: "T Drill -- Football Agility Training",
         url: "https://www.youtube.com/watch?v=MCvNd4hBK4A",
         source: "YouTube",
         coach: "Coach King",
         duration: "4:30",
       },
       {
-        title: "10 Football Agility Drills — T-Drill Breakdown",
+        title: "10 Football Agility Drills -- T-Drill Breakdown",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "6:00",
@@ -396,9 +396,9 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["DBs/LBs", "Skill Players"],
     description:
       "A reaction-based drill using 4 cones in a square. Athletes start in the center and react to a coach's signal, sprinting to the designated cone. Works multiple sports postures: change of direction, change of footwork, and change of angle. Simulates the defensive read-and-react demands of football.",
-    origin: "King Sports Training — widely adopted by D1 university defensive back coaches.",
+    origin: "King Sports Training -- widely adopted by D1 university defensive back coaches.",
     coneCount: 4,
-    coneSetup: "Four cones in a 5×5 yard square. Athlete starts in the center of the square.",
+    coneSetup: "Four cones in a 5x5 yard square. Athlete starts in the center of the square.",
     totalDistance: "Varies (reaction-based)",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Ankles"],
@@ -406,7 +406,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Athletic Stance",
         description: "Start in the center of the square in a low athletic ready position.",
-        keyPoints: ["Knees bent 30°", "Weight on balls of feet", "Eyes on coach"],
+        keyPoints: ["Knees bent 30deg", "Weight on balls of feet", "Eyes on coach"],
         movementTypes: ["acceleration"],
       },
       {
@@ -423,35 +423,35 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Stance", cue: "Stay on the balls of your feet — flat-footed athletes react 0.2s slower." },
-      { phase: "React", cue: "See it, go — don't think, just react. Trust your training." },
-      { phase: "First Step", cue: "Drop step toward the cone — don't false step in the opposite direction." },
-      { phase: "Return", cue: "Decelerate with control — don't stumble back to center." },
+      { phase: "Stance", cue: "Stay on the balls of your feet -- flat-footed athletes react 0.2s slower." },
+      { phase: "React", cue: "See it, go -- don't think, just react. Trust your training." },
+      { phase: "First Step", cue: "Drop step toward the cone -- don't false step in the opposite direction." },
+      { phase: "Return", cue: "Decelerate with control -- don't stumble back to center." },
     ],
     commonErrors: [
       "False stepping (stepping away from the target first)",
-      "Flat-footed stance — kills reaction time",
+      "Flat-footed stance -- kills reaction time",
       "Looking at feet instead of coach",
       "Slow reset after touching the cone",
     ],
     trainingModule: {
       sets: 4,
       reps: 5,
-      rest: "45–60 seconds between sets",
+      rest: "45-60 seconds between sets",
       progressions: [
-        "Increase square to 7×7 yards",
+        "Increase square to 7x7 yards",
         "Add a ball catch at each cone",
         "Two consecutive signals without returning to center",
       ],
       regressions: [
-        "Reduce to 3×3 yard square",
+        "Reduce to 3x3 yard square",
         "Pre-determine direction (no reaction element)",
         "Walk through each direction",
       ],
     },
     videos: [
       {
-        title: "X-Drill — Football Speed & Agility Training",
+        title: "X-Drill -- Football Speed & Agility Training",
         url: "https://www.youtube.com/watch?v=MCvNd4hBK4A",
         source: "YouTube",
         coach: "Coach King",
@@ -471,17 +471,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["WR/TE", "Skill Players", "DBs/LBs"],
     description:
       "Cones arranged in a W-shape force athletes to make sharp cuts around each cone. Excellent for wide receivers and defensive backs, developing the ability to accelerate, decelerate, and redirect at game speed. Multiple variations: standard (5-yard spacing), tight (3-yard), and wide (10-yard).",
-    origin: "Performance Lab of California — widely used by WR coaches at the college and pro level.",
+    origin: "Performance Lab of California -- widely used by WR coaches at the college and pro level.",
     coneCount: 5,
     coneSetup: "Five cones in a W-pattern. Bottom two cones 5 yards apart, top three cones staggered 5 yards ahead and between the bottom cones.",
-    totalDistance: "35–50 yards depending on variation",
+    totalDistance: "35-50 yards depending on variation",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Calves"],
     secondaryMuscles: ["Core", "Hip Flexors", "Ankles", "Hip Abductors"],
     movementPhases: [
       {
         name: "Entry Sprint",
         description: "Sprint from start to first cone at full speed.",
-        keyPoints: ["Drive phase — stay low first 3 steps", "Build speed into the first cut"],
+        keyPoints: ["Drive phase -- stay low first 3 steps", "Build speed into the first cut"],
         movementTypes: ["acceleration", "linear_sprint"],
       },
       {
@@ -498,13 +498,13 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Cut", cue: "Cut off the outside foot — the foot furthest from the cone." },
+      { phase: "Cut", cue: "Cut off the outside foot -- the foot furthest from the cone." },
       { phase: "Lean", cue: "Your shoulder should point toward the next cone as you cut." },
-      { phase: "Eyes", cue: "Look 2 cones ahead — anticipate the pattern, don't react to each cone." },
-      { phase: "Arms", cue: "Pump your arms hard out of each cut — they drive your acceleration." },
+      { phase: "Eyes", cue: "Look 2 cones ahead -- anticipate the pattern, don't react to each cone." },
+      { phase: "Arms", cue: "Pump your arms hard out of each cut -- they drive your acceleration." },
     ],
     commonErrors: [
-      "Cutting off the inside foot — loses power and speed",
+      "Cutting off the inside foot -- loses power and speed",
       "Drifting wide around cones instead of tight cuts",
       "Decelerating too early before each cone",
       "Looking down at feet instead of ahead",
@@ -512,7 +512,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     trainingModule: {
       sets: 3,
       reps: 4,
-      rest: "60–90 seconds between reps",
+      rest: "60-90 seconds between reps",
       progressions: [
         "Tight W-drill (3-yard spacing)",
         "Add a ball catch at the final cone",
@@ -526,13 +526,13 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "W-Drill — Football Speed & Agility Training",
+        title: "W-Drill -- Football Speed & Agility Training",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "5:00",
       },
       {
-        title: "16 Best Cone Drills — W-Drill Included",
+        title: "16 Best Cone Drills -- W-Drill Included",
         url: "https://www.youtube.com/watch?v=MCvNd4hBK4A",
         source: "YouTube",
         coach: "Coach King",
@@ -551,10 +551,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["DBs/LBs", "Skill Players", "All Positions"],
     description:
-      "Four cones in a square. Athletes sprint forward, shuffle laterally, backpedal, and shuffle back — completing a full box pattern. Develops all four movement directions used in football. Particularly beneficial for defensive backs and linebackers who must transition between all movement planes.",
-    origin: "Standard university S&C program drill — used at Alabama, Georgia, LSU, and most major programs.",
+      "Four cones in a square. Athletes sprint forward, shuffle laterally, backpedal, and shuffle back -- completing a full box pattern. Develops all four movement directions used in football. Particularly beneficial for defensive backs and linebackers who must transition between all movement planes.",
+    origin: "Standard university S&C program drill -- used at Alabama, Georgia, LSU, and most major programs.",
     coneCount: 4,
-    coneSetup: "Four cones in a 5×5 yard square.",
+    coneSetup: "Four cones in a 5x5 yard square.",
     totalDistance: "20 yards",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Abductors"],
     secondaryMuscles: ["Calves", "Core", "Hip Adductors", "Lower Back"],
@@ -585,10 +585,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Shuffle", cue: "Imagine a wall in front of you — stay square to it throughout." },
-      { phase: "Backpedal", cue: "Lean slightly forward — don't sit back or you'll slow down." },
-      { phase: "Corners", cue: "Open your hips at each corner — don't just pivot your feet." },
-      { phase: "Rhythm", cue: "Find a rhythm — the box drill should feel like a continuous flow." },
+      { phase: "Shuffle", cue: "Imagine a wall in front of you -- stay square to it throughout." },
+      { phase: "Backpedal", cue: "Lean slightly forward -- don't sit back or you'll slow down." },
+      { phase: "Corners", cue: "Open your hips at each corner -- don't just pivot your feet." },
+      { phase: "Rhythm", cue: "Find a rhythm -- the box drill should feel like a continuous flow." },
     ],
     commonErrors: [
       "Crossing feet in the shuffle",
@@ -601,26 +601,26 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       reps: 4,
       rest: "60 seconds between reps",
       progressions: [
-        "Increase square to 7×7 yards",
+        "Increase square to 7x7 yards",
         "Add spin move at one corner",
-        "Reactive box — coach calls direction at each corner",
+        "Reactive box -- coach calls direction at each corner",
       ],
       regressions: [
-        "Reduce to 3×3 yard square",
+        "Reduce to 3x3 yard square",
         "Practice each side separately",
         "Walk through the full pattern",
       ],
     },
     videos: [
       {
-        title: "Box Drill for Cornerbacks — DeMarcus Van Dyke, USF",
+        title: "Box Drill for Cornerbacks -- DeMarcus Van Dyke, USF",
         url: "https://www.youtube.com/watch?v=DwNlyWBDotg",
         source: "YouTube",
         coach: "DeMarcus Van Dyke (USF)",
         duration: "3:15",
       },
       {
-        title: "Run Faster & Cut Quicker — Box Drill Like a Pro",
+        title: "Run Faster & Cut Quicker -- Box Drill Like a Pro",
         url: "https://www.youtube.com/watch?v=vLws4AFCvjI",
         source: "YouTube",
         duration: "4:45",
@@ -644,11 +644,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["All Positions", "Skill Players"],
     description:
-      "One of the most demanding multi-directional drills. Five cones in a star pattern — one center cone and four outer cones. Athletes sprint from center to each outer cone and back, working all angles of acceleration and deceleration. Excellent for basketball, football, and soccer players.",
-    origin: "Performance Lab of California / Eddie George Five-Star Drill — popularized by NFL RB Eddie George.",
+      "One of the most demanding multi-directional drills. Five cones in a star pattern -- one center cone and four outer cones. Athletes sprint from center to each outer cone and back, working all angles of acceleration and deceleration. Excellent for basketball, football, and soccer players.",
+    origin: "Performance Lab of California / Eddie George Five-Star Drill -- popularized by NFL RB Eddie George.",
     coneCount: 5,
-    coneSetup: "Center cone with four outer cones at 5–10 yards in a star/cross pattern (N, S, E, W).",
-    totalDistance: "40–80 yards",
+    coneSetup: "Center cone with four outer cones at 5-10 yards in a star/cross pattern (N, S, E, W).",
+    totalDistance: "40-80 yards",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Ankles"],
     movementPhases: [
@@ -666,9 +666,9 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Start", cue: "Stay on the balls of your feet between spokes — ready to go any direction." },
-      { phase: "Sprint", cue: "Attack each cone — don't jog to it." },
-      { phase: "Touch", cue: "Low touch — bend your knees, not your back." },
+      { phase: "Start", cue: "Stay on the balls of your feet between spokes -- ready to go any direction." },
+      { phase: "Sprint", cue: "Attack each cone -- don't jog to it." },
+      { phase: "Touch", cue: "Low touch -- bend your knees, not your back." },
       { phase: "Return", cue: "Open your hips toward center before you start the return sprint." },
     ],
     commonErrors: [
@@ -683,7 +683,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       rest: "2 minutes between reps",
       progressions: [
         "Increase outer cone distance to 10 yards",
-        "Reactive star — coach calls which cone",
+        "Reactive star -- coach calls which cone",
         "Add a ball catch at each outer cone",
       ],
       regressions: [
@@ -694,7 +694,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Eddie George: Speed — Five-Star Drill",
+        title: "Eddie George: Speed -- Five-Star Drill",
         url: "https://www.youtube.com/watch?v=b1P1UYmfn_w",
         source: "YouTube",
         coach: "Eddie George (NFL RB)",
@@ -714,10 +714,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["DBs/LBs", "Skill Players"],
     description:
       "A complex multi-movement drill combining side shuffles, open hip runs, backpedals, and forward sprints in sequence. Named for the crown-like path through the cones. Specifically designed to replicate the movement demands of defensive backs and linebackers reading and reacting to offensive routes.",
-    origin: "Performance Lab of California — used by DB coaches at the university level.",
+    origin: "Performance Lab of California -- used by DB coaches at the university level.",
     coneCount: 5,
     coneSetup: "Five cones in a crown/arc pattern, each 5 yards apart.",
-    totalDistance: "30–40 yards",
+    totalDistance: "30-40 yards",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Hip Abductors", "Hip Adductors"],
     movementPhases: [
@@ -747,9 +747,9 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Shuffle", cue: "Keep your chest facing forward — don't rotate your torso during the shuffle." },
-      { phase: "Open Hip", cue: "Full hip rotation — your belt buckle should point toward the next cone." },
-      { phase: "Transition", cue: "Smooth transitions between movements — don't pause between phases." },
+      { phase: "Shuffle", cue: "Keep your chest facing forward -- don't rotate your torso during the shuffle." },
+      { phase: "Open Hip", cue: "Full hip rotation -- your belt buckle should point toward the next cone." },
+      { phase: "Transition", cue: "Smooth transitions between movements -- don't pause between phases." },
     ],
     commonErrors: [
       "Rotating torso during the shuffle",
@@ -764,7 +764,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       progressions: [
         "Increase cone spacing to 7 yards",
         "Add a ball catch during the backpedal",
-        "Reactive version — coach calls next movement",
+        "Reactive version -- coach calls next movement",
       ],
       regressions: [
         "Reduce to 3 cones",
@@ -774,7 +774,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Crown Drill — Multi-Movement Football Agility",
+        title: "Crown Drill -- Multi-Movement Football Agility",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "5:00",
@@ -793,7 +793,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["All Positions", "DBs/LBs"],
     description:
       "Develops the critical ability to transition in and out of a lateral shuffle at speed. Athletes sprint forward, transition to a lateral shuffle, then transition back to a forward sprint. Essential for defensive players who must change movement modes rapidly during coverage.",
-    origin: "King Sports Training — widely used in high school and college defensive back training.",
+    origin: "King Sports Training -- widely used in high school and college defensive back training.",
     coneCount: 4,
     coneSetup: "Four cones in a line, 5 yards apart.",
     totalDistance: "15 yards",
@@ -820,9 +820,9 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Transition", cue: "The transition is the drill — focus on making it seamless and fast." },
-      { phase: "Shuffle", cue: "Stay low — don't pop up when you transition to the shuffle." },
-      { phase: "Sprint", cue: "Explode out of the shuffle — don't ease into the sprint." },
+      { phase: "Transition", cue: "The transition is the drill -- focus on making it seamless and fast." },
+      { phase: "Shuffle", cue: "Stay low -- don't pop up when you transition to the shuffle." },
+      { phase: "Sprint", cue: "Explode out of the shuffle -- don't ease into the sprint." },
     ],
     commonErrors: [
       "Slowing down too much during transitions",
@@ -847,7 +847,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Run-Shuffle-Run — Football Speed Training",
+        title: "Run-Shuffle-Run -- Football Speed Training",
         url: "https://www.youtube.com/watch?v=MCvNd4hBK4A",
         source: "YouTube",
         coach: "Coach King",
@@ -867,10 +867,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["All Positions"],
     description:
       "Athletes run a figure-8 pattern around two cones placed 5 yards apart. Develops curved running mechanics, hip flexibility, and the ability to accelerate and decelerate through rounded paths. Great for all skill levels and sports.",
-    origin: "Standard agility training — used across all sports at all levels.",
+    origin: "Standard agility training -- used across all sports at all levels.",
     coneCount: 2,
     coneSetup: "Two cones 5 yards apart in a straight line.",
-    totalDistance: "30–40 yards",
+    totalDistance: "30-40 yards",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Calves"],
     secondaryMuscles: ["Core", "Hip Flexors", "Ankles"],
     movementPhases: [
@@ -883,7 +883,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     ],
     coachingCues: [
       { phase: "Curve", cue: "Lean your inside shoulder toward the cone as you curve around it." },
-      { phase: "Straight", cue: "Accelerate on the straight between cones — don't cruise." },
+      { phase: "Straight", cue: "Accelerate on the straight between cones -- don't cruise." },
       { phase: "Eyes", cue: "Look ahead to the next cone, not at the ground." },
     ],
     commonErrors: [
@@ -908,7 +908,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Figure 8 Drill — Football Agility Training",
+        title: "Figure 8 Drill -- Football Agility Training",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "4:00",
@@ -919,7 +919,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["figure-8", "beginner", "curves", "all-sports", "football", "agility"],
   },
 
-  // ── WR POSITION-SPECIFIC DRILLS ──────────────────────────────
+  // -- WR POSITION-SPECIFIC DRILLS ------------------------------
   {
     id: "wr-stem-route-drill",
     name: "WR Stem Route Drill",
@@ -929,11 +929,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["WR", "Skill Players"],
     description:
-      "Develops the ability to run a precise stem (the straight-line portion of a route) before executing a crisp break. Athletes sprint 5–10 yards on a precise stem angle, then execute a sharp route break (curl, dig, post, or corner) at the top. Used extensively by Nick Saban's Alabama receivers and Ryan Day's Ohio State WR corps.",
-    origin: "College football WR coaching — popularized by Alabama's WR coach Holmon Wiggins and Ohio State's Brian Hartline.",
+      "Develops the ability to run a precise stem (the straight-line portion of a route) before executing a crisp break. Athletes sprint 5-10 yards on a precise stem angle, then execute a sharp route break (curl, dig, post, or corner) at the top. Used extensively by Nick Saban's Alabama receivers and Ryan Day's Ohio State WR corps.",
+    origin: "College football WR coaching -- popularized by Alabama's WR coach Holmon Wiggins and Ohio State's Brian Hartline.",
     coneCount: 3,
     coneSetup: "Cone 1 at line of scrimmage, Cone 2 at 5-yard stem point, Cone 3 at 10-yard break point (offset laterally for the route direction).",
-    totalDistance: "15–20 yards",
+    totalDistance: "15-20 yards",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Core", "Ankles"],
     movementPhases: [
@@ -945,7 +945,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Stem Phase",
-        description: "Run the stem at full speed — this is when you set up the defender.",
+        description: "Run the stem at full speed -- this is when you set up the defender.",
         keyPoints: ["Maintain consistent speed", "No head fakes until break point", "Keep shoulders square"],
         movementTypes: ["linear_sprint"],
       },
@@ -957,14 +957,14 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Stem", cue: "Run the stem like you're going deep — make the DB respect your speed." },
+      { phase: "Stem", cue: "Run the stem like you're going deep -- make the DB respect your speed." },
       { phase: "Break", cue: "Chop your feet 1 step before the break, then plant and snap." },
-      { phase: "Hands", cue: "Eyes to the quarterback immediately after the break — hands ready." },
-      { phase: "Separation", cue: "Your break should be sudden, not gradual — snap it, don't curve it." },
+      { phase: "Hands", cue: "Eyes to the quarterback immediately after the break -- hands ready." },
+      { phase: "Separation", cue: "Your break should be sudden, not gradual -- snap it, don't curve it." },
     ],
     commonErrors: [
       "Rounding the break instead of snapping it",
-      "Slowing down on the stem — telegraphs the route to the DB",
+      "Slowing down on the stem -- telegraphs the route to the DB",
       "Looking for the ball before completing the break",
       "Inconsistent stem angle from rep to rep",
     ],
@@ -977,14 +977,14 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR Route Running — Stem and Break Technique",
+        title: "WR Route Running -- Stem and Break Technique",
         url: "https://www.youtube.com/watch?v=3TnBjSdFGIk",
         source: "YouTube",
         coach: "Brian Hartline (Ohio State WR Coach)",
         duration: "8:00",
       },
       {
-        title: "Alabama WR Drills — Route Running Fundamentals",
+        title: "Alabama WR Drills -- Route Running Fundamentals",
         url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
         source: "YouTube",
         duration: "6:00",
@@ -1005,10 +1005,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["WR", "Skill Players"],
     description:
       "Trains wide receivers to defeat press coverage at the line of scrimmage using footwork and hand technique. Athletes practice speed release, inside release, and outside release against a simulated press defender (cone or partner). Used heavily in LSU's Joe Brady-era offense and Clemson's Tony Elliott WR system.",
-    origin: "Developed from NFL press-coverage schemes — popularized in college by LSU's 2019 national championship offensive system.",
+    origin: "Developed from NFL press-coverage schemes -- popularized in college by LSU's 2019 national championship offensive system.",
     coneCount: 2,
     coneSetup: "Cone 1 at LOS, Cone 2 at 3 yards (simulating DB's press position). WR starts behind Cone 1.",
-    totalDistance: "10–15 yards",
+    totalDistance: "10-15 yards",
     primaryMuscles: ["Quadriceps", "Hip Flexors", "Glutes", "Calves"],
     secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
     movementPhases: [
@@ -1020,7 +1020,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Hand Swipe / Rip",
-        description: "Use hands to clear the DB's jam — rip through or swipe down on the press.",
+        description: "Use hands to clear the DB's jam -- rip through or swipe down on the press.",
         keyPoints: ["Violent hand swipe at DB's wrist", "Rip through with inside arm", "Protect your frame"],
         movementTypes: ["acceleration"],
       },
@@ -1032,9 +1032,9 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Setup", cue: "Threaten both gaps — make the DB guess before you commit." },
-      { phase: "Hands", cue: "Swipe down on the wrist, not the shoulder — break the jam at the source." },
-      { phase: "Release", cue: "Once you clear the press, accelerate immediately — don't coast." },
+      { phase: "Setup", cue: "Threaten both gaps -- make the DB guess before you commit." },
+      { phase: "Hands", cue: "Swipe down on the wrist, not the shoulder -- break the jam at the source." },
+      { phase: "Release", cue: "Once you clear the press, accelerate immediately -- don't coast." },
     ],
     commonErrors: [
       "Telegraphing the release direction too early",
@@ -1051,7 +1051,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR Press Release Technique — Speed, Inside & Outside",
+        title: "WR Press Release Technique -- Speed, Inside & Outside",
         url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
         source: "YouTube",
         duration: "7:30",
@@ -1061,7 +1061,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["WR", "press", "release", "coverage", "LSU", "Clemson", "hands"],
   },
 
-  // ── DB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  // -- DB POSITION-SPECIFIC DRILLS ------------------------------
   {
     id: "db-backpedal-break-drill",
     name: "DB Backpedal & Break Drill",
@@ -1071,8 +1071,8 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["DB", "DBs/LBs"],
     description:
-      "The foundational defensive back drill. Athletes backpedal 5–8 yards, then drive on a 45-degree angle to either side to simulate breaking on a thrown ball. Develops hip flip mechanics, backpedal technique, and the explosive drive step. Used daily in Alabama's Nick Saban and Georgia's Kirby Smart defensive back systems.",
-    origin: "NFL and college defensive back coaching — core drill in every DB curriculum since the 1970s.",
+      "The foundational defensive back drill. Athletes backpedal 5-8 yards, then drive on a 45-degree angle to either side to simulate breaking on a thrown ball. Develops hip flip mechanics, backpedal technique, and the explosive drive step. Used daily in Alabama's Nick Saban and Georgia's Kirby Smart defensive back systems.",
+    origin: "NFL and college defensive back coaching -- core drill in every DB curriculum since the 1970s.",
     coneCount: 3,
     coneSetup: "Cone 1 at start, Cone 2 at 7 yards directly behind (backpedal depth), Cone 3 at 45-degree angle 5 yards from Cone 2.",
     totalDistance: "15 yards",
@@ -1087,7 +1087,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Hip Flip",
-        description: "Rotate hips to transition from backpedal to drive — the most critical technical moment.",
+        description: "Rotate hips to transition from backpedal to drive -- the most critical technical moment.",
         keyPoints: ["Drop the hip to the break side", "Plant the foot simultaneously", "Shoulders stay level"],
         movementTypes: ["hip_rotation", "change_of_direction"],
       },
@@ -1099,16 +1099,16 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Backpedal", cue: "Stay connected to the ground — short, choppy steps, not long strides." },
-      { phase: "Hip Flip", cue: "Drop the hip, don't turn the shoulders — hips lead the break." },
-      { phase: "Drive", cue: "Your first step after the flip should be your fastest — attack the ball." },
+      { phase: "Backpedal", cue: "Stay connected to the ground -- short, choppy steps, not long strides." },
+      { phase: "Hip Flip", cue: "Drop the hip, don't turn the shoulders -- hips lead the break." },
+      { phase: "Drive", cue: "Your first step after the flip should be your fastest -- attack the ball." },
       { phase: "Eyes", cue: "Keep your eyes on the QB's release point, not the receiver's hands." },
     ],
     commonErrors: [
-      "Crossing feet during backpedal — causes stumbling",
+      "Crossing feet during backpedal -- causes stumbling",
       "Turning shoulders instead of flipping hips",
       "Peeking at the receiver during backpedal",
-      "Flat-footed backpedal — loses explosion on the break",
+      "Flat-footed backpedal -- loses explosion on the break",
     ],
     trainingModule: {
       sets: 4,
@@ -1119,14 +1119,14 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "DB Backpedal and Break — Alabama Defensive Back Drills",
+        title: "DB Backpedal and Break -- Alabama Defensive Back Drills",
         url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
         source: "YouTube",
         coach: "Nick Saban DB System",
         duration: "5:00",
       },
       {
-        title: "Georgia Bulldogs DB Technique — Backpedal Fundamentals",
+        title: "Georgia Bulldogs DB Technique -- Backpedal Fundamentals",
         url: "https://www.youtube.com/watch?v=Jb0oyAaR4Ks",
         source: "YouTube",
         duration: "6:30",
@@ -1145,8 +1145,8 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["DB", "DBs/LBs"],
     description:
-      "A series of 4 cones where DBs alternate between backpedaling and driving forward, executing a hip flip at each cone. Develops the ability to change direction multiple times in rapid succession — simulating zone coverage reads where the DB must react to multiple route combinations. Signature drill in Ohio State's Kerry Coombs DB system.",
-    origin: "Ohio State defensive back curriculum under Kerry Coombs — adopted widely across Power Five programs.",
+      "A series of 4 cones where DBs alternate between backpedaling and driving forward, executing a hip flip at each cone. Develops the ability to change direction multiple times in rapid succession -- simulating zone coverage reads where the DB must react to multiple route combinations. Signature drill in Ohio State's Kerry Coombs DB system.",
+    origin: "Ohio State defensive back curriculum under Kerry Coombs -- adopted widely across Power Five programs.",
     coneCount: 4,
     coneSetup: "Four cones in a straight line, 5 yards apart. DB starts at Cone 1, backpedals to Cone 2, drives to Cone 3, backpedals to Cone 4.",
     totalDistance: "15 yards (multiple direction changes)",
@@ -1160,22 +1160,22 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
         movementTypes: ["backpedal"],
       },
       {
-        name: "Hip Flip 1 → Drive",
+        name: "Hip Flip 1 -> Drive",
         description: "At Cone 2, flip hips and drive forward to Cone 3.",
         keyPoints: ["Explosive hip flip", "Crossover step first", "Accelerate through Cone 3"],
         movementTypes: ["hip_rotation", "change_of_direction", "acceleration"],
       },
       {
-        name: "Hip Flip 2 → Backpedal",
+        name: "Hip Flip 2 -> Backpedal",
         description: "At Cone 3, flip hips back into backpedal and continue to Cone 4.",
         keyPoints: ["Smooth transition", "Don't lose momentum", "Stay on toes"],
         movementTypes: ["hip_rotation", "change_of_direction", "backpedal"],
       },
     ],
     coachingCues: [
-      { phase: "Transition", cue: "Each flip should be a single movement — not two steps." },
-      { phase: "Hips", cue: "Lead with the hips on every transition — your feet follow your hips." },
-      { phase: "Tempo", cue: "Maintain your backpedal tempo — don't rush or slow down between cones." },
+      { phase: "Transition", cue: "Each flip should be a single movement -- not two steps." },
+      { phase: "Hips", cue: "Lead with the hips on every transition -- your feet follow your hips." },
+      { phase: "Tempo", cue: "Maintain your backpedal tempo -- don't rush or slow down between cones." },
     ],
     commonErrors: [
       "Two-stepping the hip flip instead of one explosive movement",
@@ -1191,7 +1191,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Ohio State DB Hip Flip Drill — Kerry Coombs System",
+        title: "Ohio State DB Hip Flip Drill -- Kerry Coombs System",
         url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
         source: "YouTube",
         coach: "Kerry Coombs (Ohio State DB Coach)",
@@ -1202,7 +1202,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["DB", "hip-flip", "weave", "coverage", "Ohio-State", "zone", "backpedal"],
   },
 
-  // ── QB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  // -- QB POSITION-SPECIFIC DRILLS ------------------------------
   {
     id: "qb-drop-mechanics-drill",
     name: "QB 3-5-7 Step Drop Drill",
@@ -1213,16 +1213,16 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["QB", "RB/QB"],
     description:
       "Trains the three fundamental QB drop mechanics: 3-step (quick game), 5-step (intermediate routes), and 7-step (deep routes). Athletes execute each drop to a cone marker, focusing on weight transfer, footwork timing, and the hitch step at the top of the drop. Used in Oregon's spread offense system and Michigan's pro-style QB development.",
-    origin: "Fundamental QB coaching — used in every level of football from Pop Warner to the NFL.",
+    origin: "Fundamental QB coaching -- used in every level of football from Pop Warner to the NFL.",
     coneCount: 3,
     coneSetup: "Cone 1 at center (snap point), Cone 2 at 4.5 yards (3-step depth), Cone 3 at 7.5 yards (5-step depth). Optional Cone 4 at 10.5 yards for 7-step.",
-    totalDistance: "10–15 yards",
+    totalDistance: "10-15 yards",
     primaryMuscles: ["Quadriceps", "Glutes", "Core", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Hamstrings", "Ankles"],
     movementPhases: [
       {
         name: "Snap & First Step",
-        description: "Catch the snap (or simulate) and take the first step back — this sets the entire drop rhythm.",
+        description: "Catch the snap (or simulate) and take the first step back -- this sets the entire drop rhythm.",
         keyPoints: ["First step is always with the back foot", "Gain depth immediately", "Shoulders stay square"],
         movementTypes: ["backpedal", "acceleration"],
       },
@@ -1240,14 +1240,14 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "First Step", cue: "Your first step sets everything — it must be back foot, full depth." },
-      { phase: "Drop", cue: "Gain depth on every step — don't shuffle, stride." },
-      { phase: "Hitch", cue: "The hitch is a weight transfer, not a pause — it should be explosive." },
+      { phase: "First Step", cue: "Your first step sets everything -- it must be back foot, full depth." },
+      { phase: "Drop", cue: "Gain depth on every step -- don't shuffle, stride." },
+      { phase: "Hitch", cue: "The hitch is a weight transfer, not a pause -- it should be explosive." },
       { phase: "Eyes", cue: "Your eyes should be downfield before your feet stop moving." },
     ],
     commonErrors: [
-      "First step with front foot — throws off entire drop timing",
-      "Inconsistent depth per step — arrives at wrong depth",
+      "First step with front foot -- throws off entire drop timing",
+      "Inconsistent depth per step -- arrives at wrong depth",
       "Flat-footed at the top of the drop",
       "Looking at feet instead of downfield",
     ],
@@ -1260,7 +1260,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "QB Drop Mechanics — 3-5-7 Step Footwork",
+        title: "QB Drop Mechanics -- 3-5-7 Step Footwork",
         url: "https://www.youtube.com/watch?v=Jb0oyAaR4Ks",
         source: "YouTube",
         duration: "9:00",
@@ -1286,10 +1286,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["QB", "RB/QB"],
     description:
       "Trains QBs to navigate a collapsing pocket, step up, and escape to either side. Four cones create a pocket boundary. The QB drops, simulates reading the field, then escapes through the designated gap. Develops the pocket awareness, lateral agility, and reset mechanics used by Deshaun Watson (Clemson) and Joe Burrow (LSU).",
-    origin: "Developed in response to spread offense pass rush schemes — popularized by Dabo Swinney's Clemson QB development program.",
+    origin: "Developed in response to spread offense pass rush schemes -- popularized by Dabo Swinney's Clemson QB development program.",
     coneCount: 4,
     coneSetup: "Four cones in a rectangle: 2 cones at 2 yards wide (pocket width), 2 cones at 5 yards depth. QB starts at the back center.",
-    totalDistance: "15–20 yards",
+    totalDistance: "15-20 yards",
     primaryMuscles: ["Quadriceps", "Glutes", "Core", "Hip Flexors"],
     secondaryMuscles: ["Calves", "Hamstrings", "Hip Abductors"],
     movementPhases: [
@@ -1301,26 +1301,26 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Pocket Reset",
-        description: "Step up in the pocket when the edge collapses — move forward within the boundary.",
+        description: "Step up in the pocket when the edge collapses -- move forward within the boundary.",
         keyPoints: ["Step up, not sideways", "Maintain throwing platform", "Don't abandon the pocket early"],
         movementTypes: ["acceleration", "change_of_direction"],
       },
       {
         name: "Escape & Extend",
         description: "When the pocket fully collapses, escape through the designated gap and extend the play.",
-        keyPoints: ["Decisive escape — no hesitation", "Eyes downfield during escape", "Protect the ball with two hands"],
+        keyPoints: ["Decisive escape -- no hesitation", "Eyes downfield during escape", "Protect the ball with two hands"],
         movementTypes: ["change_of_direction", "linear_sprint", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Pocket", cue: "The pocket is your home — don't leave it until you have to." },
-      { phase: "Step Up", cue: "Step up, not out — you want to stay in the throwing lane." },
-      { phase: "Escape", cue: "When you escape, be decisive — half-speed escapes get QBs hurt." },
+      { phase: "Pocket", cue: "The pocket is your home -- don't leave it until you have to." },
+      { phase: "Step Up", cue: "Step up, not out -- you want to stay in the throwing lane." },
+      { phase: "Escape", cue: "When you escape, be decisive -- half-speed escapes get QBs hurt." },
     ],
     commonErrors: [
       "Bailing from the pocket too early",
       "Escaping sideways instead of stepping up first",
-      "Eyes go down when escaping — missing open receivers",
+      "Eyes go down when escaping -- missing open receivers",
       "Ball security lapses during escape",
     ],
     trainingModule: {
@@ -1328,11 +1328,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       reps: 4,
       rest: "60 seconds between reps",
       progressions: ["Add live pass rushers", "Throw on the run after escape", "Reaction-based escape direction"],
-      regressions: ["Walk through pocket movement", "No escape — just step-up drill", "Wider pocket boundary"],
+      regressions: ["Walk through pocket movement", "No escape -- just step-up drill", "Wider pocket boundary"],
     },
     videos: [
       {
-        title: "QB Pocket Escape Drill — Deshaun Watson Clemson Training",
+        title: "QB Pocket Escape Drill -- Deshaun Watson Clemson Training",
         url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
         source: "YouTube",
         duration: "6:00",
@@ -1342,7 +1342,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["QB", "pocket", "escape", "mobility", "Clemson", "LSU", "footwork"],
   },
 
-  // ── RB POSITION-SPECIFIC DRILLS ──────────────────────────────
+  // -- RB POSITION-SPECIFIC DRILLS ------------------------------
   {
     id: "rb-one-cut-drill",
     name: "RB One-Cut Zone Read Drill",
@@ -1353,7 +1353,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["RB", "Skill Players"],
     description:
       "Trains running backs to press the line of scrimmage, read the blocking scheme, and make a single decisive cut. Five cones simulate the offensive line gaps. The RB approaches at full speed, reads the open gap (signaled by coach), and makes one sharp cut through it. Fundamental to Alabama's and Georgia's zone-blocking run game.",
-    origin: "Zone-blocking run game — developed by Alex Gibbs and popularized in college by Nick Saban's Alabama and Kirby Smart's Georgia.",
+    origin: "Zone-blocking run game -- developed by Alex Gibbs and popularized in college by Nick Saban's Alabama and Kirby Smart's Georgia.",
     coneCount: 5,
     coneSetup: "Five cones in a line 2 yards apart (simulating OL gaps). RB starts 5 yards behind the line. Coach stands behind cones and signals the open gap.",
     totalDistance: "15 yards",
@@ -1362,34 +1362,34 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     movementPhases: [
       {
         name: "Press the Line",
-        description: "Run hard at the line of scrimmage — don't slow down to read.",
-        keyPoints: ["Attack the line at full speed", "Stay patient — don't cut early", "Keep pad level low"],
+        description: "Run hard at the line of scrimmage -- don't slow down to read.",
+        keyPoints: ["Attack the line at full speed", "Stay patient -- don't cut early", "Keep pad level low"],
         movementTypes: ["linear_sprint", "acceleration"],
       },
       {
         name: "Read the Gap",
         description: "At 2 yards from the line, identify the open gap from the coach's signal.",
-        keyPoints: ["Peripheral vision — don't stare at one gap", "Trust the blocking", "Commit to the read"],
+        keyPoints: ["Peripheral vision -- don't stare at one gap", "Trust the blocking", "Commit to the read"],
         movementTypes: ["deceleration"],
       },
       {
         name: "One Cut & Go",
         description: "Make one decisive cut through the open gap and accelerate upfield.",
-        keyPoints: ["One cut only — no dancing", "Plant outside foot", "Accelerate through the cut"],
+        keyPoints: ["One cut only -- no dancing", "Plant outside foot", "Accelerate through the cut"],
         movementTypes: ["change_of_direction", "acceleration", "linear_sprint"],
       },
     ],
     coachingCues: [
-      { phase: "Press", cue: "Make the defense think you're going straight — press the line hard." },
-      { phase: "Read", cue: "Trust the blocking — the gap will open if you're patient." },
-      { phase: "Cut", cue: "One cut and go — no dancing, no hesitation." },
+      { phase: "Press", cue: "Make the defense think you're going straight -- press the line hard." },
+      { phase: "Read", cue: "Trust the blocking -- the gap will open if you're patient." },
+      { phase: "Cut", cue: "One cut and go -- no dancing, no hesitation." },
       { phase: "Acceleration", cue: "Your cut is only as good as your acceleration after it." },
     ],
     commonErrors: [
-      "Cutting too early — before the gap opens",
-      "Multiple cuts — dancing in the backfield",
+      "Cutting too early -- before the gap opens",
+      "Multiple cuts -- dancing in the backfield",
       "Slowing down to read instead of pressing",
-      "Cutting with wrong foot — losing explosion",
+      "Cutting with wrong foot -- losing explosion",
     ],
     trainingModule: {
       sets: 4,
@@ -1400,7 +1400,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "RB Zone Read One-Cut Drill — Alabama Running Back Technique",
+        title: "RB Zone Read One-Cut Drill -- Alabama Running Back Technique",
         url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
         source: "YouTube",
         duration: "7:00",
@@ -1420,10 +1420,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["RB", "Skill Players"],
     description:
       "Develops running backs as pass catchers out of the backfield. Athletes practice flare routes, swing routes, angle routes, and wheel routes using cones as route markers. Emphasizes the transition from run-first alignment to route-running footwork. Critical in modern spread offenses like LSU's Joe Brady system and Oregon's passing attack.",
-    origin: "Modern spread offense evolution — RBs as receivers became critical in LSU's 2019 national championship season under Joe Brady.",
+    origin: "Modern spread offense evolution -- RBs as receivers became critical in LSU's 2019 national championship season under Joe Brady.",
     coneCount: 3,
     coneSetup: "Cone 1 at backfield alignment, Cone 2 at flat route depth (5 yards outside), Cone 3 at wheel route depth (15 yards upfield from Cone 2).",
-    totalDistance: "20–25 yards",
+    totalDistance: "20-25 yards",
     primaryMuscles: ["Quadriceps", "Glutes", "Hip Flexors", "Calves"],
     secondaryMuscles: ["Core", "Hamstrings", "Ankles"],
     movementPhases: [
@@ -1436,23 +1436,23 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Route Break",
         description: "Execute the route break at the designated cone (flare, angle, or wheel).",
-        keyPoints: ["Crisp break — not rounded", "Eyes to QB at break point", "Hands ready"],
+        keyPoints: ["Crisp break -- not rounded", "Eyes to QB at break point", "Hands ready"],
         movementTypes: ["change_of_direction", "hip_rotation"],
       },
       {
         name: "Catch & Run",
         description: "Catch the ball and immediately transition to run-after-catch mode.",
-        keyPoints: ["Catch with hands — not body", "Turn upfield immediately", "Protect the ball"],
+        keyPoints: ["Catch with hands -- not body", "Turn upfield immediately", "Protect the ball"],
         movementTypes: ["acceleration", "linear_sprint"],
       },
     ],
     coachingCues: [
-      { phase: "Release", cue: "Sell the run — make the LB think run before you release." },
-      { phase: "Route", cue: "Run your route like a WR — crisp breaks, not rounded." },
-      { phase: "Catch", cue: "Hands first, then turn — don't turn before you catch." },
+      { phase: "Release", cue: "Sell the run -- make the LB think run before you release." },
+      { phase: "Route", cue: "Run your route like a WR -- crisp breaks, not rounded." },
+      { phase: "Catch", cue: "Hands first, then turn -- don't turn before you catch." },
     ],
     commonErrors: [
-      "Telegraphing the route release — LBs read it immediately",
+      "Telegraphing the route release -- LBs read it immediately",
       "Rounding route breaks",
       "Catching with body instead of hands",
       "Not turning upfield quickly after the catch",
@@ -1466,7 +1466,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "RB Receiving Routes — LSU Joe Brady System",
+        title: "RB Receiving Routes -- LSU Joe Brady System",
         url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
         source: "YouTube",
         duration: "6:00",
@@ -1476,7 +1476,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["RB", "routes", "receiving", "spread", "LSU", "Oregon", "pass-catching"],
   },
 
-  // ── OL POSITION-SPECIFIC DRILLS ──────────────────────────────
+  // -- OL POSITION-SPECIFIC DRILLS ------------------------------
   {
     id: "ol-kick-slide-drill",
     name: "OL Kick Slide Pass Protection Drill",
@@ -1486,17 +1486,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["OL", "Linemen"],
     description:
-      "The foundational offensive lineman pass protection drill. Athletes practice the kick-slide movement — a lateral step sequence that maintains the pass protection arc while staying between the QB and the pass rusher. Uses cones to simulate the arc path. Core drill in Alabama's offensive line system under Kyle Flood.",
-    origin: "NFL pass protection fundamentals — used at every level of football. Popularized in college by Alabama's OL development program.",
+      "The foundational offensive lineman pass protection drill. Athletes practice the kick-slide movement -- a lateral step sequence that maintains the pass protection arc while staying between the QB and the pass rusher. Uses cones to simulate the arc path. Core drill in Alabama's offensive line system under Kyle Flood.",
+    origin: "NFL pass protection fundamentals -- used at every level of football. Popularized in college by Alabama's OL development program.",
     coneCount: 4,
     coneSetup: "Four cones in a curved arc, 2 yards apart, simulating the pass protection arc from the LOS to the QB's depth.",
-    totalDistance: "8–10 yards",
+    totalDistance: "8-10 yards",
     primaryMuscles: ["Quadriceps", "Glutes", "Hip Abductors", "Hip Adductors"],
     secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
     movementPhases: [
       {
         name: "Initial Kick Step",
-        description: "First step is a lateral kick step with the outside foot — sets the arc.",
+        description: "First step is a lateral kick step with the outside foot -- sets the arc.",
         keyPoints: ["Kick foot 6 inches outside", "Don't cross feet", "Maintain shoulder width stance"],
         movementTypes: ["lateral_shuffle", "acceleration"],
       },
@@ -1514,16 +1514,16 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Kick", cue: "Kick foot, not cross foot — never let your feet cross." },
-      { phase: "Slide", cue: "Restore your base after every kick — don't let feet get too wide." },
-      { phase: "Punch", cue: "Punch from the inside out — thumbs up, elbows in." },
-      { phase: "Balance", cue: "Stay on the balls of your feet — flat-footed linemen get beat." },
+      { phase: "Kick", cue: "Kick foot, not cross foot -- never let your feet cross." },
+      { phase: "Slide", cue: "Restore your base after every kick -- don't let feet get too wide." },
+      { phase: "Punch", cue: "Punch from the inside out -- thumbs up, elbows in." },
+      { phase: "Balance", cue: "Stay on the balls of your feet -- flat-footed linemen get beat." },
     ],
     commonErrors: [
-      "Crossing feet — creates vulnerability to speed rush",
-      "Getting too wide — loses power base",
+      "Crossing feet -- creates vulnerability to speed rush",
+      "Getting too wide -- loses power base",
       "Dropping hands between punches",
-      "Leaning forward — loses balance on counter moves",
+      "Leaning forward -- loses balance on counter moves",
     ],
     trainingModule: {
       sets: 4,
@@ -1534,7 +1534,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "OL Kick Slide Technique — Pass Protection Fundamentals",
+        title: "OL Kick Slide Technique -- Pass Protection Fundamentals",
         url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
         source: "YouTube",
         duration: "8:00",
@@ -1554,7 +1554,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["OL", "Linemen"],
     description:
       "Two linemen face each other in a 2-yard-wide box (marked by cones). One is the pass rusher, one is the blocker. The blocker must mirror every lateral movement of the rusher, staying between the rusher and the QB. Develops reactive lateral agility, hand-eye coordination, and the ability to stay in front of speed rushers. Signature drill in Ohio State's OL program under Harry Miller.",
-    origin: "NFL pass protection training — used extensively in Ohio State and Penn State OL development programs.",
+    origin: "NFL pass protection training -- used extensively in Ohio State and Penn State OL development programs.",
     coneCount: 4,
     coneSetup: "Four cones in a 2x2 yard box. Blocker starts on one side, rusher on the other. Both must stay within the box boundaries.",
     totalDistance: "In-place (2-yard box)",
@@ -1569,20 +1569,20 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Mirror Phase",
-        description: "Blocker mirrors every lateral movement of the rusher — staying centered.",
+        description: "Blocker mirrors every lateral movement of the rusher -- staying centered.",
         keyPoints: ["React to rusher's hips, not feet", "Stay square", "Don't lunge"],
         movementTypes: ["lateral_shuffle", "change_of_direction"],
       },
     ],
     coachingCues: [
-      { phase: "Read", cue: "Watch the rusher's hips — feet lie, hips don't." },
-      { phase: "Mirror", cue: "Stay square — the moment you turn your hips, you lose." },
-      { phase: "Hands", cue: "Keep hands inside — punch when the rusher commits." },
+      { phase: "Read", cue: "Watch the rusher's hips -- feet lie, hips don't." },
+      { phase: "Mirror", cue: "Stay square -- the moment you turn your hips, you lose." },
+      { phase: "Hands", cue: "Keep hands inside -- punch when the rusher commits." },
     ],
     commonErrors: [
       "Watching feet instead of hips",
       "Lunging at the rusher",
-      "Turning hips — loses leverage",
+      "Turning hips -- loses leverage",
     ],
     trainingModule: {
       sets: 4,
@@ -1593,7 +1593,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "OL Mirror Drill — Ohio State Offensive Line Technique",
+        title: "OL Mirror Drill -- Ohio State Offensive Line Technique",
         url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
         source: "YouTube",
         duration: "5:00",
@@ -1603,7 +1603,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["OL", "mirror", "pass-protection", "reactive", "Ohio-State", "Penn-State"],
   },
 
-  // ── TE/LB HYBRID DRILLS ──────────────────────────────────────
+  // -- TE/LB HYBRID DRILLS --------------------------------------
   {
     id: "te-seam-route-drill",
     name: "TE Seam Route Release Drill",
@@ -1614,7 +1614,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["TE/LB", "Skill Players"],
     description:
       "Trains tight ends to release from inline alignment and run a seam route up the hash. Athletes must defeat a simulated linebacker jam at the line, then run a vertical seam route. Develops the combination of blocking-body athleticism with receiver route-running. Central to Alabama's and Georgia's TE development under coaches like Burton Burns.",
-    origin: "Modern TE development — as TEs became hybrid receivers, seam route releases became a core drill in SEC programs.",
+    origin: "Modern TE development -- as TEs became hybrid receivers, seam route releases became a core drill in SEC programs.",
     coneCount: 3,
     coneSetup: "Cone 1 at inline TE alignment, Cone 2 at 3 yards (LB jam point), Cone 3 at 12 yards (seam depth).",
     totalDistance: "15 yards",
@@ -1630,18 +1630,18 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Seam Route",
         description: "Run the seam vertically up the hash at full speed.",
-        keyPoints: ["Stay on the hash", "Full speed — don't coast", "Eyes to QB at 10 yards"],
+        keyPoints: ["Stay on the hash", "Full speed -- don't coast", "Eyes to QB at 10 yards"],
         movementTypes: ["linear_sprint", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Release", cue: "Attack the LB's outside shoulder — force him to commit before you release." },
-      { phase: "Seam", cue: "Run the seam like a WR — full speed, on the hash." },
-      { phase: "Hands", cue: "Eyes to the QB at 10 yards — hands ready, don't look early." },
+      { phase: "Release", cue: "Attack the LB's outside shoulder -- force him to commit before you release." },
+      { phase: "Seam", cue: "Run the seam like a WR -- full speed, on the hash." },
+      { phase: "Hands", cue: "Eyes to the QB at 10 yards -- hands ready, don't look early." },
     ],
     commonErrors: [
-      "Releasing too wide — loses the seam window",
-      "Slowing down on the seam — LBs can recover",
+      "Releasing too wide -- loses the seam window",
+      "Slowing down on the seam -- LBs can recover",
       "Looking for the ball before reaching depth",
     ],
     trainingModule: {
@@ -1649,11 +1649,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       reps: 4,
       rest: "45 seconds between reps",
       progressions: ["Add live LB jam", "Run seam against zone coverage", "Add crossing route option"],
-      regressions: ["No jam — just seam route", "Reduce depth to 8 yards", "Walk the release first"],
+      regressions: ["No jam -- just seam route", "Reduce depth to 8 yards", "Walk the release first"],
     },
     videos: [
       {
-        title: "TE Seam Route — Alabama Tight End Development",
+        title: "TE Seam Route -- Alabama Tight End Development",
         url: "https://www.youtube.com/watch?v=3TnBjSdFGIk",
         source: "YouTube",
         duration: "5:30",
@@ -1673,7 +1673,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["TE/LB", "DBs/LBs"],
     description:
       "Trains linebackers to execute a zone coverage drop, read the QB's eyes, and drive on the ball. Athletes drop to a zone cone, simulate reading the QB, then drive on a 45-degree angle to either side. Develops the zone awareness and closing speed that defines elite coverage linebackers in Alabama's and Georgia's 4-2-5 defense.",
-    origin: "Zone coverage linebacker technique — core drill in Alabama's and Georgia's defensive system.",
+    origin: "Zone coverage linebacker technique -- core drill in Alabama's and Georgia's defensive system.",
     coneCount: 3,
     coneSetup: "Cone 1 at LB starting position, Cone 2 at 7-yard drop depth (zone coverage depth), Cone 3 at 45-degree drive angle (5 yards from Cone 2).",
     totalDistance: "15 yards",
@@ -1694,15 +1694,15 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
       {
         name: "Drive Phase",
-        description: "Explosive drive toward the throw point — intercept or break up the pass.",
+        description: "Explosive drive toward the throw point -- intercept or break up the pass.",
         keyPoints: ["Drive on QB's release, not the ball", "Accelerate through the catch point", "High point the ball"],
         movementTypes: ["acceleration", "linear_sprint", "change_of_direction"],
       },
     ],
     coachingCues: [
-      { phase: "Drop", cue: "Pedal at a 45 — you're covering a zone, not running backward." },
-      { phase: "Read", cue: "Eyes on the QB's throwing shoulder — that tells you where the ball is going." },
-      { phase: "Drive", cue: "Drive on the release, not the ball — you'll be late if you wait for the ball." },
+      { phase: "Drop", cue: "Pedal at a 45 -- you're covering a zone, not running backward." },
+      { phase: "Read", cue: "Eyes on the QB's throwing shoulder -- that tells you where the ball is going." },
+      { phase: "Drive", cue: "Drive on the release, not the ball -- you'll be late if you wait for the ball." },
     ],
     commonErrors: [
       "Dropping straight back instead of at 45 degrees",
@@ -1719,7 +1719,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "LB Zone Coverage Drop — Alabama Linebacker Technique",
+        title: "LB Zone Coverage Drop -- Alabama Linebacker Technique",
         url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
         source: "YouTube",
         duration: "6:00",
@@ -1729,7 +1729,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["LB", "zone", "drop", "coverage", "Alabama", "Georgia", "read"],
   },
 
-  // ── PLYOMETRIC PROGRESSIONS ──────────────────────────────────
+  // -- PLYOMETRIC PROGRESSIONS ----------------------------------
   {
     id: "plyo-depth-jump",
     name: "Depth Jump with Lateral Bound",
@@ -1739,54 +1739,54 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["All Positions"],
     description:
-      "A reactive plyometric drill combining a depth jump (stepping off a box) with an immediate lateral bound. Athletes step off a 12–18 inch box, land, and immediately explode laterally to a cone. Develops reactive strength, ground contact time reduction, and the stretch-shortening cycle. Used in Oregon's and Clemson's S&C programs for explosive power development.",
-    origin: "Soviet plyometric research (Yuri Verkhoshansky) — adopted by US college programs in the 1990s. Core drill in Oregon's and Clemson's S&C programs.",
+      "A reactive plyometric drill combining a depth jump (stepping off a box) with an immediate lateral bound. Athletes step off a 12-18 inch box, land, and immediately explode laterally to a cone. Develops reactive strength, ground contact time reduction, and the stretch-shortening cycle. Used in Oregon's and Clemson's S&C programs for explosive power development.",
+    origin: "Soviet plyometric research (Yuri Verkhoshansky) -- adopted by US college programs in the 1990s. Core drill in Oregon's and Clemson's S&C programs.",
     coneCount: 2,
-    coneSetup: "Box (12–18 inches) at start, Cone 1 at 3 yards lateral from landing zone.",
-    totalDistance: "3–5 yards lateral",
+    coneSetup: "Box (12-18 inches) at start, Cone 1 at 3 yards lateral from landing zone.",
+    totalDistance: "3-5 yards lateral",
     primaryMuscles: ["Quadriceps", "Glutes", "Calves", "Hamstrings"],
     secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
     movementPhases: [
       {
         name: "Step Off Box",
-        description: "Step (not jump) off the box — this loads the stretch-shortening cycle.",
+        description: "Step (not jump) off the box -- this loads the stretch-shortening cycle.",
         keyPoints: ["Step off, don't jump off", "Land on both feet simultaneously", "Absorb with bent knees"],
         movementTypes: ["deceleration"],
       },
       {
         name: "Ground Contact",
-        description: "Minimize ground contact time — this is the reactive element.",
+        description: "Minimize ground contact time -- this is the reactive element.",
         keyPoints: ["Ground contact under 0.2 seconds", "Immediate explosive response", "Don't pause on landing"],
         movementTypes: ["deceleration", "acceleration"],
       },
       {
         name: "Lateral Bound",
-        description: "Explosive lateral bound to the cone — single-leg push-off.",
+        description: "Explosive lateral bound to the cone -- single-leg push-off.",
         keyPoints: ["Push off outside leg", "Drive arm in bound direction", "Stick the landing"],
         movementTypes: ["lateral_shuffle", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Step Off", cue: "Step off the box — if you jump off, you lose the reactive loading." },
-      { phase: "Landing", cue: "The ground is a trampoline — touch it and explode immediately." },
-      { phase: "Bound", cue: "Drive your arm in the direction of the bound — arms create power." },
+      { phase: "Step Off", cue: "Step off the box -- if you jump off, you lose the reactive loading." },
+      { phase: "Landing", cue: "The ground is a trampoline -- touch it and explode immediately." },
+      { phase: "Bound", cue: "Drive your arm in the direction of the bound -- arms create power." },
     ],
     commonErrors: [
       "Jumping off the box instead of stepping",
-      "Pausing on landing — loses reactive effect",
-      "Landing on heels — causes knee stress",
+      "Pausing on landing -- loses reactive effect",
+      "Landing on heels -- causes knee stress",
       "Bounding without arm drive",
     ],
     trainingModule: {
       sets: 3,
       reps: 5,
-      rest: "2–3 minutes between sets (full recovery for max power)",
+      rest: "2-3 minutes between sets (full recovery for max power)",
       progressions: ["Increase box height to 24 inches", "Add direction change after bound", "Single-leg landing"],
       regressions: ["Box jump without bound first", "Reduce box height to 8 inches", "Bilateral landing only"],
     },
     videos: [
       {
-        title: "Depth Jump Plyometrics — Oregon S&C Program",
+        title: "Depth Jump Plyometrics -- Oregon S&C Program",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "5:00",
@@ -1805,18 +1805,18 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["All Positions"],
     description:
-      "Three consecutive lateral bounds between cones, developing single-leg lateral power and landing mechanics. Athletes bound from cone to cone on alternating legs, covering 3–5 yards per bound. Develops the lateral explosive power needed for cuts, shuffles, and direction changes. Core plyometric in Alabama's and Ohio State's pre-season power development.",
-    origin: "NSCA plyometric progressions — adopted by Alabama and Ohio State S&C programs for lateral power development.",
+      "Three consecutive lateral bounds between cones, developing single-leg lateral power and landing mechanics. Athletes bound from cone to cone on alternating legs, covering 3-5 yards per bound. Develops the lateral explosive power needed for cuts, shuffles, and direction changes. Core plyometric in Alabama's and Ohio State's pre-season power development.",
+    origin: "NSCA plyometric progressions -- adopted by Alabama and Ohio State S&C programs for lateral power development.",
     coneCount: 4,
-    coneSetup: "Four cones in a straight line, 3–5 yards apart. Athletes bound from cone to cone laterally.",
-    totalDistance: "9–15 yards",
+    coneSetup: "Four cones in a straight line, 3-5 yards apart. Athletes bound from cone to cone laterally.",
+    totalDistance: "9-15 yards",
     primaryMuscles: ["Glutes", "Quadriceps", "Hip Abductors", "Calves"],
     secondaryMuscles: ["Core", "Hamstrings", "Ankles"],
     movementPhases: [
       {
         name: "Loading Phase",
         description: "Single-leg squat to load the push-off leg before each bound.",
-        keyPoints: ["Bend knee to 90 degrees", "Hip hinge — not knee dominant", "Arm swing back"],
+        keyPoints: ["Bend knee to 90 degrees", "Hip hinge -- not knee dominant", "Arm swing back"],
         movementTypes: ["deceleration"],
       },
       {
@@ -1833,15 +1833,15 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Push-Off", cue: "Full hip extension — push the ground away from you." },
-      { phase: "Arm Drive", cue: "Arms create 30% of your bound distance — use them." },
-      { phase: "Landing", cue: "Stick each landing — if you can't stick it, you're not controlling the power." },
+      { phase: "Push-Off", cue: "Full hip extension -- push the ground away from you." },
+      { phase: "Arm Drive", cue: "Arms create 30% of your bound distance -- use them." },
+      { phase: "Landing", cue: "Stick each landing -- if you can't stick it, you're not controlling the power." },
     ],
     commonErrors: [
-      "Short bounds — not achieving full hip extension",
-      "Landing on heels — loses reactive power",
-      "No arm drive — reduces bound distance",
-      "Knee caving on landing — injury risk",
+      "Short bounds -- not achieving full hip extension",
+      "Landing on heels -- loses reactive power",
+      "No arm drive -- reduces bound distance",
+      "Knee caving on landing -- injury risk",
     ],
     trainingModule: {
       sets: 4,
@@ -1852,7 +1852,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Lateral Bound Series — Alabama S&C Plyometric Training",
+        title: "Lateral Bound Series -- Alabama S&C Plyometric Training",
         url: "https://www.youtube.com/watch?v=NTPv84f2ykc",
         source: "YouTube",
         duration: "4:30",
@@ -1870,11 +1870,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Intermediate",
     positions: ["All Positions"],
     description:
-      "A series of 6 mini-hurdles (6–12 inches) placed 18–24 inches apart. Athletes hop over each hurdle with both feet, minimizing ground contact time. Develops ankle stiffness, reactive power, and the rhythmic plyometric pattern used in football acceleration. Core drill in LSU's and Penn State's pre-season plyometric progressions.",
-    origin: "Track and field plyometric training — adopted by football S&C programs in the 1980s. LSU and Penn State are known for their hurdle hop progressions.",
+      "A series of 6 mini-hurdles (6-12 inches) placed 18-24 inches apart. Athletes hop over each hurdle with both feet, minimizing ground contact time. Develops ankle stiffness, reactive power, and the rhythmic plyometric pattern used in football acceleration. Core drill in LSU's and Penn State's pre-season plyometric progressions.",
+    origin: "Track and field plyometric training -- adopted by football S&C programs in the 1980s. LSU and Penn State are known for their hurdle hop progressions.",
     coneCount: 6,
-    coneSetup: "6 mini-hurdles (6–12 inches) in a straight line, 18–24 inches apart.",
-    totalDistance: "8–10 yards",
+    coneSetup: "6 mini-hurdles (6-12 inches) in a straight line, 18-24 inches apart.",
+    totalDistance: "8-10 yards",
     primaryMuscles: ["Calves", "Quadriceps", "Glutes"],
     secondaryMuscles: ["Core", "Ankles", "Hip Flexors"],
     movementPhases: [
@@ -1887,18 +1887,18 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Hop Series",
         description: "Hop over each hurdle with both feet, minimizing ground contact time.",
-        keyPoints: ["Ankles stiff — not soft", "Ground contact under 0.15 seconds", "Consistent rhythm"],
+        keyPoints: ["Ankles stiff -- not soft", "Ground contact under 0.15 seconds", "Consistent rhythm"],
         movementTypes: ["acceleration", "deceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Ankles", cue: "Stiff ankles — think of your feet as springs, not sponges." },
-      { phase: "Rhythm", cue: "Find the rhythm — it should sound like a machine gun, not random." },
-      { phase: "Arms", cue: "Arms pump in sync with each hop — they drive the rhythm." },
+      { phase: "Ankles", cue: "Stiff ankles -- think of your feet as springs, not sponges." },
+      { phase: "Rhythm", cue: "Find the rhythm -- it should sound like a machine gun, not random." },
+      { phase: "Arms", cue: "Arms pump in sync with each hop -- they drive the rhythm." },
     ],
     commonErrors: [
-      "Soft ankles — absorbs power instead of reflecting it",
-      "Inconsistent rhythm — breaks the reactive pattern",
+      "Soft ankles -- absorbs power instead of reflecting it",
+      "Inconsistent rhythm -- breaks the reactive pattern",
       "Looking down at hurdles instead of forward",
     ],
     trainingModule: {
@@ -1910,7 +1910,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Hurdle Hop Series — LSU Football Plyometric Training",
+        title: "Hurdle Hop Series -- LSU Football Plyometric Training",
         url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
         source: "YouTube",
         duration: "4:00",
@@ -1929,17 +1929,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["All Positions"],
     description:
-      "Athletes hop on a single leg to touch each of 4 cones placed in a cross pattern, returning to center between each cone. Develops unilateral leg power, balance, and the ability to absorb and redirect force on one leg — critical for cutting and change-of-direction mechanics. Used in Oregon's and Michigan's injury prevention and power development programs.",
-    origin: "Physical therapy and S&C crossover — adopted from ACL injury prevention research. Oregon and Michigan use it in their return-to-play and power development programs.",
+      "Athletes hop on a single leg to touch each of 4 cones placed in a cross pattern, returning to center between each cone. Develops unilateral leg power, balance, and the ability to absorb and redirect force on one leg -- critical for cutting and change-of-direction mechanics. Used in Oregon's and Michigan's injury prevention and power development programs.",
+    origin: "Physical therapy and S&C crossover -- adopted from ACL injury prevention research. Oregon and Michigan use it in their return-to-play and power development programs.",
     coneCount: 5,
-    coneSetup: "Center cone with 4 cones at 2 yards in each cardinal direction (forward, back, left, right) — cross pattern.",
+    coneSetup: "Center cone with 4 cones at 2 yards in each cardinal direction (forward, back, left, right) -- cross pattern.",
     totalDistance: "16 yards total (4 hops out + 4 hops back)",
     primaryMuscles: ["Quadriceps", "Glutes", "Calves", "Hamstrings"],
     secondaryMuscles: ["Core", "Ankles", "Hip Abductors"],
     movementPhases: [
       {
         name: "Center Start",
-        description: "Balance on single leg at center cone — establish stability before hopping.",
+        description: "Balance on single leg at center cone -- establish stability before hopping.",
         keyPoints: ["Soft knee", "Hip over knee over ankle", "Arms out for balance"],
         movementTypes: ["deceleration"],
       },
@@ -1957,15 +1957,15 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Balance", cue: "Own your landing — if you wobble, you're not ready for the next hop." },
-      { phase: "Knee", cue: "Knee tracks over your second toe — never let it cave in." },
-      { phase: "Hip", cue: "Drive your hip over the landing foot — don't lean away from the leg." },
+      { phase: "Balance", cue: "Own your landing -- if you wobble, you're not ready for the next hop." },
+      { phase: "Knee", cue: "Knee tracks over your second toe -- never let it cave in." },
+      { phase: "Hip", cue: "Drive your hip over the landing foot -- don't lean away from the leg." },
     ],
     commonErrors: [
       "Knee valgus (caving in) on landing",
-      "Hopping without sticking — no stability development",
+      "Hopping without sticking -- no stability development",
       "Leaning trunk away from landing leg",
-      "Rushing through — sacrificing quality for speed",
+      "Rushing through -- sacrificing quality for speed",
     ],
     trainingModule: {
       sets: 3,
@@ -1976,7 +1976,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "Single-Leg Hop Training — Oregon Football S&C",
+        title: "Single-Leg Hop Training -- Oregon Football S&C",
         url: "https://www.youtube.com/watch?v=ML7rQ31e7p0",
         source: "YouTube",
         duration: "5:30",
@@ -1986,7 +1986,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["plyometrics", "single-leg", "hop", "balance", "Oregon", "Michigan", "ACL-prevention"],
   },
 
-  // ── UNIVERSITY SIGNATURE DRILLS ──────────────────────────────
+  // -- UNIVERSITY SIGNATURE DRILLS ------------------------------
   {
     id: "alabama-bear-drill",
     name: "Alabama Bear Drill",
@@ -1997,11 +1997,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["All Positions"],
     description:
       "One of the most grueling conditioning drills in college football. Athletes sprint to each of 5 cones arranged in a cross pattern, touching each cone and returning to center. The drill is timed and repeated multiple times with short rest. Named after Bear Bryant, it tests conditioning, mental toughness, and multi-directional speed. Used in Alabama's pre-season conditioning tests.",
-    origin: "Named after legendary Alabama coach Bear Bryant — used as a conditioning benchmark in Alabama's pre-season program under Nick Saban.",
+    origin: "Named after legendary Alabama coach Bear Bryant -- used as a conditioning benchmark in Alabama's pre-season program under Nick Saban.",
     coneCount: 5,
     coneSetup: "Center cone with 4 cones at 5 yards in each cardinal direction. Athletes start at center.",
-    totalDistance: "40 yards per rep (5 trips × 5 yards + return)",
-    targetTime: { elite: "< 22s", good: "22–25s", average: "25–28s" },
+    totalDistance: "40 yards per rep (5 trips x 5 yards + return)",
+    targetTime: { elite: "< 22s", good: "22-25s", average: "25-28s" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
     movementPhases: [
@@ -2025,26 +2025,26 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Start", cue: "Explode out of center — your first step sets your time." },
-      { phase: "Touch", cue: "Touch and go — don't pause at the cone." },
-      { phase: "Mental", cue: "The last cone is where championships are made — don't slow down." },
+      { phase: "Start", cue: "Explode out of center -- your first step sets your time." },
+      { phase: "Touch", cue: "Touch and go -- don't pause at the cone." },
+      { phase: "Mental", cue: "The last cone is where championships are made -- don't slow down." },
     ],
     commonErrors: [
       "Decelerating before touching the cone",
-      "Inefficient turns at center — wasted steps",
+      "Inefficient turns at center -- wasted steps",
       "Mental fatigue on final 2 cones",
-      "Not touching the cone — results in repeat",
+      "Not touching the cone -- results in repeat",
     ],
     trainingModule: {
       sets: 3,
       reps: 1,
-      rest: "3–4 minutes between reps (full recovery)",
+      rest: "3-4 minutes between reps (full recovery)",
       progressions: ["Increase cone distance to 7 yards", "Reduce rest to 2 minutes", "Add weight vest"],
       regressions: ["Reduce to 3 cones (cross pattern)", "Reduce cone distance to 3 yards", "Walk first rep"],
     },
     videos: [
       {
-        title: "Alabama Bear Drill — Nick Saban Pre-Season Conditioning",
+        title: "Alabama Bear Drill -- Nick Saban Pre-Season Conditioning",
         url: "https://www.youtube.com/watch?v=VgBOBHqHGkI",
         source: "YouTube",
         coach: "Nick Saban (Alabama)",
@@ -2064,12 +2064,12 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Advanced",
     positions: ["All Positions"],
     description:
-      "Ohio State's signature agility test combining a sprint, lateral shuffle, backpedal, and sprint in a rectangular pattern. Athletes sprint 10 yards, shuffle 5 yards, backpedal 10 yards, and sprint back 5 yards — completing a full rectangle. Tests all four movement planes in a single timed drill. Used in Ohio State's pre-season evaluation under Ryan Day.",
-    origin: "Ohio State S&C program under Mickey Marotti — used as a pre-season evaluation and conditioning benchmark.",
+      "Ohio State's signature agility test combining a sprint, lateral shuffle, backpedal, and sprint in a rectangular pattern. Athletes sprint 10 yards, shuffle 5 yards, backpedal 10 yards, and sprint back 5 yards -- completing a full rectangle. Tests all four movement planes in a single timed drill. Used in Ohio State's pre-season evaluation under Ryan Day.",
+    origin: "Ohio State S&C program under Mickey Marotti -- used as a pre-season evaluation and conditioning benchmark.",
     coneCount: 4,
-    coneSetup: "Four cones in a rectangle: 10 yards long × 5 yards wide.",
+    coneSetup: "Four cones in a rectangle: 10 yards long x 5 yards wide.",
     totalDistance: "30 yards",
-    targetTime: { elite: "< 8s", good: "8–9s", average: "9–10.5s" },
+    targetTime: { elite: "< 8s", good: "8-9s", average: "9-10.5s" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Core", "Calves", "Hip Abductors", "Ankles"],
     movementPhases: [
@@ -2099,13 +2099,13 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Sprint", cue: "Full speed — this is a test, not a jog." },
-      { phase: "Shuffle", cue: "Stay low on the shuffle — don't pop up." },
-      { phase: "Backpedal", cue: "Controlled backpedal — don't stumble into the next corner." },
-      { phase: "Finish", cue: "Explosive transition to the final sprint — that's where time is won." },
+      { phase: "Sprint", cue: "Full speed -- this is a test, not a jog." },
+      { phase: "Shuffle", cue: "Stay low on the shuffle -- don't pop up." },
+      { phase: "Backpedal", cue: "Controlled backpedal -- don't stumble into the next corner." },
+      { phase: "Finish", cue: "Explosive transition to the final sprint -- that's where time is won." },
     ],
     commonErrors: [
-      "Slowing down on the shuffle — loses time",
+      "Slowing down on the shuffle -- loses time",
       "Stumbling on backpedal-to-sprint transition",
       "Not staying in the rectangle boundary",
     ],
@@ -2113,12 +2113,12 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       sets: 3,
       reps: 2,
       rest: "2 minutes between reps",
-      progressions: ["Increase rectangle to 12×6", "Reduce rest to 90 seconds", "Add reaction start"],
-      regressions: ["Reduce to 8×4 rectangle", "Walk the pattern first", "No backpedal — jog instead"],
+      progressions: ["Increase rectangle to 12x6", "Reduce rest to 90 seconds", "Add reaction start"],
+      regressions: ["Reduce to 8x4 rectangle", "Walk the pattern first", "No backpedal -- jog instead"],
     },
     videos: [
       {
-        title: "Ohio State Buckeye Agility Test — Ryan Day Pre-Season",
+        title: "Ohio State Buckeye Agility Test -- Ryan Day Pre-Season",
         url: "https://www.youtube.com/watch?v=OdBHFDMNvtE",
         source: "YouTube",
         coach: "Mickey Marotti (Ohio State S&C)",
@@ -2138,18 +2138,18 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Elite",
     positions: ["Skill Players", "All Positions"],
     description:
-      "LSU's signature speed development circuit combining a 40-yard dash, pro agility shuttle, and L-drill in rapid succession. Athletes complete all three drills with only 30 seconds rest between each — simulating the physical demands of the NFL Combine while building sport-specific conditioning. Used by Ed Orgeron's and Brian Kelly's LSU programs.",
-    origin: "LSU S&C program under Tommy Moffitt — designed to prepare skill players for the NFL Combine while building football-specific conditioning.",
+      "LSU's signature speed development circuit combining a 40-yard dash, pro agility shuttle, and L-drill in rapid succession. Athletes complete all three drills with only 30 seconds rest between each -- simulating the physical demands of the NFL Combine while building sport-specific conditioning. Used by Ed Orgeron's and Brian Kelly's LSU programs.",
+    origin: "LSU S&C program under Tommy Moffitt -- designed to prepare skill players for the NFL Combine while building football-specific conditioning.",
     coneCount: 5,
     coneSetup: "Combined setup: 40-yard sprint lane + 5-10-5 setup (3 cones, 5 yards apart) + L-drill setup (3 cones in L-shape).",
     totalDistance: "90+ yards total circuit",
-    targetTime: { elite: "< 3:00 total", good: "3:00–3:30", average: "3:30–4:00" },
+    targetTime: { elite: "< 3:00 total", good: "3:00-3:30", average: "3:30-4:00" },
     primaryMuscles: ["Quadriceps", "Hamstrings", "Glutes", "Hip Flexors"],
     secondaryMuscles: ["Core", "Calves", "Ankles", "Lower Back"],
     movementPhases: [
       {
         name: "40-Yard Dash",
-        description: "Full-speed 40-yard dash — sets the tone for the circuit.",
+        description: "Full-speed 40-yard dash -- sets the tone for the circuit.",
         keyPoints: ["Maximum effort", "Drive phase for first 10 yards", "Maintain form at fatigue"],
         movementTypes: ["linear_sprint", "acceleration"],
       },
@@ -2167,12 +2167,12 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "40", cue: "Set the tone — your 40 tells the circuit what kind of athlete you are." },
-      { phase: "Agility", cue: "The fatigue is the point — make sharp cuts even when you're tired." },
-      { phase: "L-Drill", cue: "Finish the circuit the way you started — full speed, no excuses." },
+      { phase: "40", cue: "Set the tone -- your 40 tells the circuit what kind of athlete you are." },
+      { phase: "Agility", cue: "The fatigue is the point -- make sharp cuts even when you're tired." },
+      { phase: "L-Drill", cue: "Finish the circuit the way you started -- full speed, no excuses." },
     ],
     commonErrors: [
-      "Pacing the 40 — defeats the purpose of the circuit",
+      "Pacing the 40 -- defeats the purpose of the circuit",
       "Sloppy cuts on the agility drills when fatigued",
       "Not completing all three drills in sequence",
     ],
@@ -2185,7 +2185,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "LSU Tiger Speed Circuit — Tommy Moffitt S&C",
+        title: "LSU Tiger Speed Circuit -- Tommy Moffitt S&C",
         url: "https://www.youtube.com/watch?v=Yw2oMvpBjGc",
         source: "YouTube",
         coach: "Tommy Moffitt (LSU S&C Director)",
@@ -2196,7 +2196,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     tags: ["LSU", "Tiger", "circuit", "conditioning", "combine-prep", "Moffitt", "elite"],
   },
 
-  // ── WR/DB DRILLS FROM PLAYBOOK ──────────────────────────────
+  // -- WR/DB DRILLS FROM PLAYBOOK ------------------------------
   {
     id: "wr-stem-plant-burst",
     name: "WR Stem, Plant & Burst Drill",
@@ -2206,10 +2206,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["WR", "WR/TE", "Skill Players"],
     description:
       "Wide receiver route-running drill focusing on the stem (approach to the defender), plant foot mechanics, and explosive burst out of the break. Combines acceleration, deceleration, and change-of-direction in a single rep. Develops the separation skill that separates elite receivers from average ones.",
-    origin: "WR/DB Playbook — Position-specific route running development drill used at the collegiate and professional level.",
+    origin: "WR/DB Playbook -- Position-specific route running development drill used at the collegiate and professional level.",
     coneCount: 4,
     coneSetup: "Two cones set 10 yards apart (line of scrimmage and break point). Two additional cones mark the release lane and the target catch zone.",
-    totalDistance: "15–20 yards per rep",
+    totalDistance: "15-20 yards per rep",
     primaryMuscles: ["Quadriceps", "Hamstrings", "Hip Flexors", "Calves"],
     secondaryMuscles: ["Glutes", "Core", "Ankles"],
     movementPhases: [
@@ -2239,17 +2239,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Stance", cue: "Explosive start — beat the jam before the DB can engage" },
-      { phase: "Stem", cue: "Sell the route — make the DB think you're going deep" },
-      { phase: "Plant", cue: "Low and drive — plant foot at 45°, drive off the outside edge" },
-      { phase: "Break", cue: "Hip rotation through the cut — don't just lean, rotate" },
-      { phase: "Burst", cue: "Eyes up immediately — locate the ball before it's thrown" },
-      { phase: "Catch", cue: "Catch at highest point — frame and tuck immediately" },
+      { phase: "Stance", cue: "Explosive start -- beat the jam before the DB can engage" },
+      { phase: "Stem", cue: "Sell the route -- make the DB think you're going deep" },
+      { phase: "Plant", cue: "Low and drive -- plant foot at 45deg, drive off the outside edge" },
+      { phase: "Break", cue: "Hip rotation through the cut -- don't just lean, rotate" },
+      { phase: "Burst", cue: "Eyes up immediately -- locate the ball before it's thrown" },
+      { phase: "Catch", cue: "Catch at highest point -- frame and tuck immediately" },
     ],
     commonErrors: [
       "Rounding the break instead of planting and driving",
       "Looking for the ball too early (tipping the route)",
-      "Not selling the stem — DB reads the break early",
+      "Not selling the stem -- DB reads the break early",
       "Dropping pad level too early before the break point",
     ],
     trainingModule: {
@@ -2261,7 +2261,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR Route Running — Stem & Plant Mechanics",
+        title: "WR Route Running -- Stem & Plant Mechanics",
         url: "https://www.youtube.com/watch?v=8YK0mMFYzBk",
         source: "YouTube",
         coach: "WR Coach",
@@ -2280,17 +2280,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
 
   {
     id: "wr-release-swat-swim",
-    name: "WR Release — Swat/Swim Technique",
+    name: "WR Release -- Swat/Swim Technique",
     shortName: "Release Drill",
     category: "WR Routes",
     difficulty: "Advanced",
     positions: ["WR", "WR/TE", "Skill Players"],
     description:
       "Focused wide receiver release drill developing the swat, swim, rip, and slice hand techniques used to defeat press coverage. Receivers practice each release move in isolation before combining them in live coverage scenarios. Sourced from the WR/DB playbook covering swat/swim, swat/slice, swat/rip, rip, slice, and two-hand fist release.",
-    origin: "WR/DB Playbook — Press coverage release techniques used at collegiate and professional level.",
+    origin: "WR/DB Playbook -- Press coverage release techniques used at collegiate and professional level.",
     coneCount: 2,
     coneSetup: "Two cones 1 yard apart marking the line of scrimmage. Partner (DB) stands at the cones to simulate press coverage.",
-    totalDistance: "5–10 yards per rep",
+    totalDistance: "5-10 yards per rep",
     primaryMuscles: ["Hip Flexors", "Core", "Calves"],
     secondaryMuscles: ["Quadriceps", "Hamstrings", "Ankles"],
     movementPhases: [
@@ -2303,7 +2303,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Release Execution",
         description: "Execute the chosen release technique (swat/swim, rip, slice, or two-hand fist).",
-        keyPoints: ["Quick hands — beat the jam in 1–2 steps", "Stay low through contact", "Maintain balance through the release"],
+        keyPoints: ["Quick hands -- beat the jam in 1-2 steps", "Stay low through contact", "Maintain balance through the release"],
         movementTypes: ["change_of_direction", "hip_rotation"],
       },
       {
@@ -2314,17 +2314,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Pre-snap", cue: "Identify press — adjust release before the snap" },
-      { phase: "Release", cue: "Beat the jam in 1–2 steps — don't let DB reset" },
-      { phase: "Swat/Swim", cue: "Swat the hands down, swim the arm over — stay low" },
-      { phase: "Rip", cue: "Rip through the inside — drive the elbow up and through" },
-      { phase: "Slice", cue: "Slice the outside — cut under the DB's arm" },
-      { phase: "Post-release", cue: "Accelerate immediately — don't admire the move" },
+      { phase: "Pre-snap", cue: "Identify press -- adjust release before the snap" },
+      { phase: "Release", cue: "Beat the jam in 1-2 steps -- don't let DB reset" },
+      { phase: "Swat/Swim", cue: "Swat the hands down, swim the arm over -- stay low" },
+      { phase: "Rip", cue: "Rip through the inside -- drive the elbow up and through" },
+      { phase: "Slice", cue: "Slice the outside -- cut under the DB's arm" },
+      { phase: "Post-release", cue: "Accelerate immediately -- don't admire the move" },
     ],
     commonErrors: [
-      "Using the same release every rep — DB adapts",
-      "Standing up through the release — stay low",
-      "Slow hands — DB resets and re-jams",
+      "Using the same release every rep -- DB adapts",
+      "Standing up through the release -- stay low",
+      "Slow hands -- DB resets and re-jams",
       "Looking at hands instead of DB chest",
     ],
     trainingModule: {
@@ -2336,7 +2336,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR Press Release Techniques — Swat, Swim, Rip",
+        title: "WR Press Release Techniques -- Swat, Swim, Rip",
         url: "https://www.youtube.com/watch?v=3Yw2oMvpBjGc",
         source: "YouTube",
         duration: "7:00",
@@ -2355,7 +2355,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["WR", "WR/TE", "Skill Players"],
     description:
       "Comprehensive wide receiver catching drill circuit covering hand position, eye focus, frame-and-tuck mechanics, and catch variations. Includes around-the-clock catches, knee catches, catch-and-roll, goal post catches, jump ball, distraction drills, and adjustment catches. Sourced directly from the WR/DB playbook catching section.",
-    origin: "WR/DB Playbook — Fundamental catching mechanics used across all levels of football.",
+    origin: "WR/DB Playbook -- Fundamental catching mechanics used across all levels of football.",
     coneCount: 2,
     coneSetup: "Minimal cone setup. Two cones mark the catch zone. Partner or JUGS machine provides balls.",
     totalDistance: "Stationary to 10 yards",
@@ -2371,7 +2371,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Hand Position",
         description: "Correct hand position based on ball location (above/below waist).",
-        keyPoints: ["Thumbs together above waist", "Pinkies together below waist", "Soft hands — give with the ball"],
+        keyPoints: ["Thumbs together above waist", "Pinkies together below waist", "Soft hands -- give with the ball"],
         movementTypes: ["deceleration"],
       },
       {
@@ -2382,12 +2382,12 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "Focus", cue: "Focus on point of ball — see the spin, catch the tip" },
-      { phase: "Hands", cue: "Catch, frame, and tuck — three steps every time" },
-      { phase: "Around the Clock", cue: "Catch at all angles — 12, 3, 6, 9 o'clock positions" },
-      { phase: "Knee Catches", cue: "Isolate hands — no body catches, hands only" },
-      { phase: "Jump Ball", cue: "Highest point — go get it at the top, not on the way down" },
-      { phase: "Distraction", cue: "Eyes on ball, not the defender — tune out the noise" },
+      { phase: "Focus", cue: "Focus on point of ball -- see the spin, catch the tip" },
+      { phase: "Hands", cue: "Catch, frame, and tuck -- three steps every time" },
+      { phase: "Around the Clock", cue: "Catch at all angles -- 12, 3, 6, 9 o'clock positions" },
+      { phase: "Knee Catches", cue: "Isolate hands -- no body catches, hands only" },
+      { phase: "Jump Ball", cue: "Highest point -- go get it at the top, not on the way down" },
+      { phase: "Distraction", cue: "Eyes on ball, not the defender -- tune out the noise" },
     ],
     commonErrors: [
       "Body catching instead of hands",
@@ -2404,7 +2404,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR Catching Mechanics — Hand Position & Frame",
+        title: "WR Catching Mechanics -- Hand Position & Frame",
         url: "https://www.youtube.com/watch?v=4Yw2oMvpBjGc",
         source: "YouTube",
         duration: "9:00",
@@ -2422,11 +2422,11 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     difficulty: "Beginner",
     positions: ["DB", "DBs/LBs", "Skill Players"],
     description:
-      "Fundamental defensive back backpedal drill developing proper technique at all angles — 45°, 90°, and 180° turns with open-hip transitions. Includes hanging backpedal walks, open-up switches with resistance bands, and speed turns. Sourced from the WR/DB playbook DB section with coaching points: stay low and relaxed, break under control, eyes get big when ball is coming.",
-    origin: "WR/DB Playbook — DB backpedal fundamentals used at the collegiate and professional level.",
+      "Fundamental defensive back backpedal drill developing proper technique at all angles -- 45deg, 90deg, and 180deg turns with open-hip transitions. Includes hanging backpedal walks, open-up switches with resistance bands, and speed turns. Sourced from the WR/DB playbook DB section with coaching points: stay low and relaxed, break under control, eyes get big when ball is coming.",
+    origin: "WR/DB Playbook -- DB backpedal fundamentals used at the collegiate and professional level.",
     coneCount: 4,
-    coneSetup: "Four cones in a straight line, 5 yards apart. Cones mark the backpedal start, 45° break point, 90° break point, and 180° recovery point.",
-    totalDistance: "15–20 yards",
+    coneSetup: "Four cones in a straight line, 5 yards apart. Cones mark the backpedal start, 45deg break point, 90deg break point, and 180deg recovery point.",
+    totalDistance: "15-20 yards",
     primaryMuscles: ["Hamstrings", "Glutes", "Hip Abductors", "Calves"],
     secondaryMuscles: ["Quadriceps", "Core", "Hip Flexors", "Ankles"],
     movementPhases: [
@@ -2445,28 +2445,28 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Open Hip & Break",
         description: "Open the hips to the break angle and drive out of the backpedal.",
-        keyPoints: ["Break under control", "Eyes get big — ball is coming", "Beat don't look back"],
+        keyPoints: ["Break under control", "Eyes get big -- ball is coming", "Beat don't look back"],
         movementTypes: ["change_of_direction", "hip_rotation"],
       },
       {
         name: "Recovery Run",
         description: "Transition from backpedal to forward run to recover on the route.",
-        keyPoints: ["Press always cut off at 45–90°", "Maintain leverage on WR", "Eyes on ball"],
+        keyPoints: ["Press always cut off at 45-90deg", "Maintain leverage on WR", "Eyes on ball"],
         movementTypes: ["crossover_run", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Stance", cue: "Stay low and relaxed in BP — don't stand up" },
-      { phase: "Backpedal", cue: "Break under control — don't lunge or reach" },
-      { phase: "Break", cue: "Eyes get big — ball is coming, locate it" },
-      { phase: "Recovery", cue: "Beat don't look back — run through, not to" },
-      { phase: "Press", cue: "Press always cut off at 45–90° — don't give ground" },
+      { phase: "Stance", cue: "Stay low and relaxed in BP -- don't stand up" },
+      { phase: "Backpedal", cue: "Break under control -- don't lunge or reach" },
+      { phase: "Break", cue: "Eyes get big -- ball is coming, locate it" },
+      { phase: "Recovery", cue: "Beat don't look back -- run through, not to" },
+      { phase: "Press", cue: "Press always cut off at 45-90deg -- don't give ground" },
     ],
     commonErrors: [
-      "Standing up in the backpedal — losing leverage",
+      "Standing up in the backpedal -- losing leverage",
       "Crossing feet in the backpedal",
-      "Opening hips too early — tipping the break",
-      "Looking at the ball before breaking — WR reads your eyes",
+      "Opening hips too early -- tipping the break",
+      "Looking at the ball before breaking -- WR reads your eyes",
     ],
     trainingModule: {
       sets: 4,
@@ -2477,7 +2477,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "DB Backpedal Mechanics — All Angles",
+        title: "DB Backpedal Mechanics -- All Angles",
         url: "https://www.youtube.com/watch?v=5Yw2oMvpBjGc",
         source: "YouTube",
         duration: "8:00",
@@ -2496,10 +2496,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["DB", "DBs/LBs", "Skill Players"],
     description:
       "Comprehensive defensive back press coverage drill series covering jam technique, cushion drill, turn-and-run, disguise jam, and shadow press. Develops the hand fighting, footwork, and hip mechanics needed to play press man coverage at the line of scrimmage. Sourced from the WR/DB playbook press coverage section.",
-    origin: "WR/DB Playbook — Press coverage techniques used at the collegiate and professional level.",
+    origin: "WR/DB Playbook -- Press coverage techniques used at the collegiate and professional level.",
     coneCount: 3,
     coneSetup: "Three cones: one at line of scrimmage (DB alignment), one 5 yards off (cushion zone), one 10 yards off (recovery zone). Partner WR runs routes.",
-    totalDistance: "10–15 yards",
+    totalDistance: "10-15 yards",
     primaryMuscles: ["Hip Abductors", "Hip Adductors", "Glutes", "Core"],
     secondaryMuscles: ["Hamstrings", "Calves", "Ankles", "Lower Back"],
     movementPhases: [
@@ -2512,35 +2512,35 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Jam & Sink",
         description: "Jam the WR at the line with 1 or 2-hand press, sink hips to maintain leverage.",
-        keyPoints: ["1–2 hand press", "Sink hips — don't lunge", "Maintain contact through release"],
+        keyPoints: ["1-2 hand press", "Sink hips -- don't lunge", "Maintain contact through release"],
         movementTypes: ["change_of_direction", "hip_rotation"],
       },
       {
         name: "Cushion & Turn",
         description: "Maintain cushion as WR releases, turn and run with the route.",
-        keyPoints: ["Cushion drill — keep WR in front", "Turn-run at 45–90°", "Eyes on WR hips"],
+        keyPoints: ["Cushion drill -- keep WR in front", "Turn-run at 45-90deg", "Eyes on WR hips"],
         movementTypes: ["backpedal", "crossover_run"],
       },
       {
         name: "Trail & Recover",
         description: "Trail the WR through the route and recover to the ball.",
-        keyPoints: ["Jam/trail technique", "Bite the hammer — anticipate the cut", "Eyes up for the ball"],
+        keyPoints: ["Jam/trail technique", "Bite the hammer -- anticipate the cut", "Eyes up for the ball"],
         movementTypes: ["crossover_run", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Alignment", cue: "Inside foot up — force WR outside" },
-      { phase: "Jam", cue: "1–2 hand press — punch through the chest" },
-      { phase: "Sink", cue: "Jam/sink — don't lunge, sink the hips" },
-      { phase: "Cushion", cue: "Cushion drill — keep WR in front at all times" },
-      { phase: "Turn-Run", cue: "Turn-run — open hips and run with the WR" },
-      { phase: "Trail", cue: "Bite the hammer — anticipate the cut before it happens" },
+      { phase: "Alignment", cue: "Inside foot up -- force WR outside" },
+      { phase: "Jam", cue: "1-2 hand press -- punch through the chest" },
+      { phase: "Sink", cue: "Jam/sink -- don't lunge, sink the hips" },
+      { phase: "Cushion", cue: "Cushion drill -- keep WR in front at all times" },
+      { phase: "Turn-Run", cue: "Turn-run -- open hips and run with the WR" },
+      { phase: "Trail", cue: "Bite the hammer -- anticipate the cut before it happens" },
     ],
     commonErrors: [
-      "Lunging at the jam — WR swims over the top",
-      "Turning hips too early — WR gets inside leverage",
-      "Losing cushion — WR gets behind the DB",
-      "Not disguising the jam — WR reads the press early",
+      "Lunging at the jam -- WR swims over the top",
+      "Turning hips too early -- WR gets inside leverage",
+      "Losing cushion -- WR gets behind the DB",
+      "Not disguising the jam -- WR reads the press early",
     ],
     trainingModule: {
       sets: 4,
@@ -2551,7 +2551,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "DB Press Coverage — Jam, Cushion, Turn-Run",
+        title: "DB Press Coverage -- Jam, Cushion, Turn-Run",
         url: "https://www.youtube.com/watch?v=6Yw2oMvpBjGc",
         source: "YouTube",
         duration: "11:00",
@@ -2563,17 +2563,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
 
   {
     id: "db-cone-coverage-reads",
-    name: "DB Cone Drill — Coverage Reads",
+    name: "DB Cone Drill -- Coverage Reads",
     shortName: "DB Cone Reads",
     category: "DB Technique",
     difficulty: "Intermediate",
     positions: ["DB", "DBs/LBs", "Skill Players"],
     description:
-      "Defensive back cone drill series combining backpedal mechanics with coverage reads — off man, press, W-drill, 1-8 cone, reading 3-step drops, pursue drill, and take-away-a-side concepts. Develops the ability to process route information while maintaining proper backpedal technique. Sourced from the WR/DB playbook DB cone drills section.",
-    origin: "WR/DB Playbook — DB cone drill series for coverage read development.",
+      "Defensive back cone drill series combining backpedal mechanics with coverage reads -- off man, press, W-drill, 1-8 cone, reading 3-step drops, pursue drill, and take-away-a-side concepts. Develops the ability to process route information while maintaining proper backpedal technique. Sourced from the WR/DB playbook DB cone drills section.",
+    origin: "WR/DB Playbook -- DB cone drill series for coverage read development.",
     coneCount: 8,
     coneSetup: "Eight cones in a W-pattern: 4 cones across (5 yards apart) and 4 cones offset 5 yards back. Creates the W-drill pattern used for backpedal-and-break reads.",
-    totalDistance: "25–30 yards",
+    totalDistance: "25-30 yards",
     primaryMuscles: ["Hamstrings", "Glutes", "Hip Abductors", "Core"],
     secondaryMuscles: ["Quadriceps", "Calves", "Hip Flexors", "Ankles"],
     movementPhases: [
@@ -2592,21 +2592,21 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Pursue & Recover",
         description: "Pursue the ball carrier or recover to the route after the break.",
-        keyPoints: ["Pursue drill — drive to the ball", "Play 1-man-ball2", "Eyes on the ball"],
+        keyPoints: ["Pursue drill -- drive to the ball", "Play 1-man-ball2", "Eyes on the ball"],
         movementTypes: ["crossover_run", "acceleration"],
       },
     ],
     coachingCues: [
-      { phase: "Read", cue: "Eyes on QB — process the route stem before breaking" },
-      { phase: "Break", cue: "Read 3-step — break on the QB's third step" },
-      { phase: "Take Away", cue: "Take away a side — force the QB to his second read" },
-      { phase: "Pursue", cue: "Pursue drill — drive to the ball, not to the WR" },
-      { phase: "Recovery", cue: "Play 1-man-ball2 — man on the WR, ball in your vision" },
+      { phase: "Read", cue: "Eyes on QB -- process the route stem before breaking" },
+      { phase: "Break", cue: "Read 3-step -- break on the QB's third step" },
+      { phase: "Take Away", cue: "Take away a side -- force the QB to his second read" },
+      { phase: "Pursue", cue: "Pursue drill -- drive to the ball, not to the WR" },
+      { phase: "Recovery", cue: "Play 1-man-ball2 -- man on the WR, ball in your vision" },
     ],
     commonErrors: [
       "Watching the WR instead of the QB",
       "Breaking too early on the route",
-      "Not taking away a side — giving the QB an easy read",
+      "Not taking away a side -- giving the QB an easy read",
       "Losing backpedal technique while reading",
     ],
     trainingModule: {
@@ -2618,7 +2618,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "DB W-Drill — Coverage Reads & Backpedal",
+        title: "DB W-Drill -- Coverage Reads & Backpedal",
         url: "https://www.youtube.com/watch?v=7Yw2oMvpBjGc",
         source: "YouTube",
         duration: "9:00",
@@ -2637,7 +2637,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["DB", "DBs/LBs", "Skill Players"],
     description:
       "Defensive back ball-catching and interception drill series covering highest-point catches, kneeling catches, pushup-position catches, one-hand catches, over-the-shoulder catches, catch-over-defender, strip drill, break-up drill, and fumble recovery. Develops the ball skills needed to create turnovers. Sourced from the WR/DB playbook positions and ball catching section.",
-    origin: "WR/DB Playbook — DB ball skills and interception development drills.",
+    origin: "WR/DB Playbook -- DB ball skills and interception development drills.",
     coneCount: 2,
     coneSetup: "Minimal cone setup. Two cones mark the catch zone. Partner provides balls from various angles.",
     totalDistance: "Stationary to 10 yards",
@@ -2659,17 +2659,17 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       {
         name: "Strip & Break Up",
         description: "Strip the ball from the WR or break up the catch at the last moment.",
-        keyPoints: ["Strip drill — punch through the ball", "Break-up drill — hand through the catch", "Fumble recovery"],
+        keyPoints: ["Strip drill -- punch through the ball", "Break-up drill -- hand through the catch", "Fumble recovery"],
         movementTypes: ["change_of_direction"],
       },
     ],
     coachingCues: [
-      { phase: "Highest Point", cue: "Highest point drill — go get it at the top" },
-      { phase: "Kneeling", cue: "Kneeling catches — isolate hands, no body" },
-      { phase: "One Hand", cue: "One hand — squeeze, don't slap" },
-      { phase: "Over Shoulder", cue: "Over the shoulder — eyes on ball, not the WR" },
-      { phase: "Strip", cue: "Strip drill — punch through the ball, not at the WR" },
-      { phase: "Break Up", cue: "Break-up drill — hand through the catch zone" },
+      { phase: "Highest Point", cue: "Highest point drill -- go get it at the top" },
+      { phase: "Kneeling", cue: "Kneeling catches -- isolate hands, no body" },
+      { phase: "One Hand", cue: "One hand -- squeeze, don't slap" },
+      { phase: "Over Shoulder", cue: "Over the shoulder -- eyes on ball, not the WR" },
+      { phase: "Strip", cue: "Strip drill -- punch through the ball, not at the WR" },
+      { phase: "Break Up", cue: "Break-up drill -- hand through the catch zone" },
     ],
     commonErrors: [
       "Catching on the way down instead of at the peak",
@@ -2686,7 +2686,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "DB Ball Skills — Interception & Strip Drills",
+        title: "DB Ball Skills -- Interception & Strip Drills",
         url: "https://www.youtube.com/watch?v=8Yw2oMvpBjGc",
         source: "YouTube",
         duration: "8:00",
@@ -2705,7 +2705,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     positions: ["DB", "WR", "DBs/LBs", "WR/TE", "Skill Players"],
     description:
       "Classic WR/DB competition drill where a tipped pass creates a live ball situation. Both the WR and DB must react to the deflection and compete for the ball. Develops reaction time, ball tracking, and competitive instincts. Listed in both the WR and DB sections of the playbook as a competition drill (marked with *).",
-    origin: "WR/DB Playbook — Competition drill used at all levels of football to develop ball skills and competitive instincts.",
+    origin: "WR/DB Playbook -- Competition drill used at all levels of football to develop ball skills and competitive instincts.",
     coneCount: 3,
     coneSetup: "Three cones: one at the line of scrimmage, one at the route break point (10 yards), one at the catch zone (15 yards). QB or partner throws from behind the LOS.",
     totalDistance: "15 yards",
@@ -2732,10 +2732,10 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
       },
     ],
     coachingCues: [
-      { phase: "WR", cue: "Tip drill — react to the tip, go get it" },
-      { phase: "DB", cue: "Tip drill — punch through the ball, create the turnover" },
-      { phase: "Both", cue: "Eyes on the ball — not on each other" },
-      { phase: "Compete", cue: "Competition drill — go full speed, full effort" },
+      { phase: "WR", cue: "Tip drill -- react to the tip, go get it" },
+      { phase: "DB", cue: "Tip drill -- punch through the ball, create the turnover" },
+      { phase: "Both", cue: "Eyes on the ball -- not on each other" },
+      { phase: "Compete", cue: "Competition drill -- go full speed, full effort" },
     ],
     commonErrors: [
       "Watching the other player instead of the ball",
@@ -2752,7 +2752,7 @@ export const FOOTBALL_DRILLS: FootballDrill[] = [
     },
     videos: [
       {
-        title: "WR/DB Tip Drill — Competition & Ball Skills",
+        title: "WR/DB Tip Drill -- Competition & Ball Skills",
         url: "https://www.youtube.com/watch?v=9Yw2oMvpBjGc",
         source: "YouTube",
         duration: "6:00",

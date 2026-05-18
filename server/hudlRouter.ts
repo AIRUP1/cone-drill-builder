@@ -1,17 +1,17 @@
 /**
- * hudlRouter.ts — Hudl Integration Router
+ * hudlRouter.ts -- Hudl Integration Router
  *
  * Capabilities:
- *  1. parseShareLink  — Extract metadata from a Hudl share URL (no auth needed for OG tags)
- *  2. scrapeProfile   — Authenticated scrape of a coach/athlete's Hudl library
- *  3. saveToSupabase  — Persist scraped/parsed Hudl items to Supabase
- *  4. listImports     — List all saved Hudl imports from Supabase
- *  5. deleteImport    — Remove a Hudl import from Supabase
- *  6. testConnection  — Verify headless browser is working
+ *  1. parseShareLink  -- Extract metadata from a Hudl share URL (no auth needed for OG tags)
+ *  2. scrapeProfile   -- Authenticated scrape of a coach/athlete's Hudl library
+ *  3. saveToSupabase  -- Persist scraped/parsed Hudl items to Supabase
+ *  4. listImports     -- List all saved Hudl imports from Supabase
+ *  5. deleteImport    -- Remove a Hudl import from Supabase
+ *  6. testConnection  -- Verify headless browser is working
  *
  * Architecture:
  *  - Playwright (Chromium headless) runs server-side only
- *  - Credentials are NEVER stored in plaintext — only used for session scraping
+ *  - Credentials are NEVER stored in plaintext -- only used for session scraping
  *  - All data persisted to Supabase via supabaseService helpers
  */
 
@@ -23,7 +23,7 @@ import { getSupabaseClient } from "./supabaseClient";
 // Lazy client accessor
 const getDb = () => getSupabaseClient();
 
-// ── Hudl URL patterns ────────────────────────────────────────────────────────
+// -- Hudl URL patterns --------------------------------------------------------
 
 const HUDL_VIDEO_PATTERN = /hudl\.com\/video\/(\d+)\/(\d+)\/([a-f0-9]+)/i;
 const HUDL_HIGHLIGHT_PATTERN = /hudl\.com\/athlete\/(\d+)\/highlights\/([a-f0-9]+)/i;
@@ -48,7 +48,7 @@ export interface HudlItem {
   rawMeta: Record<string, string>;
 }
 
-// ── Playwright browser helper ────────────────────────────────────────────────
+// -- Playwright browser helper ------------------------------------------------
 
 async function launchBrowser() {
   // Dynamic import to avoid loading Playwright at module init time
@@ -65,7 +65,7 @@ async function launchBrowser() {
   return browser;
 }
 
-// ── Parse OG/meta tags from a Hudl page ─────────────────────────────────────
+// -- Parse OG/meta tags from a Hudl page -------------------------------------
 
 async function scrapeHudlPage(url: string): Promise<HudlItem> {
   const browser = await launchBrowser();
@@ -204,7 +204,7 @@ async function scrapeHudlPage(url: string): Promise<HudlItem> {
   }
 }
 
-// ── Authenticated Hudl scrape ────────────────────────────────────────────────
+// -- Authenticated Hudl scrape ------------------------------------------------
 
 async function scrapeHudlAuthenticated(
   email: string,
@@ -240,7 +240,7 @@ async function scrapeHudlAuthenticated(
     if (currentUrl.includes("/login") || currentUrl.includes("/error")) {
       throw new TRPCError({
         code: "UNAUTHORIZED",
-        message: "Hudl login failed — please check your credentials",
+        message: "Hudl login failed -- please check your credentials",
       });
     }
 
@@ -311,7 +311,7 @@ async function scrapeHudlAuthenticated(
   }
 }
 
-// ── Supabase persistence helpers ─────────────────────────────────────────────
+// -- Supabase persistence helpers ---------------------------------------------
 
 async function saveHudlItemToSupabase(
   item: HudlItem,
@@ -378,7 +378,7 @@ async function saveHudlItemToSupabase(
   return data?.id || "unknown";
 }
 
-// ── Router ───────────────────────────────────────────────────────────────────
+// -- Router -------------------------------------------------------------------
 
 export const hudlRouter = router({
   /**
