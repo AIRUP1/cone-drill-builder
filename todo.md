@@ -89,3 +89,13 @@
 - [x] Write vitest tests for Hudl integration (server/hudl.test.ts — 40 tests)
 - [x] All 212 tests passing across 9 test files, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Mobile Rotation & Responsive Layout (May 2026)
+- [x] Build client/src/hooks/useDeviceOrientation.ts: detect portrait/landscape, screen width, touch device
+- [x] Build client/src/components/MobileRotationBanner.tsx: animated phone rotation prompt (dismissible banner)
+- [x] Build client/src/components/MobileSimulatorControls.tsx: fixed bottom bar with play/pause, speed +/-, prev/next, drill list
+- [x] Add MobileRotationBanner + MobileSimulatorControls to Home.tsx
+- [x] Update index.html: viewport-fit=cover, user-scalable=yes, max-scale=5, apple-mobile-web-app-capable, theme-color
+- [x] Update index.css: safe area insets, touch targets, landscape/portrait media queries, overscroll-behavior
+- [x] All 212 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

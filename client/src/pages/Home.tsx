@@ -43,6 +43,9 @@ import { toast } from "sonner";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
 import NotificationBell from "@/components/NotificationBell";
+import MobileRotationBanner from "@/components/MobileRotationBanner";
+import MobileSimulatorControls from "@/components/MobileSimulatorControls";
+import { useDeviceOrientation } from "@/hooks/useDeviceOrientation";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -55,7 +58,7 @@ const AUTO_PLAY_DELAY = 1800;
 
 export default function Home() {
   const [, navigate] = useLocation();
-
+  const device = useDeviceOrientation();
   const [appMode, setAppMode] = useState<AppMode>("library");
 
   // Drill selection
@@ -314,9 +317,10 @@ export default function Home() {
     Rugby: "🏉", "Track & Field": "🏃",
   };
 
-  return (
+   return (
     <div className="h-screen flex flex-col overflow-hidden" style={{ background: "#0A0D12" }}>
-
+      {/* Mobile rotation prompt */}
+      <MobileRotationBanner fullscreen={false} mobileOnly={true} />
       {/* -- TOP NAV -- */}
       <header
         className="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b"
@@ -1320,6 +1324,19 @@ export default function Home() {
       {mobilePanel && (
         <div className="fixed inset-0 bg-black/60 z-40 md:hidden" onClick={() => setMobilePanel(null)} />
       )}
+      {/* Mobile bottom controls bar */}
+      <MobileSimulatorControls
+        isPlaying={isPlaying}
+        speed={speed}
+        selectedDrill={selectedDrill}
+        drillCount={DRILLS.length}
+        onPlayPause={handlePlay}
+        onSpeedChange={setSpeed}
+        onPrev={handlePrev}
+        onNext={handleNext}
+        onReset={handleReset}
+        onOpenDrillList={() => toggleFloating("drills")}
+      />
     </div>
   );
 }
