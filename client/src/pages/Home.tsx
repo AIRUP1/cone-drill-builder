@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -849,6 +849,23 @@ export default function Home() {
           >
             <Bone size={12} />
             <span className="hidden sm:inline">Anatomy</span>
+          </button>
+          {/* Performance Timer button */}
+          <button
+            onClick={() => navigate("/performance")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(245,158,11,0.08)",
+              border: "1px solid rgba(245,158,11,0.3)",
+              color: "#fbbf24",
+            }}
+          >
+            <Timer size={12} />
+            <span className="hidden sm:inline">Timer</span>
           </button>
           {/* Share link button -- moved to floating panel top-right */}
           {/* Notification Bell */}

@@ -473,3 +473,41 @@ export const hydrationSettings = mysqlTable("hydration_settings", {
 });
 export type HydrationSettings = typeof hydrationSettings.$inferSelect;
 export type InsertHydrationSettings = typeof hydrationSettings.$inferInsert;
+
+// ─── PERFORMANCE TESTS ────────────────────────────────────────────────────────
+/**
+ * Stores individual athletic performance test results.
+ * Covers: 40-yard dash, 5-10-5 shuttle, short shuttle (L-drill), vertical jump, broad jump.
+ */
+export const performanceTests = mysqlTable("performance_tests", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId — nullable for guest/anonymous tests */
+  userOpenId: varchar("userOpenId", { length: 64 }),
+  /** Test type */
+  testType: mysqlEnum("testType", [
+    "forty_yard_dash",
+    "shuttle_5_10_5",
+    "short_shuttle",
+    "vertical_jump",
+    "broad_jump",
+  ]).notNull(),
+  /** Primary result value: time in milliseconds for timed tests, distance in inches for jumps */
+  primaryValue: int("primaryValue").notNull(),
+  /** Split 1 time in ms (e.g., 10yd split for 40yd dash, 5yd split for shuttle) */
+  split1Ms: int("split1Ms"),
+  /** Split 2 time in ms (e.g., 20yd split for 40yd dash, 10yd split for shuttle) */
+  split2Ms: int("split2Ms"),
+  /** Reaction time in ms (time from ready signal to first movement) */
+  reactionTimeMs: int("reactionTimeMs"),
+  /** Sport position context: QB, RB, WR, LB, DB, OL, DL, etc. */
+  position: varchar("position", { length: 32 }),
+  /** Unit for jump tests: inches or cm */
+  unit: mysqlEnum("unit", ["inches", "cm", "ms"]).default("ms").notNull(),
+  /** Optional notes from the athlete/coach */
+  notes: text("notes"),
+  /** Whether this is a personal record at time of saving */
+  isPR: mysqlEnum("isPR", ["yes", "no"]).default("no").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type PerformanceTest = typeof performanceTests.$inferSelect;
+export type InsertPerformanceTest = typeof performanceTests.$inferInsert;

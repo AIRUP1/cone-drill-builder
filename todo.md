@@ -180,13 +180,33 @@
 - [x] Save checkpoint
 
 ## Sport-Specific Anatomy Figures (May 2026)
-- [ ] Build client/src/lib/sportAnatomyData.ts — 5 sports (Football, Basketball, Soccer, Baseball, Track) with per-sport muscle activation levels, primary/secondary/stabilizer classifications, sport-specific exercises, and cone drill linkages
-- [ ] Build client/src/components/SportAnatomyFigure.tsx — SVG human silhouette with color-coded muscle activation heatmap overlay, sport selector tabs, position selector
-- [ ] SportAnatomyFigure: muscle activation legend (Primary/Secondary/Stabilizer color scale)
-- [ ] SportAnatomyFigure: clickable muscle zones open exercise + drill panel
-- [ ] SportAnatomyFigure: movement phase toggle (Acceleration / Cut / Deceleration / Landing)
-- [ ] SportAnatomyFigure: sport position selector (e.g., Football: QB/RB/WR/LB/DB)
-- [ ] Integrate SportAnatomyFigure into AnatomyExplorer as a new "Sport Figures" tab
-- [ ] Write vitest tests for sportAnatomyData integrity
+- [x] Build client/src/lib/sportAnatomyData.ts — 5 sports (Football, Basketball, Soccer, Baseball, Track) with per-sport muscle activation levels, primary/secondary/stabilizer classifications, sport-specific exercises, and cone drill linkages
+- [x] Build client/src/components/SportAnatomyFigure.tsx — SVG human silhouette with color-coded muscle activation heatmap overlay, sport selector tabs, position selector
+- [x] SportAnatomyFigure: muscle activation legend (Primary/Secondary/Stabilizer color scale)
+- [x] SportAnatomyFigure: clickable muscle zones open exercise + drill panel
+- [x] SportAnatomyFigure: movement phase toggle (Acceleration / Cut / Deceleration / Landing)
+- [x] SportAnatomyFigure: sport position selector (e.g., Football: QB/RB/WR/LB/DB)
+- [x] Integrate SportAnatomyFigure into AnatomyExplorer as a new "Sport Figures" tab
+- [x] Write vitest tests for sportAnatomyData integrity (27 tests)
+- [x] All 431 tests passing (14 test files), TypeScript: 0 errors
+- [x] Save checkpoint
+
+## Interactive Performance Timer — 40yd/Shuttle/Vertical/Broad (May 2026)
+- [ ] Add `performance_tests` table to drizzle/schema.ts and run pnpm db:push
+- [ ] Build server/performanceRouter.ts: save test, list tests, get personal records, get history, delete test
+- [ ] Register performanceRouter in server/routers.ts
+- [ ] Build client/src/pages/PerformanceTimer.tsx — main page with 5 metric tabs
+- [ ] Timer: 40-Yard Dash — large live stopwatch with 10yd/20yd/40yd split buttons, reaction time
+- [ ] Timer: 5-10-5 Shuttle — split at 5yd and 10yd marks, total time
+- [ ] Timer: Short Shuttle (3-Cone L-Drill) — split recording
+- [ ] Timer: Vertical Jump — manual height entry (inches/cm), jump height calculator
+- [ ] Timer: Broad Jump — manual distance entry (inches/cm)
+- [ ] Results panel: NFL Combine benchmarks by position (QB/RB/WR/LB/DB/OL/DL)
+- [ ] Results panel: percentile ranking vs NFL Combine averages
+- [ ] Personal records board: PR badge, date achieved, improvement delta
+- [ ] History chart: last 10 attempts per metric (Recharts line chart)
+- [ ] Add /performance route to client/src/App.tsx
+- [ ] Add "Timer" nav button (Timer icon, yellow accent) to simulator header in Home.tsx
+- [ ] Write vitest tests for performanceRouter (server/performance.test.ts — 40+ tests)
 - [ ] All tests passing, TypeScript: 0 errors
 - [ ] Save checkpoint
