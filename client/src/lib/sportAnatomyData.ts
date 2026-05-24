@@ -286,6 +286,21 @@ const basketballPositions: SportPosition[] = [
         coneDrillLinks: ["Box Drill", "Shuffle Drill"],
         movementPhases: ["cut", "acceleration"],
         sportNote: "Glute strength is the primary driver of vertical jump height for wings." },
+      { muscleId: "calf", muscleName: "Calf", activationLevel: "secondary", activationPercent: 75,
+        exercises: [
+          { name: "Jump Rope", sets: "3", reps: "2 min", cue: "Maintain rhythm — don't let heels touch" },
+          { name: "Calf Raise", sets: "3", reps: "20", cue: "Full range of motion" },
+        ],
+        coneDrillLinks: ["Sprint Starts"],
+        movementPhases: ["acceleration", "landing"],
+        sportNote: "Calf elasticity powers the push-off for wing players' explosive first step." },
+      { muscleId: "oblique", muscleName: "Obliques", activationLevel: "stabilizer", activationPercent: 45,
+        exercises: [
+          { name: "Pallof Press", sets: "3", reps: "12 each", cue: "Resist rotation — keep hips square" },
+        ],
+        coneDrillLinks: [],
+        movementPhases: ["rotation"],
+        sportNote: "Core stability prevents energy leaks during wing player's post moves and drives." },
     ]
   }
 ];
@@ -562,6 +577,22 @@ const trackPositions: SportPosition[] = [
         coneDrillLinks: ["Sprint Starts"],
         movementPhases: ["acceleration", "landing"],
         sportNote: "Hamstring strength is critical for landing mechanics — preventing knee hyperextension on impact." },
+      { muscleId: "oblique", muscleName: "Obliques", activationLevel: "secondary", activationPercent: 68,
+        exercises: [
+          { name: "Russian Twist", sets: "3", reps: "20", cue: "Rotate fully — touch the floor each side" },
+          { name: "Side Plank", sets: "3", reps: "45 sec each", cue: "Hips high — straight line from head to feet" },
+        ],
+        coneDrillLinks: [],
+        movementPhases: ["rotation", "landing"],
+        sportNote: "Core rotation stabilizes the jumper's body during flight phase and landing mechanics." },
+      { muscleId: "tibialis_anterior", muscleName: "Tibialis Anterior", activationLevel: "stabilizer", activationPercent: 50,
+        exercises: [
+          { name: "Heel Walks", sets: "3", reps: "30 steps", cue: "Dorsiflexion — toes up throughout" },
+          { name: "Band Dorsiflexion", sets: "3", reps: "20", cue: "Full range — slow return" },
+        ],
+        coneDrillLinks: [],
+        movementPhases: ["landing"],
+        sportNote: "Tibialis anterior controls ankle dorsiflexion on landing — critical for absorbing jump impact safely." },
     ]
   }
 ];
