@@ -178,3 +178,15 @@
 - [x] Write vitest tests for muscleData integrity (server/anatomy.test.ts — 36 tests)
 - [x] All 393 tests passing (13 test files), TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Sport-Specific Anatomy Figures (May 2026)
+- [ ] Build client/src/lib/sportAnatomyData.ts — 5 sports (Football, Basketball, Soccer, Baseball, Track) with per-sport muscle activation levels, primary/secondary/stabilizer classifications, sport-specific exercises, and cone drill linkages
+- [ ] Build client/src/components/SportAnatomyFigure.tsx — SVG human silhouette with color-coded muscle activation heatmap overlay, sport selector tabs, position selector
+- [ ] SportAnatomyFigure: muscle activation legend (Primary/Secondary/Stabilizer color scale)
+- [ ] SportAnatomyFigure: clickable muscle zones open exercise + drill panel
+- [ ] SportAnatomyFigure: movement phase toggle (Acceleration / Cut / Deceleration / Landing)
+- [ ] SportAnatomyFigure: sport position selector (e.g., Football: QB/RB/WR/LB/DB)
+- [ ] Integrate SportAnatomyFigure into AnatomyExplorer as a new "Sport Figures" tab
+- [ ] Write vitest tests for sportAnatomyData integrity
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint

@@ -10,8 +10,9 @@ import { Link } from "wouter";
 import {
   Bone, Dumbbell, Zap, Target, Shield, ChevronRight,
   Filter, RotateCcw, Activity, AlertTriangle, Info,
-  ArrowLeft, ImageIcon, ChevronDown, ChevronUp, ZoomIn
+  ArrowLeft, ImageIcon, ChevronDown, ChevronUp, ZoomIn, Users
 } from "lucide-react";
+import SportAnatomyFigure from "@/components/SportAnatomyFigure";
 
 const ANATOMY_DIAGRAM_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/anatomy-diagram_5ddd81a3.png";
 import {
@@ -437,6 +438,7 @@ function AnatomyDiagramPanel() {
 
 // ─── Main page ──────────────────────────────────────────────────────────────────
 export default function AnatomyExplorer() {
+  const [centerMode, setCenterMode] = useState<"diagram" | "sport">("diagram");
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
   const [selectedSport, setSelectedSport] = useState("All Sports");
   const [selectedDrill, setSelectedDrill] = useState("All Drills");
@@ -560,9 +562,43 @@ export default function AnatomyExplorer() {
           ))}
         </div>
 
-        {/* Center: Reference Diagram */}
+        {/* Center: Tab switcher + content */}
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
-          <AnatomyDiagramPanel />
+          {/* Tab bar */}
+          <div className="flex items-center gap-1 px-3 py-2 border-b border-gray-800 bg-gray-900/80 flex-shrink-0">
+            <button
+              onClick={() => setCenterMode("diagram")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                centerMode === "diagram"
+                  ? "bg-purple-600/30 text-purple-300 border border-purple-600/50"
+                  : "text-gray-400 hover:text-white border border-transparent"
+              }`}
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              Reference Diagram
+            </button>
+            <button
+              onClick={() => setCenterMode("sport")}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                centerMode === "sport"
+                  ? "bg-lime-600/30 text-lime-300 border border-lime-600/50"
+                  : "text-gray-400 hover:text-white border border-transparent"
+              }`}
+            >
+              <Users className="w-3.5 h-3.5" />
+              Sport-Specific Figures
+              <span className="ml-1 text-xs bg-lime-700/50 text-lime-300 px-1.5 py-0.5 rounded-full">5 Sports</span>
+            </button>
+          </div>
+
+          {/* Content */}
+          {centerMode === "diagram" ? (
+            <AnatomyDiagramPanel />
+          ) : (
+            <div className="flex-1 overflow-y-auto p-4 bg-gray-950">
+              <SportAnatomyFigure />
+            </div>
+          )}
         </div>
 
         {/* Right: Detail panel */}
