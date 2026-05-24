@@ -10,8 +10,10 @@ import { Link } from "wouter";
 import {
   Bone, Dumbbell, Zap, Target, Shield, ChevronRight,
   Filter, RotateCcw, Activity, AlertTriangle, Info,
-  ArrowLeft
+  ArrowLeft, ImageIcon, ChevronDown, ChevronUp, ZoomIn
 } from "lucide-react";
+
+const ANATOMY_DIAGRAM_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/anatomy-diagram_5ddd81a3.png";
 import Enhanced3DAnatomyModel from "@/components/Enhanced3DAnatomyModel";
 import {
   MUSCLE_GROUPS, SPORTS, CONE_DRILLS,
@@ -353,9 +355,102 @@ function EmptyDetailPanel() {
     </div>
   );
 }
+// ─── Anatomy Diagram Reference Panel ───────────────────────────────────────────
 
-// ─── Main page ────────────────────────────────────────────────────────────────
+function AnatomyDiagramPanel() {
+  const [expanded, setExpanded] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
+  return (
+    <>
+      {/* Collapsible panel */}
+      <div className="border-t border-gray-800 bg-gray-900/80 flex-shrink-0">
+        {/* Toggle header */}
+        <button
+          onClick={() => setExpanded((v) => !v)}
+          className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-800/50 transition-colors group"
+        >
+          <div className="flex items-center gap-2">
+            <ImageIcon className="w-3.5 h-3.5 text-purple-400" />
+            <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">Reference Diagram</span>
+            <span className="text-xs text-gray-500">— Labeled Muscle Map</span>
+          </div>
+          <div className="flex items-center gap-2">
+            {expanded && (
+              <button
+                onClick={(e) => { e.stopPropagation(); setLightboxOpen(true); }}
+                className="flex items-center gap-1 text-xs text-purple-400 hover:text-purple-300 transition-colors px-2 py-0.5 rounded border border-purple-700/40 hover:border-purple-500/60"
+              >
+                <ZoomIn className="w-3 h-3" />
+                Full View
+              </button>
+            )}
+            {expanded
+              ? <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" />
+              : <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" />
+            }
+          </div>
+        </button>
+
+        {/* Diagram image */}
+        {expanded && (
+          <div className="px-4 pb-4">
+            <div
+              className="relative rounded-xl overflow-hidden border border-gray-700 cursor-pointer group"
+              onClick={() => setLightboxOpen(true)}
+              title="Click to view full size"
+            >
+              <img
+                src={ANATOMY_DIAGRAM_URL}
+                alt="Labeled muscle anatomy diagram with exercises for each muscle group"
+                className="w-full object-contain bg-black max-h-72 group-hover:opacity-90 transition-opacity"
+                loading="lazy"
+              />
+              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="bg-black/60 rounded-full p-3 backdrop-blur-sm">
+                  <ZoomIn className="w-6 h-6 text-white" />
+                </div>
+              </div>
+              <div className="absolute bottom-2 right-2 bg-black/70 rounded px-2 py-1 text-xs text-gray-300 backdrop-blur-sm">
+                16 Muscle Groups
+              </div>
+            </div>
+            <p className="text-xs text-gray-500 mt-2 text-center">
+              Click to enlarge — shows labeled exercises for each muscle group
+            </p>
+          </div>
+        )}
+      </div>
+
+      {/* Lightbox */}
+      {lightboxOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4 backdrop-blur-sm"
+          onClick={() => setLightboxOpen(false)}
+        >
+          <div className="relative max-w-3xl w-full max-h-full" onClick={(e) => e.stopPropagation()}>
+            <button
+              onClick={() => setLightboxOpen(false)}
+              className="absolute -top-10 right-0 text-white/70 hover:text-white text-sm flex items-center gap-1 transition-colors"
+            >
+              ✕ Close
+            </button>
+            <img
+              src={ANATOMY_DIAGRAM_URL}
+              alt="Full size labeled muscle anatomy diagram"
+              className="w-full h-auto rounded-xl border border-gray-700 shadow-2xl"
+            />
+            <p className="text-center text-xs text-gray-400 mt-3">
+              Labeled muscle groups with sport-specific exercises — click anywhere outside to close
+            </p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+// ─── Main page ──────────────────────────────────────────────────────────────────
 export default function AnatomyExplorer() {
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
   const [hoveredMuscleId, setHoveredMuscleId] = useState<string | null>(null);
@@ -485,14 +580,20 @@ export default function AnatomyExplorer() {
           ))}
         </div>
 
-        {/* Center: 3D Model */}
-        <div className="flex-1 min-w-0 p-4 flex flex-col">
-          <Enhanced3DAnatomyModel
-            selectedMuscleId={selectedMuscleId}
-            hoveredMuscleId={hoveredMuscleId}
-            onSelectMuscle={handleSelectMuscle}
-            onHoverMuscle={handleHoverMuscle}
-          />
+        {/* Center: 3D Model + Reference Diagram */}
+        <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
+          {/* 3D Model */}
+          <div className="flex-1 min-h-0 p-4">
+            <Enhanced3DAnatomyModel
+              selectedMuscleId={selectedMuscleId}
+              hoveredMuscleId={hoveredMuscleId}
+              onSelectMuscle={handleSelectMuscle}
+              onHoverMuscle={handleHoverMuscle}
+            />
+          </div>
+
+          {/* Reference Diagram Panel */}
+          <AnatomyDiagramPanel />
         </div>
 
         {/* Right: Detail panel */}
