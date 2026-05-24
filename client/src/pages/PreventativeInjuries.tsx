@@ -22,7 +22,7 @@ import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
 
 // Lazy-load the heavy 3D component
-const RotatingBodyDiagram = lazy(() => import("@/components/RotatingBodyDiagram"));
+const Enhanced3DAnatomyModel = lazy(() => import("@/components/Enhanced3DAnatomyModel"));
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -781,11 +781,14 @@ export default function PreventativeInjuries() {
                       <Loader2 className="w-8 h-8 text-[#AAFF00] animate-spin" />
                     </div>
                   }>
-                    <RotatingBodyDiagram
-                      activeBodyPart={activeBodyPart}
-                      hoveredBodyPart={hoveredBodyPart}
-                      onPartClick={(id) => {
+                    <Enhanced3DAnatomyModel
+                      selectedMuscleId={activeBodyPart}
+                      hoveredMuscleId={hoveredBodyPart}
+                      onSelectMuscle={(id) => {
                         setActiveBodyPart(id);
+                      }}
+                      onHoverMuscle={(id) => {
+                        // hover state managed by legend buttons
                       }}
                     />
                   </Suspense>

@@ -545,6 +545,42 @@ export const MUSCLE_GROUPS: MuscleGroup[] = [
     preventionTips: ["Heel walks and band dorsiflexion daily", "Gradual running volume increase", "Proper footwear with adequate ankle support"],
     myofascialNotes: "The tibialis anterior is part of the deep front line and is the primary antagonist to the calf. Weakness here is the #1 cause of shin splints in athletes increasing their training volume.",
   },
+  {
+    id: "hamstrings",
+    name: "Hamstrings",
+    shortName: "HAMSTRINGS",
+    region: "lower",
+    side: "back",
+    color: "#e74c3c",
+    glowColor: "#ff6b6b",
+    riskLevel: "critical",
+    position3D: { x: 0, y: 0.38, z: -0.12 },
+    labelOffset: { x: 1.3, y: -0.2 },
+    exercises: [
+      { name: "Romanian Deadlift", equipment: "Barbell / Dumbbells", sets: "4", reps: "8-10", notes: "Hinge at hips, maintain neutral spine" },
+      { name: "Nordic Hamstring Curl", equipment: "Partner / GHD", sets: "3", reps: "6-8", notes: "Gold standard for hamstring injury prevention" },
+      { name: "Glute-Ham Raise", equipment: "GHD Machine", sets: "3", reps: "8-10" },
+      { name: "Leg Curl (Lying)", equipment: "Machine", sets: "3", reps: "10-12" },
+      { name: "Single-Leg RDL", equipment: "Dumbbell / Kettlebell", sets: "3", reps: "8 each side", notes: "Challenges balance and unilateral strength" },
+      { name: "Good Morning", equipment: "Barbell", sets: "3", reps: "10-12" },
+    ],
+    sportMovements: [
+      { sport: "Football", movement: "Explosive sprint acceleration", description: "Hamstrings fire eccentrically during late swing phase to decelerate the leg before foot strike", phase: ["acceleration", "deceleration"] },
+      { sport: "Soccer", movement: "Kicking follow-through", description: "Eccentric hamstring contraction controls the kicking leg during follow-through", phase: ["push-off", "deceleration"] },
+      { sport: "Basketball", movement: "Defensive shuffle", description: "Hamstrings stabilize the hip during lateral defensive movement", phase: ["stabilization", "cut"] },
+      { sport: "Track", movement: "Sprint mechanics", description: "Hamstrings are the primary decelerators of the swing leg — the most common sprint injury site", phase: ["acceleration", "deceleration"] },
+      { sport: "Hockey", movement: "Skating stride", description: "Hamstrings extend the hip during the power phase of the skating stride", phase: ["push-off", "acceleration"] },
+    ],
+    coneDrillLinkages: [
+      { drillName: "5-10-5 Pro Agility", activationLevel: "primary", phase: "deceleration", coachingCue: "Sit back into the cut — hamstrings must eccentrically load to decelerate before the direction change" },
+      { drillName: "L-Drill", activationLevel: "primary", phase: "cut", coachingCue: "Drive the knee up on the cut — hamstring-glute co-contraction powers the push-off" },
+      { drillName: "T-Drill", activationLevel: "primary", phase: "acceleration", coachingCue: "Powerful hip extension from the hamstrings drives the first 3 steps out of the cut" },
+      { drillName: "Pro Agility", activationLevel: "primary", phase: "deceleration", coachingCue: "Absorb the stop with bent knees — hamstrings protect the ACL by co-contracting with the quads" },
+    ],
+    injuryRisks: ["Hamstring strain (Grade I-III)", "Proximal hamstring tendinopathy", "Hamstring avulsion at ischial tuberosity", "Re-injury within 12 months if not fully rehabilitated"],
+    preventionTips: ["Nordic hamstring curls 2x/week", "Eccentric loading through full range of motion", "Gradual sprint volume progression", "Thorough warm-up before maximal sprinting", "Address hip flexor tightness which increases hamstring load"],
+    myofascialNotes: "The hamstrings are part of the posterior myofascial chain connecting the ischial tuberosity to the sacrotuberous ligament and thoracolumbar fascia. This chain transmits force from the foot to the spine during sprinting. Hamstring strains are the most common soft tissue injury in field sports.",
+  },
 ];
 
 // ─── Utility functions ────────────────────────────────────────────────────────

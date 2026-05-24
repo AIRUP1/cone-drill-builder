@@ -1,245 +1,352 @@
 /**
  * anatomy.test.ts
- * Tests for the muscleData library and anatomy explorer data integrity.
- * All tests run in Node environment (no DOM needed).
+ * Validates the real client/src/lib/muscleData.ts exports:
+ * - MUSCLE_GROUPS count, required fields, unique IDs
+ * - SPORTS and CONE_DRILLS arrays
+ * - Helper functions: getMuscleById, getMusclesByRegion, getMusclesBySide,
+ *   getMusclesForDrill, getMusclesForSport, getRiskColor, getPhaseLabel
+ *
+ * Uses vitest with vite-node so client-side TypeScript modules can be imported.
  */
 
 import { describe, it, expect } from "vitest";
 
-// ─── Inline the muscle data logic for server-side testing ─────────────────────
-// We test the data shape and helper logic directly without importing the client module.
+// Import the real muscleData library
+import {
+  MUSCLE_GROUPS,
+  SPORTS,
+  CONE_DRILLS,
+  getMuscleById,
+  getMusclesByRegion,
+  getMusclesBySide,
+  getMusclesForDrill,
+  getMusclesForSport,
+  getRiskColor,
+  getPhaseLabel,
+  type MuscleGroup,
+  type RiskLevel,
+  type MovementPhase,
+} from "../client/src/lib/muscleData";
 
-type RiskLevel = "low" | "medium" | "high" | "critical";
-type BodyRegion = "upper" | "core" | "lower" | "full";
-type BodySide = "front" | "back" | "both";
-type MovementPhase = "acceleration" | "cut" | "deceleration" | "plant" | "push-off" | "stabilization";
+// ─── MUSCLE_GROUPS array ──────────────────────────────────────────────────────
 
-interface MuscleExercise {
-  name: string;
-  equipment: string;
-  sets?: string;
-  reps?: string;
-  notes?: string;
-}
-
-interface SportMovement {
-  sport: string;
-  movement: string;
-  description: string;
-  phase: MovementPhase[];
-}
-
-interface ConeDrillLinkage {
-  drillName: string;
-  activationLevel: "primary" | "secondary" | "stabilizer";
-  phase: MovementPhase;
-  coachingCue: string;
-}
-
-interface MuscleGroup {
-  id: string;
-  name: string;
-  shortName: string;
-  region: BodyRegion;
-  side: BodySide;
-  color: string;
-  glowColor: string;
-  riskLevel: RiskLevel;
-  position3D: { x: number; y: number; z: number };
-  labelOffset: { x: number; y: number };
-  exercises: MuscleExercise[];
-  sportMovements: SportMovement[];
-  coneDrillLinkages: ConeDrillLinkage[];
-  injuryRisks: string[];
-  preventionTips: string[];
-  myofascialNotes: string;
-}
-
-// Helper functions (mirror of muscleData.ts)
-function getRiskColor(risk: RiskLevel): string {
-  switch (risk) {
-    case "critical": return "#e74c3c";
-    case "high":     return "#e67e22";
-    case "medium":   return "#f39c12";
-    case "low":      return "#27ae60";
-  }
-}
-
-function getPhaseLabel(phase: MovementPhase): string {
-  const labels: Record<MovementPhase, string> = {
-    acceleration:   "Acceleration",
-    cut:            "Cut / Change of Direction",
-    deceleration:   "Deceleration",
-    plant:          "Plant Foot",
-    "push-off":     "Push-Off",
-    stabilization:  "Stabilization",
-  };
-  return labels[phase];
-}
-
-// ─── Tests ────────────────────────────────────────────────────────────────────
-
-describe("getRiskColor", () => {
-  it("returns red for critical", () => {
-    expect(getRiskColor("critical")).toBe("#e74c3c");
-  });
-  it("returns orange for high", () => {
-    expect(getRiskColor("high")).toBe("#e67e22");
-  });
-  it("returns yellow for medium", () => {
-    expect(getRiskColor("medium")).toBe("#f39c12");
-  });
-  it("returns green for low", () => {
-    expect(getRiskColor("low")).toBe("#27ae60");
-  });
-});
-
-describe("getPhaseLabel", () => {
-  it("labels acceleration correctly", () => {
-    expect(getPhaseLabel("acceleration")).toBe("Acceleration");
-  });
-  it("labels cut correctly", () => {
-    expect(getPhaseLabel("cut")).toBe("Cut / Change of Direction");
-  });
-  it("labels deceleration correctly", () => {
-    expect(getPhaseLabel("deceleration")).toBe("Deceleration");
-  });
-  it("labels plant correctly", () => {
-    expect(getPhaseLabel("plant")).toBe("Plant Foot");
-  });
-  it("labels push-off correctly", () => {
-    expect(getPhaseLabel("push-off")).toBe("Push-Off");
-  });
-  it("labels stabilization correctly", () => {
-    expect(getPhaseLabel("stabilization")).toBe("Stabilization");
-  });
-});
-
-describe("MuscleGroup data integrity", () => {
-  // Minimal representative data for testing shape validation
-  const sampleMuscle: MuscleGroup = {
-    id: "traps",
-    name: "Trapezius",
-    shortName: "TRAPS",
-    region: "upper",
-    side: "back",
-    color: "#e74c3c",
-    glowColor: "#ff6b6b",
-    riskLevel: "high",
-    position3D: { x: 0, y: 1.55, z: -0.15 },
-    labelOffset: { x: -1.2, y: 0.3 },
-    exercises: [
-      { name: "Dumbbell Shrug", equipment: "Dumbbells", sets: "3", reps: "12-15" },
-      { name: "Barbell Upright Row", equipment: "Barbell", sets: "3", reps: "10-12" },
-    ],
-    sportMovements: [
-      {
-        sport: "Football",
-        movement: "Block release",
-        description: "Trap engagement during upper body block release",
-        phase: ["push-off", "stabilization"],
-      },
-    ],
-    coneDrillLinkages: [
-      {
-        drillName: "5-10-5 Pro Agility",
-        activationLevel: "secondary",
-        phase: "cut",
-        coachingCue: "Keep shoulders square during the cut",
-      },
-    ],
-    injuryRisks: ["Trap strain", "Neck-trap junction overuse"],
-    preventionTips: ["Stretch upper traps daily", "Balance with lower trap exercises"],
-    myofascialNotes: "The trapezius connects to the thoracolumbar fascia.",
-  };
-
-  it("has required string fields", () => {
-    expect(typeof sampleMuscle.id).toBe("string");
-    expect(typeof sampleMuscle.name).toBe("string");
-    expect(typeof sampleMuscle.shortName).toBe("string");
-    expect(typeof sampleMuscle.myofascialNotes).toBe("string");
+describe("MUSCLE_GROUPS array", () => {
+  it("contains at least 16 muscle groups", () => {
+    expect(MUSCLE_GROUPS.length).toBeGreaterThanOrEqual(16);
   });
 
-  it("has valid region", () => {
-    const validRegions: BodyRegion[] = ["upper", "core", "lower", "full"];
-    expect(validRegions).toContain(sampleMuscle.region);
+  it("all IDs are unique", () => {
+    const ids = MUSCLE_GROUPS.map((m) => m.id);
+    const uniqueIds = new Set(ids);
+    expect(uniqueIds.size).toBe(ids.length);
   });
 
-  it("has valid side", () => {
-    const validSides: BodySide[] = ["front", "back", "both"];
-    expect(validSides).toContain(sampleMuscle.side);
-  });
-
-  it("has valid riskLevel", () => {
-    const validRisks: RiskLevel[] = ["low", "medium", "high", "critical"];
-    expect(validRisks).toContain(sampleMuscle.riskLevel);
-  });
-
-  it("has valid hex color", () => {
-    expect(sampleMuscle.color).toMatch(/^#[0-9a-fA-F]{6}$/);
-    expect(sampleMuscle.glowColor).toMatch(/^#[0-9a-fA-F]{6}$/);
-  });
-
-  it("has valid 3D position with x/y/z numbers", () => {
-    expect(typeof sampleMuscle.position3D.x).toBe("number");
-    expect(typeof sampleMuscle.position3D.y).toBe("number");
-    expect(typeof sampleMuscle.position3D.z).toBe("number");
-  });
-
-  it("has valid label offset with x/y numbers", () => {
-    expect(typeof sampleMuscle.labelOffset.x).toBe("number");
-    expect(typeof sampleMuscle.labelOffset.y).toBe("number");
-  });
-
-  it("has at least 1 exercise", () => {
-    expect(sampleMuscle.exercises.length).toBeGreaterThanOrEqual(1);
-  });
-
-  it("exercises have name and equipment", () => {
-    for (const ex of sampleMuscle.exercises) {
-      expect(typeof ex.name).toBe("string");
-      expect(ex.name.length).toBeGreaterThan(0);
-      expect(typeof ex.equipment).toBe("string");
+  it("all groups have required string fields", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(typeof m.id, `${m.id}.id`).toBe("string");
+      expect(m.id.length, `${m.id}.id length`).toBeGreaterThan(0);
+      expect(typeof m.name, `${m.id}.name`).toBe("string");
+      expect(m.name.length, `${m.id}.name length`).toBeGreaterThan(0);
+      expect(typeof m.shortName, `${m.id}.shortName`).toBe("string");
+      expect(m.shortName.length, `${m.id}.shortName length`).toBeGreaterThan(0);
+      expect(typeof m.myofascialNotes, `${m.id}.myofascialNotes`).toBe("string");
+      expect(m.myofascialNotes.length, `${m.id}.myofascialNotes length`).toBeGreaterThan(0);
     }
   });
 
-  it("has at least 1 sport movement", () => {
-    expect(sampleMuscle.sportMovements.length).toBeGreaterThanOrEqual(1);
+  it("all groups have valid region", () => {
+    const validRegions = ["upper", "core", "lower", "full"];
+    for (const m of MUSCLE_GROUPS) {
+      expect(validRegions, `${m.id}.region`).toContain(m.region);
+    }
   });
 
-  it("sport movements have valid phases", () => {
-    const validPhases: MovementPhase[] = ["acceleration", "cut", "deceleration", "plant", "push-off", "stabilization"];
-    for (const sm of sampleMuscle.sportMovements) {
-      for (const phase of sm.phase) {
-        expect(validPhases).toContain(phase);
+  it("all groups have valid side", () => {
+    const validSides = ["front", "back", "both"];
+    for (const m of MUSCLE_GROUPS) {
+      expect(validSides, `${m.id}.side`).toContain(m.side);
+    }
+  });
+
+  it("all groups have valid riskLevel", () => {
+    const validRisks: RiskLevel[] = ["low", "medium", "high", "critical"];
+    for (const m of MUSCLE_GROUPS) {
+      expect(validRisks, `${m.id}.riskLevel`).toContain(m.riskLevel);
+    }
+  });
+
+  it("all groups have valid hex colors", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(m.color, `${m.id}.color`).toMatch(/^#[0-9a-fA-F]{6}$/);
+      expect(m.glowColor, `${m.id}.glowColor`).toMatch(/^#[0-9a-fA-F]{6}$/);
+    }
+  });
+
+  it("all groups have valid 3D position (x/y/z numbers)", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(typeof m.position3D.x, `${m.id}.position3D.x`).toBe("number");
+      expect(typeof m.position3D.y, `${m.id}.position3D.y`).toBe("number");
+      expect(typeof m.position3D.z, `${m.id}.position3D.z`).toBe("number");
+    }
+  });
+
+  it("all groups have valid label offset (x/y numbers)", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(typeof m.labelOffset.x, `${m.id}.labelOffset.x`).toBe("number");
+      expect(typeof m.labelOffset.y, `${m.id}.labelOffset.y`).toBe("number");
+    }
+  });
+
+  it("all groups have at least 1 exercise with name and equipment", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(m.exercises.length, `${m.id} exercises`).toBeGreaterThanOrEqual(1);
+      for (const ex of m.exercises) {
+        expect(typeof ex.name, `${m.id} exercise name`).toBe("string");
+        expect(ex.name.length, `${m.id} exercise name length`).toBeGreaterThan(0);
+        expect(typeof ex.equipment, `${m.id} exercise equipment`).toBe("string");
       }
     }
   });
 
-  it("has at least 1 cone drill linkage", () => {
-    expect(sampleMuscle.coneDrillLinkages.length).toBeGreaterThanOrEqual(1);
-  });
-
-  it("cone drill linkages have valid activation levels", () => {
-    const validLevels = ["primary", "secondary", "stabilizer"];
-    for (const dl of sampleMuscle.coneDrillLinkages) {
-      expect(validLevels).toContain(dl.activationLevel);
-      expect(typeof dl.coachingCue).toBe("string");
-      expect(dl.coachingCue.length).toBeGreaterThan(0);
+  it("all groups have at least 1 sport movement with valid phases", () => {
+    const validPhases: MovementPhase[] = ["acceleration", "cut", "deceleration", "plant", "push-off", "stabilization"];
+    for (const m of MUSCLE_GROUPS) {
+      expect(m.sportMovements.length, `${m.id} sportMovements`).toBeGreaterThanOrEqual(1);
+      for (const sm of m.sportMovements) {
+        expect(typeof sm.sport, `${m.id} sm.sport`).toBe("string");
+        expect(typeof sm.movement, `${m.id} sm.movement`).toBe("string");
+        for (const phase of sm.phase) {
+          expect(validPhases, `${m.id} sm.phase`).toContain(phase);
+        }
+      }
     }
   });
 
-  it("has at least 1 injury risk", () => {
-    expect(sampleMuscle.injuryRisks.length).toBeGreaterThanOrEqual(1);
+  it("all groups have at least 1 cone drill linkage with valid activation level", () => {
+    const validLevels = ["primary", "secondary", "stabilizer"];
+    for (const m of MUSCLE_GROUPS) {
+      expect(m.coneDrillLinkages.length, `${m.id} coneDrillLinkages`).toBeGreaterThanOrEqual(1);
+      for (const dl of m.coneDrillLinkages) {
+        expect(validLevels, `${m.id} dl.activationLevel`).toContain(dl.activationLevel);
+        expect(typeof dl.coachingCue, `${m.id} dl.coachingCue`).toBe("string");
+        expect(dl.coachingCue.length, `${m.id} dl.coachingCue length`).toBeGreaterThan(0);
+      }
+    }
   });
 
-  it("has at least 1 prevention tip", () => {
-    expect(sampleMuscle.preventionTips.length).toBeGreaterThanOrEqual(1);
+  it("all groups have at least 1 injury risk and 1 prevention tip", () => {
+    for (const m of MUSCLE_GROUPS) {
+      expect(m.injuryRisks.length, `${m.id} injuryRisks`).toBeGreaterThanOrEqual(1);
+      expect(m.preventionTips.length, `${m.id} preventionTips`).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("includes the 16 expected muscle groups from the diagram", () => {
+    const expectedIds = [
+      "traps", "neck", "mid_delt", "min_pec", "front_delt",
+      "biceps", "major_pec", "abs", "oblique", "brachioradialis",
+      "wrist_flexor", "quad_adductor", "abductors", "calf",
+      "tibialis_anterior", "hamstrings",
+    ];
+    const actualIds = MUSCLE_GROUPS.map((m) => m.id);
+    for (const id of expectedIds) {
+      expect(actualIds, `Expected muscle group: ${id}`).toContain(id);
+    }
   });
 });
 
-describe("Risk color utility", () => {
-  it("all risk levels produce valid hex colors", () => {
+// ─── SPORTS array ─────────────────────────────────────────────────────────────
+
+describe("SPORTS array", () => {
+  it("contains All Sports as first entry", () => {
+    expect(SPORTS[0]).toBe("All Sports");
+  });
+
+  it("contains at least 8 sports", () => {
+    expect(SPORTS.length).toBeGreaterThanOrEqual(8);
+  });
+
+  it("contains key sports", () => {
+    expect(SPORTS).toContain("Football");
+    expect(SPORTS).toContain("Basketball");
+    expect(SPORTS).toContain("Soccer");
+  });
+
+  it("all entries are non-empty strings", () => {
+    for (const sport of SPORTS) {
+      expect(typeof sport).toBe("string");
+      expect(sport.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("all entries are unique", () => {
+    const unique = new Set(SPORTS);
+    expect(unique.size).toBe(SPORTS.length);
+  });
+});
+
+// ─── CONE_DRILLS array ────────────────────────────────────────────────────────
+
+describe("CONE_DRILLS array", () => {
+  it("contains at least 5 drills", () => {
+    expect(CONE_DRILLS.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("all entries are non-empty strings", () => {
+    for (const drill of CONE_DRILLS) {
+      expect(typeof drill).toBe("string");
+      expect(drill.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("all entries are unique", () => {
+    const unique = new Set(CONE_DRILLS);
+    expect(unique.size).toBe(CONE_DRILLS.length);
+  });
+});
+
+// ─── getMuscleById ────────────────────────────────────────────────────────────
+
+describe("getMuscleById", () => {
+  it("returns the correct muscle for a known ID", () => {
+    const muscle = getMuscleById("traps");
+    expect(muscle).toBeDefined();
+    expect(muscle!.id).toBe("traps");
+    expect(muscle!.shortName).toBe("TRAPS");
+  });
+
+  it("returns undefined for an unknown ID", () => {
+    expect(getMuscleById("unknown-muscle-xyz")).toBeUndefined();
+  });
+
+  it("returns correct muscle for abs", () => {
+    const muscle = getMuscleById("abs");
+    expect(muscle).toBeDefined();
+    expect(muscle!.region).toBe("core");
+  });
+});
+
+// ─── getMusclesByRegion ───────────────────────────────────────────────────────
+
+describe("getMusclesByRegion", () => {
+  it("returns only upper body muscles", () => {
+    const muscles = getMusclesByRegion("upper");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      expect(m.region).toBe("upper");
+    }
+  });
+
+  it("returns only core muscles", () => {
+    const muscles = getMusclesByRegion("core");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      expect(m.region).toBe("core");
+    }
+  });
+
+  it("returns only lower body muscles", () => {
+    const muscles = getMusclesByRegion("lower");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      expect(m.region).toBe("lower");
+    }
+  });
+
+  it("upper + core + lower + full covers all muscles", () => {
+    const upper = getMusclesByRegion("upper");
+    const core = getMusclesByRegion("core");
+    const lower = getMusclesByRegion("lower");
+    const full = getMusclesByRegion("full");
+    const total = upper.length + core.length + lower.length + full.length;
+    expect(total).toBe(MUSCLE_GROUPS.length);
+  });
+});
+
+// ─── getMusclesBySide ─────────────────────────────────────────────────────────
+
+describe("getMusclesBySide", () => {
+  // Note: getMusclesBySide includes muscles with side==='both' in every query
+  it("returns muscles for front view (side===front or side===both)", () => {
+    const muscles = getMusclesBySide("front");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      expect(["front", "both"]).toContain(m.side);
+    }
+  });
+
+  it("returns muscles for back view (side===back or side===both)", () => {
+    const muscles = getMusclesBySide("back");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      expect(["back", "both"]).toContain(m.side);
+    }
+  });
+
+  it("returns only both-side muscles when querying both", () => {
+    const muscles = getMusclesBySide("both");
+    for (const m of muscles) {
+      expect(m.side).toBe("both");
+    }
+  });
+
+  it("front + back results together cover all muscles", () => {
+    const front = getMusclesBySide("front").map((m) => m.id);
+    const back = getMusclesBySide("back").map((m) => m.id);
+    const combined = new Set([...front, ...back]);
+    // Every muscle should appear in at least one of front or back
+    for (const m of MUSCLE_GROUPS) {
+      expect(combined.has(m.id), `${m.id} should be in front or back view`).toBe(true);
+    }
+  });
+});
+
+// ─── getMusclesForDrill ───────────────────────────────────────────────────────
+
+describe("getMusclesForDrill", () => {
+  it("returns muscles linked to a known drill", () => {
+    const drillName = CONE_DRILLS[0];
+    const muscles = getMusclesForDrill(drillName);
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      const hasLinkage = m.coneDrillLinkages.some((d) => d.drillName === drillName);
+      expect(hasLinkage, `${m.id} should have linkage to ${drillName}`).toBe(true);
+    }
+  });
+
+  it("returns empty array for unknown drill", () => {
+    const muscles = getMusclesForDrill("Non-Existent Drill XYZ");
+    expect(muscles).toHaveLength(0);
+  });
+});
+
+// ─── getMusclesForSport ───────────────────────────────────────────────────────
+
+describe("getMusclesForSport", () => {
+  it("returns muscles for Football", () => {
+    const muscles = getMusclesForSport("Football");
+    expect(muscles.length).toBeGreaterThan(0);
+    for (const m of muscles) {
+      const hasSport = m.sportMovements.some((s) => s.sport === "Football");
+      expect(hasSport, `${m.id} should have Football movement`).toBe(true);
+    }
+  });
+
+  it("returns muscles for Basketball", () => {
+    const muscles = getMusclesForSport("Basketball");
+    expect(muscles.length).toBeGreaterThan(0);
+  });
+
+  it("returns empty array for unknown sport", () => {
+    const muscles = getMusclesForSport("Underwater Basket Weaving");
+    expect(muscles).toHaveLength(0);
+  });
+});
+
+// ─── getRiskColor ─────────────────────────────────────────────────────────────
+
+describe("getRiskColor", () => {
+  it("returns valid hex for all risk levels", () => {
     const risks: RiskLevel[] = ["low", "medium", "high", "critical"];
     for (const risk of risks) {
       const color = getRiskColor(risk);
@@ -247,20 +354,27 @@ describe("Risk color utility", () => {
     }
   });
 
-  it("critical is the most alarming color (red family)", () => {
-    const color = getRiskColor("critical");
-    // Red family: starts with #e7 or similar high-red value
-    expect(color.toLowerCase()).toContain("e7");
+  it("critical is red family", () => {
+    expect(getRiskColor("critical")).toBe("#e74c3c");
   });
 
-  it("low risk is green family", () => {
-    const color = getRiskColor("low");
-    expect(color.toLowerCase()).toContain("27");
+  it("low is green family", () => {
+    expect(getRiskColor("low")).toBe("#27ae60");
+  });
+
+  it("high is orange family", () => {
+    expect(getRiskColor("high")).toBe("#e67e22");
+  });
+
+  it("medium is yellow family", () => {
+    expect(getRiskColor("medium")).toBe("#f39c12");
   });
 });
 
-describe("Phase label utility", () => {
-  it("all phases produce non-empty labels", () => {
+// ─── getPhaseLabel ────────────────────────────────────────────────────────────
+
+describe("getPhaseLabel", () => {
+  it("returns non-empty label for all phases", () => {
     const phases: MovementPhase[] = ["acceleration", "cut", "deceleration", "plant", "push-off", "stabilization"];
     for (const phase of phases) {
       const label = getPhaseLabel(phase);
@@ -269,123 +383,15 @@ describe("Phase label utility", () => {
     }
   });
 
-  it("cut phase label mentions direction change", () => {
+  it("cut phase mentions direction", () => {
     expect(getPhaseLabel("cut")).toContain("Direction");
   });
 
-  it("plant phase label mentions foot", () => {
+  it("plant phase mentions foot", () => {
     expect(getPhaseLabel("plant")).toContain("Foot");
   });
-});
 
-describe("Anatomy Explorer data model", () => {
-  it("sport filter logic works correctly", () => {
-    const muscles: Pick<MuscleGroup, "id" | "sportMovements">[] = [
-      {
-        id: "quads",
-        sportMovements: [
-          { sport: "Football", movement: "Sprint", description: "...", phase: ["acceleration"] },
-          { sport: "Soccer", movement: "Kick", description: "...", phase: ["push-off"] },
-        ],
-      },
-      {
-        id: "traps",
-        sportMovements: [
-          { sport: "Football", movement: "Block", description: "...", phase: ["stabilization"] },
-        ],
-      },
-    ];
-
-    const footballMuscles = muscles.filter((m) =>
-      m.sportMovements.some((s) => s.sport === "Football")
-    );
-    expect(footballMuscles).toHaveLength(2);
-
-    const soccerMuscles = muscles.filter((m) =>
-      m.sportMovements.some((s) => s.sport === "Soccer")
-    );
-    expect(soccerMuscles).toHaveLength(1);
-    expect(soccerMuscles[0].id).toBe("quads");
-  });
-
-  it("drill filter logic works correctly", () => {
-    const muscles: Pick<MuscleGroup, "id" | "coneDrillLinkages">[] = [
-      {
-        id: "quads",
-        coneDrillLinkages: [
-          { drillName: "5-10-5 Pro Agility", activationLevel: "primary", phase: "cut", coachingCue: "Drive hard" },
-          { drillName: "L-Drill", activationLevel: "secondary", phase: "deceleration", coachingCue: "Absorb the cut" },
-        ],
-      },
-      {
-        id: "calves",
-        coneDrillLinkages: [
-          { drillName: "5-10-5 Pro Agility", activationLevel: "stabilizer", phase: "plant", coachingCue: "Stay on balls of feet" },
-        ],
-      },
-    ];
-
-    const proAgilityMuscles = muscles.filter((m) =>
-      m.coneDrillLinkages.some((d) => d.drillName === "5-10-5 Pro Agility")
-    );
-    expect(proAgilityMuscles).toHaveLength(2);
-
-    const lDrillMuscles = muscles.filter((m) =>
-      m.coneDrillLinkages.some((d) => d.drillName === "L-Drill")
-    );
-    expect(lDrillMuscles).toHaveLength(1);
-    expect(lDrillMuscles[0].id).toBe("quads");
-  });
-
-  it("region filter logic works correctly", () => {
-    const muscles: Pick<MuscleGroup, "id" | "region">[] = [
-      { id: "traps", region: "upper" },
-      { id: "abs", region: "core" },
-      { id: "quads", region: "lower" },
-      { id: "neck", region: "upper" },
-    ];
-
-    const upperMuscles = muscles.filter((m) => m.region === "upper");
-    expect(upperMuscles).toHaveLength(2);
-
-    const coreMuscles = muscles.filter((m) => m.region === "core");
-    expect(coreMuscles).toHaveLength(1);
-
-    const lowerMuscles = muscles.filter((m) => m.region === "lower");
-    expect(lowerMuscles).toHaveLength(1);
-  });
-
-  it("muscle selection toggle logic works", () => {
-    let selectedId: string | null = null;
-
-    const toggleSelect = (id: string) => {
-      selectedId = selectedId === id ? null : id;
-    };
-
-    toggleSelect("quads");
-    expect(selectedId).toBe("quads");
-
-    toggleSelect("quads"); // toggle off
-    expect(selectedId).toBeNull();
-
-    toggleSelect("traps");
-    expect(selectedId).toBe("traps");
-
-    toggleSelect("abs"); // switch to different muscle
-    expect(selectedId).toBe("abs");
-  });
-
-  it("16 muscle groups expected in full dataset", () => {
-    // Validate the expected count from the diagram
-    const expectedMuscleIds = [
-      "traps", "neck", "mid-delt", "min-pec", "front-delt",
-      "biceps", "major-pec", "abs", "oblique", "brachioradialis",
-      "wrist-flexor", "quad-adductor", "abductors", "calf",
-      "tibialis-anterior", "hamstrings"
-    ];
-    expect(expectedMuscleIds).toHaveLength(16);
-    // All IDs are unique
-    const uniqueIds = new Set(expectedMuscleIds);
-    expect(uniqueIds.size).toBe(16);
+  it("acceleration label is Acceleration", () => {
+    expect(getPhaseLabel("acceleration")).toBe("Acceleration");
   });
 });
