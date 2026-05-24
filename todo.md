@@ -160,3 +160,21 @@
 - [x] Write vitest tests for hydrationRouter (server/hydration.test.ts — 55 tests)
 - [x] All 357 tests passing (12 test files), TypeScript: 0 errors
 - [x] Save checkpoint
+
+## 3D Rotatable Anatomy Model — Sport-Specific Movements (May 2026)
+- [ ] Build client/src/lib/muscleData.ts — all 16 muscle groups from diagram with exercises, sport movements, cone drill linkages
+- [ ] Build client/src/components/Enhanced3DAnatomyModel.tsx — Three.js full-body mesh, 16 clickable hotspots, OrbitControls drag rotation
+- [ ] 3D model: front/back/left/right/3-quarter view presets with animated camera transitions
+- [ ] 3D model: muscle group highlight on hover (glow/color change) + pulsing animation when selected
+- [ ] 3D model: floating HTML labels anchored to 3D positions for all 16 muscle groups
+- [ ] Sport-specific movement panel: per-muscle exercise list (Traps, Neck, Mid Delt, Min Pec, Front Delt, Biceps, Major Pec, Abs, Oblique, Brachioradialis, Wrist Flexor, Quad & Adductor, Abductors, Calf, Tibialis Anterior + back muscles)
+- [ ] Sport filter: filter exercises/movements by sport (Football, Basketball, Soccer, Hockey, Tennis, etc.)
+- [ ] Cone drill linkage: show which cone drills activate each selected muscle group
+- [ ] Movement phase breakdown: acceleration / cut / deceleration phase per muscle
+- [ ] Build client/src/pages/AnatomyExplorer.tsx — full-page anatomy explorer with 3D model + side panel
+- [ ] Add /anatomy route to client/src/App.tsx
+- [ ] Add "Anatomy" nav button (Bone icon, purple accent) to simulator header in Home.tsx
+- [ ] Integrate Enhanced3DAnatomyModel into PreventativeInjuries.tsx replacing RotatingBodyDiagram
+- [ ] Write vitest tests for muscleData integrity (server/anatomy.test.ts — 30+ tests)
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint

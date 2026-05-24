@@ -18,6 +18,7 @@ import HudlImporter from "@/pages/HudlImporter";
 import CoachesCourses from "@/pages/CoachesCourses";
 import PreventativeInjuries from "@/pages/PreventativeInjuries";
 import Hydration from "@/pages/Hydration";
+import AnatomyExplorer from "@/pages/AnatomyExplorer";
 
 function Router() {
   return (
@@ -36,6 +37,7 @@ function Router() {
       <Route path={"/courses"} component={CoachesCourses} />
       <Route path={"/injuries"} component={PreventativeInjuries} />
       <Route path={"/hydration"} component={Hydration} />
+      <Route path={"/anatomy"} component={AnatomyExplorer} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
