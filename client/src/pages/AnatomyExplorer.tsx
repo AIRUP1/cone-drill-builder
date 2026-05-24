@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 
 const ANATOMY_DIAGRAM_URL = "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/anatomy-diagram_5ddd81a3.png";
-import Enhanced3DAnatomyModel from "@/components/Enhanced3DAnatomyModel";
 import {
   MUSCLE_GROUPS, SPORTS, CONE_DRILLS,
   getMuscleById, getMusclesForSport, getMusclesForDrill,
@@ -358,68 +357,54 @@ function EmptyDetailPanel() {
 // ─── Anatomy Diagram Reference Panel ───────────────────────────────────────────
 
 function AnatomyDiagramPanel() {
-  const [expanded, setExpanded] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
     <>
-      {/* Collapsible panel */}
-      <div className="border-t border-gray-800 bg-gray-900/80 flex-shrink-0">
-        {/* Toggle header */}
-        <button
-          onClick={() => setExpanded((v) => !v)}
-          className="w-full flex items-center justify-between px-4 py-2.5 hover:bg-gray-800/50 transition-colors group"
-        >
+      {/* Full diagram panel — always visible */}
+      <div className="flex-1 flex flex-col bg-gray-950 overflow-y-auto">
+        {/* Header */}
+        <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800 bg-gray-900/80 flex-shrink-0">
           <div className="flex items-center gap-2">
-            <ImageIcon className="w-3.5 h-3.5 text-purple-400" />
-            <span className="text-xs font-bold text-gray-300 uppercase tracking-wider">Reference Diagram</span>
-            <span className="text-xs text-gray-500">— Labeled Muscle Map</span>
+            <ImageIcon className="w-4 h-4 text-purple-400" />
+            <span className="text-sm font-bold text-white uppercase tracking-wider">Muscle Reference Diagram</span>
+            <span className="text-xs text-gray-500">— Labeled Muscle Map with Exercises</span>
           </div>
-          <div className="flex items-center gap-2">
-            {expanded && (
-              <button
-                onClick={(e) => { e.stopPropagation(); setLightboxOpen(true); }}
-                className="flex items-center gap-1 text-xs text-purple-400 hover:text-purple-300 transition-colors px-2 py-0.5 rounded border border-purple-700/40 hover:border-purple-500/60"
-              >
-                <ZoomIn className="w-3 h-3" />
-                Full View
-              </button>
-            )}
-            {expanded
-              ? <ChevronDown className="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" />
-              : <ChevronUp className="w-4 h-4 text-gray-500 group-hover:text-gray-300 transition-colors" />
-            }
-          </div>
-        </button>
+          <button
+            onClick={() => setLightboxOpen(true)}
+            className="flex items-center gap-1.5 text-xs text-purple-400 hover:text-purple-300 transition-colors px-3 py-1.5 rounded-lg border border-purple-700/40 hover:border-purple-500/60 bg-purple-900/20"
+          >
+            <ZoomIn className="w-3.5 h-3.5" />
+            Full View
+          </button>
+        </div>
 
         {/* Diagram image */}
-        {expanded && (
-          <div className="px-4 pb-4">
-            <div
-              className="relative rounded-xl overflow-hidden border border-gray-700 cursor-pointer group"
-              onClick={() => setLightboxOpen(true)}
-              title="Click to view full size"
-            >
-              <img
-                src={ANATOMY_DIAGRAM_URL}
-                alt="Labeled muscle anatomy diagram with exercises for each muscle group"
-                className="w-full object-contain bg-black max-h-72 group-hover:opacity-90 transition-opacity"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="bg-black/60 rounded-full p-3 backdrop-blur-sm">
-                  <ZoomIn className="w-6 h-6 text-white" />
-                </div>
-              </div>
-              <div className="absolute bottom-2 right-2 bg-black/70 rounded px-2 py-1 text-xs text-gray-300 backdrop-blur-sm">
-                16 Muscle Groups
+        <div className="flex-1 flex items-center justify-center p-4">
+          <div
+            className="relative rounded-xl overflow-hidden border border-gray-700 cursor-pointer group max-w-lg w-full"
+            onClick={() => setLightboxOpen(true)}
+            title="Click to view full size"
+          >
+            <img
+              src={ANATOMY_DIAGRAM_URL}
+              alt="Labeled muscle anatomy diagram with exercises for each muscle group"
+              className="w-full h-auto object-contain bg-black group-hover:opacity-90 transition-opacity"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="bg-black/60 rounded-full p-4 backdrop-blur-sm">
+                <ZoomIn className="w-8 h-8 text-white" />
               </div>
             </div>
-            <p className="text-xs text-gray-500 mt-2 text-center">
-              Click to enlarge — shows labeled exercises for each muscle group
-            </p>
+            <div className="absolute bottom-3 right-3 bg-black/70 rounded-lg px-3 py-1.5 text-xs text-gray-300 backdrop-blur-sm border border-gray-600/40">
+              16 Muscle Groups
+            </div>
           </div>
-        )}
+        </div>
+        <p className="text-xs text-gray-500 text-center pb-4">
+          Click the diagram to view full size — all labeled exercises per muscle group
+        </p>
       </div>
 
       {/* Lightbox */}
@@ -453,7 +438,6 @@ function AnatomyDiagramPanel() {
 // ─── Main page ──────────────────────────────────────────────────────────────────
 export default function AnatomyExplorer() {
   const [selectedMuscleId, setSelectedMuscleId] = useState<string | null>(null);
-  const [hoveredMuscleId, setHoveredMuscleId] = useState<string | null>(null);
   const [selectedSport, setSelectedSport] = useState("All Sports");
   const [selectedDrill, setSelectedDrill] = useState("All Drills");
   const [regionFilter, setRegionFilter] = useState<"all" | "upper" | "core" | "lower">("all");
@@ -461,11 +445,7 @@ export default function AnatomyExplorer() {
   const selectedMuscle = selectedMuscleId ? getMuscleById(selectedMuscleId) : null;
 
   const handleSelectMuscle = useCallback((id: string | null) => {
-    setSelectedMuscleId((prev) => (prev === id ? null : id));
-  }, []);
-
-  const handleHoverMuscle = useCallback((id: string | null) => {
-    setHoveredMuscleId(id);
+    setSelectedMuscleId(id);
   }, []);
 
   // Filter muscle list by region and sport
@@ -572,27 +552,16 @@ export default function AnatomyExplorer() {
               key={muscle.id}
               muscle={muscle}
               isSelected={selectedMuscleId === muscle.id}
-              isHovered={hoveredMuscleId === muscle.id}
+              isHovered={false}
               onClick={() => handleSelectMuscle(muscle.id)}
-              onMouseEnter={() => handleHoverMuscle(muscle.id)}
-              onMouseLeave={() => handleHoverMuscle(null)}
+              onMouseEnter={() => {}}
+              onMouseLeave={() => {}}
             />
           ))}
         </div>
 
-        {/* Center: 3D Model + Reference Diagram */}
+        {/* Center: Reference Diagram */}
         <div className="flex-1 min-w-0 flex flex-col overflow-hidden">
-          {/* 3D Model */}
-          <div className="flex-1 min-h-0 p-4">
-            <Enhanced3DAnatomyModel
-              selectedMuscleId={selectedMuscleId}
-              hoveredMuscleId={hoveredMuscleId}
-              onSelectMuscle={handleSelectMuscle}
-              onHoverMuscle={handleHoverMuscle}
-            />
-          </div>
-
-          {/* Reference Diagram Panel */}
           <AnatomyDiagramPanel />
         </div>
 
