@@ -20,6 +20,7 @@ import PreventativeInjuries from "@/pages/PreventativeInjuries";
 import Hydration from "@/pages/Hydration";
 import AnatomyExplorer from "@/pages/AnatomyExplorer";
 import PerformanceTimer from "@/pages/PerformanceTimer";
+import VideoAnalysis from "@/pages/VideoAnalysis";
 
 function Router() {
   return (
@@ -40,6 +41,7 @@ function Router() {
       <Route path={"/hydration"} component={Hydration} />
       <Route path={"/anatomy"} component={AnatomyExplorer} />
       <Route path={"/performance"} component={PerformanceTimer} />
+      <Route path={"/video-analysis"} component={VideoAnalysis} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

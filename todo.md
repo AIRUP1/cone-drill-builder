@@ -210,3 +210,21 @@
 - [ ] Write vitest tests for performanceRouter (server/performance.test.ts — 40+ tests)
 - [ ] All tests passing, TypeScript: 0 errors
 - [ ] Save checkpoint
+
+## Video Movement Analysis (May 2026)
+- [x] Add `video_analyses` table to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/videoAnalysisRouter.ts: analyzeLink, analyzeUpload, getHistory, deleteAnalysis
+- [x] AI pipeline: use invokeLLM with video URL for structured biomechanical analysis
+- [x] Support YouTube, Vimeo, and direct video URL link pasting
+- [x] Support video file upload (mp4/webm/mov) via S3 storage
+- [x] Build client/src/pages/VideoAnalysis.tsx: dual-mode input (paste link vs upload file)
+- [x] VideoAnalysis: video preview embed (YouTube iframe / HTML5 video player)
+- [x] VideoAnalysis: AI analysis results panel — drill pattern, movement phases, coaching cues
+- [x] VideoAnalysis: biomechanical metrics — acceleration, deceleration, cut angle, footwork rating
+- [x] VideoAnalysis: sport-specific feedback based on detected movement patterns
+- [x] VideoAnalysis: save analysis history for authenticated users
+- [x] Add /video-analysis route to client/src/App.tsx
+- [x] Add "Video Analysis" nav button (Video icon, orange accent) to simulator header in Home.tsx
+- [x] Write vitest tests for videoAnalysisRouter (server/videoAnalysis.test.ts — 74 tests)
+- [x] All 538 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

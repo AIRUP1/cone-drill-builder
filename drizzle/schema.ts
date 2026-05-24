@@ -511,3 +511,42 @@ export const performanceTests = mysqlTable("performance_tests", {
 });
 export type PerformanceTest = typeof performanceTests.$inferSelect;
 export type InsertPerformanceTest = typeof performanceTests.$inferInsert;
+
+// ─── VIDEO ANALYSES ───────────────────────────────────────────────────────────
+/**
+ * Stores AI-powered video movement analysis results.
+ * Supports YouTube links, Vimeo links, direct video URLs, and uploaded video files.
+ */
+export const videoAnalyses = mysqlTable("video_analyses", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId — nullable for guest analyses */
+  userOpenId: varchar("userOpenId", { length: 64 }),
+  /** Source type: link (pasted URL) or upload (S3 file) */
+  sourceType: mysqlEnum("sourceType", ["link", "upload"]).notNull(),
+  /** Original URL pasted by user (YouTube, Vimeo, direct) */
+  videoUrl: text("videoUrl"),
+  /** S3 key for uploaded video file */
+  videoS3Key: varchar("videoS3Key", { length: 512 }),
+  /** CDN URL for uploaded video */
+  videoS3Url: text("videoS3Url"),
+  /** Original filename for uploads */
+  fileName: varchar("fileName", { length: 255 }),
+  /** User-provided title/label for this analysis */
+  title: varchar("title", { length: 255 }),
+  /** Sport detected or selected */
+  sport: varchar("sport", { length: 64 }),
+  /** Drill pattern detected by AI */
+  drillPattern: varchar("drillPattern", { length: 128 }),
+  /** Overall movement quality score 0-100 */
+  movementScore: int("movementScore"),
+  /** Full JSON blob of AI analysis results */
+  analysisJson: text("analysisJson"),
+  /** Status: pending, processing, complete, failed */
+  status: mysqlEnum("status", ["pending", "processing", "complete", "failed"]).default("pending").notNull(),
+  /** Error message if status=failed */
+  errorMessage: text("errorMessage"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type VideoAnalysis = typeof videoAnalyses.$inferSelect;
+export type InsertVideoAnalysis = typeof videoAnalyses.$inferInsert;

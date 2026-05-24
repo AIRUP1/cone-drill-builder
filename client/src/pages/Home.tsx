@@ -867,6 +867,23 @@ export default function Home() {
             <Timer size={12} />
             <span className="hidden sm:inline">Timer</span>
           </button>
+          {/* Video Analysis nav button */}
+          <button
+            onClick={() => navigate("/video-analysis")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(249,115,22,0.08)",
+              border: "1px solid rgba(249,115,22,0.3)",
+              color: "#fb923c",
+            }}
+          >
+            <Video size={12} />
+            <span className="hidden sm:inline">Video AI</span>
+          </button>
           {/* Share link button -- moved to floating panel top-right */}
           {/* Notification Bell */}
           <NotificationBell />
