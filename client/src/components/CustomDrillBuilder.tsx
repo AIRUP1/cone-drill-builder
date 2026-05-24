@@ -51,7 +51,7 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
       if (mode !== "place") return;
       const { x, y } = getSVGCoords(e);
       counterRef.current += 1;
-      const id = `C${counterRef.current}`;
+      const id = `C${counterRef.current}-${Date.now()}`;
       const label = `C${counterRef.current}`;
       const newCone: ConePosition = { id, x, y, label };
       onConesChange([...cones, newCone]);

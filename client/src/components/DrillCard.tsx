@@ -90,7 +90,7 @@ function MiniConeDiagram({ drill, isActive }: { drill: Drill; isActive: boolean 
         const cy = (cone.y / 100) * H;
         const isStart = cone.id === drill.startCone;
         return (
-          <g key={cone.id}>
+          <g key={`${drill.id}-${cone.id}`}>
             {isStart && (
               <circle cx={cx} cy={cy} r={4} fill="none" stroke={color} strokeWidth={0.8} opacity={0.4} />
             )}
