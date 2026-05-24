@@ -1,12 +1,12 @@
 /**
- * Claude AI Coach Router
- * Integrates Claude claude-3-5-sonnet with web browsing tools (search + scrape).
- * Coaches can ask drill questions and Claude will browse the web for research.
+ * AI Coach Router
+ * Uses the platform's built-in invokeLLM (Gemini 2.5 Flash via Forge API)
+ * with web browsing tools (search + scrape) for research-backed coaching advice.
  */
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { publicProcedure, router } from "./_core/trpc";
-import Anthropic from "@anthropic-ai/sdk";
+import { invokeLLM, type Tool, type Message } from "./_core/llm";
 import * as cheerio from "cheerio";
 import {
   saveChatSession,
@@ -16,24 +16,15 @@ import {
   type ChatMessage,
 } from "./supabaseClient";
 
-// -- Anthropic client ----------------------------------------------------------
-
-function getAnthropicClient() {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "ANTHROPIC_API_KEY not configured" });
-  return new Anthropic({ apiKey });
-}
-
 // -- Web tools -----------------------------------------------------------------
 
 /**
- * DuckDuckGo Instant Answer API -- no API key required.
+ * DuckDuckGo HTML search — no API key required.
  * Returns top organic results as title + URL + snippet.
  */
 async function webSearch(query: string): Promise<Array<{ title: string; url: string; snippet: string }>> {
   try {
     const encoded = encodeURIComponent(query);
-    // Use DuckDuckGo HTML search (scrape the results page)
     const res = await fetch(
       `https://html.duckduckgo.com/html/?q=${encoded}`,
       {
@@ -54,7 +45,6 @@ async function webSearch(query: string): Promise<Array<{ title: string; url: str
       const title = $(el).find(".result__title").text().trim();
       const snippet = $(el).find(".result__snippet").text().trim();
       const href = $(el).find(".result__url").attr("href") || $(el).find("a.result__a").attr("href") || "";
-      // DDG wraps URLs -- extract the real URL from the uddg param
       let url = href;
       try {
         const u = new URL(href, "https://html.duckduckgo.com");
@@ -72,7 +62,7 @@ async function webSearch(query: string): Promise<Array<{ title: string; url: str
 
 /**
  * Fetch a URL and return clean text content (strips scripts, styles, nav).
- * Limited to 6000 chars to stay within Claude's context budget.
+ * Limited to 6000 chars to stay within context budget.
  */
 async function webScrape(url: string): Promise<{ url: string; title: string; content: string }> {
   try {
@@ -83,51 +73,53 @@ async function webScrape(url: string): Promise<{ url: string; title: string; con
       },
       signal: AbortSignal.timeout(10000),
     });
-    if (!res.ok) return { url, title: "", content: `HTTP ${res.status} -- could not fetch page.` };
+    if (!res.ok) return { url, title: "", content: `HTTP ${res.status} — could not fetch page.` };
     const html = await res.text();
     const $ = cheerio.load(html);
-
-    // Remove noise
     $("script, style, nav, header, footer, aside, .ads, .advertisement, .cookie-banner, [aria-hidden='true']").remove();
-
     const title = $("title").text().trim() || $("h1").first().text().trim();
     const content = $("body").text().replace(/\s+/g, " ").trim().slice(0, 6000);
-
     return { url, title, content };
   } catch (err) {
     return { url, title: "", content: `Error fetching page: ${(err as Error).message}` };
   }
 }
 
-// -- Tool definitions for Claude -----------------------------------------------
+// -- Tool definitions (OpenAI function-calling format) -------------------------
 
-const TOOLS: Anthropic.Tool[] = [
+const TOOLS: Tool[] = [
   {
-    name: "web_search",
-    description: "Search the web for sports coaching, drill techniques, training science, athlete performance, and related topics. Returns up to 5 results with titles, URLs, and snippets.",
-    input_schema: {
-      type: "object" as const,
-      properties: {
-        query: {
-          type: "string",
-          description: "The search query. Be specific -- include sport, drill name, or coaching concept.",
+    type: "function",
+    function: {
+      name: "web_search",
+      description: "Search the web for sports coaching, drill techniques, training science, athlete performance, and related topics. Returns up to 5 results with titles, URLs, and snippets.",
+      parameters: {
+        type: "object",
+        properties: {
+          query: {
+            type: "string",
+            description: "The search query. Be specific — include sport, drill name, or coaching concept.",
+          },
         },
+        required: ["query"],
       },
-      required: ["query"],
     },
   },
   {
-    name: "web_scrape",
-    description: "Fetch and read the full content of a specific web page URL. Use this after web_search to get detailed information from a promising result.",
-    input_schema: {
-      type: "object" as const,
-      properties: {
-        url: {
-          type: "string",
-          description: "The full URL of the page to read.",
+    type: "function",
+    function: {
+      name: "web_scrape",
+      description: "Fetch and read the full content of a specific web page URL. Use this after web_search to get detailed information from a promising result.",
+      parameters: {
+        type: "object",
+        properties: {
+          url: {
+            type: "string",
+            description: "The full URL of the page to read.",
+          },
         },
+        required: ["url"],
       },
-      required: ["url"],
     },
   },
 ];
@@ -142,8 +134,8 @@ const SYSTEM_PROMPT = `You are an elite sports performance AI Coach integrated i
 - Coaching cues, movement phases, common errors, and progressions/regressions
 
 You have access to two web tools:
-1. **web_search** -- search the web for current coaching research, drill videos, and sports science
-2. **web_scrape** -- read the full content of a specific page for detailed information
+1. **web_search** — search the web for current coaching research, drill videos, and sports science
+2. **web_scrape** — read the full content of a specific page for detailed information
 
 When answering questions:
 - Use web_search proactively to find current, accurate information
@@ -164,7 +156,7 @@ const MessageSchema = z.object({
 
 export const claudeRouter = router({
   /**
-   * Send a message to Claude with web browsing capability.
+   * Send a message to the AI Coach with web browsing capability.
    * Handles multi-turn tool use loop internally and returns the final response
    * along with any tool calls made (for display in the UI).
    */
@@ -174,99 +166,96 @@ export const claudeRouter = router({
       enableWebSearch: z.boolean().default(true),
     }))
     .mutation(async ({ input }) => {
-      const client = getAnthropicClient();
-
-      // Convert our message format to Anthropic's format
-      const anthropicMessages: Anthropic.MessageParam[] = input.messages.map((m) => ({
-        role: m.role,
-        content: m.content,
-      }));
-
       const toolCalls: Array<{
         tool: string;
         input: Record<string, string>;
         result: string;
       }> = [];
 
-      // Agentic loop: Claude may call tools multiple times before giving a final answer
-      let currentMessages = [...anthropicMessages];
+      // Build conversation with system prompt prepended
+      const currentMessages: Message[] = [
+        { role: "system", content: SYSTEM_PROMPT },
+        ...input.messages.map((m) => ({ role: m.role as "user" | "assistant", content: m.content })),
+      ];
+
       let finalText = "";
       let iterations = 0;
-      const MAX_ITERATIONS = 6; // safety limit
+      const MAX_ITERATIONS = 6;
 
       while (iterations < MAX_ITERATIONS) {
         iterations++;
 
-        const response = await client.messages.create({
-          model: "claude-3-5-sonnet-20241022",
-          max_tokens: 4096,
-          system: SYSTEM_PROMPT,
-          tools: input.enableWebSearch ? TOOLS : [],
+        const response = await invokeLLM({
           messages: currentMessages,
+          tools: input.enableWebSearch ? TOOLS : [],
+          toolChoice: input.enableWebSearch ? "auto" : "none",
+          maxTokens: 4096,
         });
 
-        // If Claude is done (no more tool calls), extract the final text
-        if (response.stop_reason === "end_turn") {
-          finalText = response.content
-            .filter((b): b is Anthropic.TextBlock => b.type === "text")
-            .map((b) => b.text)
-            .join("\n");
+        const choice = response.choices[0];
+        if (!choice) break;
+
+        const { finish_reason, message } = choice;
+
+        // Extract text content from the response
+        const textContent = typeof message.content === "string"
+          ? message.content
+          : Array.isArray(message.content)
+            ? message.content.filter((b) => b.type === "text").map((b) => (b as { type: "text"; text: string }).text).join("\n")
+            : "";
+
+        // If no tool calls, we have the final answer
+        if (!message.tool_calls || message.tool_calls.length === 0 || finish_reason === "stop") {
+          finalText = textContent;
           break;
         }
 
-        // Handle tool use blocks
-        if (response.stop_reason === "tool_use") {
-          const toolUseBlocks = response.content.filter(
-            (b): b is Anthropic.ToolUseBlock => b.type === "tool_use"
-          );
+        // Add assistant message with tool calls to conversation
+        currentMessages.push({
+          role: "assistant",
+          content: textContent || "",
+        });
 
-          // Add Claude's response (including tool_use blocks) to the conversation
-          currentMessages.push({ role: "assistant", content: response.content });
+        // Execute each tool call
+        for (const toolCall of message.tool_calls) {
+          const toolName = toolCall.function.name;
+          let args: Record<string, string> = {};
+          try {
+            args = JSON.parse(toolCall.function.arguments || "{}");
+          } catch { /* ignore parse errors */ }
 
-          // Execute each tool and collect results
-          const toolResults: Anthropic.ToolResultBlockParam[] = [];
+          let resultText = "";
 
-          for (const toolUse of toolUseBlocks) {
-            let resultText = "";
-
-            if (toolUse.name === "web_search") {
-              const { query } = toolUse.input as { query: string };
-              const results = await webSearch(query);
-              if (results.length === 0) {
-                resultText = "No results found for this query.";
-              } else {
-                resultText = results
-                  .map((r, i) => `[${i + 1}] ${r.title}\nURL: ${r.url}\n${r.snippet}`)
-                  .join("\n\n");
-              }
-              toolCalls.push({ tool: "web_search", input: { query }, result: resultText });
-            } else if (toolUse.name === "web_scrape") {
-              const { url } = toolUse.input as { url: string };
-              const page = await webScrape(url);
-              resultText = `Title: ${page.title}\nURL: ${page.url}\n\n${page.content}`;
-              toolCalls.push({ tool: "web_scrape", input: { url }, result: resultText.slice(0, 500) + "…" });
+          if (toolName === "web_search") {
+            const query = args.query || "";
+            const results = await webSearch(query);
+            if (results.length === 0) {
+              resultText = "No results found for this query.";
             } else {
-              resultText = `Unknown tool: ${toolUse.name}`;
+              resultText = results
+                .map((r, i) => `[${i + 1}] ${r.title}\nURL: ${r.url}\n${r.snippet}`)
+                .join("\n\n");
             }
-
-            toolResults.push({
-              type: "tool_result",
-              tool_use_id: toolUse.id,
-              content: resultText,
-            });
+            toolCalls.push({ tool: "web_search", input: { query }, result: resultText });
+          } else if (toolName === "web_scrape") {
+            const url = args.url || "";
+            const page = await webScrape(url);
+            resultText = `Title: ${page.title}\nURL: ${page.url}\n\n${page.content}`;
+            toolCalls.push({ tool: "web_scrape", input: { url }, result: resultText.slice(0, 500) + "…" });
+          } else {
+            resultText = `Unknown tool: ${toolName}`;
           }
 
-          // Add tool results to the conversation
-          currentMessages.push({ role: "user", content: toolResults });
-          continue;
+          // Add tool result to conversation
+          currentMessages.push({
+            role: "tool",
+            content: resultText,
+            tool_call_id: toolCall.id,
+            name: toolName,
+          } as Message);
         }
 
-        // Unexpected stop reason -- extract whatever text we have
-        finalText = response.content
-          .filter((b): b is Anthropic.TextBlock => b.type === "text")
-          .map((b) => b.text)
-          .join("\n");
-        break;
+        // Continue the loop — model will process tool results
       }
 
       if (!finalText) {
@@ -276,7 +265,7 @@ export const claudeRouter = router({
       return {
         response: finalText,
         toolCalls,
-        model: "claude-3-5-sonnet-20241022",
+        model: "gemini-2.5-flash",
       };
     }),
 
@@ -345,26 +334,29 @@ export const claudeRouter = router({
     }),
 
   /**
-   * Quick single-turn drill lookup -- no conversation history, optimized for speed.
+   * Quick single-turn drill lookup — no conversation history, optimized for speed.
    */
   quickLookup: publicProcedure
     .input(z.object({
       query: z.string().min(1).max(500),
     }))
     .mutation(async ({ input }) => {
-      const client = getAnthropicClient();
-
-      const response = await client.messages.create({
-        model: "claude-3-5-sonnet-20241022",
-        max_tokens: 1024,
-        system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: input.query }],
+      const response = await invokeLLM({
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: input.query },
+        ],
+        maxTokens: 1024,
       });
 
-      const text = response.content
-        .filter((b): b is Anthropic.TextBlock => b.type === "text")
-        .map((b) => b.text)
-        .join("\n");
+      const choice = response.choices[0];
+      const text = choice
+        ? typeof choice.message.content === "string"
+          ? choice.message.content
+          : Array.isArray(choice.message.content)
+            ? choice.message.content.filter((b) => b.type === "text").map((b) => (b as { type: "text"; text: string }).text).join("\n")
+            : ""
+        : "Unable to generate a response.";
 
       return { response: text };
     }),
