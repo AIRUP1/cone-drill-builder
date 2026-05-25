@@ -249,3 +249,20 @@
 - [x] Write vitest tests for shoeStoreRouter (server/shoeStore.test.ts — 113 tests)
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## 10 New Football Position-Specific Cone Drills (May 2026)
+- [x] QB 6-Cone Pocket Escape Drill (DeFranco-style, 6 cones, pocket rectangle + escape lane)
+- [x] QB 5-Step Drop & Scramble Drill (5 cones, drop back + rollout left/right)
+- [x] RB One-Cut Saquon Drill (3 cones, sprint-plant-cut, inspired by Saquon Barkley training)
+- [x] RB Jump-Cut Box Drill (4 cones in square, 4 jump-cut direction changes)
+- [x] WR 4-Cone Route Running Drill (4 cones in box, 45° and 90° cuts, Dick's/DSSR method)
+- [x] WR 5-Cone In-Out Release Drill (5 cones in line, inside/outside release + route break)
+- [x] DB W-Drill (3 cones, backpedal + diagonal break x2, NFL Combine DB-specific)
+- [x] DB Backpedal & React Drill (4 cones in lane, backpedal + drive + speed turn)
+- [x] LB Square Drill (5 cones: 4-corner square + center, sprint/shuffle/backpedal/flip-hips, Jon Svec method)
+- [x] LB Zig-Zag Drop Zone Drill (4 cones in zig-zag, 45° drop + redirect, pass coverage)
+- [x] Add all 10 drills to drillData.ts with correct Drill schema (cones, path, metrics, coachingPoints)
+- [x] Tag all new drills with sports: ["Football"] and appropriate position category
+- [x] Verify TypeScript: 0 errors
+- [x] Run all tests and confirm passing
+- [x] Save checkpoint

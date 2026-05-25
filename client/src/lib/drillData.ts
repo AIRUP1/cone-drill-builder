@@ -940,6 +940,453 @@ export const DRILLS: Drill[] = [
     fieldDimensions: "Court-width",
     color: "#FBBF24",
   },
+
+  // ---------------------------------------------------------
+  // 21. QB 6-CONE POCKET ESCAPE DRILL
+  // Source: DeFranco's Gym / NFL QB training — pocket rectangle + escape lane
+  // ---------------------------------------------------------
+  {
+    id: "qb-pocket-escape",
+    name: "QB Pocket Escape Drill",
+    shortName: "QB Pocket",
+    category: "QB Position",
+    sports: ["Football"],
+    difficulty: "Intermediate",
+    cones: [
+      { id: "BL", x: 30, y: 75, label: "BL" },
+      { id: "BR", x: 70, y: 75, label: "BR" },
+      { id: "ML", x: 30, y: 52, label: "ML" },
+      { id: "MR", x: 70, y: 52, label: "MR" },
+      { id: "FL", x: 30, y: 30, label: "FL" },
+      { id: "FR", x: 70, y: 30, label: "FR" },
+    ],
+    path: [
+      { from: "BL", to: "BR", movement: "Shuffle", direction: "lateral-right" },
+      { from: "BR", to: "MR", movement: "Sprint", direction: "forward" },
+      { from: "MR", to: "ML", movement: "Shuffle", direction: "lateral-left" },
+      { from: "ML", to: "FL", movement: "Sprint", direction: "forward" },
+      { from: "FL", to: "FR", movement: "Shuffle", direction: "lateral-right" },
+      { from: "FR", to: "MR", movement: "Sprint", direction: "backward" },
+    ],
+    startCone: "BL",
+    description:
+      "DeFranco-style QB pocket drill. Six cones form a 3-yard wide x 5-yard deep pocket rectangle. The QB shuffles laterally inside the pocket, steps up through the pocket, and escapes under pressure — simulating real in-game pocket movement before delivering a throw.",
+    coachingPoints: [
+      "Maintain a wide base — never click heels together inside the pocket",
+      "Initiate lateral movement with the back foot, not the lead foot",
+      "Keep eyes downfield at all times — read the defense while moving",
+      "Step up violently and decisively when the escape lane opens",
+      "Dip the ball slightly when stepping up to protect from a swat",
+      "Throw on the run — do NOT fall away from the target",
+    ],
+    metrics: {
+      totalDistance: "~25 yards",
+      coneCount: 6,
+      directionChanges: 5,
+      estimatedTime: "4-6 sec",
+    },
+    fieldDimensions: "3 yds wide x 5 yds deep",
+    color: "#F59E0B",
+  },
+
+  // ---------------------------------------------------------
+  // 22. QB 5-STEP DROP & SCRAMBLE DRILL
+  // Source: Football-Tutorials.com 6-cone QB drill / Jake Heaps 5-cone method
+  // ---------------------------------------------------------
+  {
+    id: "qb-5step-scramble",
+    name: "QB 5-Step Drop & Scramble",
+    shortName: "QB Scramble",
+    category: "QB Position",
+    sports: ["Football"],
+    difficulty: "Advanced",
+    cones: [
+      { id: "A", x: 50, y: 85, label: "A (Set)" },
+      { id: "B", x: 50, y: 62, label: "B" },
+      { id: "C", x: 25, y: 45, label: "C (L)" },
+      { id: "D", x: 75, y: 45, label: "D (R)" },
+      { id: "E", x: 50, y: 28, label: "E (Throw)" },
+    ],
+    path: [
+      { from: "A", to: "B", movement: "Backpedal", direction: "forward" },
+      { from: "B", to: "C", movement: "Sprint", direction: "lateral-left" },
+      { from: "C", to: "E", movement: "Sprint", direction: "forward" },
+      { from: "E", to: "D", movement: "Sprint", direction: "lateral-right" },
+      { from: "D", to: "A", movement: "Backpedal", direction: "backward" },
+    ],
+    startCone: "A",
+    description:
+      "Five cones simulate a 5-step drop, a left or right scramble lane, and a throw point. The QB drops back to cone B, reads the rush, breaks left to C or right to D, extends to the throw cone E, and resets. Trains the scramble decision and throw mechanics under simulated pressure.",
+    coachingPoints: [
+      "Take a true 5-step drop — don't cheat the depth",
+      "Keep your eyes on the downfield read during the drop",
+      "The break to C or D should be explosive — attack the edge",
+      "Reset your base before throwing at cone E",
+      "Throw with your hips — don't arm-throw while scrambling",
+      "Alternate left and right scramble on each rep",
+    ],
+    metrics: {
+      totalDistance: "~35 yards",
+      coneCount: 5,
+      directionChanges: 4,
+      estimatedTime: "5-7 sec",
+    },
+    fieldDimensions: "15 yds wide x 10 yds deep",
+    color: "#EAB308",
+  },
+
+  // ---------------------------------------------------------
+  // 23. RB ONE-CUT DRILL (Saquon Barkley Method)
+  // Source: Saquon Barkley Nike training video — One Cut Cone Drill
+  // ---------------------------------------------------------
+  {
+    id: "rb-one-cut",
+    name: "RB One-Cut Drill",
+    shortName: "One-Cut",
+    category: "RB Position",
+    sports: ["Football"],
+    difficulty: "Intermediate",
+    cones: [
+      { id: "A", x: 50, y: 85, label: "A (Start)" },
+      { id: "B", x: 50, y: 55, label: "B (Read)" },
+      { id: "C", x: 20, y: 30, label: "C (Cut L)" },
+      { id: "D", x: 80, y: 30, label: "D (Cut R)" },
+    ],
+    path: [
+      { from: "A", to: "B", movement: "Sprint", direction: "forward" },
+      { from: "B", to: "C", movement: "Sprint", direction: "lateral-left" },
+      { from: "C", to: "D", movement: "Sprint", direction: "lateral-right" },
+    ],
+    startCone: "A",
+    description:
+      "Inspired by Saquon Barkley's cone training. Sprint 5 yards to the read cone, make one decisive cut left or right off your outside foot, then accelerate through the finish cone. Trains the plant-and-cut mechanics that separate elite backs from average ones — one cut, full acceleration, no dancing.",
+    coachingPoints: [
+      "Sprint at full speed to the read cone — don't slow down early",
+      "Make ONE cut — commit and explode, no hesitation",
+      "Plant off your outside foot and drive your opposite knee up",
+      "Lower your pad level on the cut to stay balanced",
+      "Accelerate through the finish cone — don't coast after the cut",
+      "Alternate left and right cuts on each rep",
+    ],
+    metrics: {
+      totalDistance: "~20 yards",
+      coneCount: 4,
+      directionChanges: 2,
+      estimatedTime: "3-4 sec",
+    },
+    fieldDimensions: "10 yds wide x 10 yds deep",
+    color: "#22C55E",
+  },
+
+  // ---------------------------------------------------------
+  // 24. RB JUMP-CUT BOX DRILL
+  // Source: Championship Productions / Glazier Clinics RB jump cut method
+  // ---------------------------------------------------------
+  {
+    id: "rb-jump-cut-box",
+    name: "RB Jump-Cut Box Drill",
+    shortName: "Jump-Cut Box",
+    category: "RB Position",
+    sports: ["Football"],
+    difficulty: "Advanced",
+    cones: [
+      { id: "A", x: 25, y: 75, label: "A (Start)" },
+      { id: "B", x: 75, y: 75, label: "B" },
+      { id: "C", x: 75, y: 25, label: "C" },
+      { id: "D", x: 25, y: 25, label: "D" },
+    ],
+    path: [
+      { from: "A", to: "B", movement: "Sprint", direction: "lateral-right" },
+      { from: "B", to: "C", movement: "Sprint", direction: "forward" },
+      { from: "C", to: "D", movement: "Sprint", direction: "lateral-left" },
+      { from: "D", to: "A", movement: "Sprint", direction: "backward" },
+    ],
+    startCone: "A",
+    description:
+      "Four cones set in a 4-yard square. The RB sprints to each corner making a sharp 90° jump-cut at every cone. Develops the explosive lateral quickness and body control that allows backs to make defenders miss in the open field. Used by elite RB trainers at the Glazier Clinics.",
+    coachingPoints: [
+      "Jump-cut at each corner — both feet leave the ground briefly",
+      "Land on the outside foot and immediately drive in the new direction",
+      "Keep your pad level low — don't stand up at the cut",
+      "Pump your arms aggressively to generate power through each cut",
+      "Maintain square shoulders — don't telegraph the cut early",
+      "Progress to smaller box (3 yds) as technique improves",
+    ],
+    metrics: {
+      totalDistance: "~16 yards",
+      coneCount: 4,
+      directionChanges: 4,
+      estimatedTime: "4-6 sec",
+    },
+    fieldDimensions: "4 x 4 yards",
+    color: "#16A34A",
+  },
+
+  // ---------------------------------------------------------
+  // 25. WR 4-CONE ROUTE RUNNING DRILL
+  // Source: Dick's Sporting Goods / DSSR WR four-cone route method
+  // ---------------------------------------------------------
+  {
+    id: "wr-4cone-route",
+    name: "WR 4-Cone Route Drill",
+    shortName: "WR Route",
+    category: "WR Position",
+    sports: ["Football"],
+    difficulty: "Intermediate",
+    cones: [
+      { id: "A", x: 25, y: 80, label: "A (LOS)" },
+      { id: "B", x: 75, y: 80, label: "B" },
+      { id: "C", x: 25, y: 35, label: "C (Break)" },
+      { id: "D", x: 75, y: 35, label: "D (Catch)" },
+    ],
+    path: [
+      { from: "A", to: "C", movement: "Sprint", direction: "forward" },
+      { from: "C", to: "D", movement: "Sprint", direction: "lateral-right" },
+      { from: "D", to: "B", movement: "Sprint", direction: "backward" },
+      { from: "B", to: "A", movement: "Backpedal", direction: "backward" },
+    ],
+    startCone: "A",
+    description:
+      "Four cones in a 5-yard square. The WR releases off the line, runs a vertical stem to the break cone, executes a 90° cut across the field, and finishes at the catch point. Trains the precise footwork and body lean needed to create separation at the top of a route — the foundation of every out, in, and dig route.",
+    coachingPoints: [
+      "Sell the vertical release — don't tip the route early",
+      "Chop your feet at the break cone to reset your base",
+      "Drive your inside foot into the ground on the 90° cut",
+      "Snap your head around immediately after the cut to find the ball",
+      "Catch at the highest point — don't wait for the ball to come to you",
+      "Run the same route from both sides of the formation",
+    ],
+    metrics: {
+      totalDistance: "~20 yards",
+      coneCount: 4,
+      directionChanges: 3,
+      estimatedTime: "4-5 sec",
+    },
+    fieldDimensions: "5 x 5 yards",
+    color: "#3B82F6",
+  },
+
+  // ---------------------------------------------------------
+  // 26. WR 5-CONE IN-OUT RELEASE DRILL
+  // Source: Grip Boost / NFL WR training — inside/outside release footwork
+  // ---------------------------------------------------------
+  {
+    id: "wr-inout-release",
+    name: "WR In-Out Release Drill",
+    shortName: "WR Release",
+    category: "WR Position",
+    sports: ["Football"],
+    difficulty: "Intermediate",
+    cones: [
+      { id: "A", x: 50, y: 88, label: "A (LOS)" },
+      { id: "B", x: 25, y: 68, label: "B (In)" },
+      { id: "C", x: 75, y: 50, label: "C (Out)" },
+      { id: "D", x: 30, y: 30, label: "D (Stem)" },
+      { id: "E", x: 70, y: 12, label: "E (Break)" },
+    ],
+    path: [
+      { from: "A", to: "B", movement: "Sprint", direction: "lateral-left" },
+      { from: "B", to: "C", movement: "Sprint", direction: "lateral-right" },
+      { from: "C", to: "D", movement: "Sprint", direction: "forward" },
+      { from: "D", to: "E", movement: "Sprint", direction: "lateral-right" },
+    ],
+    startCone: "A",
+    description:
+      "Five cones simulate a WR's release sequence against press coverage. The receiver jabs inside (cone B), rips outside (cone C), runs a vertical stem (cone D), then breaks to the catch point (cone E). Trains the two-move release that beats both inside and outside press technique — used by NFL receivers in combine prep.",
+    coachingPoints: [
+      "The inside jab must be a full step — sell it with your eyes and shoulders",
+      "Rip your outside arm violently to create separation at cone C",
+      "Transition from the release into a full vertical sprint immediately",
+      "Don't slow down at cone D — maintain top speed through the stem",
+      "Snap your head to the quarterback at cone E",
+      "Practice both inside-out and outside-in release sequences",
+    ],
+    metrics: {
+      totalDistance: "~25 yards",
+      coneCount: 5,
+      directionChanges: 3,
+      estimatedTime: "4-6 sec",
+    },
+    fieldDimensions: "10 yds wide x 15 yds deep",
+    color: "#60A5FA",
+  },
+
+  // ---------------------------------------------------------
+  // 27. DB W-DRILL (NFL Combine DB-Specific)
+  // Source: Loren Landow CSCS / Human Kinetics — Coaches Insider DB Combine Drills
+  // ---------------------------------------------------------
+  {
+    id: "db-w-drill",
+    name: "DB W-Drill",
+    shortName: "DB W-Drill",
+    category: "DB Position",
+    sports: ["Football"],
+    difficulty: "Advanced",
+    cones: [
+      { id: "L", x: 15, y: 50, label: "L (Start)" },
+      { id: "M", x: 50, y: 50, label: "M (Mid)" },
+      { id: "R", x: 85, y: 50, label: "R" },
+      { id: "LB", x: 15, y: 78, label: "LB" },
+      { id: "RB", x: 85, y: 78, label: "RB" },
+    ],
+    path: [
+      { from: "L", to: "LB", movement: "Backpedal", direction: "backward" },
+      { from: "LB", to: "M", movement: "Sprint", direction: "forward" },
+      { from: "M", to: "RB", movement: "Backpedal", direction: "backward" },
+      { from: "RB", to: "R", movement: "Sprint", direction: "forward" },
+    ],
+    startCone: "L",
+    description:
+      "The NFL Combine W-Drill for defensive backs. Three cones along the line of scrimmage with two drop cones 5 yards behind the outer cones. The DB starts at the outside cone, backpedals 5 yards, then breaks diagonally forward to the middle cone, backpedals again, and breaks to the far cone — tracing a W pattern. Assesses short-area quickness and backpedal-to-drive transitions.",
+    coachingPoints: [
+      "Start in your true defensive back stance — not a track stance",
+      "Backpedal with your weight forward, not sitting back",
+      "The diagonal break must be explosive — attack the cone",
+      "Keep your eyes on the imaginary receiver throughout",
+      "Ideal for slot corner evaluation — tight space quickness",
+      "Time both directions and compare for lateral symmetry",
+    ],
+    metrics: {
+      totalDistance: "~30 yards",
+      coneCount: 5,
+      directionChanges: 3,
+      estimatedTime: "5-7 sec",
+    },
+    fieldDimensions: "15 yds wide x 5 yds deep",
+    color: "#EF4444",
+  },
+
+  // ---------------------------------------------------------
+  // 28. DB BACKPEDAL & REACT DRILL
+  // Source: Loren Landow CSCS / Human Kinetics — Close & Speed Turn Drill
+  // ---------------------------------------------------------
+  {
+    id: "db-backpedal-react",
+    name: "DB Backpedal & React Drill",
+    shortName: "DB React",
+    category: "DB Position",
+    sports: ["Football"],
+    difficulty: "Advanced",
+    cones: [
+      { id: "A", x: 50, y: 85, label: "A (LOS)" },
+      { id: "B", x: 50, y: 60, label: "B" },
+      { id: "C", x: 50, y: 35, label: "C" },
+      { id: "D", x: 20, y: 15, label: "D (INT L)" },
+    ],
+    path: [
+      { from: "A", to: "C", movement: "Backpedal", direction: "backward" },
+      { from: "C", to: "B", movement: "Sprint", direction: "forward" },
+      { from: "B", to: "D", movement: "Sprint", direction: "lateral-left" },
+    ],
+    startCone: "A",
+    description:
+      "Based on Loren Landow's Close & Speed Turn Drill from NFL Combine prep. The DB backpedals 10 yards, plants and drives back toward the line of scrimmage, then makes a speed turn to attack the ball at the interception cone. Trains acceleration, deceleration, and change of direction in multiple planes — the exact movement pattern of a cornerback in man coverage.",
+    coachingPoints: [
+      "Backpedal at game speed — evaluators want to see flat-out speed",
+      "Plant decisively at cone C — don't round the turn",
+      "Drive your lead knee up on the plant to generate power",
+      "Make a speed turn (flip hips) toward the interception cone",
+      "Locate the ball immediately after the speed turn",
+      "Finish with two hands on the imaginary interception",
+    ],
+    metrics: {
+      totalDistance: "~25 yards",
+      coneCount: 4,
+      directionChanges: 2,
+      estimatedTime: "4-5 sec",
+    },
+    fieldDimensions: "10 yds deep x 10 yds wide",
+    color: "#DC2626",
+  },
+
+  // ---------------------------------------------------------
+  // 29. LB SQUARE DRILL (Jon Svec / LB Chalk Talk Method)
+  // Source: Jon Svec — LBChalktalk.substack.com — Linebacker Square Drill
+  // ---------------------------------------------------------
+  {
+    id: "lb-square-drill",
+    name: "LB Square Drill",
+    shortName: "LB Square",
+    category: "LB Position",
+    sports: ["Football"],
+    difficulty: "Intermediate",
+    cones: [
+      { id: "TL", x: 25, y: 25, label: "TL" },
+      { id: "TR", x: 75, y: 25, label: "TR" },
+      { id: "BL", x: 25, y: 75, label: "BL (Start)" },
+      { id: "BR", x: 75, y: 75, label: "BR" },
+      { id: "CTR", x: 50, y: 50, label: "CTR" },
+    ],
+    path: [
+      { from: "BL", to: "TL", movement: "Sprint", direction: "forward" },
+      { from: "TL", to: "TR", movement: "Shuffle", direction: "lateral-right" },
+      { from: "TR", to: "BR", movement: "Backpedal", direction: "backward" },
+      { from: "BR", to: "CTR", movement: "Sprint", direction: "lateral-left" },
+      { from: "CTR", to: "BL", movement: "Sprint", direction: "backward" },
+    ],
+    startCone: "BL",
+    description:
+      "Jon Svec's Linebacker Square Drill from LB Chalk Talk. Four cones in a 5x5 yard square with a fifth cone in the center. The LB starts in their true stance, sprints the front edge, shuffles across, backpedals down, then bursts to the center cone and finishes. Trains all four LB movement fundamentals — sprint, shuffle, backpedal, and burst — in a single continuous rep.",
+    coachingPoints: [
+      "Start in your true LB stance — pause, then initiate with a forward step",
+      "Make sharp 90° cuts at each corner — don't round them",
+      "Keep shoulders square and pad level low during the shuffle",
+      "The burst to the center cone is the most important part — explode",
+      "Technique before speed — master the movement before adding tempo",
+      "Progress to the 'Flip Hips' variation: flip to center cone to simulate zone drop",
+    ],
+    metrics: {
+      totalDistance: "~25 yards",
+      coneCount: 5,
+      directionChanges: 4,
+      estimatedTime: "5-8 sec",
+    },
+    fieldDimensions: "5 x 5 yards",
+    color: "#8B5CF6",
+  },
+
+  // ---------------------------------------------------------
+  // 30. LB ZIG-ZAG DROP ZONE DRILL
+  // Source: Football-Tutorials.com / JCFB Forums — LB pass coverage cone drill
+  // ---------------------------------------------------------
+  {
+    id: "lb-zigzag-drop",
+    name: "LB Zig-Zag Drop Zone Drill",
+    shortName: "LB Drop Zone",
+    category: "LB Position",
+    sports: ["Football"],
+    difficulty: "Advanced",
+    cones: [
+      { id: "A", x: 50, y: 85, label: "A (LOS)" },
+      { id: "B", x: 20, y: 62, label: "B (Hook L)" },
+      { id: "C", x: 80, y: 40, label: "C (Curl R)" },
+      { id: "D", x: 20, y: 18, label: "D (Deep L)" },
+    ],
+    path: [
+      { from: "A", to: "B", movement: "Drop Step", direction: "lateral-left" },
+      { from: "B", to: "C", movement: "Sprint", direction: "lateral-right" },
+      { from: "C", to: "D", movement: "Drop Step", direction: "lateral-left" },
+    ],
+    startCone: "A",
+    description:
+      "Four cones in a zig-zag pattern simulating LB pass coverage drops. The linebacker takes a read step at the line, drops at 45° to the hook zone (cone B), redirects to the curl zone (cone C), then drops again to the deep zone (cone D). Trains the hip flip, zone drop footwork, and zone-to-zone redirect that define elite linebacker coverage.",
+    coachingPoints: [
+      "Open your hips at 45° on each drop — don't backpedal straight back",
+      "Keep your eyes on the imaginary quarterback throughout",
+      "Fire your feet when redirecting between zones — don't coast",
+      "Maintain a low pad level on all drops",
+      "The redirect from B to C should be a crossover run, not a shuffle",
+      "Add a coach throwing to a cone to make this a reactive drill",
+    ],
+    metrics: {
+      totalDistance: "~30 yards",
+      coneCount: 4,
+      directionChanges: 2,
+      estimatedTime: "5-7 sec",
+    },
+    fieldDimensions: "15 yds wide x 15 yds deep",
+    color: "#7C3AED",
+  },
 ];
 
 // ---------------------------------------------------------
