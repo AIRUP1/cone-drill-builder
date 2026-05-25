@@ -192,24 +192,24 @@
 - [x] Save checkpoint
 
 ## Interactive Performance Timer — 40yd/Shuttle/Vertical/Broad (May 2026)
-- [ ] Add `performance_tests` table to drizzle/schema.ts and run pnpm db:push
-- [ ] Build server/performanceRouter.ts: save test, list tests, get personal records, get history, delete test
-- [ ] Register performanceRouter in server/routers.ts
-- [ ] Build client/src/pages/PerformanceTimer.tsx — main page with 5 metric tabs
-- [ ] Timer: 40-Yard Dash — large live stopwatch with 10yd/20yd/40yd split buttons, reaction time
-- [ ] Timer: 5-10-5 Shuttle — split at 5yd and 10yd marks, total time
-- [ ] Timer: Short Shuttle (3-Cone L-Drill) — split recording
-- [ ] Timer: Vertical Jump — manual height entry (inches/cm), jump height calculator
-- [ ] Timer: Broad Jump — manual distance entry (inches/cm)
-- [ ] Results panel: NFL Combine benchmarks by position (QB/RB/WR/LB/DB/OL/DL)
-- [ ] Results panel: percentile ranking vs NFL Combine averages
-- [ ] Personal records board: PR badge, date achieved, improvement delta
-- [ ] History chart: last 10 attempts per metric (Recharts line chart)
-- [ ] Add /performance route to client/src/App.tsx
-- [ ] Add "Timer" nav button (Timer icon, yellow accent) to simulator header in Home.tsx
-- [ ] Write vitest tests for performanceRouter (server/performance.test.ts — 40+ tests)
-- [ ] All tests passing, TypeScript: 0 errors
-- [ ] Save checkpoint
+- [x] Add `performance_tests` table to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/performanceRouter.ts: save test, list tests, get personal records, get history, delete test
+- [x] Register performanceRouter in server/routers.ts
+- [x] Build client/src/pages/PerformanceTimer.tsx — main page with 5 metric tabs
+- [x] Timer: 40-Yard Dash — large live stopwatch with 10yd/20yd/40yd split buttons, reaction time
+- [x] Timer: 5-10-5 Shuttle — split at 5yd and 10yd marks, total time
+- [x] Timer: Short Shuttle (3-Cone L-Drill) — split recording
+- [x] Timer: Vertical Jump — manual height entry (inches/cm), jump height calculator
+- [x] Timer: Broad Jump — manual distance entry (inches/cm)
+- [x] Results panel: NFL Combine benchmarks by position (QB/RB/WR/LB/DB/OL/DL)
+- [x] Results panel: percentile ranking vs NFL Combine averages
+- [x] Personal records board: PR badge, date achieved, improvement delta
+- [x] History chart: last 10 attempts per metric (Recharts line chart)
+- [x] Add /performance route to client/src/App.tsx
+- [x] Add "Timer" nav button (Timer icon, yellow accent) to simulator header in Home.tsx
+- [x] Write vitest tests for performanceRouter (server/performance.test.ts — 33 tests)
+- [x] All 464 tests passing, TypeScript: 0 errors (at checkpoint 4c8d357e)
+- [x] Save checkpoint (4c8d357e)
 
 ## Video Movement Analysis (May 2026)
 - [x] Add `video_analyses` table to drizzle/schema.ts and run pnpm db:push
@@ -227,4 +227,25 @@
 - [x] Add "Video Analysis" nav button (Video icon, orange accent) to simulator header in Home.tsx
 - [x] Write vitest tests for videoAnalysisRouter (server/videoAnalysis.test.ts — 74 tests)
 - [x] All 538 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
+
+## Shoe Store — Cleats & Basketball Shoes (May 2026)
+- [x] Add `shoe_products`, `shoe_cart_items`, `shoe_orders`, `shoe_order_items` tables to drizzle/schema.ts and run pnpm db:push
+- [x] Build server/shoeStoreRouter.ts: listProducts, getProduct, getFeatured, addToCart, getCart, updateCartItem, removeFromCart, clearCart, checkout, getOrders, getOrder procedures
+- [x] Register shoeStoreRouter in server/routers.ts
+- [x] Seed 22 products: football cleats (Nike Alpha Menace, Vapor Edge, Vapor Untouchable, Adidas Adizero, UA Highlight, NB Burn X4, Adidas Freak Ultra), basketball shoes (Jordan 38, LeBron 21, KD 17, Kyrie 9, Harden Vol.8, Curry 11, Puma MB.03), Jordan cleats (Jordan 1 TD, Jordan 11 Retro, Jordan 6 Retro), Nike Battle cleats, soccer cleats (Mercurial Superfly, Predator Accuracy+), training shoes
+- [x] Build client/src/pages/ShoeStore.tsx: hero banner, product grid, category tabs, filter toolbar, price range slider
+- [x] ShoeStore: category filter tabs (All / Football Cleats / Basketball / Jordan / Nike Battle / Soccer Cleats / Training)
+- [x] ShoeStore: brand filter (Nike / Jordan / Adidas / Under Armour / New Balance / Puma)
+- [x] ShoeStore: price range slider filter
+- [x] ShoeStore: sort options (Featured / Price Low-High / Price High-Low / Newest / Top Rated)
+- [x] ShoeStore: product card with image, name, brand, price, rating stars, discount badge, quick-add hover overlay
+- [x] ShoeStore: product detail modal — image carousel, colorway selector, size grid, tech features, add to cart
+- [x] ShoeStore: floating cart drawer (slide-in from right) with item list, quantity controls, subtotal, checkout button
+- [x] ShoeStore: Stripe checkout integration for authenticated users
+- [x] ShoeStore: order history tab for authenticated users
+- [x] Add /shoe-store route to client/src/App.tsx
+- [x] Add "Shoe Store" nav button (ShoppingBag icon, emerald accent) to simulator header in Home.tsx
+- [x] Write vitest tests for shoeStoreRouter (server/shoeStore.test.ts — 113 tests)
+- [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint

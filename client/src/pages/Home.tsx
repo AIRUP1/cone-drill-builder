@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -883,6 +883,23 @@ export default function Home() {
           >
             <Video size={12} />
             <span className="hidden sm:inline">Video AI</span>
+          </button>
+          {/* Shoe Store nav button */}
+          <button
+            onClick={() => navigate("/shoe-store")}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+            style={{
+              fontFamily: "Barlow Condensed, sans-serif",
+              fontWeight: 700,
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              background: "rgba(16,185,129,0.08)",
+              border: "1px solid rgba(16,185,129,0.3)",
+              color: "#34d399",
+            }}
+          >
+            <ShoppingBag size={12} />
+            <span className="hidden sm:inline">Shoe Store</span>
           </button>
           {/* Share link button -- moved to floating panel top-right */}
           {/* Notification Bell */}

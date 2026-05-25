@@ -550,3 +550,119 @@ export const videoAnalyses = mysqlTable("video_analyses", {
 });
 export type VideoAnalysis = typeof videoAnalyses.$inferSelect;
 export type InsertVideoAnalysis = typeof videoAnalyses.$inferInsert;
+
+// ─── SHOE STORE ───────────────────────────────────────────────────────────────
+/**
+ * Product catalog for the shoe store.
+ * Covers football cleats, basketball shoes, Jordan cleats, Nike Battle, etc.
+ */
+export const shoeProducts = mysqlTable("shoe_products", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Product slug — URL-friendly unique identifier */
+  slug: varchar("slug", { length: 128 }).notNull().unique(),
+  name: varchar("name", { length: 255 }).notNull(),
+  brand: varchar("brand", { length: 64 }).notNull(),
+  /** Category: football_cleats | basketball | jordan | nike_battle | soccer_cleats | training */
+  category: mysqlEnum("category", [
+    "football_cleats",
+    "basketball",
+    "jordan",
+    "nike_battle",
+    "soccer_cleats",
+    "training",
+  ]).notNull(),
+  /** Short tagline */
+  tagline: varchar("tagline", { length: 255 }),
+  /** Full product description */
+  description: text("description"),
+  /** Price in cents (USD) */
+  priceCents: int("priceCents").notNull(),
+  /** Original/MSRP price in cents for showing discount */
+  originalPriceCents: int("originalPriceCents"),
+  /** Primary product image URL (CDN) */
+  imageUrl: text("imageUrl").notNull(),
+  /** Additional image URLs as JSON array string */
+  imageUrls: text("imageUrls"),
+  /** Available colorways as JSON array string */
+  colorways: text("colorways"),
+  /** Available US sizes as JSON array string e.g. "[7,7.5,8,...,15]" */
+  availableSizes: text("availableSizes"),
+  /** Key tech features as JSON array string */
+  techFeatures: text("techFeatures"),
+  /** Surface type: grass | turf | indoor | multi */
+  surface: mysqlEnum("surface", ["grass", "turf", "indoor", "multi"]).default("multi"),
+  /** Sport: football | basketball | soccer | multi */
+  sport: mysqlEnum("sport", ["football", "basketball", "soccer", "multi"]).default("multi"),
+  /** Average rating 0-50 (stored as integer, divide by 10 for display) */
+  ratingTen: int("ratingTen").default(45),
+  /** Number of reviews */
+  reviewCount: int("reviewCount").default(0),
+  /** Whether this is a featured/hero product */
+  featured: mysqlEnum("featured", ["yes", "no"]).default("no"),
+  /** Whether product is active/visible */
+  active: mysqlEnum("active", ["yes", "no"]).default("yes"),
+  /** Sort order for display */
+  sortOrder: int("sortOrder").default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type ShoeProduct = typeof shoeProducts.$inferSelect;
+export type InsertShoeProduct = typeof shoeProducts.$inferInsert;
+
+/**
+ * Shopping cart items (per-user session).
+ */
+export const shoeCartItems = mysqlTable("shoe_cart_items", {
+  id: int("id").autoincrement().primaryKey(),
+  /** User's openId */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  productId: int("productId").notNull(),
+  /** Selected size (US) */
+  size: varchar("size", { length: 8 }).notNull(),
+  /** Selected colorway */
+  colorway: varchar("colorway", { length: 64 }),
+  quantity: int("quantity").default(1).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type ShoeCartItem = typeof shoeCartItems.$inferSelect;
+export type InsertShoeCartItem = typeof shoeCartItems.$inferInsert;
+
+/**
+ * Shoe store orders.
+ */
+export const shoeOrders = mysqlTable("shoe_orders", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Stripe payment intent or checkout session ID */
+  stripeSessionId: varchar("stripeSessionId", { length: 255 }),
+  /** Order status */
+  status: mysqlEnum("status", ["pending", "paid", "shipped", "delivered", "cancelled"]).default("pending").notNull(),
+  /** Total amount in cents */
+  totalCents: int("totalCents").notNull(),
+  /** Shipping address as JSON string */
+  shippingAddress: text("shippingAddress"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type ShoeOrder = typeof shoeOrders.$inferSelect;
+export type InsertShoeOrder = typeof shoeOrders.$inferInsert;
+
+/**
+ * Line items for each shoe order.
+ */
+export const shoeOrderItems = mysqlTable("shoe_order_items", {
+  id: int("id").autoincrement().primaryKey(),
+  orderId: int("orderId").notNull(),
+  productId: int("productId").notNull(),
+  productName: varchar("productName", { length: 255 }).notNull(),
+  brand: varchar("brand", { length: 64 }).notNull(),
+  imageUrl: text("imageUrl"),
+  size: varchar("size", { length: 8 }).notNull(),
+  colorway: varchar("colorway", { length: 64 }),
+  quantity: int("quantity").notNull(),
+  unitPriceCents: int("unitPriceCents").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type ShoeOrderItem = typeof shoeOrderItems.$inferSelect;
+export type InsertShoeOrderItem = typeof shoeOrderItems.$inferInsert;
