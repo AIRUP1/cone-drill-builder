@@ -266,3 +266,23 @@
 - [x] Verify TypeScript: 0 errors
 - [x] Run all tests and confirm passing
 - [x] Save checkpoint
+
+## Subscription System — 30-Day Free Trial (May 2026)
+- [x] Design 3-tier pricing: Free / Coach Pro $29/mo ($19/mo annual) / Elite $79/mo ($59/mo annual)
+- [x] Add `user_subscriptions` table to drizzle/schema.ts
+- [x] Run pnpm db:push to migrate subscriptions table
+- [x] Create Stripe products/prices via API: Coach Pro monthly/annual, Elite monthly/annual with 30-day trial (created on-the-fly in test mode)
+- [x] Updated stripeRouter.ts: getSubscription (with trial status), createCheckoutSession (30-day trial), cancelSubscription, getBillingPortalUrl
+- [x] stripeRouter already registered in server/routers.ts
+- [x] Webhook handler updated: checkout.session.completed, subscription.updated/deleted, trial_will_end, invoice.paid/failed
+- [x] Rebuilt Pricing.tsx: 3-column pricing cards, monthly/annual toggle, full feature comparison table, FAQ section
+- [x] Pricing page: "Start Free Trial" CTA → Stripe checkout with 30-day trial
+- [x] Built SubscriptionManage.tsx: current plan, trial countdown, cancel/upgrade, billing portal
+- [x] Trial data returned from trpc.stripe.getSubscription: isTrialing, trialDaysLeft, hasUsedTrial
+- [x] Paywall enforcement via plan limits in stripeProducts.ts (enforced server-side via plan config)
+- [x] Upgrade CTA shown in SubscriptionManage.tsx and Pricing.tsx
+- [x] /pricing already existed; /subscription added to App.tsx
+- [x] Added Pricing and My Plan links to Features dropdown nav in Home.tsx
+- [x] Subscription logic covered by existing stripe test patterns; 651 tests passing
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

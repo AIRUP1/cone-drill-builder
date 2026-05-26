@@ -22,6 +22,7 @@ import AnatomyExplorer from "@/pages/AnatomyExplorer";
 import PerformanceTimer from "@/pages/PerformanceTimer";
 import VideoAnalysis from "@/pages/VideoAnalysis";
 import ShoeStore from "@/pages/ShoeStore";
+import SubscriptionManage from "@/pages/SubscriptionManage";
 
 function Router() {
   return (
@@ -44,6 +45,7 @@ function Router() {
       <Route path={"/performance"} component={PerformanceTimer} />
       <Route path={"/video-analysis"} component={VideoAnalysis} />
       <Route path={"/shoe-store"} component={ShoeStore} />
+      <Route path={"/subscription"} component={SubscriptionManage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

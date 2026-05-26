@@ -666,3 +666,36 @@ export const shoeOrderItems = mysqlTable("shoe_order_items", {
 });
 export type ShoeOrderItem = typeof shoeOrderItems.$inferSelect;
 export type InsertShoeOrderItem = typeof shoeOrderItems.$inferInsert;
+
+/**
+ * User subscriptions — tracks Stripe subscription state per user.
+ * Plan tiers: free | coach_pro | elite
+ * Status mirrors Stripe: trialing | active | past_due | canceled | incomplete
+ */
+export const userSubscriptions = mysqlTable("user_subscriptions", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Manus OAuth openId — links to users.openId */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull().unique(),
+  /** Stripe Customer ID */
+  stripeCustomerId: varchar("stripeCustomerId", { length: 64 }),
+  /** Stripe Subscription ID */
+  stripeSubscriptionId: varchar("stripeSubscriptionId", { length: 64 }),
+  /** Stripe Price ID currently active */
+  stripePriceId: varchar("stripePriceId", { length: 64 }),
+  /** Plan tier */
+  plan: mysqlEnum("plan", ["free", "pro", "elite"]).default("free").notNull(),
+  /** Billing interval */
+  interval: mysqlEnum("interval", ["monthly", "annual"]).default("monthly"),
+  /** Stripe subscription status */
+  status: mysqlEnum("status", ["trialing", "active", "past_due", "canceled", "incomplete", "incomplete_expired", "unpaid"]).default("trialing"),
+  /** Trial end timestamp (UTC ms) */
+  trialEndsAt: bigint("trialEndsAt", { mode: "number" }),
+  /** Current period end timestamp (UTC ms) */
+  currentPeriodEnd: bigint("currentPeriodEnd", { mode: "number" }),
+  /** Whether user has ever started a trial (prevents double-trial) */
+  hasUsedTrial: mysqlEnum("hasUsedTrial", ["yes", "no"]).default("no").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type UserSubscription = typeof userSubscriptions.$inferSelect;
+export type InsertUserSubscription = typeof userSubscriptions.$inferInsert;

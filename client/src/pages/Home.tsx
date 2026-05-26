@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight, ChevronDown, Menu,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -797,6 +797,8 @@ export default function Home() {
                     { label: "Media Gallery", icon: <Camera size={13} />, path: "/media-gallery", color: "#34d399" },
                     { label: "Documents", icon: <FolderOpen size={13} />, path: "/documents", color: "#fb923c" },
                     { label: "Shoe Store", icon: <ShoppingBag size={13} />, path: "/shoe-store", color: "#34d399" },
+                    { label: "Pricing", icon: <CreditCard size={13} />, path: "/pricing", color: "#aaff00" },
+                    { label: "My Plan", icon: <Zap size={13} />, path: "/subscription", color: "#aaff00" },
                   ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
                     <button
                       key={item.path}
