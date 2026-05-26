@@ -15,7 +15,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
-  SkipForward, SkipBack, ListVideo, ChevronRight,
+  SkipForward, SkipBack, ListVideo, ChevronRight, ChevronDown, Menu,
   Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
@@ -146,6 +146,19 @@ export default function Home() {
     const handler = (e: MouseEvent) => {
       if (drillDropdownRef.current && !drillDropdownRef.current.contains(e.target as Node)) {
         setDrillDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, []);
+
+  // Nav menu dropdown
+  const [navMenuOpen, setNavMenuOpen] = useState(false);
+  const navMenuRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (navMenuRef.current && !navMenuRef.current.contains(e.target as Node)) {
+        setNavMenuOpen(false);
       }
     };
     document.addEventListener("mousedown", handler);
@@ -663,245 +676,143 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          {/* Drills Intelligence link */}
-          <button
-            onClick={() => navigate("/drills")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(59,130,246,0.1)",
-              border: "1px solid rgba(59,130,246,0.35)",
-              color: "#3b82f6",
-            }}
-          >
-            <BookOpen size={12} />
-            <span className="hidden sm:inline">Drill Intel</span>
-          </button>
-          {/* Footwork King link */}
-          <button
-            onClick={() => navigate("/footwork-king")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(170,255,0,0.08)",
-              border: "1px solid rgba(170,255,0,0.3)",
-              color: "#aaff00",
-            }}
-          >
-            <span>👑</span>
-            <span className="hidden sm:inline">FK Method</span>
-          </button>
-          {/* Video Links nav button */}
-          <button
-            onClick={() => navigate("/video-links")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(59,130,246,0.08)",
-              border: "1px solid rgba(59,130,246,0.3)",
-              color: "#60a5fa",
-            }}
-          >
-            <Video size={12} />
-            <span className="hidden sm:inline">Videos</span>
-          </button>
-          {/* Documents nav button */}
-          <button
-            onClick={() => navigate("/documents")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(251,146,60,0.08)",
-              border: "1px solid rgba(251,146,60,0.3)",
-              color: "#fb923c",
-            }}
-          >
-            <FolderOpen size={12} />
-            <span className="hidden sm:inline">Docs</span>
-          </button>
-          {/* Media Gallery nav button */}
-          <button
-            onClick={() => navigate("/media-gallery")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(52,211,153,0.08)",
-              border: "1px solid rgba(52,211,153,0.3)",
-              color: "#34d399",
-            }}
-          >
-            <Camera size={12} />
-            <span className="hidden sm:inline">Media</span>
-          </button>
-          {/* AI Coach nav button */}
-          <button
-            onClick={() => navigate("/ai-coach")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(139,92,246,0.08)",
-              border: "1px solid rgba(139,92,246,0.3)",
-              color: "#a78bfa",
-            }}
-          >
-            <Sparkles size={12} />
-            <span className="hidden sm:inline">AI Coach</span>
-          </button>
-          {/* Hudl Importer nav button */}
-          <button
-            onClick={() => navigate("/hudl")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(249,115,22,0.08)",
-              border: "1px solid rgba(249,115,22,0.3)",
-              color: "#fb923c",
-            }}
-          >
-            <Film size={12} />
-            <span className="hidden sm:inline">Hudl</span>
-          </button>
-          {/* Coaches Courses nav button */}
-          <button
-            onClick={() => navigate("/courses")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(170,255,0,0.08)",
-              border: "1px solid rgba(170,255,0,0.25)",
-              color: "#AAFF00",
-            }}
-          >
-            <GraduationCap size={12} />
-            <span className="hidden sm:inline">Courses</span>
-          </button>
-          {/* Preventative Injuries nav button */}
-          <button
-            onClick={() => navigate("/injuries")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(239,68,68,0.08)",
-              border: "1px solid rgba(239,68,68,0.3)",
-              color: "#f87171",
-            }}
-          >
-            <ShieldCheck size={12} />
-            <span className="hidden sm:inline">Injuries</span>
-          </button>
-          {/* Hydration Tracker nav button */}
-          <button
-            onClick={() => navigate("/hydration")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(6,182,212,0.08)",
-              border: "1px solid rgba(6,182,212,0.3)",
-              color: "#22d3ee",
-            }}
-          >
-            <Droplets size={12} />
-            <span className="hidden sm:inline">Hydration</span>
-          </button>
-          {/* Anatomy Explorer button */}
-          <button
-            onClick={() => navigate("/anatomy")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(147,51,234,0.08)",
-              border: "1px solid rgba(147,51,234,0.3)",
-              color: "#c084fc",
-            }}
-          >
-            <Bone size={12} />
-            <span className="hidden sm:inline">Anatomy</span>
-          </button>
-          {/* Performance Timer button */}
-          <button
-            onClick={() => navigate("/performance")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(245,158,11,0.08)",
-              border: "1px solid rgba(245,158,11,0.3)",
-              color: "#fbbf24",
-            }}
-          >
-            <Timer size={12} />
-            <span className="hidden sm:inline">Timer</span>
-          </button>
-          {/* Video Analysis nav button */}
-          <button
-            onClick={() => navigate("/video-analysis")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(249,115,22,0.08)",
-              border: "1px solid rgba(249,115,22,0.3)",
-              color: "#fb923c",
-            }}
-          >
-            <Video size={12} />
-            <span className="hidden sm:inline">Video AI</span>
-          </button>
-          {/* Shoe Store nav button */}
-          <button
-            onClick={() => navigate("/shoe-store")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
-            style={{
-              fontFamily: "Barlow Condensed, sans-serif",
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              background: "rgba(16,185,129,0.08)",
-              border: "1px solid rgba(16,185,129,0.3)",
-              color: "#34d399",
-            }}
-          >
-            <ShoppingBag size={12} />
-            <span className="hidden sm:inline">Shoe Store</span>
-          </button>
-          {/* Share link button -- moved to floating panel top-right */}
+          {/* ===== FEATURES DROPDOWN MENU ===== */}
+          <div className="relative" ref={navMenuRef}>
+            <button
+              onClick={() => setNavMenuOpen((o) => !o)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-xs transition-all"
+              style={{
+                fontFamily: "Barlow Condensed, sans-serif",
+                fontWeight: 700,
+                letterSpacing: "0.06em",
+                textTransform: "uppercase",
+                background: navMenuOpen ? "rgba(170,255,0,0.12)" : "rgba(255,255,255,0.04)",
+                border: `1px solid ${navMenuOpen ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.12)"}`,
+                color: navMenuOpen ? "#AAFF00" : "rgba(255,255,255,0.6)",
+                boxShadow: navMenuOpen ? "0 0 10px rgba(170,255,0,0.12)" : "none",
+              }}
+            >
+              <Menu size={13} />
+              <span className="hidden sm:inline">Features</span>
+              <ChevronDown
+                size={11}
+                style={{
+                  transform: navMenuOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 0.2s",
+                }}
+              />
+            </button>
+
+            <AnimatePresence>
+              {navMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                  transition={{ duration: 0.15, ease: "easeOut" }}
+                  className="absolute right-0 top-full mt-2 z-50"
+                  style={{
+                    width: 260,
+                    background: "rgba(8,12,18,0.98)",
+                    border: "1px solid rgba(170,255,0,0.15)",
+                    borderRadius: 10,
+                    boxShadow: "0 16px 48px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,255,255,0.04)",
+                    backdropFilter: "blur(20px)",
+                    padding: "6px",
+                  }}
+                >
+                  {/* Section: Training */}
+                  <div className="px-2 pt-1 pb-1">
+                    <span className="text-[9px] font-black tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>Training</span>
+                  </div>
+                  {([
+                    { label: "Drill Intel", icon: <BookOpen size={13} />, path: "/drills", color: "#3b82f6" },
+                    { label: "FK Method", icon: <span style={{ fontSize: 13 }}>👑</span>, path: "/footwork-king", color: "#aaff00" },
+                    { label: "AI Coach", icon: <Sparkles size={13} />, path: "/ai-coach", color: "#a78bfa" },
+                    { label: "Courses", icon: <GraduationCap size={13} />, path: "/courses", color: "#AAFF00" },
+                  ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => { navigate(item.path); setNavMenuOpen(false); }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs transition-all hover:bg-white/5"
+                      style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: item.color }}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+
+                  <div className="my-1" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} />
+
+                  {/* Section: Performance */}
+                  <div className="px-2 pt-1 pb-1">
+                    <span className="text-[9px] font-black tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>Performance</span>
+                  </div>
+                  {([
+                    { label: "Timer", icon: <Timer size={13} />, path: "/performance", color: "#fbbf24" },
+                    { label: "Video AI", icon: <Video size={13} />, path: "/video-analysis", color: "#fb923c" },
+                    { label: "Hudl Import", icon: <Film size={13} />, path: "/hudl", color: "#fb923c" },
+                    { label: "Videos", icon: <Video size={13} />, path: "/video-links", color: "#60a5fa" },
+                  ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => { navigate(item.path); setNavMenuOpen(false); }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs transition-all hover:bg-white/5"
+                      style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: item.color }}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+
+                  <div className="my-1" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} />
+
+                  {/* Section: Health */}
+                  <div className="px-2 pt-1 pb-1">
+                    <span className="text-[9px] font-black tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>Health</span>
+                  </div>
+                  {([
+                    { label: "Injuries", icon: <ShieldCheck size={13} />, path: "/injuries", color: "#f87171" },
+                    { label: "Hydration", icon: <Droplets size={13} />, path: "/hydration", color: "#22d3ee" },
+                    { label: "Anatomy", icon: <Bone size={13} />, path: "/anatomy", color: "#c084fc" },
+                  ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => { navigate(item.path); setNavMenuOpen(false); }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs transition-all hover:bg-white/5"
+                      style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: item.color }}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+
+                  <div className="my-1" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }} />
+
+                  {/* Section: Media & Store */}
+                  <div className="px-2 pt-1 pb-1">
+                    <span className="text-[9px] font-black tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "Barlow Condensed" }}>Media & Store</span>
+                  </div>
+                  {([
+                    { label: "Media Gallery", icon: <Camera size={13} />, path: "/media-gallery", color: "#34d399" },
+                    { label: "Documents", icon: <FolderOpen size={13} />, path: "/documents", color: "#fb923c" },
+                    { label: "Shoe Store", icon: <ShoppingBag size={13} />, path: "/shoe-store", color: "#34d399" },
+                  ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
+                    <button
+                      key={item.path}
+                      onClick={() => { navigate(item.path); setNavMenuOpen(false); }}
+                      className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-md text-xs transition-all hover:bg-white/5"
+                      style={{ fontFamily: "Barlow Condensed, sans-serif", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", color: item.color }}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           {/* Notification Bell */}
           <NotificationBell />
         </div>
