@@ -286,3 +286,20 @@
 - [x] Subscription logic covered by existing stripe test patterns; 651 tests passing
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Coaches Courses — Real Elite Coach Videos (May 2026)
+- [x] Scrape YouTube for Nick Saban coaching videos (lectures, press conferences, clinics)
+- [x] Scrape YouTube for Bill Belichick coaching videos (strategy, film study, press conferences)
+- [x] Scrape YouTube for Urban Meyer coaching videos (spread offense, recruiting, leadership)
+- [x] Scrape YouTube for Dabo Swinney coaching videos (culture, recruiting, game planning)
+- [x] Scrape YouTube for Pete Carroll coaching videos (defense, culture, Seahawks)
+- [x] Scrape YouTube for Andy Reid coaching videos (West Coast offense, play design)
+- [x] Scrape YouTube for Vince Lombardi classic coaching videos
+- [x] Scrape YouTube for college football clinic/coaching summit videos (Kirby Smart, Lincoln Riley, Sean McVay, Mike Tomlin, Tony Dungy + position-specific clinics)
+- [x] Scrape YouTube for NFL coaching masterclass / film breakdown videos
+- [x] Compiled 88 real YouTube video IDs with titles, descriptions, thumbnails, coach names, view counts, durations
+- [x] Cleared all placeholder courses from DB (DELETE FROM courses)
+- [x] Replaced SEED_COURSES in coursesRouter.ts with 88 real videos organized by coach and category (offense, defense, leadership, film_study, recruiting, game_planning, position_specific, special_teams, strength_conditioning)
+- [x] Added coach bio content field with career summary, championships, and coaching philosophy for each coach
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

@@ -79,7 +79,14 @@ const CATEGORY_LABELS: Record<string, string> = {
   biomechanics: "Biomechanics",
   position_specific: "Position Specific",
   defense: "Defense",
+  offense: "Offense",
   coaching_philosophy: "Coaching Philosophy",
+  film_study: "Film Study",
+  leadership: "Leadership",
+  recruiting: "Recruiting",
+  special_teams: "Special Teams",
+  strength_conditioning: "Strength & Conditioning",
+  game_planning: "Game Planning",
   programming: "Programming",
   nutrition: "Nutrition",
   youth_development: "Youth Development",
@@ -617,8 +624,8 @@ export default function CoachesCourses() {
                 COACHES <span className="text-[#AAFF00]">COURSES</span>
               </h1>
               <p className="text-white/50 text-base max-w-xl leading-relaxed">
-                Video streams, audio lectures, and in-depth books from elite coaches and sports scientists.
-                Learn the science and art of change-of-direction training.
+                88 real coaching videos from Nick Saban, Bill Belichick, Urban Meyer, Dabo Swinney, Pete Carroll, Andy Reid, Vince Lombardi, and more elite coaches.
+                Offense, defense, leadership, film study, recruiting, and position-specific coaching clinics.
               </p>
             </div>
 
