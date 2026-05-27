@@ -624,8 +624,8 @@ export default function CoachesCourses() {
                 COACHES <span className="text-[#AAFF00]">COURSES</span>
               </h1>
               <p className="text-white/50 text-base max-w-xl leading-relaxed">
-                88 real coaching videos from Nick Saban, Bill Belichick, Urban Meyer, Dabo Swinney, Pete Carroll, Andy Reid, Vince Lombardi, and more elite coaches.
-                Offense, defense, leadership, film study, recruiting, and position-specific coaching clinics.
+                192 real coaching videos from Nick Saban, Bill Belichick, Urban Meyer, Kyle Shanahan, John Harbaugh, Sean Payton, Bill Walsh, Gregg Popovich, Steve Kerr, and 30+ more elite coaches.
+                Offense, defense, leadership, film study, recruiting, game planning, and position-specific coaching clinics.
               </p>
             </div>
 
