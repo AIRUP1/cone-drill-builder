@@ -303,3 +303,15 @@
 - [x] Added coach bio content field with career summary, championships, and coaching philosophy for each coach
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Muscle Buster Integration (June 2026)
+- [x] Build client/src/pages/StrengthConditioning.tsx — full hub page with Muscle Buster embed
+- [x] StrengthConditioning: hero banner (dark cyberpunk style, lime accent) with partner badge
+- [x] StrengthConditioning: feature overview cards — 7-Day Protocol, HIIT Timer, Progression Calculator, Muscle Map, Diet Hub, Supplements
+- [x] StrengthConditioning: full-width iframe embed of https://musclebuster.manus.space/ with responsive height
+- [x] StrengthConditioning: "Open in Full Screen" button to launch Muscle Buster in new tab
+- [x] StrengthConditioning: cross-platform CTA — "Complete Athlete: Cone Drills + Strength Training"
+- [x] Add /strength-conditioning route to client/src/App.tsx
+- [x] Add "Strength & Conditioning" link (Dumbbell icon, red accent) to Features dropdown in Home.tsx
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
