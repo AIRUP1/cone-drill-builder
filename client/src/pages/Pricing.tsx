@@ -78,6 +78,8 @@ export default function Pricing() {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const [showComparison, setShowComparison] = useState(false);
+  const [promoInput, setPromoInput] = useState("");
+  const [promoLoading, setPromoLoading] = useState(false);
   const { isAuthenticated } = useAuth();
 
   const { data: subscription } = trpc.stripe.getSubscription.useQuery(undefined, {
@@ -85,6 +87,7 @@ export default function Pricing() {
     enabled: isAuthenticated,
   });
   const createCheckout = trpc.stripe.createCheckoutSession.useMutation();
+  const redeemCode = trpc.promoCode.redeemCode.useMutation();
 
   const handleUpgrade = async (planId: "pro" | "elite") => {
     if (!isAuthenticated) {
@@ -505,6 +508,52 @@ export default function Pricing() {
               <p className="text-gray-400 text-sm leading-relaxed">{item.a}</p>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Promo / Bypass Code Redemption */}
+      <div className="max-w-xl mx-auto px-4 pb-12">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Gift size={18} className="text-[#aaff00]" />
+            <h3 className="text-white font-semibold">Have a promo or access code?</h3>
+          </div>
+          <p className="text-gray-400 text-sm mb-4">
+            Enter a promo code, bypass code, or referral code to unlock a plan without a credit card.
+          </p>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="e.g. COACH2026 or ADMIN-BYPASS"
+              value={promoInput}
+              onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+              className="flex-1 bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-white placeholder:text-gray-500 font-mono text-sm focus:outline-none focus:border-[#aaff00]/50"
+            />
+            <button
+              disabled={!promoInput.trim() || promoLoading}
+              onClick={async () => {
+                if (!isAuthenticated) {
+                  toast.info("Sign in first to redeem a code");
+                  window.location.href = getLoginUrl();
+                  return;
+                }
+                setPromoLoading(true);
+                try {
+                  const result = await redeemCode.mutateAsync({ code: promoInput.trim() });
+                  toast.success(`Code applied! ${result.plan === "pro" ? "Coach Pro" : result.plan === "elite" ? "Elite" : "Free"} plan activated.`);
+                  setPromoInput("");
+                } catch (err: unknown) {
+                  toast.error(err instanceof Error ? err.message : "Invalid or expired code");
+                } finally {
+                  setPromoLoading(false);
+                }
+              }}
+              className="px-5 py-2.5 rounded-xl bg-[#aaff00] text-black font-bold text-sm hover:bg-[#ccff44] transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2"
+            >
+              {promoLoading ? <RefreshCw size={14} className="animate-spin" /> : null}
+              Apply
+            </button>
+          </div>
         </div>
       </div>
 

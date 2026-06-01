@@ -315,3 +315,21 @@
 - [x] Add "Strength & Conditioning" link (Dumbbell icon, red accent) to Features dropdown in Home.tsx
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Scalable Subscription Pricing + Admin Bypass (June 2026)
+- [x] Design scalable plan config in server/stripeProducts.ts (Free/Coach Pro $29/mo/Elite $79/mo with limits, isPlanAtLeast(), formatPrice())
+- [x] Add `promo_codes` and `promo_code_redemptions` tables to drizzle/schema.ts
+- [x] Run pnpm db:push for schema changes
+- [x] Build server/promoCodeRouter.ts: createCode, listCodes, revokeCode, deleteCode, redeemCode, getStats, getMyRedemptions
+- [x] Register promoCodeRouter in server/routers.ts
+- [x] Update stripeProducts.ts: scalable PLANS config with per-plan limits and feature flags
+- [x] Rebuilt Pricing.tsx: 3-tier pricing cards, monthly/annual toggle, full feature comparison table, FAQ, promo code redemption box
+- [x] Pricing: promo code redemption box — enter code → instant plan activation via trpc.promoCode.redeemCode
+- [x] Pricing: admin bypass code entry — bypass codes grant direct plan access without Stripe
+- [x] Build client/src/pages/AdminPanel.tsx: stats grid (MRR, users, trials, paying), plan distribution, promo code CRUD
+- [x] AdminPanel: create form (code, plan, maxUses, expiresInDays, durationDays, isAdminBypass, description)
+- [x] AdminPanel: code list with filter tabs (all/active/expired/exhausted/bypass), usage bar, copy/revoke/delete
+- [x] AdminPanel: subscription metrics (total users, estimated MRR, trialing count, active paying count, plan distribution)
+- [x] Add /admin route to App.tsx (admin role guard enforced on page render)
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

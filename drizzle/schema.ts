@@ -699,3 +699,52 @@ export const userSubscriptions = mysqlTable("user_subscriptions", {
 });
 export type UserSubscription = typeof userSubscriptions.$inferSelect;
 export type InsertUserSubscription = typeof userSubscriptions.$inferInsert;
+
+/**
+ * Promo / Admin Bypass Codes
+ * Allows granting plan access without Stripe payment.
+ * isAdminBypass = "yes" means the code grants permanent/long-term access (no Stripe required).
+ */
+export const promoCodes = mysqlTable("promo_codes", {
+  id: int("id").autoincrement().primaryKey(),
+  /** The code string users enter (e.g., "COACH2026", "ADMINBYPASS-XYZ") */
+  code: varchar("code", { length: 64 }).notNull().unique(),
+  /** Plan granted when redeemed */
+  plan: mysqlEnum("plan", ["free", "pro", "elite"]).notNull(),
+  /** How many times this code has been used */
+  usedCount: int("usedCount").default(0).notNull(),
+  /** Max uses (null = unlimited) */
+  maxUses: int("maxUses"),
+  /** Expiry timestamp in UTC ms (null = never expires) */
+  expiresAt: bigint("expiresAt", { mode: "number" }),
+  /** Duration in days the plan is granted (null = permanent) */
+  durationDays: int("durationDays"),
+  /** Whether this is an admin bypass (skips Stripe entirely) */
+  isAdminBypass: mysqlEnum("isAdminBypass", ["yes", "no"]).default("no").notNull(),
+  /** Description / internal note */
+  description: text("description"),
+  /** Who created this code (admin openId) */
+  createdBy: varchar("createdBy", { length: 64 }),
+  /** Whether the code is active */
+  isActive: mysqlEnum("isActive", ["yes", "no"]).default("yes").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PromoCode = typeof promoCodes.$inferSelect;
+export type InsertPromoCode = typeof promoCodes.$inferInsert;
+
+/**
+ * Tracks which users have redeemed which promo codes.
+ */
+export const promoCodeRedemptions = mysqlTable("promo_code_redemptions", {
+  id: int("id").autoincrement().primaryKey(),
+  codeId: int("codeId").notNull(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Plan granted at time of redemption */
+  planGranted: mysqlEnum("planGranted", ["free", "pro", "elite"]).notNull(),
+  /** When the granted access expires (UTC ms, null = permanent) */
+  accessExpiresAt: bigint("accessExpiresAt", { mode: "number" }),
+  redeemedAt: timestamp("redeemedAt").defaultNow().notNull(),
+});
+export type PromoCodeRedemption = typeof promoCodeRedemptions.$inferSelect;
+export type InsertPromoCodeRedemption = typeof promoCodeRedemptions.$inferInsert;

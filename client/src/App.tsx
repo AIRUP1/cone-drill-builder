@@ -24,6 +24,7 @@ import VideoAnalysis from "@/pages/VideoAnalysis";
 import ShoeStore from "@/pages/ShoeStore";
 import SubscriptionManage from "@/pages/SubscriptionManage";
 import StrengthConditioning from "@/pages/StrengthConditioning";
+import AdminPanel from "@/pages/AdminPanel";
 
 function Router() {
   return (
@@ -48,6 +49,7 @@ function Router() {
       <Route path={"/shoe-store"} component={ShoeStore} />
       <Route path={"/subscription"} component={SubscriptionManage} />
       <Route path={"/strength-conditioning"} component={StrengthConditioning} />
+      <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
