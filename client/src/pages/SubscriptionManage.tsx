@@ -50,7 +50,7 @@ export default function SubscriptionManage() {
   const getBillingPortal = trpc.stripe.getBillingPortalUrl.useMutation();
 
   if (!authLoading && !isAuthenticated) {
-    window.location.href = getLoginUrl();
+    window.location.href = getLoginUrl("/subscription");
     return null;
   }
 

@@ -4,6 +4,7 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
+import { registerGoogleOAuthRoutes } from "../googleOAuthRoutes";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
@@ -37,8 +38,13 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads (120MB video support)
   app.use(express.json({ limit: "130mb" }));
   app.use(express.urlencoded({ limit: "130mb", extended: true }));
-  // OAuth callback under /api/oauth/callback
+
+  // Manus OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+
+  // Google OAuth routes: /api/auth/google and /api/auth/google/callback
+  registerGoogleOAuthRoutes(app);
+
   // tRPC API
   app.use(
     "/api/trpc",

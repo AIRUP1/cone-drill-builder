@@ -333,3 +333,38 @@
 - [x] Add /admin route to App.tsx (admin role guard enforced on page render)
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Google OAuth Integration (June 2026)
+- [ ] Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to environment secrets
+- [ ] Add `google_id` column to users table in drizzle/schema.ts and run pnpm db:push
+- [ ] Build server/googleOAuth.ts: buildGoogleAuthUrl(), exchangeCodeForTokens(), getGoogleUserInfo()
+- [ ] Add GET /api/auth/google route: redirect to Google OAuth consent screen
+- [ ] Add GET /api/auth/google/callback route: exchange code, upsert user, set session cookie, redirect
+- [ ] Register Google OAuth routes in server/_core/index.ts (before tRPC middleware)
+- [ ] Add trpc.auth.googleSignIn procedure: returns Google OAuth URL with correct redirect_uri
+- [ ] Build client/src/components/GoogleSignInButton.tsx: branded Google button with Google logo SVG
+- [ ] Add GoogleSignInButton to LandingPage hero section (below existing sign-in CTA)
+- [ ] Add GoogleSignInButton to Pricing.tsx (below "Sign in to start free trial" prompts)
+- [ ] Add GoogleSignInButton to simulator header login prompt
+- [ ] Handle account linking: if Google email matches existing Manus user, link accounts
+- [ ] Write vitest tests for Google OAuth helpers (server/googleOAuth.test.ts — 20+ tests)
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint
+
+## Google OAuth as Primary Auth — Replace Manus Login (June 2026)
+- [x] Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET secrets
+- [x] Add `google_id` and `avatar_url` columns to users table in drizzle/schema.ts
+- [x] Run pnpm db:push for schema changes
+- [x] Build server/googleOAuth.ts: buildGoogleAuthUrl(), exchangeCodeForTokens(), getGoogleUserInfo()
+- [x] Add GET /api/auth/google route: build Google consent URL and redirect
+- [x] Add GET /api/auth/google/callback route: exchange code, upsert user with google_id, set JWT session cookie, redirect to /
+- [x] Register Google OAuth routes in server/_core/index.ts
+- [x] Build client/src/components/GoogleSignInButton.tsx: branded Google button with official Google SVG logo
+- [x] Replace all Manus login CTAs with GoogleSignInButton in PreventativeInjuries.tsx
+- [x] Replace all Manus login CTAs with GoogleSignInButton in ShoeStore.tsx
+- [x] Replace Manus login redirects in Pricing.tsx with Google OAuth path
+- [x] Replace Manus login in SubscriptionManage.tsx with Google OAuth path
+- [x] Update getLoginUrl() in client/src/const.ts to point to /api/auth/google by default
+- [x] Stripe checkout session uses Google-authenticated user email/name from ctx.user (same JWT session)
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
