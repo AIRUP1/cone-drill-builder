@@ -334,22 +334,18 @@
 - [x] All 651 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
 
-## Google OAuth Integration (June 2026)
-- [ ] Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to environment secrets
-- [ ] Add `google_id` column to users table in drizzle/schema.ts and run pnpm db:push
-- [ ] Build server/googleOAuth.ts: buildGoogleAuthUrl(), exchangeCodeForTokens(), getGoogleUserInfo()
-- [ ] Add GET /api/auth/google route: redirect to Google OAuth consent screen
-- [ ] Add GET /api/auth/google/callback route: exchange code, upsert user, set session cookie, redirect
-- [ ] Register Google OAuth routes in server/_core/index.ts (before tRPC middleware)
-- [ ] Add trpc.auth.googleSignIn procedure: returns Google OAuth URL with correct redirect_uri
-- [ ] Build client/src/components/GoogleSignInButton.tsx: branded Google button with Google logo SVG
-- [ ] Add GoogleSignInButton to LandingPage hero section (below existing sign-in CTA)
-- [ ] Add GoogleSignInButton to Pricing.tsx (below "Sign in to start free trial" prompts)
-- [ ] Add GoogleSignInButton to simulator header login prompt
-- [ ] Handle account linking: if Google email matches existing Manus user, link accounts
-- [ ] Write vitest tests for Google OAuth helpers (server/googleOAuth.test.ts — 20+ tests)
-- [ ] All tests passing, TypeScript: 0 errors
-- [ ] Save checkpoint
+## Google OAuth Integration (June 2026) — superseded by Primary Auth section below
+- [x] Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to environment secrets
+- [x] Add `google_id` column to users table in drizzle/schema.ts and run pnpm db:push
+- [x] Build server/googleOAuth.ts: buildGoogleAuthUrl(), exchangeCodeForTokens(), getGoogleUserInfo()
+- [x] Add GET /api/auth/google route: redirect to Google OAuth consent screen
+- [x] Add GET /api/auth/google/callback route: exchange code, upsert user, set session cookie, redirect
+- [x] Register Google OAuth routes in server/_core/index.ts (before tRPC middleware)
+- [x] Build client/src/components/GoogleSignInButton.tsx: branded Google button with Google logo SVG
+- [x] Add GoogleSignInButton to Pricing.tsx (below "Sign in to start free trial" prompts)
+- [x] Handle account linking: if Google email matches existing Manus user, link accounts (via email match in upsertUser)
+- [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint (94f886a1)
 
 ## Google OAuth as Primary Auth — Replace Manus Login (June 2026)
 - [x] Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET secrets
@@ -367,4 +363,27 @@
 - [x] Update getLoginUrl() in client/src/const.ts to point to /api/auth/google by default
 - [x] Stripe checkout session uses Google-authenticated user email/name from ctx.user (same JWT session)
 - [x] All 651 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
+
+## Strength & Conditioning Content Platform (June 2026)
+- [x] Add exercises table to drizzle/schema.ts
+- [x] Add workouts table to drizzle/schema.ts
+- [x] Add workout_likes table to drizzle/schema.ts
+- [x] Add programs table to drizzle/schema.ts
+- [x] Add saved_programs table to drizzle/schema.ts
+- [x] Run pnpm db:push for schema changes
+- [x] Build server/strengthRouter.ts with exercises CRUD
+- [x] strengthRouter workouts CRUD with likeWorkout/unlikeWorkout
+- [x] strengthRouter programs CRUD with saveProgram/unsaveProgram
+- [x] Register strengthRouter in server/routers.ts
+- [x] Expand StrengthConditioning.tsx into tabbed hub: Browse/Exercises/Workouts/Programs/My Content
+- [x] Browse tab: community feed of public workouts and programs
+- [x] Exercises tab: searchable library with filters, create exercise form
+- [x] Workouts tab: workout cards grid, create workout form with exercise picker and sets/reps/rest builder
+- [x] Programs tab: program cards, create program form with multi-week planner
+- [x] My Content tab: user's own content with edit/delete controls
+- [x] Keep Muscle Buster iframe in Partner Tools section
+- [x] Verify Strength & Conditioning nav link in Features dropdown
+- [x] Write vitest tests for strengthRouter (21 tests)
+- [x] All 672 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint

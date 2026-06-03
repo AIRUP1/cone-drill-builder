@@ -24,6 +24,9 @@ import VideoAnalysis from "@/pages/VideoAnalysis";
 import ShoeStore from "@/pages/ShoeStore";
 import SubscriptionManage from "@/pages/SubscriptionManage";
 import StrengthConditioning from "@/pages/StrengthConditioning";
+import ExerciseLibrary from "@/pages/ExerciseLibrary";
+import WorkoutBuilder from "@/pages/WorkoutBuilder";
+import ProgramBuilder from "@/pages/ProgramBuilder";
 import AdminPanel from "@/pages/AdminPanel";
 
 function Router() {
@@ -49,6 +52,9 @@ function Router() {
       <Route path={"/shoe-store"} component={ShoeStore} />
       <Route path={"/subscription"} component={SubscriptionManage} />
       <Route path={"/strength-conditioning"} component={StrengthConditioning} />
+      <Route path={"/strength-conditioning/exercises"} component={ExerciseLibrary} />
+      <Route path={"/strength-conditioning/workouts"} component={WorkoutBuilder} />
+      <Route path={"/strength-conditioning/programs"} component={ProgramBuilder} />
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}

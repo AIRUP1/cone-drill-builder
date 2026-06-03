@@ -426,6 +426,55 @@ export default function StrengthConditioning() {
         </div>
       </div>
 
+      {/* ── S&C Platform Navigation ── */}
+      <div className="border-t border-white/10 bg-[#050A05]">
+        <div className="max-w-7xl mx-auto px-4 py-12">
+          <div className="text-center mb-8">
+            <Badge className="bg-[#AAFF00]/20 text-[#AAFF00] border border-[#AAFF00]/40 text-xs font-black tracking-widest px-3 py-1 mb-4">
+              BUILT-IN PLATFORM
+            </Badge>
+            <h2 className="text-2xl font-black tracking-wider text-white mb-2">
+              S&C <span className="text-[#AAFF00]">CONTENT PLATFORM</span>
+            </h2>
+            <p className="text-white/40 text-sm max-w-xl mx-auto">
+              Post exercises, build workouts, and design multi-week programs — all classified using the ExRx.net movement system.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <Link href="/strength-conditioning/exercises">
+              <div className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:border-[#AAFF00]/40 hover:bg-[#AAFF00]/5 transition-all cursor-pointer">
+                <Dumbbell className="w-8 h-8 text-[#AAFF00] mb-3" />
+                <h3 className="font-black text-white text-sm tracking-wider mb-2 group-hover:text-[#AAFF00] transition-colors">EXERCISE LIBRARY</h3>
+                <p className="text-white/50 text-xs leading-relaxed">Browse and post exercises with full ExRx classification — utility, mechanics, force, lateral pattern, muscle roles, and joint articulations.</p>
+                <div className="mt-4 flex items-center gap-1 text-[#AAFF00] text-xs font-bold">
+                  Browse Exercises <ChevronRight className="w-3 h-3" />
+                </div>
+              </div>
+            </Link>
+            <Link href="/strength-conditioning/workouts">
+              <div className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:border-[#AAFF00]/40 hover:bg-[#AAFF00]/5 transition-all cursor-pointer">
+                <Activity className="w-8 h-8 text-[#AAFF00] mb-3" />
+                <h3 className="font-black text-white text-sm tracking-wider mb-2 group-hover:text-[#AAFF00] transition-colors">WORKOUT BUILDER</h3>
+                <p className="text-white/50 text-xs leading-relaxed">Assemble exercises into named workouts with sets, reps, rest periods, and coaching notes. Share with the community or keep private.</p>
+                <div className="mt-4 flex items-center gap-1 text-[#AAFF00] text-xs font-bold">
+                  Build Workouts <ChevronRight className="w-3 h-3" />
+                </div>
+              </div>
+            </Link>
+            <Link href="/strength-conditioning/programs">
+              <div className="group bg-white/5 border border-white/10 rounded-xl p-6 hover:border-[#AAFF00]/40 hover:bg-[#AAFF00]/5 transition-all cursor-pointer">
+                <TrendingUp className="w-8 h-8 text-[#AAFF00] mb-3" />
+                <h3 className="font-black text-white text-sm tracking-wider mb-2 group-hover:text-[#AAFF00] transition-colors">PROGRAM BUILDER</h3>
+                <p className="text-white/50 text-xs leading-relaxed">Design multi-week training programs with day-by-day workout assignments, rest days, and progression blocks up to 16 weeks.</p>
+                <div className="mt-4 flex items-center gap-1 text-[#AAFF00] text-xs font-bold">
+                  Design Programs <ChevronRight className="w-3 h-3" />
+                </div>
+              </div>
+            </Link>
+          </div>
+        </div>
+      </div>
+
       {/* Cross-platform CTA */}
       <div className="border-t border-[#AAFF00]/10 bg-gradient-to-b from-[#050A05] to-[#0A0F0A]">
         <div className="max-w-4xl mx-auto px-4 py-16 text-center">

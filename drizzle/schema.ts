@@ -752,3 +752,189 @@ export const promoCodeRedemptions = mysqlTable("promo_code_redemptions", {
 });
 export type PromoCodeRedemption = typeof promoCodeRedemptions.$inferSelect;
 export type InsertPromoCodeRedemption = typeof promoCodeRedemptions.$inferInsert;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Strength & Conditioning Content Platform
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Exercise library — individual movements posted by coaches/trainers.
+ *
+ * Classification follows the ExRx.net system:
+ *   Utility:   basic | auxiliary | power | cardio | stretch | dynamic_stretch
+ *   Mechanics: compound | isolated
+ *   Force:     push | pull | static
+ *   Lateral:   bilateral | unilateral | isolateral | contralateral
+ *
+ * Muscle roles (comma-separated lists):
+ *   targetMuscles, synergists, dynamicStabilizers, stabilizers, antagonistStabilizers
+ *
+ * Joint articulations (comma-separated list of joint:action pairs, e.g. "hip:extension,knee:extension")
+ */
+export const exercises = mysqlTable("exercises", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Creator's openId (null = seeded/system exercise) */
+  userOpenId: varchar("userOpenId", { length: 64 }),
+  name: varchar("name", { length: 255 }).notNull(),
+
+  // ── ExRx Classification ──────────────────────────────────────────────────
+  /** Overall category: weight_training | plyometrics | cardio | stretch | kettlebell */
+  overallCategory: varchar("overallCategory", { length: 64 }).default("weight_training").notNull(),
+  /**
+   * Utility (ExRx): basic | auxiliary | basic_or_auxiliary | power | cardio | stretch | dynamic_stretch
+   * Basic = principal compound movement; Auxiliary = supplemental/isolation
+   */
+  utility: varchar("utility", { length: 32 }).default("auxiliary").notNull(),
+  /**
+   * Mechanics (ExRx): compound | isolated
+   * Compound = 2+ joint movements; Isolated = 1 joint movement
+   */
+  mechanics: varchar("mechanics", { length: 16 }).default("compound").notNull(),
+  /**
+   * Force (ExRx): push | pull | static
+   * Push = movement away from center; Pull = toward center; Static = isometric
+   */
+  force: varchar("force", { length: 16 }).default("push").notNull(),
+  /**
+   * Lateral pattern: bilateral | unilateral | isolateral | contralateral | asymmetrical | reciprocal
+   */
+  lateralPattern: varchar("lateralPattern", { length: 32 }).default("bilateral").notNull(),
+
+  // ── Muscle Roles (ExRx) ──────────────────────────────────────────────────
+  /** Primary muscle(s) intended for exercise — comma-separated */
+  targetMuscles: text("targetMuscles").notNull().default(""),
+  /** Muscles that assist the target — comma-separated */
+  synergists: text("synergists").notNull().default(""),
+  /**
+   * Biarticulate muscles that simultaneously stabilize two joints — comma-separated
+   * (e.g. Hamstrings during squat)
+   */
+  dynamicStabilizers: text("dynamicStabilizers").notNull().default(""),
+  /** Muscles contracting isometrically to maintain posture — comma-separated */
+  stabilizers: text("stabilizers").notNull().default(""),
+  /**
+   * Muscles countering biarticulate tension at adjacent joint — comma-separated
+   * (e.g. Rectus Abdominis during deadlift)
+   */
+  antagonistStabilizers: text("antagonistStabilizers").notNull().default(""),
+
+  // ── Joint Articulations ──────────────────────────────────────────────────
+  /**
+   * Comma-separated joint:action pairs describing the movement
+   * e.g. "hip:extension,knee:extension,ankle:plantarflexion"
+   * Actions: flexion | extension | hyperextension | abduction | adduction
+   *          | internal_rotation | external_rotation | plantarflexion | dorsiflexion
+   *          | elevation | depression | protraction | retraction | horizontal_abduction
+   *          | horizontal_adduction | circumduction
+   */
+  jointArticulations: text("jointArticulations").notNull().default(""),
+
+  // ── General Classification ────────────────────────────────────────────────
+  /** Functional category: strength | power | speed | agility | mobility | conditioning | hypertrophy */
+  category: varchar("category", { length: 64 }).notNull().default("strength"),
+  /** Apparatus: barbell | dumbbell | cable | machine | bodyweight | kettlebell | band | sled | trap_bar | ez_bar | smith_machine | suspension | medicine_ball | other */
+  apparatus: varchar("apparatus", { length: 64 }).notNull().default("bodyweight"),
+  /** Comma-separated equipment needed */
+  equipment: text("equipment").notNull().default(""),
+  /** Step-by-step instructions (preparation + execution) */
+  preparationInstructions: text("preparationInstructions").notNull().default(""),
+  executionInstructions: text("executionInstructions").notNull().default(""),
+  /** Additional coaching comments */
+  comments: text("comments"),
+  /** Optional YouTube/Vimeo demo video URL */
+  videoUrl: text("videoUrl"),
+  /** beginner | intermediate | advanced | elite */
+  difficulty: mysqlEnum("difficulty", ["beginner", "intermediate", "advanced", "elite"]).default("intermediate").notNull(),
+  /**
+   * Cone drill linkages — which cone drills activate this exercise's target muscles
+   * Comma-separated drill IDs/names
+   */
+  coneDrillLinks: text("coneDrillLinks").notNull().default(""),
+  /** Sport specificity — comma-separated sports this exercise is most relevant to */
+  sports: text("sports").notNull().default(""),
+  /** Whether visible to all users */
+  isPublic: mysqlEnum("isPublic", ["yes", "no"]).default("yes").notNull(),
+  /** Whether this is a seeded/system exercise (not user-created) */
+  isSeeded: mysqlEnum("isSeeded", ["yes", "no"]).default("no").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type Exercise = typeof exercises.$inferSelect;
+export type InsertExercise = typeof exercises.$inferInsert;
+
+/**
+ * Workouts — a named collection of exercises with sets/reps/rest.
+ * The exercises field stores a JSON array of WorkoutExercise objects.
+ */
+export const workouts = mysqlTable("workouts", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  /** Target sport */
+  sport: varchar("sport", { length: 64 }),
+  /** Estimated duration in minutes */
+  durationMinutes: int("durationMinutes"),
+  difficulty: mysqlEnum("difficulty", ["beginner", "intermediate", "advanced", "elite"]).default("intermediate").notNull(),
+  /**
+   * JSON array of WorkoutExercise:
+   * { exerciseId: number, exerciseName: string, sets: number, reps: string, restSeconds: number, notes?: string }[]
+   */
+  exercisesJson: text("exercisesJson").notNull().default("[]"),
+  isPublic: mysqlEnum("isPublic", ["yes", "no"]).default("yes").notNull(),
+  /** Cached like count for fast display */
+  likeCount: int("likeCount").default(0).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type Workout = typeof workouts.$inferSelect;
+export type InsertWorkout = typeof workouts.$inferInsert;
+
+/**
+ * Workout likes — join table tracking which users liked which workouts.
+ */
+export const workoutLikes = mysqlTable("workout_likes", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  workoutId: int("workoutId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type WorkoutLike = typeof workoutLikes.$inferSelect;
+
+/**
+ * Programs — multi-week training plans composed of daily workouts.
+ * The weeksJson field stores the full week/day structure as JSON.
+ */
+export const programs = mysqlTable("programs", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  description: text("description"),
+  /** Total number of weeks */
+  durationWeeks: int("durationWeeks").default(4).notNull(),
+  sport: varchar("sport", { length: 64 }),
+  /** beginner | intermediate | advanced | elite */
+  level: mysqlEnum("level", ["beginner", "intermediate", "advanced", "elite"]).default("intermediate").notNull(),
+  /**
+   * JSON: ProgramWeek[]
+   * ProgramWeek: { week: number, days: ProgramDay[] }
+   * ProgramDay: { day: number, label: string, workoutId?: number, workoutTitle?: string, notes?: string, isRestDay: boolean }
+   */
+  weeksJson: text("weeksJson").notNull().default("[]"),
+  isPublic: mysqlEnum("isPublic", ["yes", "no"]).default("yes").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type Program = typeof programs.$inferSelect;
+export type InsertProgram = typeof programs.$inferInsert;
+
+/**
+ * Saved programs — users can bookmark programs to follow.
+ */
+export const savedPrograms = mysqlTable("saved_programs", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  programId: int("programId").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type SavedProgram = typeof savedPrograms.$inferSelect;
