@@ -20,7 +20,7 @@ import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toast } from "sonner";
 import { getLoginUrl } from "@/const";
-import GoogleSignInButton from "@/components/GoogleSignInButton";
+
 
 // Lazy-load the heavy 3D component
 const Enhanced3DAnatomyModel = lazy(() => import("@/components/Enhanced3DAnatomyModel"));
@@ -1013,7 +1013,12 @@ export default function PreventativeInjuries() {
               <div className="bg-[#0F1318] border border-white/8 rounded-2xl p-8 text-center">
                 <User className="w-12 h-12 text-white/20 mx-auto mb-3" />
                 <p className="text-white/50 mb-4">Sign in to track your injury history and receive personalized protocol recommendations.</p>
-                <GoogleSignInButton returnPath="/injuries" size="md" variant="dark" />
+                <a
+                  href={getLoginUrl("/injuries")}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#AAFF00] text-black font-semibold text-sm hover:bg-[#AAFF00]/90 transition-colors"
+                >
+                  Sign In to Continue
+                </a>
               </div>
             ) : myLog.length === 0 ? (
               <div className="bg-[#0F1318] border border-white/8 rounded-2xl p-8 text-center">

@@ -91,7 +91,7 @@ export default function Pricing() {
 
   const handleUpgrade = async (planId: "pro" | "elite") => {
     if (!isAuthenticated) {
-      toast.info("Sign in with Google to start your free trial");
+      toast.info("Sign in to start your free trial");
       window.location.href = getLoginUrl("/pricing");
       return;
     }
@@ -533,7 +533,7 @@ export default function Pricing() {
               disabled={!promoInput.trim() || promoLoading}
               onClick={async () => {
                 if (!isAuthenticated) {
-                  toast.info("Sign in with Google first to redeem a code");
+                  toast.info("Sign in first to redeem a code");
                   window.location.href = getLoginUrl("/pricing");
                   return;
                 }

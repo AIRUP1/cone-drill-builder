@@ -20,7 +20,6 @@ import {
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { getLoginUrl } from "@/const";
-import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -421,7 +420,12 @@ function CartDrawer({
                 <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
                   <ShoppingBag size={48} className="text-gray-700" />
                   <p className="text-gray-400 text-sm">Sign in to save your cart and checkout</p>
-                  <GoogleSignInButton returnPath="/shoe-store" size="md" variant="dark" />
+                  <a
+                    href={getLoginUrl("/shoe-store")}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-emerald-600 text-white font-semibold text-sm hover:bg-emerald-500 transition-colors"
+                  >
+                    Sign In to Continue
+                  </a>
                 </div>
               ) : isLoading ? (
                 <div className="space-y-3">
