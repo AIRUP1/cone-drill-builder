@@ -18,6 +18,7 @@ import {
   exchangeCodeForTokens,
   getGoogleUserInfo,
 } from "./googleOAuth";
+import { logAuthEvent } from "./activityLogRouter";
 
 function getQueryParam(req: Request, key: string): string | undefined {
   const value = req.query[key];
@@ -57,6 +58,9 @@ export function registerGoogleOAuthRoutes(app: Express) {
 
     if (error) {
       console.error("[Google OAuth] User denied access or error:", error);
+      const ip = req.headers["x-forwarded-for"] as string || req.socket?.remoteAddress || undefined;
+      const ua = req.headers["user-agent"] || undefined;
+      logAuthEvent({ event: "login_failed", provider: "google", success: "no", errorMessage: error, ipAddress: ip, userAgent: ua });
       res.redirect(302, "/?auth_error=access_denied");
       return;
     }
@@ -120,11 +124,27 @@ export function registerGoogleOAuthRoutes(app: Express) {
       const cookieOptions = getSessionCookieOptions(req);
       res.cookie(COOKIE_NAME, sessionToken, { ...cookieOptions, maxAge: ONE_YEAR_MS });
 
+      const ip = req.headers["x-forwarded-for"] as string || req.socket?.remoteAddress || undefined;
+      const ua = req.headers["user-agent"] || undefined;
+      const isNewUser = !existingUser;
+      logAuthEvent({
+        userOpenId: openId,
+        userEmail: googleUser.email || undefined,
+        event: isNewUser ? "signup" : "login",
+        provider: "google",
+        success: "yes",
+        ipAddress: ip,
+        userAgent: ua,
+      });
+
       // Redirect back to the app
       const finalRedirect = origin ? `${origin}${returnPath}` : returnPath;
       res.redirect(302, finalRedirect || "/");
     } catch (err) {
       console.error("[Google OAuth] Callback failed:", err);
+      const ip = req.headers["x-forwarded-for"] as string || req.socket?.remoteAddress || undefined;
+      const ua = req.headers["user-agent"] || undefined;
+      logAuthEvent({ event: "login_failed", provider: "google", success: "no", errorMessage: String(err), ipAddress: ip, userAgent: ua });
       res.redirect(302, "/?auth_error=google_failed");
     }
   });

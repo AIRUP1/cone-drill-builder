@@ -28,6 +28,7 @@ import ExerciseLibrary from "@/pages/ExerciseLibrary";
 import WorkoutBuilder from "@/pages/WorkoutBuilder";
 import ProgramBuilder from "@/pages/ProgramBuilder";
 import AdminPanel from "@/pages/AdminPanel";
+import UserActivityLog from "@/pages/UserActivityLog";
 
 function Router() {
   return (
@@ -56,6 +57,7 @@ function Router() {
       <Route path={"/strength-conditioning/workouts"} component={WorkoutBuilder} />
       <Route path={"/strength-conditioning/programs"} component={ProgramBuilder} />
       <Route path={"/admin"} component={AdminPanel} />
+      <Route path={"/activity"} component={UserActivityLog} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

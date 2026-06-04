@@ -938,3 +938,42 @@ export const savedPrograms = mysqlTable("saved_programs", {
   createdAt: timestamp("createdAt").defaultNow().notNull(),
 });
 export type SavedProgram = typeof savedPrograms.$inferSelect;
+
+/**
+ * Activity log — tracks per-user actions across the platform.
+ * category: auth | drills | workouts | programs | exercises | media | courses | store | video | other
+ * action: human-readable action string, e.g. "ran_drill", "created_workout", "logged_in"
+ * metadata: JSON string with contextual data (drill name, workout id, etc.)
+ */
+export const activityLog = mysqlTable("activity_log", {
+  id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  category: mysqlEnum("category", ["auth", "drills", "workouts", "programs", "exercises", "media", "courses", "store", "video", "other"]).notNull().default("other"),
+  action: varchar("action", { length: 128 }).notNull(),
+  metadata: text("metadata").default("{}"),
+  ipAddress: varchar("ipAddress", { length: 64 }),
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type ActivityLog = typeof activityLog.$inferSelect;
+export type InsertActivityLog = typeof activityLog.$inferInsert;
+
+/**
+ * Auth log — records every authentication event (login, logout, failure).
+ * event: login | logout | login_failed | token_refresh | password_reset | account_linked
+ * provider: google | manus | email
+ */
+export const authLog = mysqlTable("auth_log", {
+  id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }),
+  userEmail: varchar("userEmail", { length: 320 }),
+  event: mysqlEnum("event", ["login", "logout", "login_failed", "token_refresh", "account_linked", "signup"]).notNull(),
+  provider: mysqlEnum("provider", ["google", "manus", "email", "unknown"]).notNull().default("unknown"),
+  success: mysqlEnum("success", ["yes", "no"]).notNull().default("yes"),
+  errorMessage: text("errorMessage"),
+  ipAddress: varchar("ipAddress", { length: 64 }),
+  userAgent: text("userAgent"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type AuthLog = typeof authLog.$inferSelect;
+export type InsertAuthLog = typeof authLog.$inferInsert;

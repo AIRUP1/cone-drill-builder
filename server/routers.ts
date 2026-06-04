@@ -19,6 +19,7 @@ import { videoAnalysisRouter } from "./videoAnalysisRouter";
 import { shoeStoreRouter } from "./shoeStoreRouter";
 import { promoCodeRouter } from "./promoCodeRouter";
 import { strengthRouter } from "./strengthRouter";
+import { activityLogRouter } from "./activityLogRouter";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -51,6 +52,7 @@ export const appRouter = router({
   shoeStore: shoeStoreRouter,
   promoCode: promoCodeRouter,
   strength: strengthRouter,
+  activityLog: activityLogRouter,
 
   // TODO: add feature routers here, e.g.
   // todo: router({

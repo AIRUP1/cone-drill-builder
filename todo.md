@@ -387,3 +387,24 @@
 - [x] Write vitest tests for strengthRouter (21 tests)
 - [x] All 672 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## User Activity Log & Auth Log (June 2026)
+- [ ] Add `activity_log` table to drizzle/schema.ts (userId, action, category, metadata, ipAddress, userAgent, createdAt)
+- [ ] Add `auth_log` table to drizzle/schema.ts (userId, event, provider, ipAddress, userAgent, success, errorMessage, createdAt)
+- [ ] Run pnpm db:push for schema changes
+- [ ] Build server/activityLogRouter.ts: logActivity, listMyActivity, listAllActivity (admin), getActivityStats, getAuthLogs (admin), clearOldLogs
+- [ ] Wire activity logging into key server actions: login/logout, drill run, workout create/edit/delete, program create/edit/delete, exercise create/edit/delete, media upload, video analysis, course progress
+- [ ] Wire auth logging into googleOAuth.ts callback (success/failure events)
+- [ ] Register activityLogRouter in server/routers.ts
+- [ ] Build client/src/pages/UserActivityLog.tsx: per-user activity timeline with category filters, action icons, date range picker
+- [ ] UserActivityLog: activity categories (auth, drills, workouts, programs, media, courses, store)
+- [ ] UserActivityLog: activity stats summary (total actions, most active day, streak)
+- [ ] UserActivityLog: export activity as CSV
+- [ ] Extend AdminPanel.tsx: Auth Logs tab with event filter (login/logout/failed), provider filter, user search, date range
+- [ ] AdminPanel Auth Logs: real-time refresh, success/failure badges, IP address display
+- [ ] AdminPanel Auth Logs: suspicious activity detection (multiple failed logins)
+- [ ] Add /activity route to client/src/App.tsx
+- [ ] Add "Activity" nav link in user profile dropdown or header
+- [ ] Write vitest tests for activityLogRouter (20+ tests)
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint
