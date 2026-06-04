@@ -9,7 +9,7 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { protectedProcedure, publicProcedure, router } from "./_core/trpc";
 import { getDb } from "./db";
-import { subscriptions, paymentHistory, userSubscriptions } from "../drizzle/schema";
+import { subscriptions, paymentHistory, userSubscriptions, savedPaymentMethods } from "../drizzle/schema";
 import { PLANS, getPlan, type PlanId } from "./stripeProducts";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
@@ -271,6 +271,210 @@ export const stripeRouter = router({
   /** Get all available plans for the pricing page */
   getPlans: publicProcedure.query(() => {
     return Object.values(PLANS);
+  }),
+
+  // ── Card on File ──────────────────────────────────────────────────────────────
+
+  /**
+   * Create a Stripe SetupIntent so the frontend can collect and save a card.
+   * Also ensures a Stripe Customer exists for this user.
+   */
+  createSetupIntent: protectedProcedure.mutation(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) throw new Error("Database unavailable");
+
+    // Get or create Stripe Customer
+    const userSub = await getOrCreateUserSubscription(ctx.user.openId);
+    let customerId = userSub.stripeCustomerId;
+
+    if (!customerId) {
+      const customer = await stripe.customers.create({
+        metadata: { userOpenId: ctx.user.openId },
+        email: ctx.user.email ?? undefined,
+        name: ctx.user.name ?? undefined,
+      });
+      customerId = customer.id;
+      await updateUserSubscription(ctx.user.openId, { stripeCustomerId: customerId });
+    }
+
+    const setupIntent = await stripe.setupIntents.create({
+      customer: customerId,
+      payment_method_types: ["card"],
+      metadata: { userOpenId: ctx.user.openId },
+    });
+
+    return {
+      clientSecret: setupIntent.client_secret!,
+      customerId,
+    };
+  }),
+
+  /** List all saved payment methods for the current user */
+  listPaymentMethods: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) return [];
+
+    const methods = await db
+      .select()
+      .from(savedPaymentMethods)
+      .where(eq(savedPaymentMethods.userOpenId, ctx.user.openId))
+      .orderBy(savedPaymentMethods.createdAt);
+
+    return methods;
+  }),
+
+  /**
+   * After the frontend confirms a SetupIntent, call this to save the
+   * payment method metadata to the database.
+   */
+  savePaymentMethod: protectedProcedure
+    .input(
+      z.object({
+        paymentMethodId: z.string().min(1),
+        setAsDefault: z.boolean().default(true),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+
+      // Retrieve full card details from Stripe
+      const pm = await stripe.paymentMethods.retrieve(input.paymentMethodId);
+      if (!pm.card) throw new Error("Not a card payment method");
+
+      const userSub = await getOrCreateUserSubscription(ctx.user.openId);
+      const customerId = userSub.stripeCustomerId;
+      if (!customerId) throw new Error("No Stripe customer found");
+
+      // Attach to customer if not already attached
+      if (!pm.customer) {
+        await stripe.paymentMethods.attach(input.paymentMethodId, { customer: customerId });
+      }
+
+      // If setting as default, clear existing defaults
+      if (input.setAsDefault) {
+        await db
+          .update(savedPaymentMethods)
+          .set({ isDefault: "no" })
+          .where(eq(savedPaymentMethods.userOpenId, ctx.user.openId));
+
+        // Also set as default on Stripe customer
+        await stripe.customers.update(customerId, {
+          invoice_settings: { default_payment_method: input.paymentMethodId },
+        });
+      }
+
+      // Check if already saved (idempotent)
+      const existing = await db
+        .select()
+        .from(savedPaymentMethods)
+        .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId))
+        .limit(1);
+
+      if (existing.length === 0) {
+        await db.insert(savedPaymentMethods).values({
+          userOpenId: ctx.user.openId,
+          stripeCustomerId: customerId,
+          stripePaymentMethodId: input.paymentMethodId,
+          brand: pm.card.brand,
+          last4: pm.card.last4,
+          expMonth: pm.card.exp_month,
+          expYear: pm.card.exp_year,
+          isDefault: input.setAsDefault ? "yes" : "no",
+        });
+      } else {
+        await db
+          .update(savedPaymentMethods)
+          .set({ isDefault: input.setAsDefault ? "yes" : "no" })
+          .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId));
+      }
+
+      return { success: true };
+    }),
+
+  /** Set a saved card as the default payment method */
+  setDefaultPaymentMethod: protectedProcedure
+    .input(z.object({ paymentMethodId: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+
+      // Verify ownership
+      const owned = await db
+        .select()
+        .from(savedPaymentMethods)
+        .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId))
+        .limit(1);
+
+      if (owned.length === 0 || owned[0].userOpenId !== ctx.user.openId) {
+        throw new Error("Payment method not found");
+      }
+
+      // Clear all defaults for this user
+      await db
+        .update(savedPaymentMethods)
+        .set({ isDefault: "no" })
+        .where(eq(savedPaymentMethods.userOpenId, ctx.user.openId));
+
+      // Set new default
+      await db
+        .update(savedPaymentMethods)
+        .set({ isDefault: "yes" })
+        .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId));
+
+      // Update Stripe customer default
+      await stripe.customers.update(owned[0].stripeCustomerId, {
+        invoice_settings: { default_payment_method: input.paymentMethodId },
+      });
+
+      return { success: true };
+    }),
+
+  /** Remove a saved payment method */
+  deletePaymentMethod: protectedProcedure
+    .input(z.object({ paymentMethodId: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const db = await getDb();
+      if (!db) throw new Error("Database unavailable");
+
+      // Verify ownership
+      const owned = await db
+        .select()
+        .from(savedPaymentMethods)
+        .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId))
+        .limit(1);
+
+      if (owned.length === 0 || owned[0].userOpenId !== ctx.user.openId) {
+        throw new Error("Payment method not found");
+      }
+
+      // Detach from Stripe
+      try {
+        await stripe.paymentMethods.detach(input.paymentMethodId);
+      } catch (err) {
+        console.warn("[Stripe] Could not detach payment method:", err);
+      }
+
+      // Remove from DB
+      await db
+        .delete(savedPaymentMethods)
+        .where(eq(savedPaymentMethods.stripePaymentMethodId, input.paymentMethodId));
+
+      return { success: true };
+    }),
+
+  /** Get the default saved payment method for the current user */
+  getDefaultPaymentMethod: protectedProcedure.query(async ({ ctx }) => {
+    const db = await getDb();
+    if (!db) return null;
+
+    const methods = await db
+      .select()
+      .from(savedPaymentMethods)
+      .where(eq(savedPaymentMethods.userOpenId, ctx.user.openId))
+      .limit(10);
+
+    return methods.find(m => m.isDefault === "yes") ?? methods[0] ?? null;
   }),
 });
 

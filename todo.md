@@ -408,3 +408,23 @@
 - [x] Write vitest tests for activityLogRouter (32 tests)
 - [x] All 704 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Stripe Card on File (June 2026)
+- [x] Add `saved_payment_methods` table to drizzle/schema.ts (userId, stripeCustomerId, stripePaymentMethodId, brand, last4, expMonth, expYear, isDefault, createdAt)
+- [x] Run pnpm db:push for schema changes
+- [x] Build createSetupIntent procedure in stripeRouter.ts (creates Stripe SetupIntent + ensures Stripe Customer exists)
+- [x] Build listPaymentMethods procedure (list saved cards from Stripe + DB metadata)
+- [x] Build setDefaultPaymentMethod procedure (update isDefault flag)
+- [x] Build deletePaymentMethod procedure (detach from Stripe + remove from DB)
+- [x] Build confirmSetupIntent webhook handler (payment_method.attached event → save to DB)
+- [x] Build client/src/pages/PaymentMethods.tsx: Stripe Elements card form, saved card list, default badge, delete button
+- [x] PaymentMethods: show card brand icon (Visa/Mastercard/Amex), last 4 digits, expiry
+- [x] PaymentMethods: "Add New Card" button opens Stripe Elements CardElement form
+- [x] PaymentMethods: "Set as Default" button on each saved card
+- [x] PaymentMethods: delete card with confirmation dialog
+- [x] Wire default payment method into subscription checkout (pass paymentMethodId to createCheckoutSession)
+- [x] Add /payment-methods route to App.tsx
+- [x] Add "Payment Methods" link in SubscriptionManage.tsx
+- [x] Write vitest tests for card-on-file procedures (27 tests)
+- [x] All 731 tests passing, TypeScript: 0 errors
+- [x] Save checkpoint

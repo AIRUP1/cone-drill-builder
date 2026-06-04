@@ -9,7 +9,7 @@ import {
   ArrowLeft, Zap, Crown, Star, Clock, CheckCircle,
   AlertTriangle, ExternalLink, XCircle, RefreshCw, CreditCard
 } from "lucide-react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -263,6 +263,14 @@ export default function SubscriptionManage() {
               )}
             </button>
           )}
+
+          {/* Saved Cards / Card on File */}
+          <Link href="/payment-methods">
+            <button className="w-full py-3 rounded-xl border border-white/10 text-white/70 font-semibold text-sm flex items-center justify-center gap-2 hover:border-[#AAFF00]/30 hover:text-[#AAFF00] transition-all">
+              <CreditCard size={16} />
+              Manage Saved Cards
+            </button>
+          </Link>
 
           {/* Cancel */}
           {plan !== "free" && status !== "canceled" && (

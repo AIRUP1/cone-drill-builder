@@ -977,3 +977,22 @@ export const authLog = mysqlTable("auth_log", {
 });
 export type AuthLog = typeof authLog.$inferSelect;
 export type InsertAuthLog = typeof authLog.$inferInsert;
+
+/**
+ * Saved payment methods — stores Stripe card-on-file metadata per user.
+ * The actual card data lives in Stripe; we only store display metadata here.
+ */
+export const savedPaymentMethods = mysqlTable("saved_payment_methods", {
+  id: bigint("id", { mode: "number" }).autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  stripeCustomerId: varchar("stripeCustomerId", { length: 64 }).notNull(),
+  stripePaymentMethodId: varchar("stripePaymentMethodId", { length: 64 }).notNull(),
+  brand: varchar("brand", { length: 32 }).notNull().default("unknown"),
+  last4: varchar("last4", { length: 4 }).notNull().default("0000"),
+  expMonth: int("expMonth").notNull().default(1),
+  expYear: int("expYear").notNull().default(2030),
+  isDefault: mysqlEnum("isDefault", ["yes", "no"]).notNull().default("no"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type SavedPaymentMethod = typeof savedPaymentMethods.$inferSelect;
+export type InsertSavedPaymentMethod = typeof savedPaymentMethods.$inferInsert;
