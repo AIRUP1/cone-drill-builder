@@ -428,3 +428,29 @@
 - [x] Write vitest tests for card-on-file procedures (27 tests)
 - [x] All 731 tests passing, TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Enterprise AI Sports Analysis Integration (June 2026) — REMOVED PER USER REQUEST
+- [ ] Add `athlete_profiles` table (name, position, class_year, height, weight, recruiting_rating, userId)
+- [ ] Add `combine_metrics` table (athleteId, forty_time, ten_split, vertical, broad, shuttle, l_cone, bench_reps, throw_velocity, release_time, throw_accuracy, deep_ball_pct, pressure_latency, tackle_efficiency, missed_tackle_rate, block_shed_time, reaction_time, coverage_depth_efficiency)
+- [ ] Add `analysis_results` table (athleteId, composite_score, speed_score, explosion_score, agility_score, strength_score, position_fit, breakout_probability, confidence_score, weakness_flags, ceiling_score, college_tier_projection, draft_probability, createdAt)
+- [ ] Add `training_programs` table (athleteId, analysisId, phase1, phase2, phase3, retest_week, createdAt)
+- [ ] Run SQL migration for all 4 new tables
+- [ ] Build server/sportsAnalysisRouter.ts with normalizeMetric (Z-score), convertToPercentile (normal CDF), computeCompositeScore (position-weighted), detectWeakness, generateProjection, generateTrainingProgram, positionFitAlgorithm
+- [ ] Position-specific normalization baselines (WR, DB, QB, LB means and std devs)
+- [ ] Position-specific composite weights (WR: 40=0.30, 10split=0.15, vertical=0.20, shuttle=0.15, broad=0.10, strength=0.10)
+- [ ] Development Ceiling Model (frame projection x0.25 + athleticism x0.35 + age factor x0.15 + recruiting rating x0.25)
+- [ ] Position Fit Algorithm (cosine similarity to position cluster centroids)
+- [ ] Register sportsAnalysisRouter in server/routers.ts
+- [ ] Build client/src/pages/SportsAnalysis.tsx with athlete profile form, combine metrics form, analysis results dashboard
+- [ ] SportsAnalysis: composite score gauge (0-100 elite scale), speed/explosion/agility/strength breakdown bars
+- [ ] SportsAnalysis: position fit similarity scores panel
+- [ ] SportsAnalysis: weakness flags with priority score and recommended drill links
+- [ ] SportsAnalysis: projection panel (projected 40, projected vertical, breakout probability, confidence score)
+- [ ] SportsAnalysis: development ceiling score with college tier and draft probability
+- [ ] SportsAnalysis: auto training program display (Phase 1/2/3 with retest week)
+- [ ] SportsAnalysis: athlete history list
+- [ ] Integrate SportsAnalysis into existing VideoAnalysis page as a new tab
+- [ ] Add /sports-analysis route to App.tsx
+- [ ] Write vitest tests for sportsAnalysisRouter (25+ tests)
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint
