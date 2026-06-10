@@ -454,3 +454,25 @@
 - [ ] Write vitest tests for sportsAnalysisRouter (25+ tests)
 - [ ] All tests passing, TypeScript: 0 errors
 - [ ] Save checkpoint
+
+## Live Camp & Mega Camp Locations (June 2026)
+- [ ] Add `camps` table to drizzle/schema.ts (id, title, campType, sport, organizerOpenId, organizerName, description, address, city, state, zipCode, latitude, longitude, startDate, endDate, startTime, endTime, price, maxParticipants, currentParticipants, ageGroup, skillLevel, amenities, imageUrl, websiteUrl, contactEmail, contactPhone, isPublic, isFeatured, status, createdAt, updatedAt)
+- [ ] Add `camp_registrations` table (id, campId, userOpenId, userName, userEmail, registeredAt, status, notes)
+- [ ] Run SQL migration for both tables
+- [ ] Build server/campsRouter.ts with listCamps, getCamp, createCamp, updateCamp, deleteCamp, registerForCamp, unregisterFromCamp, getMyRegistrations, getMyCamps, featureCamp (admin)
+- [ ] campsRouter: geo search by lat/lng radius using Haversine formula
+- [ ] campsRouter: filter by sport, campType, date range, state, skill level, age group
+- [ ] Register campsRouter in server/routers.ts
+- [ ] Build client/src/pages/CampLocations.tsx with Google Maps integration
+- [ ] CampLocations: full-screen map with camp marker pins (color-coded by camp type)
+- [ ] CampLocations: sidebar panel with camp cards list, search, and filters
+- [ ] CampLocations: camp detail drawer/modal with full info, register button, directions link
+- [ ] CampLocations: "Post a Camp" form with address geocoding via Google Places
+- [ ] CampLocations: "My Camps" tab for coaches to manage their posted camps
+- [ ] CampLocations: "My Registrations" tab for athletes to see camps they registered for
+- [ ] CampLocations: featured camps banner at top
+- [ ] Add /camps route to client/src/App.tsx
+- [ ] Add "Camps" nav link in main navigation
+- [ ] Write vitest tests for campsRouter (20+ tests)
+- [ ] All tests passing, TypeScript: 0 errors
+- [ ] Save checkpoint

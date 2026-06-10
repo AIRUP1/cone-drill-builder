@@ -996,3 +996,55 @@ export const savedPaymentMethods = mysqlTable("saved_payment_methods", {
 });
 export type SavedPaymentMethod = typeof savedPaymentMethods.$inferSelect;
 export type InsertSavedPaymentMethod = typeof savedPaymentMethods.$inferInsert;
+
+// ─── Camps ────────────────────────────────────────────────────────────────────
+export const camps = mysqlTable("camps", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  title: varchar("title", { length: 200 }).notNull(),
+  campType: mysqlEnum("campType", ["live_camp", "mega_camp", "combine", "showcase", "clinic", "tryout", "open_gym"]).notNull().default("live_camp"),
+  sport: varchar("sport", { length: 100 }).notNull().default("Football"),
+  organizerOpenId: varchar("organizerOpenId", { length: 255 }),
+  organizerName: varchar("organizerName", { length: 200 }),
+  description: text("description"),
+  address: varchar("address", { length: 500 }),
+  city: varchar("city", { length: 100 }),
+  state: varchar("state", { length: 50 }),
+  zipCode: varchar("zipCode", { length: 20 }),
+  latitude: varchar("latitude", { length: 30 }),
+  longitude: varchar("longitude", { length: 30 }),
+  startDate: varchar("startDate", { length: 20 }),
+  endDate: varchar("endDate", { length: 20 }),
+  startTime: varchar("startTime", { length: 20 }),
+  endTime: varchar("endTime", { length: 20 }),
+  price: varchar("price", { length: 50 }).default("Free"),
+  maxParticipants: int("maxParticipants"),
+  currentParticipants: int("currentParticipants").default(0),
+  ageGroup: varchar("ageGroup", { length: 100 }),
+  skillLevel: mysqlEnum("skillLevel", ["all_levels", "beginner", "intermediate", "advanced", "elite"]).default("all_levels"),
+  amenities: text("amenities"),
+  imageUrl: text("imageUrl"),
+  websiteUrl: text("websiteUrl"),
+  contactEmail: varchar("contactEmail", { length: 255 }),
+  contactPhone: varchar("contactPhone", { length: 50 }),
+  isPublic: mysqlEnum("isPublic", ["yes", "no"]).notNull().default("yes"),
+  isFeatured: mysqlEnum("isFeatured", ["yes", "no"]).notNull().default("no"),
+  status: mysqlEnum("status", ["upcoming", "ongoing", "completed", "cancelled"]).notNull().default("upcoming"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().notNull(),
+});
+export type Camp = typeof camps.$inferSelect;
+export type InsertCamp = typeof camps.$inferInsert;
+
+// ─── Camp Registrations ───────────────────────────────────────────────────────
+export const campRegistrations = mysqlTable("camp_registrations", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  campId: bigint("campId", { mode: "number" }).notNull(),
+  userOpenId: varchar("userOpenId", { length: 255 }).notNull(),
+  userName: varchar("userName", { length: 200 }),
+  userEmail: varchar("userEmail", { length: 255 }),
+  registeredAt: timestamp("registeredAt").defaultNow().notNull(),
+  status: mysqlEnum("status", ["confirmed", "waitlisted", "cancelled"]).notNull().default("confirmed"),
+  notes: text("notes"),
+});
+export type CampRegistration = typeof campRegistrations.$inferSelect;
+export type InsertCampRegistration = typeof campRegistrations.$inferInsert;

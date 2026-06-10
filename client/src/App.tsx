@@ -30,6 +30,7 @@ import ProgramBuilder from "@/pages/ProgramBuilder";
 import AdminPanel from "@/pages/AdminPanel";
 import UserActivityLog from "@/pages/UserActivityLog";
 import PaymentMethods from "@/pages/PaymentMethods";
+import CampLocations from "@/pages/CampLocations";
 
 function Router() {
   return (
@@ -60,6 +61,7 @@ function Router() {
       <Route path={"/admin"} component={AdminPanel} />
       <Route path={"/activity"} component={UserActivityLog} />
       <Route path={"/payment-methods"} component={PaymentMethods} />
+      <Route path={"/camps"} component={CampLocations} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
