@@ -9,13 +9,15 @@
 //   • Analysis history for authenticated users
 // ============================================================
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { useLocation } from "wouter";
 import {
   Video, Link2, Upload, Play, RotateCcw, ChevronDown, ChevronUp,
   Zap, Target, TrendingUp, AlertTriangle, CheckCircle2, Clock,
   Trash2, ExternalLink, Download, Share2, Dumbbell, Activity,
   Brain, Shield, Star, ArrowRight, Loader2, X, FileVideo,
+  FlaskConical, PersonStanding, ChevronRight, Sparkles, BookOpen,
+  Bone, Eye, BarChart3, AlertCircle, CheckCircle,
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
@@ -28,6 +30,47 @@ import {
   RadarChart, PolarGrid, PolarAngleAxis, Radar,
   ResponsiveContainer, Tooltip,
 } from "recharts";
+
+// ─── Pose Analysis Types ─────────────────────────────────────────────────────
+
+interface KeypointEstimate {
+  name: string;
+  confidence: number;
+  description: string;
+}
+
+interface JointAngle {
+  joint: string;
+  peakAngle: number;
+  optimalRange: string;
+  status: "optimal" | "acceptable" | "needs_work";
+  coachingNote: string;
+}
+
+interface MovementPhaseData {
+  phase: string;
+  duration: string;
+  keyObservation: string;
+  qualityScore: number;
+}
+
+interface PostureFlag {
+  flag: string;
+  severity: "critical" | "moderate" | "minor";
+  phase: string;
+  correction: string;
+}
+
+interface PoseAnalysisData {
+  keypointEstimates?: KeypointEstimate[];
+  jointAngles?: JointAngle[];
+  movementPhases?: MovementPhaseData[];
+  postureFlags?: PostureFlag[];
+  centerOfMass?: { stability: number; description: string };
+  overallPostureScore?: number;
+  summary?: string;
+  error?: string;
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -431,10 +474,33 @@ export default function VideoAnalysis() {
   const [analyzedVideoUrl, setAnalyzedVideoUrl] = useState<string | null>(null);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
 
+  // Research prompt state
+  const [researchQuestion, setResearchQuestion] = useState("");
+  const [researchResult, setResearchResult] = useState<string | null>(null);
+  const [isResearching, setIsResearching] = useState(false);
+  const [researchExpanded, setResearchExpanded] = useState(false);
+  const PRESET_QUESTIONS = [
+    "Analyze the athlete's stance width and hip hinge mechanics",
+    "Evaluate knee tracking and valgus collapse during cuts",
+    "Assess arm drive efficiency and its effect on acceleration",
+    "Identify foot strike pattern and ground contact time",
+    "Analyze deceleration mechanics and injury risk factors",
+    "Evaluate hip rotation and torso lean during direction changes",
+  ];
+
+  // Pose analysis state
+  const [poseResult, setPoseResult] = useState<PoseAnalysisData | null>(null);
+  const [isAnalyzingPose, setIsAnalyzingPose] = useState(false);
+  const [poseExpanded, setPoseExpanded] = useState(false);
+  const [selectedFocusJoints, setSelectedFocusJoints] = useState<string[]>([]);
+  const FOCUS_JOINTS = ["Knee", "Hip", "Ankle", "Shoulder", "Spine", "Elbow"];
+
   // Mutations
   const analyzeLinkMutation = trpc.videoAnalysis.analyzeLink.useMutation();
   const analyzeUploadMutation = trpc.videoAnalysis.analyzeUpload.useMutation();
   const deleteAnalysisMutation = trpc.videoAnalysis.deleteAnalysis.useMutation();
+  const researchPromptMutation = trpc.videoAnalysis.researchPrompt.useMutation();
+  const poseAnalysisMutation = trpc.videoAnalysis.poseAnalysis.useMutation();
   const utils = trpc.useUtils();
 
   // History query (only for authenticated users)
@@ -581,6 +647,56 @@ export default function VideoAnalysis() {
     setAnalysisResult(null);
     setAnalyzedVideoUrl(null);
     setAnalysisError(null);
+  };
+
+  // Research prompt handler
+  const handleResearchPrompt = async (question?: string) => {
+    const q = question ?? researchQuestion;
+    const url = analyzedVideoUrl ?? videoUrl.trim() ?? uploadPreviewUrl;
+    if (!q.trim()) { toast.error("Please enter a research question"); return; }
+    if (!url) { toast.error("Please analyze a video first or paste a video URL"); return; }
+    setIsResearching(true);
+    setResearchResult(null);
+    try {
+      const res = await researchPromptMutation.mutateAsync({
+        videoUrl: url,
+        question: q.trim(),
+        sport: selectedSport || undefined,
+        context: analysisResult ? JSON.stringify({
+          drillPattern: analysisResult.drillPattern,
+          movementScore: analysisResult.movementScore,
+          strengths: analysisResult.strengths,
+          coachingCues: analysisResult.coachingCues,
+        }) : undefined,
+      });
+      setResearchResult(typeof res.answer === "string" ? res.answer : String(res.answer));
+      setResearchExpanded(true);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Research query failed");
+    } finally {
+      setIsResearching(false);
+    }
+  };
+
+  // Pose analysis handler
+  const handlePoseAnalysis = async () => {
+    const url = analyzedVideoUrl ?? videoUrl.trim() ?? uploadPreviewUrl;
+    if (!url) { toast.error("Please analyze a video first or paste a video URL"); return; }
+    setIsAnalyzingPose(true);
+    setPoseResult(null);
+    try {
+      const res = await poseAnalysisMutation.mutateAsync({
+        videoUrl: url,
+        sport: selectedSport || undefined,
+        focusJoints: selectedFocusJoints.length ? selectedFocusJoints : undefined,
+      });
+      setPoseResult(res.poseData as PoseAnalysisData);
+      setPoseExpanded(true);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Pose analysis failed");
+    } finally {
+      setIsAnalyzingPose(false);
+    }
   };
 
   return (
@@ -785,6 +901,292 @@ export default function VideoAnalysis() {
                   </p>
                 )}
               </div>
+            </div>
+
+            {/* ─── Research Prompt Bar ─────────────────────────────────────── */}
+            <div className="bg-gray-900/60 rounded-2xl border border-gray-800 overflow-hidden">
+              {/* Header toggle */}
+              <button
+                onClick={() => setResearchExpanded(v => !v)}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-800/40 transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <FlaskConical className="w-4 h-4 text-violet-400" />
+                  <span className="text-sm font-semibold text-white">Research Prompt</span>
+                  <span className="text-xs text-gray-500 bg-gray-800 px-2 py-0.5 rounded">LLM</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  {researchResult && <span className="text-xs text-violet-400">Response ready</span>}
+                  {researchExpanded ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+                </div>
+              </button>
+
+              {researchExpanded && (
+                <div className="border-t border-gray-800 p-4 space-y-4">
+                  <p className="text-xs text-gray-400">
+                    Ask a sports-science question about the video. The AI will provide an evidence-based biomechanical answer with coaching cues and drill recommendations.
+                  </p>
+
+                  {/* Preset questions */}
+                  <div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-2">Quick Research Questions</div>
+                    <div className="flex flex-wrap gap-2">
+                      {PRESET_QUESTIONS.map(q => (
+                        <button
+                          key={q}
+                          onClick={() => { setResearchQuestion(q); handleResearchPrompt(q); }}
+                          disabled={isResearching}
+                          className="text-xs bg-violet-500/10 border border-violet-500/30 text-violet-300 hover:bg-violet-500/20 px-2.5 py-1 rounded-full transition-colors disabled:opacity-50"
+                        >
+                          {q.length > 40 ? q.slice(0, 40) + "…" : q}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Custom question input */}
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={researchQuestion}
+                      onChange={e => setResearchQuestion(e.target.value)}
+                      onKeyDown={e => e.key === "Enter" && handleResearchPrompt()}
+                      placeholder="e.g. Why is the athlete losing speed on the second cut?"
+                      className="flex-1 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-violet-500 transition-colors"
+                    />
+                    <Button
+                      onClick={() => handleResearchPrompt()}
+                      disabled={isResearching || !researchQuestion.trim()}
+                      className="bg-violet-600 hover:bg-violet-700 text-white px-4 shrink-0"
+                    >
+                      {isResearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                    </Button>
+                  </div>
+
+                  {/* Research result */}
+                  {isResearching && (
+                    <div className="flex items-center gap-3 text-violet-300 text-sm py-2">
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Researching biomechanics and sports science...
+                    </div>
+                  )}
+                  {researchResult && (
+                    <div className="bg-gray-800/60 rounded-xl p-4 border border-violet-500/20">
+                      <div className="flex items-center gap-2 mb-3">
+                        <BookOpen className="w-4 h-4 text-violet-400" />
+                        <span className="text-xs font-semibold text-violet-300 uppercase tracking-wide">Research Response</span>
+                      </div>
+                      <div className="text-sm text-gray-200 whitespace-pre-wrap leading-relaxed">{researchResult}</div>
+                      <button
+                        onClick={() => { setResearchResult(null); setResearchQuestion(""); }}
+                        className="mt-3 text-xs text-gray-500 hover:text-gray-400 flex items-center gap-1"
+                      >
+                        <X className="w-3 h-3" /> Clear response
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* ─── Pose Analysis Panel ─────────────────────────────────────── */}
+            <div className="bg-gray-900/60 rounded-2xl border border-gray-800 overflow-hidden">
+              {/* Header toggle */}
+              <button
+                onClick={() => setPoseExpanded(v => !v)}
+                className="w-full flex items-center justify-between p-4 hover:bg-gray-800/40 transition-colors"
+              >
+                <div className="flex items-center gap-2">
+                  <PersonStanding className="w-4 h-4 text-cyan-400" />
+                  <span className="text-sm font-semibold text-white">Pose Analysis</span>
+                  <span className="text-xs text-gray-500 bg-gray-800 px-2 py-0.5 rounded">Skeleton</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  {poseResult && <span className="text-xs text-cyan-400">Analysis ready</span>}
+                  {poseExpanded ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
+                </div>
+              </button>
+
+              {poseExpanded && (
+                <div className="border-t border-gray-800 p-4 space-y-4">
+                  <p className="text-xs text-gray-400">
+                    Extract skeleton keypoints, joint angles, movement phases, and posture flags from the video.
+                  </p>
+
+                  {/* Focus joint selector */}
+                  <div>
+                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-2">Focus Joints (optional)</div>
+                    <div className="flex flex-wrap gap-2">
+                      {FOCUS_JOINTS.map(j => (
+                        <button
+                          key={j}
+                          onClick={() => setSelectedFocusJoints(prev =>
+                            prev.includes(j) ? prev.filter(x => x !== j) : [...prev, j]
+                          )}
+                          className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                            selectedFocusJoints.includes(j)
+                              ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-300"
+                              : "bg-gray-800 border-gray-700 text-gray-400 hover:border-gray-600"
+                          }`}
+                        >
+                          {j}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={handlePoseAnalysis}
+                    disabled={isAnalyzingPose}
+                    className="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-semibold"
+                  >
+                    {isAnalyzingPose ? (
+                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Analyzing Pose...</>
+                    ) : (
+                      <><PersonStanding className="w-4 h-4 mr-2" />Run Pose Analysis</>
+                    )}
+                  </Button>
+
+                  {/* Pose result panels */}
+                  {poseResult && !poseResult.error && (
+                    <div className="space-y-4">
+                      {/* Overall score */}
+                      {poseResult.overallPostureScore !== undefined && (
+                        <div className="flex items-center gap-4 bg-gray-800/60 rounded-xl p-3">
+                          <div className="text-center">
+                            <div className={`text-3xl font-bold ${
+                              (poseResult.overallPostureScore ?? 0) >= 80 ? "text-emerald-400" :
+                              (poseResult.overallPostureScore ?? 0) >= 60 ? "text-lime-400" :
+                              (poseResult.overallPostureScore ?? 0) >= 40 ? "text-yellow-400" : "text-red-400"
+                            }`}>{poseResult.overallPostureScore}</div>
+                            <div className="text-xs text-gray-500">Posture Score</div>
+                          </div>
+                          <div className="flex-1">
+                            <div className="text-sm text-gray-200">{poseResult.summary}</div>
+                            {poseResult.centerOfMass && (
+                              <div className="text-xs text-gray-400 mt-1">
+                                Center of Mass Stability: {poseResult.centerOfMass.stability}/10 — {poseResult.centerOfMass.description}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Posture flags */}
+                      {poseResult.postureFlags && poseResult.postureFlags.length > 0 && (
+                        <div>
+                          <div className="text-xs text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1">
+                            <AlertCircle className="w-3 h-3" /> Posture Flags
+                          </div>
+                          <div className="space-y-2">
+                            {poseResult.postureFlags.map((flag, i) => (
+                              <div key={i} className={`rounded-lg p-3 border ${
+                                flag.severity === "critical" ? "bg-red-500/10 border-red-500/30" :
+                                flag.severity === "moderate" ? "bg-yellow-500/10 border-yellow-500/30" :
+                                "bg-gray-800 border-gray-700"
+                              }`}>
+                                <div className="flex items-center gap-2 mb-1">
+                                  <span className={`text-xs font-semibold px-1.5 py-0.5 rounded ${
+                                    flag.severity === "critical" ? "bg-red-500/20 text-red-400" :
+                                    flag.severity === "moderate" ? "bg-yellow-500/20 text-yellow-400" :
+                                    "bg-gray-700 text-gray-400"
+                                  }`}>{flag.severity.toUpperCase()}</span>
+                                  <span className="text-sm font-medium text-white">{flag.flag}</span>
+                                  <span className="text-xs text-gray-500">({flag.phase})</span>
+                                </div>
+                                <div className="text-xs text-gray-300">{flag.correction}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Joint angles table */}
+                      {poseResult.jointAngles && poseResult.jointAngles.length > 0 && (
+                        <div>
+                          <div className="text-xs text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1">
+                            <Bone className="w-3 h-3" /> Joint Angles
+                          </div>
+                          <div className="space-y-2">
+                            {poseResult.jointAngles.map((ja, i) => (
+                              <div key={i} className="flex items-center gap-3 bg-gray-800/60 rounded-lg p-2.5">
+                                <div className="w-28 shrink-0">
+                                  <div className="text-xs font-medium text-white">{ja.joint}</div>
+                                  <div className="text-xs text-gray-500">{ja.optimalRange}</div>
+                                </div>
+                                <div className="flex-1">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-sm font-bold text-white">{ja.peakAngle}°</span>
+                                    <span className={`text-xs px-1.5 py-0.5 rounded ${
+                                      ja.status === "optimal" ? "bg-emerald-500/20 text-emerald-400" :
+                                      ja.status === "acceptable" ? "bg-yellow-500/20 text-yellow-400" :
+                                      "bg-red-500/20 text-red-400"
+                                    }`}>{ja.status.replace("_", " ")}</span>
+                                  </div>
+                                  <div className="text-xs text-gray-400 mt-0.5">{ja.coachingNote}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Movement phases */}
+                      {poseResult.movementPhases && poseResult.movementPhases.length > 0 && (
+                        <div>
+                          <div className="text-xs text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1">
+                            <BarChart3 className="w-3 h-3" /> Movement Phases
+                          </div>
+                          <div className="space-y-2">
+                            {poseResult.movementPhases.map((mp, i) => (
+                              <div key={i} className="bg-gray-800/60 rounded-lg p-2.5">
+                                <div className="flex items-center justify-between mb-1">
+                                  <span className="text-xs font-semibold text-cyan-300">{mp.phase}</span>
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-xs text-gray-500">{mp.duration}</span>
+                                    <span className={`text-xs font-bold ${
+                                      mp.qualityScore >= 8 ? "text-emerald-400" :
+                                      mp.qualityScore >= 6 ? "text-lime-400" :
+                                      mp.qualityScore >= 4 ? "text-yellow-400" : "text-red-400"
+                                    }`}>{mp.qualityScore}/10</span>
+                                  </div>
+                                </div>
+                                <div className="text-xs text-gray-300">{mp.keyObservation}</div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Keypoints */}
+                      {poseResult.keypointEstimates && poseResult.keypointEstimates.length > 0 && (
+                        <div>
+                          <div className="text-xs text-gray-500 uppercase tracking-wide mb-2 flex items-center gap-1">
+                            <Eye className="w-3 h-3" /> Detected Keypoints ({poseResult.keypointEstimates.length})
+                          </div>
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {poseResult.keypointEstimates.slice(0, 12).map((kp, i) => (
+                              <div key={i} className="bg-gray-800/60 rounded-lg p-2 flex items-start gap-2">
+                                <div className={`w-2 h-2 rounded-full mt-0.5 shrink-0 ${
+                                  kp.confidence >= 0.8 ? "bg-emerald-400" :
+                                  kp.confidence >= 0.5 ? "bg-yellow-400" : "bg-red-400"
+                                }`} />
+                                <div>
+                                  <div className="text-xs font-medium text-white">{kp.name.replace(/_/g, " ")}</div>
+                                  <div className="text-xs text-gray-400">{kp.description.slice(0, 60)}{kp.description.length > 60 ? "…" : ""}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {poseResult?.error && (
+                    <div className="text-sm text-red-400 bg-red-500/10 rounded-lg p-3">{poseResult.error}</div>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Video preview */}

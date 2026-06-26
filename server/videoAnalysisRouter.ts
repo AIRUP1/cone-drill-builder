@@ -407,6 +407,141 @@ export const videoAnalysisRouter = router({
     }),
 
   /**
+   * Research prompt — ask a freeform sports-science question about a video.
+   * Returns a streaming-style LLM response grounded in biomechanics context.
+   */
+  researchPrompt: publicProcedure
+    .input(z.object({
+      videoUrl: z.string().url(),
+      question: z.string().min(3).max(1000),
+      sport: z.string().optional(),
+      context: z.string().optional(), // e.g. previous analysis summary
+    }))
+    .mutation(async ({ input }) => {
+      const sportCtx = input.sport ? `The sport is ${input.sport}.` : "";
+      const prevCtx = input.context
+        ? `\n\nPrevious analysis context:\n${input.context}`
+        : "";
+
+      const systemPrompt = `You are an elite sports biomechanics researcher and coach with deep expertise in movement science, kinesiology, and athletic performance. You have access to the latest sports science research and can reference specific studies, techniques, and methodologies. Provide detailed, evidence-based answers that are practical and actionable for coaches and athletes.`;
+
+      const userPrompt = `Video URL: ${input.videoUrl}
+${sportCtx}${prevCtx}
+
+Research Question: ${input.question}
+
+Provide a comprehensive, evidence-based answer. Structure your response with:
+1. Direct answer to the question
+2. Biomechanical explanation (reference specific muscle groups, joint actions, force vectors)
+3. Research context (mention relevant sports science principles or studies)
+4. Practical coaching cues (2-3 specific, actionable corrections)
+5. Drill recommendations (1-2 specific drills to address the issue)
+
+Use clear headings and be specific. Avoid generic advice.`;
+
+      const response = await invokeLLM({
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+      });
+
+      const content = response?.choices?.[0]?.message?.content ?? "Unable to generate research response.";
+      return { answer: content, videoUrl: input.videoUrl, question: input.question };
+    }),
+
+  /**
+   * Pose analysis — extract skeleton keypoints, joint angles, and movement phases
+   * from a video using LLM-based visual analysis.
+   */
+  poseAnalysis: publicProcedure
+    .input(z.object({
+      videoUrl: z.string().url(),
+      sport: z.string().optional(),
+      focusJoints: z.array(z.string()).optional(), // e.g. ["knee", "hip", "ankle"]
+    }))
+    .mutation(async ({ input }) => {
+      const sportCtx = input.sport ? `Sport: ${input.sport}.` : "";
+      const focusCtx = input.focusJoints?.length
+        ? `Focus particularly on these joints: ${input.focusJoints.join(", ")}.`
+        : "";
+
+      const prompt = `You are an expert sports biomechanist specializing in pose estimation and movement analysis. Analyze this athletic video and extract detailed pose/skeleton data.
+
+Video URL: ${input.videoUrl}
+${sportCtx}
+${focusCtx}
+
+Provide a comprehensive pose analysis in this EXACT JSON format:
+{
+  "keypointEstimates": [
+    {
+      "name": "string (e.g. left_knee, right_hip, nose)",
+      "confidence": number (0-1),
+      "description": "string — what this keypoint reveals about the movement"
+    }
+  ],
+  "jointAngles": [
+    {
+      "joint": "string (e.g. Left Knee, Right Hip, Ankle)",
+      "peakAngle": number (degrees),
+      "optimalRange": "string (e.g. 90-110°)",
+      "status": "optimal|acceptable|needs_work",
+      "coachingNote": "string"
+    }
+  ],
+  "movementPhases": [
+    {
+      "phase": "string (e.g. Load, Drive, Cut, Recovery)",
+      "duration": "string (e.g. 0.0-0.3s)",
+      "keyObservation": "string",
+      "qualityScore": number (1-10)
+    }
+  ],
+  "postureFlags": [
+    {
+      "flag": "string (e.g. Knee Valgus, Forward Lean, Hip Drop)",
+      "severity": "critical|moderate|minor",
+      "phase": "string",
+      "correction": "string"
+    }
+  ],
+  "centerOfMass": {
+    "stability": number (1-10),
+    "description": "string"
+  },
+  "overallPostureScore": number (0-100),
+  "summary": "string — 2-3 sentence overall pose assessment"
+}
+
+Return ONLY valid JSON. Be specific and evidence-based.`;
+
+      const response = await invokeLLM({
+        messages: [
+          { role: "system", content: "You are an expert biomechanist. Return only valid JSON." },
+          { role: "user", content: prompt },
+        ],
+        response_format: { type: "json_object" } as { type: "json_object" },
+      });
+
+      const rawContent = response?.choices?.[0]?.message?.content;
+      const raw = (typeof rawContent === "string" ? rawContent : null) ?? "{}";
+      let poseData: Record<string, unknown>;
+      try {
+        poseData = JSON.parse(raw);
+      } catch {
+        poseData = { error: "Failed to parse pose data", raw };
+      }
+
+      return {
+        videoUrl: input.videoUrl,
+        sport: input.sport,
+        poseData,
+        analyzedAt: new Date().toISOString(),
+      };
+    }),
+
+  /**
    * Delete an analysis (owner only).
    */
   deleteAnalysis: protectedProcedure

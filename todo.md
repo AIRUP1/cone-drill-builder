@@ -430,49 +430,59 @@
 - [x] Save checkpoint
 
 ## Enterprise AI Sports Analysis Integration (June 2026) — REMOVED PER USER REQUEST
-- [ ] Add `athlete_profiles` table (name, position, class_year, height, weight, recruiting_rating, userId)
-- [ ] Add `combine_metrics` table (athleteId, forty_time, ten_split, vertical, broad, shuttle, l_cone, bench_reps, throw_velocity, release_time, throw_accuracy, deep_ball_pct, pressure_latency, tackle_efficiency, missed_tackle_rate, block_shed_time, reaction_time, coverage_depth_efficiency)
-- [ ] Add `analysis_results` table (athleteId, composite_score, speed_score, explosion_score, agility_score, strength_score, position_fit, breakout_probability, confidence_score, weakness_flags, ceiling_score, college_tier_projection, draft_probability, createdAt)
-- [ ] Add `training_programs` table (athleteId, analysisId, phase1, phase2, phase3, retest_week, createdAt)
-- [ ] Run SQL migration for all 4 new tables
-- [ ] Build server/sportsAnalysisRouter.ts with normalizeMetric (Z-score), convertToPercentile (normal CDF), computeCompositeScore (position-weighted), detectWeakness, generateProjection, generateTrainingProgram, positionFitAlgorithm
-- [ ] Position-specific normalization baselines (WR, DB, QB, LB means and std devs)
-- [ ] Position-specific composite weights (WR: 40=0.30, 10split=0.15, vertical=0.20, shuttle=0.15, broad=0.10, strength=0.10)
-- [ ] Development Ceiling Model (frame projection x0.25 + athleticism x0.35 + age factor x0.15 + recruiting rating x0.25)
-- [ ] Position Fit Algorithm (cosine similarity to position cluster centroids)
-- [ ] Register sportsAnalysisRouter in server/routers.ts
-- [ ] Build client/src/pages/SportsAnalysis.tsx with athlete profile form, combine metrics form, analysis results dashboard
-- [ ] SportsAnalysis: composite score gauge (0-100 elite scale), speed/explosion/agility/strength breakdown bars
-- [ ] SportsAnalysis: position fit similarity scores panel
-- [ ] SportsAnalysis: weakness flags with priority score and recommended drill links
-- [ ] SportsAnalysis: projection panel (projected 40, projected vertical, breakout probability, confidence score)
-- [ ] SportsAnalysis: development ceiling score with college tier and draft probability
-- [ ] SportsAnalysis: auto training program display (Phase 1/2/3 with retest week)
-- [ ] SportsAnalysis: athlete history list
-- [ ] Integrate SportsAnalysis into existing VideoAnalysis page as a new tab
-- [ ] Add /sports-analysis route to App.tsx
-- [ ] Write vitest tests for sportsAnalysisRouter (25+ tests)
-- [ ] All tests passing, TypeScript: 0 errors
-- [ ] Save checkpoint
+- [~] Add `athlete_profiles` table (name, position, class_year, height, weight, recruiting_rating, userId)
+- [~] Add `combine_metrics` table (athleteId, forty_time, ten_split, vertical, broad, shuttle, l_cone, bench_reps, throw_velocity, release_time, throw_accuracy, deep_ball_pct, pressure_latency, tackle_efficiency, missed_tackle_rate, block_shed_time, reaction_time, coverage_depth_efficiency)
+- [~] Add `analysis_results` table (athleteId, composite_score, speed_score, explosion_score, agility_score, strength_score, position_fit, breakout_probability, confidence_score, weakness_flags, ceiling_score, college_tier_projection, draft_probability, createdAt)
+- [~] Add `training_programs` table (athleteId, analysisId, phase1, phase2, phase3, retest_week, createdAt)
+- [~] Run SQL migration for all 4 new tables
+- [~] Build server/sportsAnalysisRouter.ts with normalizeMetric (Z-score), convertToPercentile (normal CDF), computeCompositeScore (position-weighted), detectWeakness, generateProjection, generateTrainingProgram, positionFitAlgorithm
+- [~] Position-specific normalization baselines (WR, DB, QB, LB means and std devs)
+- [~] Position-specific composite weights (WR: 40=0.30, 10split=0.15, vertical=0.20, shuttle=0.15, broad=0.10, strength=0.10)
+- [~] Development Ceiling Model (frame projection x0.25 + athleticism x0.35 + age factor x0.15 + recruiting rating x0.25)
+- [~] Position Fit Algorithm (cosine similarity to position cluster centroids)
+- [~] Register sportsAnalysisRouter in server/routers.ts
+- [~] Build client/src/pages/SportsAnalysis.tsx with athlete profile form, combine metrics form, analysis results dashboard
+- [~] SportsAnalysis: composite score gauge (0-100 elite scale), speed/explosion/agility/strength breakdown bars
+- [~] SportsAnalysis: position fit similarity scores panel
+- [~] SportsAnalysis: weakness flags with priority score and recommended drill links
+- [~] SportsAnalysis: projection panel (projected 40, projected vertical, breakout probability, confidence score)
+- [~] SportsAnalysis: development ceiling score with college tier and draft probability
+- [~] SportsAnalysis: auto training program display (Phase 1/2/3 with retest week)
+- [~] SportsAnalysis: athlete history list
+- [~] Integrate SportsAnalysis into existing VideoAnalysis page as a new tab
+- [~] Add /sports-analysis route to App.tsx
+- [~] Write vitest tests for sportsAnalysisRouter (25+ tests)
+- [~] All tests passing, TypeScript: 0 errors
+- [~] Save checkpoint
 
 ## Live Camp & Mega Camp Locations (June 2026)
-- [ ] Add `camps` table to drizzle/schema.ts (id, title, campType, sport, organizerOpenId, organizerName, description, address, city, state, zipCode, latitude, longitude, startDate, endDate, startTime, endTime, price, maxParticipants, currentParticipants, ageGroup, skillLevel, amenities, imageUrl, websiteUrl, contactEmail, contactPhone, isPublic, isFeatured, status, createdAt, updatedAt)
-- [ ] Add `camp_registrations` table (id, campId, userOpenId, userName, userEmail, registeredAt, status, notes)
-- [ ] Run SQL migration for both tables
-- [ ] Build server/campsRouter.ts with listCamps, getCamp, createCamp, updateCamp, deleteCamp, registerForCamp, unregisterFromCamp, getMyRegistrations, getMyCamps, featureCamp (admin)
-- [ ] campsRouter: geo search by lat/lng radius using Haversine formula
-- [ ] campsRouter: filter by sport, campType, date range, state, skill level, age group
-- [ ] Register campsRouter in server/routers.ts
-- [ ] Build client/src/pages/CampLocations.tsx with Google Maps integration
-- [ ] CampLocations: full-screen map with camp marker pins (color-coded by camp type)
-- [ ] CampLocations: sidebar panel with camp cards list, search, and filters
-- [ ] CampLocations: camp detail drawer/modal with full info, register button, directions link
-- [ ] CampLocations: "Post a Camp" form with address geocoding via Google Places
-- [ ] CampLocations: "My Camps" tab for coaches to manage their posted camps
-- [ ] CampLocations: "My Registrations" tab for athletes to see camps they registered for
-- [ ] CampLocations: featured camps banner at top
-- [ ] Add /camps route to client/src/App.tsx
-- [ ] Add "Camps" nav link in main navigation
-- [ ] Write vitest tests for campsRouter (20+ tests)
-- [ ] All tests passing, TypeScript: 0 errors
+- [x] Add `camps` table to drizzle/schema.ts (id, title, campType, sport, organizerOpenId, organizerName, description, address, city, state, zipCode, latitude, longitude, startDate, endDate, startTime, endTime, price, maxParticipants, currentParticipants, ageGroup, skillLevel, amenities, imageUrl, websiteUrl, contactEmail, contactPhone, isPublic, isFeatured, status, createdAt, updatedAt)
+- [x] Add `camp_registrations` table (id, campId, userOpenId, userName, userEmail, registeredAt, status, notes)
+- [x] Run SQL migration for both tables
+- [x] Build server/campsRouter.ts with listCamps, getCamp, createCamp, updateCamp, deleteCamp, registerForCamp, unregisterFromCamp, getMyRegistrations, getMyCamps, featureCamp (admin)
+- [x] campsRouter: geo search by lat/lng radius using Haversine formula
+- [x] campsRouter: filter by sport, campType, date range, state, skill level, age group
+- [x] Register campsRouter in server/routers.ts
+- [x] Build client/src/pages/CampLocations.tsx with Google Maps integration
+- [x] CampLocations: full-screen map with camp marker pins (color-coded by camp type)
+- [x] CampLocations: sidebar panel with camp cards list, search, and filters
+- [x] CampLocations: camp detail drawer/modal with full info, register button, directions link
+- [x] CampLocations: "Post a Camp" form with address geocoding via Google Places
+- [x] CampLocations: "My Camps" tab for coaches to manage their posted camps
+- [x] CampLocations: "My Registrations" tab for athletes to see camps they registered for
+- [x] CampLocations: featured camps banner at top
+- [x] Add /camps route to client/src/App.tsx
+- [x] Add "Camps" nav link in main navigation
+- [x] Write vitest tests for campsRouter (20+ tests)
+- [x] All tests passing, TypeScript: 0 errors
+- [x] Save checkpoint
+
+## Video Analysis: Research LLM Prompt Bar + Pose Analysis (June 2026)
+- [ ] Add `researchPrompt` procedure to videoAnalysisRouter: accepts videoUrl + freeform research question, streams LLM response with sports science context
+- [ ] Add `poseAnalysis` procedure to videoAnalysisRouter: accepts videoUrl, returns keypoint skeleton data (17 COCO keypoints), joint angles, movement phase labels, and coaching flags
+- [ ] Build ResearchPromptBar component in VideoAnalysis.tsx: expandable input bar below the analyze button, preset research questions (stance width, hip hinge, arm drive, knee tracking, foot strike), streaming LLM response with markdown rendering
+- [ ] Build PoseAnalysisPanel component: skeleton overlay on video thumbnail, 17-keypoint visualization, joint angle table, movement phase timeline, coaching flag badges
+- [ ] Integrate ResearchPromptBar and PoseAnalysisPanel into the existing analyze option bar section
+- [ ] TypeScript: 0 errors
+- [ ] Write vitest tests for new procedures
 - [ ] Save checkpoint
