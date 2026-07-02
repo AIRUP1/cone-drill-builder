@@ -727,6 +727,7 @@ export default function Home() {
                   </div>
                   {([
                     { label: "Drill Intel", icon: <BookOpen size={13} />, path: "/drills", color: "#3b82f6" },
+                    { label: "Drill Guide", icon: <BookOpen size={13} />, path: "/drill-guide", color: "#4ade80" },
                     { label: "FK Method", icon: <span style={{ fontSize: 13 }}>👑</span>, path: "/footwork-king", color: "#aaff00" },
                     { label: "AI Coach", icon: <Sparkles size={13} />, path: "/ai-coach", color: "#a78bfa" },
                     { label: "Courses", icon: <GraduationCap size={13} />, path: "/courses", color: "#AAFF00" },

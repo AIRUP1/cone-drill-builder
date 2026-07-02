@@ -478,11 +478,21 @@
 - [x] Save checkpoint
 
 ## Video Analysis: Research LLM Prompt Bar + Pose Analysis (June 2026)
-- [ ] Add `researchPrompt` procedure to videoAnalysisRouter: accepts videoUrl + freeform research question, streams LLM response with sports science context
-- [ ] Add `poseAnalysis` procedure to videoAnalysisRouter: accepts videoUrl, returns keypoint skeleton data (17 COCO keypoints), joint angles, movement phase labels, and coaching flags
-- [ ] Build ResearchPromptBar component in VideoAnalysis.tsx: expandable input bar below the analyze button, preset research questions (stance width, hip hinge, arm drive, knee tracking, foot strike), streaming LLM response with markdown rendering
-- [ ] Build PoseAnalysisPanel component: skeleton overlay on video thumbnail, 17-keypoint visualization, joint angle table, movement phase timeline, coaching flag badges
-- [ ] Integrate ResearchPromptBar and PoseAnalysisPanel into the existing analyze option bar section
-- [ ] TypeScript: 0 errors
-- [ ] Write vitest tests for new procedures
-- [ ] Save checkpoint
+- [x] Add `researchPrompt` procedure to videoAnalysisRouter: accepts videoUrl + freeform research question, streams LLM response with sports science context
+- [x] Add `poseAnalysis` procedure to videoAnalysisRouter: accepts videoUrl, returns keypoint skeleton data (17 COCO keypoints), joint angles, movement phase labels, and coaching flags
+- [x] Build ResearchPromptBar component in VideoAnalysis.tsx: expandable input bar below the analyze button, preset research questions (stance width, hip hinge, arm drive, knee tracking, foot strike), streaming LLM response with markdown rendering
+- [x] Build PoseAnalysisPanel component: skeleton overlay on video thumbnail, 17-keypoint visualization, joint angle table, movement phase timeline, coaching flag badges
+- [x] Integrate ResearchPromptBar and PoseAnalysisPanel into the existing analyze option bar section
+- [x] TypeScript: 0 errors
+- [x] Write vitest tests for new procedures (21 tests)
+- [x] Save checkpoint
+
+## Cone Drill Directions & Platform Guide (July 2026)
+- [x] Build client/src/pages/DrillGuide.tsx with tabbed sections: Drill Directions, Platform Guide, FAQ
+- [x] Drill Directions tab: all 29 drills with step-by-step instructions, setup, coaching cues, sport applicability
+- [x] Platform Guide tab: step-by-step walkthrough of every feature (Simulator, S&C, Video Analysis, Camps, Programs)
+- [x] FAQ tab: 10 common questions and answers
+- [x] Add /drill-guide route to App.tsx
+- [x] Add "Drill Guide" nav link in Features dropdown (Training section) in Home.tsx
+- [x] TypeScript: 0 errors
+- [x] Save checkpoint
