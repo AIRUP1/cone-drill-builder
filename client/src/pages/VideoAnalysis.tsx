@@ -468,6 +468,30 @@ export default function VideoAnalysis() {
   const [uploadPreviewUrl, setUploadPreviewUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Drill context — pre-populated when navigating from Cone Drill Builder
+  const [drillContext, setDrillContext] = useState<string | null>(null);
+  const [drillContextName, setDrillContextName] = useState<string | null>(null);
+
+  // On mount: read ?drillId, ?drillName, ?description URL params from Cone Drill Builder
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const drillId = params.get("drillId");
+    const drillName = params.get("drillName");
+    const description = params.get("description");
+    if (description) {
+      const decoded = decodeURIComponent(description);
+      setDrillContext(decoded);
+      if (drillName) {
+        setDrillContextName(decodeURIComponent(drillName));
+        setAnalysisTitle(`${decodeURIComponent(drillName)} — Video Analysis`);
+      } else if (drillId) {
+        setDrillContextName(decodeURIComponent(drillId));
+      }
+      toast.success("Drill context loaded from Cone Drill Builder", { icon: "🔺" });
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // Analysis state
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
@@ -558,6 +582,7 @@ export default function VideoAnalysis() {
         videoUrl: videoUrl.trim(),
         title: analysisTitle || undefined,
         sport: selectedSport || undefined,
+        drillContext: drillContext || undefined,
       });
 
       if (result.analysis) {
@@ -842,6 +867,27 @@ export default function VideoAnalysis() {
                         <div className="text-xs text-gray-500">MP4, WebM, MOV — up to 500MB</div>
                       </div>
                     )}
+                  </div>
+                )}
+
+                {/* Drill context banner — shown when navigating from Cone Drill Builder */}
+                {drillContext && (
+                  <div className="flex items-start gap-3 p-3 rounded-xl" style={{ background: "rgba(170,255,0,0.07)", border: "1px solid rgba(170,255,0,0.25)" }}>
+                    <span className="text-lg flex-shrink-0">🔺</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-xs font-bold mb-0.5" style={{ color: "#AAFF00", letterSpacing: "0.06em", textTransform: "uppercase", fontFamily: "Barlow Condensed, sans-serif" }}>
+                        Drill Context Loaded
+                      </div>
+                      <div className="text-xs font-semibold text-white mb-1">{drillContextName}</div>
+                      <div className="text-[11px] leading-relaxed text-gray-400 line-clamp-3">{drillContext}</div>
+                    </div>
+                    <button
+                      onClick={() => { setDrillContext(null); setDrillContextName(null); }}
+                      className="flex-shrink-0 text-gray-500 hover:text-gray-300 transition-colors"
+                      title="Clear drill context"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 )}
 

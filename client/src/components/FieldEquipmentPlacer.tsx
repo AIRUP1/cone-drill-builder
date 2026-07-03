@@ -13,7 +13,7 @@
 import { useState, useRef, useCallback, useEffect } from "react";
 import { X, RotateCw, Trash2 } from "lucide-react";
 
-export type FieldEquipmentType = "ladder" | "hurdle" | "sled" | "prowler" | "band" | "cone-row";
+export type FieldEquipmentType = "ladder" | "hurdle" | "track-hurdle" | "sled" | "prowler" | "band" | "cone-row";
 
 export interface PlacedEquipment {
   id: string;
@@ -33,12 +33,13 @@ interface FieldEquipmentPlacerProps {
 }
 
 const EQUIP_META: Record<FieldEquipmentType, { label: string; color: string; icon: string }> = {
-  ladder:    { label: "Agility Ladder", color: "#AAFF00", icon: "🪜" },
-  hurdle:    { label: "Hurdles",        color: "#FF6B00", icon: "🏃" },
-  sled:      { label: "Sprint Sled",    color: "#60A5FA", icon: "🛷" },
-  prowler:   { label: "Prowler",        color: "#A78BFA", icon: "💪" },
-  band:      { label: "Resist. Band",   color: "#FB923C", icon: "🔗" },
-  "cone-row":{ label: "Cone Row",       color: "#F97316", icon: "🔺" },
+  ladder:         { label: "Agility Ladder",  color: "#AAFF00", icon: "🪜" },
+  hurdle:         { label: "Speed Hurdles",   color: "#FF6B00", icon: "🏃" },
+  "track-hurdle": { label: "Track Hurdles",   color: "#EF4444", icon: "🏅" },
+  sled:           { label: "Sprint Sled",     color: "#60A5FA", icon: "🛷" },
+  prowler:        { label: "Prowler",         color: "#A78BFA", icon: "💪" },
+  band:           { label: "Resist. Band",    color: "#FB923C", icon: "🔗" },
+  "cone-row":     { label: "Cone Row",        color: "#F97316", icon: "🔺" },
 };
 
 let idCounter = 1;
@@ -217,14 +218,42 @@ function ConeRow({ color }: { color: string }) {
   );
 }
 
+function TrackHurdle({ color }: { color: string }) {
+  // Full-size 42" track hurdle — wider crossbar, taller uprights, weighted base
+  return (
+    <g>
+      {/* Weighted base feet */}
+      <rect x="-28" y="18" width="14" height="5" rx="2" fill={color} opacity="0.85" />
+      <rect x="14" y="18" width="14" height="5" rx="2" fill={color} opacity="0.85" />
+      {/* Uprights */}
+      <line x1="-21" y1="18" x2="-21" y2="-18" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+      <line x1="21" y1="18" x2="21" y2="-18" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+      {/* Height adjustment notches */}
+      <circle cx="-21" cy="-6" r="2.5" fill={color} opacity="0.6" />
+      <circle cx="21" cy="-6" r="2.5" fill={color} opacity="0.6" />
+      <circle cx="-21" cy="2" r="2.5" fill={color} opacity="0.4" />
+      <circle cx="21" cy="2" r="2.5" fill={color} opacity="0.4" />
+      {/* Main crossbar */}
+      <line x1="-26" y1="-18" x2="26" y2="-18" stroke={color} strokeWidth="4.5" strokeLinecap="round" />
+      {/* Crossbar shadow/depth */}
+      <line x1="-26" y1="-15" x2="26" y2="-15" stroke={color} strokeWidth="1.5" strokeLinecap="round" opacity="0.3" />
+      {/* Label */}
+      <text x="0" y="34" fill={color} fontSize="8"
+        fontFamily="Barlow Condensed, sans-serif" fontWeight="700"
+        textAnchor="middle" letterSpacing="0.06em">TRACK HURDLE</text>
+    </g>
+  );
+}
+
 function EquipmentSVG({ type, color }: { type: FieldEquipmentType; color: string }) {
   switch (type) {
-    case "ladder":   return <AgilityLadder color={color} />;
-    case "hurdle":   return <HurdleSet color={color} />;
-    case "sled":     return <SprintSled color={color} />;
-    case "prowler":  return <ProwlerFrame color={color} />;
-    case "band":     return <ResistanceBand color={color} />;
-    case "cone-row": return <ConeRow color={color} />;
+    case "ladder":        return <AgilityLadder color={color} />;
+    case "hurdle":        return <HurdleSet color={color} />;
+    case "track-hurdle":  return <TrackHurdle color={color} />;
+    case "sled":          return <SprintSled color={color} />;
+    case "prowler":       return <ProwlerFrame color={color} />;
+    case "band":          return <ResistanceBand color={color} />;
+    case "cone-row":      return <ConeRow color={color} />;
   }
 }
 

@@ -155,6 +155,15 @@ export default function Home() {
   // Nav menu dropdown
   const [navMenuOpen, setNavMenuOpen] = useState(false);
   const navMenuRef = useRef<HTMLDivElement>(null);
+  // Expanded drill card state — tracks which drill is expanded in the floating library panel
+  const [expandedDrillId, setExpandedDrillId] = useState<string | null>(null);
+  // Accordion section open state for the expanded drill card
+  const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
+  const toggleAccordion = (drillId: string, section: string) => {
+    const key = `${drillId}-${section}`;
+    setOpenAccordions((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+  const isAccordionOpen = (drillId: string, section: string) => !!openAccordions[`${drillId}-${section}`];
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       if (navMenuRef.current && !navMenuRef.current.contains(e.target as Node)) {
@@ -1012,7 +1021,7 @@ export default function Home() {
                       })}
                     </div>
                   </div>
-                  {/* Drill grid */}
+                  {/* Drill list with expandable accordion cards */}
                   <div className="flex-1 overflow-y-auto p-3" style={{ scrollbarWidth: "thin" }}>
                     {filteredDrills.length === 0 ? (
                       <div className="flex flex-col items-center justify-center py-10 gap-2">
@@ -1020,29 +1029,174 @@ export default function Home() {
                         <div className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>No drills match your filters</div>
                       </div>
                     ) : (
-                      <div className="grid grid-cols-2 gap-2">
+                      <div className="flex flex-col gap-2">
                         {filteredDrills.map((drill) => {
                           const isActive = selectedDrill?.id === drill.id;
+                          const isExpanded = expandedDrillId === drill.id;
                           const primarySport = drill.sports[0] ?? "All Sports";
                           const sportColor = SPORT_COLORS[primarySport] ?? "#aaff00";
                           const diffColors: Record<string, string> = { Beginner: "#22C55E", Intermediate: "#F59E0B", Advanced: "#EF4444" };
                           const diffColor = diffColors[drill.difficulty] ?? "#AAFF00";
                           return (
-                            <button key={drill.id}
-                              onClick={() => { handleSelectDrill(drill); setFloatingPanel(null); if (autoPlayAll) { setAutoPlayAll(false); if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current); } }}
-                              className="text-left transition-all rounded-lg p-3"
-                              style={{ background: isActive ? `linear-gradient(135deg, ${drill.color}15 0%, ${drill.color}08 100%)` : "rgba(255,255,255,0.025)", border: `1px solid ${isActive ? drill.color+"55" : "rgba(255,255,255,0.07)"}`, borderLeft: `3px solid ${isActive ? drill.color : sportColor+"40"}`, boxShadow: isActive ? `0 0 16px ${drill.color}15` : "none" }}>
-                              <div className="text-xs font-black truncate mb-1" style={{ fontFamily: "Barlow Condensed, sans-serif", letterSpacing: "0.06em", textTransform: "uppercase", color: isActive ? drill.color : "rgba(255,255,255,0.88)", textShadow: isActive ? `0 0 10px ${drill.color}50` : "none" }}>{drill.shortName}</div>
-                              <div className="text-[9px] mb-2" style={{ color: "rgba(255,255,255,0.35)" }}>{drill.category}</div>
-                              <div className="flex items-center gap-1 flex-wrap">
-                                <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: sportColor+"18", color: sportColor, border: `1px solid ${sportColor}30`, fontFamily: "Barlow Condensed, sans-serif" }}>
-                                  <span style={{ fontSize: "8px" }}>{SPORT_ICONS[primarySport]}</span>{primarySport === "All Sports" ? "Multi" : primarySport}
-                                </span>
-                                <span className="px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: diffColor+"18", color: diffColor, border: `1px solid ${diffColor}30`, fontFamily: "Barlow Condensed, sans-serif" }}>{drill.difficulty.slice(0,3).toUpperCase()}</span>
-                                <span className="flex-1" />
-                                <span className="text-[8px]" style={{ color: isActive ? drill.color : "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed" }}>🔺{drill.metrics.coneCount} . {drill.metrics.directionChanges}↩</span>
+                            <div key={drill.id} className="rounded-lg overflow-hidden transition-all"
+                              style={{ background: isActive ? `linear-gradient(135deg, ${drill.color}15 0%, ${drill.color}08 100%)` : "rgba(255,255,255,0.025)", border: `1px solid ${isExpanded ? drill.color+"55" : isActive ? drill.color+"40" : "rgba(255,255,255,0.07)"}`, borderLeft: `3px solid ${isActive ? drill.color : sportColor+"40"}`, boxShadow: isExpanded ? `0 0 20px ${drill.color}20` : isActive ? `0 0 16px ${drill.color}15` : "none" }}>
+                              {/* Card header row */}
+                              <div className="flex items-center gap-2 p-3">
+                                <button className="flex-1 text-left"
+                                  onClick={() => { handleSelectDrill(drill); setFloatingPanel(null); if (autoPlayAll) { setAutoPlayAll(false); if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current); } }}>
+                                  <div className="text-xs font-black truncate mb-0.5" style={{ fontFamily: "Barlow Condensed, sans-serif", letterSpacing: "0.06em", textTransform: "uppercase", color: isActive ? drill.color : "rgba(255,255,255,0.88)", textShadow: isActive ? `0 0 10px ${drill.color}50` : "none" }}>{drill.shortName}</div>
+                                  <div className="text-[9px]" style={{ color: "rgba(255,255,255,0.35)" }}>{drill.category}</div>
+                                </button>
+                                <div className="flex items-center gap-1 flex-shrink-0">
+                                  <span className="flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: sportColor+"18", color: sportColor, border: `1px solid ${sportColor}30`, fontFamily: "Barlow Condensed, sans-serif" }}>
+                                    <span style={{ fontSize: "8px" }}>{SPORT_ICONS[primarySport]}</span>
+                                  </span>
+                                  <span className="px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ background: diffColor+"18", color: diffColor, border: `1px solid ${diffColor}30`, fontFamily: "Barlow Condensed, sans-serif" }}>{drill.difficulty.slice(0,3).toUpperCase()}</span>
+                                </div>
+                                {/* Expand/collapse chevron */}
+                                <button
+                                  onClick={(e) => { e.stopPropagation(); setExpandedDrillId(isExpanded ? null : drill.id); if (!isExpanded) setOpenAccordions({}); }}
+                                  className="flex-shrink-0 p-1 rounded transition-all"
+                                  style={{ color: isExpanded ? drill.color : "rgba(255,255,255,0.3)", background: isExpanded ? drill.color+"15" : "transparent" }}
+                                  title={isExpanded ? "Collapse" : "Expand details"}
+                                >
+                                  <motion.span animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.2 }} style={{ display: "inline-flex" }}>
+                                    <ChevronDown size={13} />
+                                  </motion.span>
+                                </button>
                               </div>
-                            </button>
+                              {/* Expanded viewing frame */}
+                              <AnimatePresence>
+                                {isExpanded && (
+                                  <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.22, ease: "easeInOut" }}
+                                    style={{ overflow: "hidden" }}
+                                  >
+                                    <div className="px-3 pb-3" style={{ borderTop: `1px solid ${drill.color}20` }}>
+                                      {/* Metrics bar */}
+                                      <div className="flex items-center gap-3 py-2 mb-2 flex-wrap" style={{ borderBottom: "1px solid rgba(255,255,255,0.06)" }}>
+                                        <span className="text-[9px] font-bold" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "Barlow Condensed" }}>📏 {drill.metrics.totalDistance}</span>
+                                        <span className="text-[9px] font-bold" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "Barlow Condensed" }}>🔺 {drill.metrics.coneCount} cones</span>
+                                        <span className="text-[9px] font-bold" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "Barlow Condensed" }}>↩ {drill.metrics.directionChanges} cuts</span>
+                                        <span className="text-[9px] font-bold" style={{ color: "rgba(255,255,255,0.45)", fontFamily: "Barlow Condensed" }}>⏱ {drill.metrics.estimatedTime}</span>
+                                      </div>
+                                      {/* Accordion: Drill Details */}
+                                      <div className="mb-1.5">
+                                        <button onClick={() => toggleAccordion(drill.id, "desc")}
+                                          className="w-full flex items-center justify-between px-2 py-1.5 rounded text-[10px] font-black transition-all"
+                                          style={{ background: isAccordionOpen(drill.id, "desc") ? drill.color+"12" : "rgba(255,255,255,0.04)", color: isAccordionOpen(drill.id, "desc") ? drill.color : "rgba(255,255,255,0.6)", fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                                          <span>📋 Drill Details</span>
+                                          <motion.span animate={{ rotate: isAccordionOpen(drill.id, "desc") ? 180 : 0 }} transition={{ duration: 0.15 }} style={{ display: "inline-flex" }}><ChevronDown size={11} /></motion.span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isAccordionOpen(drill.id, "desc") && (
+                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} style={{ overflow: "hidden" }}>
+                                              <div className="px-2 pt-2 pb-1 text-[10px] leading-relaxed" style={{ color: "rgba(255,255,255,0.65)" }}>{drill.description}</div>
+                                              <div className="px-2 pb-2 text-[9px]" style={{ color: "rgba(255,255,255,0.35)" }}>Field: {drill.fieldDimensions} · Start: Cone {drill.startCone}</div>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                      {/* Accordion: Coaching Cues */}
+                                      <div className="mb-1.5">
+                                        <button onClick={() => toggleAccordion(drill.id, "cues")}
+                                          className="w-full flex items-center justify-between px-2 py-1.5 rounded text-[10px] font-black transition-all"
+                                          style={{ background: isAccordionOpen(drill.id, "cues") ? drill.color+"12" : "rgba(255,255,255,0.04)", color: isAccordionOpen(drill.id, "cues") ? drill.color : "rgba(255,255,255,0.6)", fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                                          <span>🎯 Coaching Cues</span>
+                                          <motion.span animate={{ rotate: isAccordionOpen(drill.id, "cues") ? 180 : 0 }} transition={{ duration: 0.15 }} style={{ display: "inline-flex" }}><ChevronDown size={11} /></motion.span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isAccordionOpen(drill.id, "cues") && (
+                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} style={{ overflow: "hidden" }}>
+                                              <ul className="px-2 pt-2 pb-1 space-y-1">
+                                                {drill.coachingPoints.map((cue, i) => (
+                                                  <li key={i} className="flex items-start gap-1.5 text-[10px]" style={{ color: "rgba(255,255,255,0.65)" }}>
+                                                    <span className="flex-shrink-0 w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-black mt-0.5" style={{ background: drill.color+"25", color: drill.color }}>{i+1}</span>
+                                                    {cue}
+                                                  </li>
+                                                ))}
+                                              </ul>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                      {/* Accordion: Movement Pattern */}
+                                      <div className="mb-1.5">
+                                        <button onClick={() => toggleAccordion(drill.id, "movement")}
+                                          className="w-full flex items-center justify-between px-2 py-1.5 rounded text-[10px] font-black transition-all"
+                                          style={{ background: isAccordionOpen(drill.id, "movement") ? drill.color+"12" : "rgba(255,255,255,0.04)", color: isAccordionOpen(drill.id, "movement") ? drill.color : "rgba(255,255,255,0.6)", fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                                          <span>🏃 Movement Pattern</span>
+                                          <motion.span animate={{ rotate: isAccordionOpen(drill.id, "movement") ? 180 : 0 }} transition={{ duration: 0.15 }} style={{ display: "inline-flex" }}><ChevronDown size={11} /></motion.span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isAccordionOpen(drill.id, "movement") && (
+                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} style={{ overflow: "hidden" }}>
+                                              <div className="px-2 pt-2 pb-1 space-y-1">
+                                                {drill.path.map((seg, i) => (
+                                                  <div key={i} className="flex items-center gap-2 text-[9px]" style={{ color: "rgba(255,255,255,0.55)" }}>
+                                                    <span className="font-black" style={{ color: drill.color, fontFamily: "Barlow Condensed" }}>{seg.from}→{seg.to}</span>
+                                                    <span className="px-1.5 py-0.5 rounded" style={{ background: "rgba(255,255,255,0.06)", color: "rgba(255,255,255,0.5)" }}>{seg.movement}</span>
+                                                    <span style={{ color: "rgba(255,255,255,0.3)" }}>{seg.direction?.replace(/-/g, " ")}</span>
+                                                  </div>
+                                                ))}
+                                              </div>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                      {/* Accordion: Sport Applications */}
+                                      <div className="mb-2">
+                                        <button onClick={() => toggleAccordion(drill.id, "sports")}
+                                          className="w-full flex items-center justify-between px-2 py-1.5 rounded text-[10px] font-black transition-all"
+                                          style={{ background: isAccordionOpen(drill.id, "sports") ? drill.color+"12" : "rgba(255,255,255,0.04)", color: isAccordionOpen(drill.id, "sports") ? drill.color : "rgba(255,255,255,0.6)", fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                                          <span>🏅 Sport Applications</span>
+                                          <motion.span animate={{ rotate: isAccordionOpen(drill.id, "sports") ? 180 : 0 }} transition={{ duration: 0.15 }} style={{ display: "inline-flex" }}><ChevronDown size={11} /></motion.span>
+                                        </button>
+                                        <AnimatePresence>
+                                          {isAccordionOpen(drill.id, "sports") && (
+                                            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} style={{ overflow: "hidden" }}>
+                                              <div className="px-2 pt-2 pb-1 flex flex-wrap gap-1">
+                                                {drill.sports.map((sport) => {
+                                                  const sc = SPORT_COLORS[sport] ?? "#AAFF00";
+                                                  return (
+                                                    <span key={sport} className="flex items-center gap-1 px-2 py-0.5 rounded text-[9px] font-bold" style={{ background: sc+"15", color: sc, border: `1px solid ${sc}30`, fontFamily: "Barlow Condensed" }}>
+                                                      {SPORT_ICONS[sport]} {sport}
+                                                    </span>
+                                                  );
+                                                })}
+                                              </div>
+                                            </motion.div>
+                                          )}
+                                        </AnimatePresence>
+                                      </div>
+                                      {/* Action buttons */}
+                                      <div className="flex gap-2 pt-1">
+                                        <button
+                                          onClick={() => { handleSelectDrill(drill); setFloatingPanel(null); if (autoPlayAll) { setAutoPlayAll(false); if (autoPlayTimeoutRef.current) clearTimeout(autoPlayTimeoutRef.current); } }}
+                                          className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded text-[10px] font-black transition-all"
+                                          style={{ background: drill.color+"18", border: `1px solid ${drill.color}40`, color: drill.color, fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}
+                                        >
+                                          <Play size={10} /> Load on Field
+                                        </button>
+                                        <button
+                                          onClick={() => {
+                                            const desc = encodeURIComponent(drill.description + " Coaching cues: " + drill.coachingPoints.join("; "));
+                                            navigate(`/video-analysis?drillId=${encodeURIComponent(drill.id)}&drillName=${encodeURIComponent(drill.name)}&description=${desc}`);
+                                          }}
+                                          className="flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded text-[10px] font-black transition-all"
+                                          style={{ background: "rgba(251,146,60,0.15)", border: "1px solid rgba(251,146,60,0.4)", color: "#fb923c", fontFamily: "Barlow Condensed", letterSpacing: "0.06em", textTransform: "uppercase" }}
+                                        >
+                                          <Video size={10} /> Analyze in AI
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
+                            </div>
                           );
                         })}
                       </div>

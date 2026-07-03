@@ -496,3 +496,31 @@
 - [x] Add "Drill Guide" nav link in Features dropdown (Training section) in Home.tsx
 - [x] TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Track Hurdles, New Drills, QB/Agility/DB Coaches, Supabase Storage (July 2026)
+- [ ] Add Track Hurdles to equipmentData.ts (height variants: 33in, 36in, 39in, 42in; SVG icon)
+- [ ] Add Track Hurdles to FieldEquipmentPlacer.tsx (placement, drag, delete)
+- [ ] Add Track Hurdles to EquipmentPanel.tsx (toggle/overlay)
+- [ ] Add 5 QB-specific cone drills to drillData.ts (pocket movement, footwork, release mechanics)
+- [ ] Add 5 Agility-specific cone drills to drillData.ts (reactive agility, mirror drills, first-step quickness)
+- [ ] Add 5 DB-specific cone drills to drillData.ts (press coverage, zone drops, ball-hawk drills)
+- [ ] Add top QB coaches to CoachesCourses seed (Steve Clarkson, George Whitfield, Taylor Kelly, Jordan Palmer, Quincy Avery, Darin Hinshaw, Ken Dorsey, Marcus Brady)
+- [ ] Add top Agility coaches to CoachesCourses seed (Loren Landow, Joe DeFranco, Buddy Morris, Tony Villani, Ben Patrick, Mike Boyle, Kelly Baggett)
+- [ ] Add top DB coaches to CoachesCourses seed (Hue Jackson, Mel Tucker, Kerry Coombs, Travaris Robinson, Darius Butler, Trevard Lindley, Will Harris)
+- [ ] Expand Supabase storage capacity via SQL (storage buckets, RLS policies, size limits)
+- [ ] TypeScript: 0 errors
+- [ ] Save checkpoint
+
+## Expanded Drill Viewing Frame + Dropdown Menus + AI Analyzer Integration (July 2026)
+- [x] Drill cards in Home.tsx: clicking chevron expands animated viewing frame (slide-down panel with framer-motion)
+- [x] Expanded panel: 4 accordion dropdown menus — Drill Details, Coaching Cues, Movement Pattern, Sport Applications
+- [x] Expanded panel: metrics bar (distance, cone count, direction changes, estimated time)
+- [x] Expanded panel: "Load on Field" button (loads drill on canvas) and "Analyze in AI" button
+- [x] "Analyze in AI" navigates to /video-analysis with ?drillId=, ?drillName=, ?description= URL params
+- [x] VideoAnalysis.tsx: useEffect on mount reads URL params and pre-populates drillContext state + analysisTitle
+- [x] VideoAnalysis.tsx: drill context banner shown when context is loaded (dismissible with X button)
+- [x] VideoAnalysis.tsx: drillContext passed to analyzeLink mutation
+- [x] Server: buildAnalysisPrompt updated to accept drillContext and inject into AI prompt
+- [x] Server: analyzeLink input schema extended with drillContext field (z.string().max(2000).optional())
+- [x] TypeScript: 0 errors
+- [x] Save checkpoint

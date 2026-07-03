@@ -39,12 +39,15 @@ function getYouTubeThumbnail(videoId: string): string {
 }
 
 /** Build the AI analysis prompt */
-function buildAnalysisPrompt(videoUrl: string, sport?: string): string {
+function buildAnalysisPrompt(videoUrl: string, sport?: string, drillContext?: string): string {
   const sportCtx = sport ? `The athlete is playing ${sport}.` : "Identify the sport from the video.";
+  const drillCtx = drillContext
+    ? `\n\nDRILL CONTEXT (pre-loaded from Cone Drill Builder):\n${drillContext}\n\nUse this drill context to:\n- Confirm or identify the specific drill pattern being performed\n- Evaluate execution quality against the known drill mechanics described above\n- Provide drill-specific coaching cues aligned with the movement description`
+    : "";
   return `You are an elite sports biomechanics coach and movement analyst. Analyze this athletic training video and provide a comprehensive movement analysis report.
 
 Video URL: ${videoUrl}
-${sportCtx}
+${sportCtx}${drillCtx}
 
 Analyze the following aspects and return a structured JSON response:
 
@@ -132,6 +135,7 @@ export const videoAnalysisRouter = router({
       videoUrl: z.string().url("Please enter a valid video URL"),
       title: z.string().max(255).optional(),
       sport: z.string().max(64).optional(),
+      drillContext: z.string().max(2000).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
       const db = await getDb();
@@ -153,7 +157,7 @@ export const videoAnalysisRouter = router({
 
       try {
         // Build AI prompt and call LLM with video URL
-        const prompt = buildAnalysisPrompt(input.videoUrl, input.sport);
+        const prompt = buildAnalysisPrompt(input.videoUrl, input.sport, input.drillContext);
 
         const platform = detectPlatform(input.videoUrl);
         let llmMessages: Array<{ role: "user" | "system"; content: string | Array<{ type: string; [key: string]: unknown }> }>;
