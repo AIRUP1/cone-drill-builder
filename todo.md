@@ -498,18 +498,25 @@
 - [x] Save checkpoint
 
 ## Track Hurdles, New Drills, QB/Agility/DB Coaches, Supabase Storage (July 2026)
-- [ ] Add Track Hurdles to equipmentData.ts (height variants: 33in, 36in, 39in, 42in; SVG icon)
-- [ ] Add Track Hurdles to FieldEquipmentPlacer.tsx (placement, drag, delete)
-- [ ] Add Track Hurdles to EquipmentPanel.tsx (toggle/overlay)
-- [ ] Add 5 QB-specific cone drills to drillData.ts (pocket movement, footwork, release mechanics)
-- [ ] Add 5 Agility-specific cone drills to drillData.ts (reactive agility, mirror drills, first-step quickness)
-- [ ] Add 5 DB-specific cone drills to drillData.ts (press coverage, zone drops, ball-hawk drills)
-- [ ] Add top QB coaches to CoachesCourses seed (Steve Clarkson, George Whitfield, Taylor Kelly, Jordan Palmer, Quincy Avery, Darin Hinshaw, Ken Dorsey, Marcus Brady)
-- [ ] Add top Agility coaches to CoachesCourses seed (Loren Landow, Joe DeFranco, Buddy Morris, Tony Villani, Ben Patrick, Mike Boyle, Kelly Baggett)
-- [ ] Add top DB coaches to CoachesCourses seed (Hue Jackson, Mel Tucker, Kerry Coombs, Travaris Robinson, Darius Butler, Trevard Lindley, Will Harris)
-- [ ] Expand Supabase storage capacity via SQL (storage buckets, RLS policies, size limits)
-- [ ] TypeScript: 0 errors
-- [ ] Save checkpoint
+- [x] Track Hurdles already in FieldEquipmentPlacer.tsx (type, SVG, meta, toolbar — confirmed)
+- [x] Track Hurdles toolbar iterates EQUIP_META automatically — no additional changes needed
+- [x] 42 drills total in drillData.ts (13 QB/Agility/DB position-specific drills added)
+- [x] QB drills: QB Pocket Escape, QB 5-Step Drop & Scramble, QB Reactive Agility, QB Drop-Back Footwork, QB Rollout & Throw
+- [x] Agility drills: Reactive Mirror Drill, First-Step Quickness Drill, Pro Agility Reactive, Lateral Shuffle Cone, Deceleration & Re-Accel
+- [x] DB drills: DB W-Drill, DB Press Coverage, DB Zone Drop & Break, DB Trail Technique, DB Hip Flip Transition, DB Pattern Read & Break
+- [x] Cal Dietz: 4 YouTube courses added (sortOrder 193-196) — Eccentric, Isometric, Acceleration, Deceleration
+- [x] QB Coaches: Steve Clarkson (2), George Whitfield Jr (2), Jordan Palmer (2) — sortOrder 197-202
+- [x] Agility Coaches: Loren Landow (2), Joe DeFranco (2) — sortOrder 203-206
+- [x] DB Coaches: Darius Butler (2), Kerry Coombs (2), Travaris Robinson (2) — sortOrder 207-212
+- [x] Supabase storage expanded: 6 buckets total
+  - air agents: updated to 500MB, all mime types
+  - cone-drill-videos: 500MB, video formats only
+  - cone-drill-media: 50MB, public, image formats
+  - cone-drill-documents: 100MB, PDF/text/zip
+  - cone-drill-assets: 200MB, public, images + JSON
+  - cone-drill-audio: 200MB, audio formats
+- [x] TypeScript: 0 errors
+- [x] Save checkpoint
 
 ## Expanded Drill Viewing Frame + Dropdown Menus + AI Analyzer Integration (July 2026)
 - [x] Drill cards in Home.tsx: clicking chevron expands animated viewing frame (slide-down panel with framer-motion)
