@@ -373,6 +373,122 @@ function BookReader({ course, onProgress }: { course: Course; onProgress: (pct: 
   );
 }
 
+// ─── Video Transcript Panel ─────────────────────────────────────────────────
+
+function VideoTranscriptPanel({ content }: { content: string }) {
+  const [activeSection, setActiveSection] = useState<"transcript" | "examples" | "cues">("transcript");
+
+  // Parse sections from the content string (no dotAll flag for TS compatibility)
+  const parts = content.split("---");
+  const transcriptSection = parts[0] ?? content;
+
+  const extractSection = (text: string, startMarker: string, endMarker?: string): string => {
+    const startIdx = text.indexOf(startMarker);
+    if (startIdx === -1) return "";
+    const after = text.slice(startIdx + startMarker.length);
+    if (!endMarker) return after.trim();
+    const endIdx = after.indexOf(endMarker);
+    return (endIdx === -1 ? after : after.slice(0, endIdx)).trim();
+  };
+
+  const keyConceptsText = extractSection(content, "KEY CONCEPTS", "---");
+  const coneAppsText = extractSection(content, "CONE DRILL APPLICATIONS", "---");
+  const coachingCuesText = extractSection(content, "COACHING CUES FROM THIS VIDEO");
+
+  const sections = [
+    { id: "transcript" as const, label: "Transcript", icon: "📝" },
+    { id: "examples" as const, label: "Key Concepts & Drill Apps", icon: "🏈" },
+    { id: "cues" as const, label: "Coaching Cues", icon: "🎯" },
+  ];
+
+  return (
+    <div className="bg-[#0A0D12] border border-white/8 rounded-xl overflow-hidden">
+      {/* Tab bar */}
+      <div className="flex border-b border-white/8">
+        {sections.map((s) => (
+          <button
+            key={s.id}
+            onClick={() => setActiveSection(s.id)}
+            className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2.5 text-xs font-semibold transition-colors ${
+              activeSection === s.id
+                ? "text-[#AAFF00] border-b-2 border-[#AAFF00] bg-[#AAFF00]/5"
+                : "text-white/40 hover:text-white/70"
+            }`}
+          >
+            <span>{s.icon}</span>
+            <span className="hidden sm:inline">{s.label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div className="max-h-64 overflow-y-auto p-4 scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+        {activeSection === "transcript" && (
+          <div className="space-y-3">
+            {transcriptSection
+              .split("\n")
+              .filter((l) => l.trim())
+              .map((line, i) => {
+                const tsMatch = line.match(/^\[(\d+:\d+)\]\s*(.*)/);
+                if (tsMatch) {
+                  return (
+                    <div key={i} className="flex gap-3">
+                      <span className="flex-shrink-0 text-[#AAFF00] text-xs font-mono font-bold mt-0.5 w-12">{tsMatch[1]}</span>
+                      <p className="text-white/70 text-sm leading-relaxed">{tsMatch[2]}</p>
+                    </div>
+                  );
+                }
+                return (
+                  <p key={i} className="text-white/50 text-xs italic">{line}</p>
+                );
+              })}
+          </div>
+        )}
+
+        {activeSection === "examples" && (
+          <div className="space-y-4">
+            {keyConceptsText && (
+              <div>
+                <h4 className="text-[#AAFF00] text-xs font-bold uppercase tracking-wider mb-2">Key Concepts</h4>
+                <pre className="text-white/70 text-xs leading-relaxed whitespace-pre-wrap font-sans">{keyConceptsText}</pre>
+              </div>
+            )}
+            {coneAppsText && (
+              <div>
+                <h4 className="text-[#AAFF00] text-xs font-bold uppercase tracking-wider mb-2">Cone Drill Applications</h4>
+                <pre className="text-white/70 text-xs leading-relaxed whitespace-pre-wrap font-sans">{coneAppsText}</pre>
+              </div>
+            )}
+            {!keyConceptsText && !coneAppsText && (
+              <p className="text-white/40 text-sm text-center py-4">No structured examples available for this course.</p>
+            )}
+          </div>
+        )}
+
+        {activeSection === "cues" && (
+          <div>
+            {coachingCuesText ? (
+              <div className="space-y-2">
+                {coachingCuesText
+                  .split("\n")
+                  .filter((l) => l.trim().startsWith("•") || l.trim().startsWith("-"))
+                  .map((cue, i) => (
+                    <div key={i} className="flex items-start gap-2 p-2.5 bg-[#AAFF00]/5 border border-[#AAFF00]/15 rounded-lg">
+                      <span className="text-[#AAFF00] text-xs mt-0.5 flex-shrink-0">▶</span>
+                      <p className="text-white/80 text-xs leading-relaxed">{cue.replace(/^[•\-]\s*/, "")}</p>
+                    </div>
+                  ))}
+              </div>
+            ) : (
+              <p className="text-white/40 text-sm text-center py-4">No coaching cues extracted for this course.</p>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ─── Course Player Modal ──────────────────────────────────────────────────────
 
 function CoursePlayerModal({
@@ -457,25 +573,31 @@ function CoursePlayerModal({
           </div>
 
           {/* Body */}
-          <div className="flex-1 overflow-hidden p-5">
+          <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
             {/* Video */}
             {course.mediaType === "video" && (
-              <div className="aspect-video bg-black rounded-xl overflow-hidden">
-                {course.mediaUrl ? (
-                  <iframe
-                    src={course.mediaUrl}
-                    className="w-full h-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    title={course.title}
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center text-white/30 gap-3">
-                    <Video className="w-16 h-16 opacity-30" />
-                    <p className="text-sm">Video stream coming soon</p>
-                  </div>
+              <>
+                <div className="aspect-video bg-black rounded-xl overflow-hidden flex-shrink-0">
+                  {course.mediaUrl ? (
+                    <iframe
+                      src={course.mediaUrl}
+                      className="w-full h-full"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      title={course.title}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center text-white/30 gap-3">
+                      <Video className="w-16 h-16 opacity-30" />
+                      <p className="text-sm">Video stream coming soon</p>
+                    </div>
+                  )}
+                </div>
+                {/* Transcript & Examples panel — shown when content is available */}
+                {course.content && (
+                  <VideoTranscriptPanel content={course.content} />
                 )}
-              </div>
+              </>
             )}
 
             {/* Audio */}

@@ -531,3 +531,12 @@
 - [x] Server: analyzeLink input schema extended with drillContext field (z.string().max(2000).optional())
 - [x] TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Cal Dietz YouTube Course — Full Transcript & Examples (July 2026)
+- [ ] Analyze Cal Dietz YouTube video https://youtu.be/aGjuWqCDphY and extract transcript
+- [ ] Generate structured coaching examples from video content
+- [ ] Add course to SEED_COURSES with full transcript, examples, and coaching cues in content field
+- [ ] Insert course directly into live Supabase database (courses table)
+- [ ] Update CoachesCourses course player modal to render transcript/examples tab
+- [ ] TypeScript: 0 errors
+- [ ] Save checkpoint
