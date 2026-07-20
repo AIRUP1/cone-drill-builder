@@ -200,10 +200,8 @@ class SDKServer {
   async verifySession(
     cookieValue: string | undefined | null
   ): Promise<{ openId: string; appId: string; name: string } | null> {
-    if (!cookieValue) {
-      console.warn("[Auth] Missing session cookie");
-      return null;
-    }
+    // No cookie = unauthenticated visitor (expected, not an error)
+    if (!cookieValue) return null;
 
     try {
       const secretKey = this.getSessionSecret();
@@ -217,6 +215,7 @@ class SDKServer {
         !isNonEmptyString(appId) ||
         !isNonEmptyString(name)
       ) {
+        // Cookie present but malformed — log as warning
         console.warn("[Auth] Session payload missing required fields");
         return null;
       }
@@ -227,6 +226,7 @@ class SDKServer {
         name,
       };
     } catch (error) {
+      // JWT expired or tampered — log as warning
       console.warn("[Auth] Session verification failed", String(error));
       return null;
     }

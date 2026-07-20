@@ -478,8 +478,8 @@ export default function Home() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   className="absolute right-0 top-full mt-2 z-50 flex flex-col"
                   style={{
-                    width: 460,
-                    maxHeight: 520,
+                    width: "min(460px, calc(100vw - 16px))",
+                    maxHeight: "min(520px, 80dvh)",
                     background: "rgba(8,12,18,0.98)",
                     border: "1px solid rgba(170,255,0,0.18)",
                     borderRadius: 10,
@@ -721,7 +721,7 @@ export default function Home() {
                   transition={{ duration: 0.15, ease: "easeOut" }}
                   className="absolute right-0 top-full mt-2 z-50"
                   style={{
-                    width: 260,
+                    width: "min(260px, calc(100vw - 16px))",
                     background: "rgba(8,12,18,0.98)",
                     border: "1px solid rgba(170,255,0,0.15)",
                     borderRadius: 10,
@@ -983,8 +983,8 @@ export default function Home() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   className="absolute left-0 top-full mt-2 flex flex-col"
                   style={{
-                    width: 480,
-                    maxHeight: "calc(100vh - 160px)",
+                    width: "min(480px, calc(100vw - 16px))",
+                    maxHeight: "min(calc(100vh - 120px), 80dvh)",
                     background: "rgba(8,12,18,0.97)",
                     border: "1px solid rgba(170,255,0,0.18)",
                     borderRadius: 12,
@@ -1249,7 +1249,7 @@ export default function Home() {
                   transition={{ duration: 0.18, ease: "easeOut" }}
                   className="absolute left-0 top-full mt-2"
                   style={{
-                    width: 340,
+                    width: "min(340px, calc(100vw - 16px))",
                     background: "rgba(8,12,18,0.97)",
                     border: "1px solid rgba(255,255,255,0.12)",
                     borderRadius: 12,
@@ -1363,8 +1363,8 @@ export default function Home() {
                 exit={{ opacity: 0, y: -8, scale: 0.97 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
                 style={{
-                  width: 300,
-                  maxHeight: "calc(100vh - 200px)",
+                  width: "min(300px, calc(100vw - 16px))",
+                  maxHeight: "min(calc(100vh - 200px), 80dvh)",
                   background: "rgba(8,12,18,0.97)",
                   border: "1px solid rgba(255,255,255,0.1)",
                   borderRadius: 12,

@@ -533,10 +533,32 @@
 - [x] Save checkpoint
 
 ## Cal Dietz YouTube Course — Full Transcript & Examples (July 2026)
-- [ ] Analyze Cal Dietz YouTube video https://youtu.be/aGjuWqCDphY and extract transcript
-- [ ] Generate structured coaching examples from video content
-- [ ] Add course to SEED_COURSES with full transcript, examples, and coaching cues in content field
-- [ ] Insert course directly into live Supabase database (courses table)
-- [ ] Update CoachesCourses course player modal to render transcript/examples tab
-- [ ] TypeScript: 0 errors
-- [ ] Save checkpoint
+- [x] Analyze Cal Dietz YouTube video https://youtu.be/aGjuWqCDphY and extract transcript
+- [x] Generate structured coaching examples from video content (5 sections: 3 ranges, sport chart, Rebound method, French Contrast, testing)
+- [x] Add course to SEED_COURSES with full transcript, examples, and coaching cues in content field (sortOrder 213, isFeatured: 1)
+- [x] Insert course directly into live MySQL database (id: 90001) — not Supabase, project uses TiDB/MySQL
+- [x] Added VideoTranscriptPanel component to CoursePlayerModal — 3-tab panel (Transcript / Key Concepts & Drill Apps / Coaching Cues) below video
+- [x] TypeScript: 0 errors (fixed dotAll regex flag TS1501 errors)
+- [x] Save checkpoint (version: 419a43a0)
+
+## Mobile/Desktop Integration + Authorization Fix (July 2026)
+- [x] Audited production logs — [Auth] Missing session cookie warn was the main noise source
+- [x] Fixed sdk.ts: removed console.warn for expected unauthenticated requests (no cookie = normal for public visitors and health checks)
+- [x] Audited all protectedProcedure queries on frontend — all already guarded with enabled: isAuthenticated or enabled: !!user?.openId
+- [x] All floating panels in Home.tsx: replaced fixed pixel widths with responsive min() widths
+  - Drill Library: min(480px, calc(100vw - 16px)), max-height: min(calc(100vh - 120px), 80dvh)
+  - Environments: min(460px, calc(100vw - 16px)), max-height: min(520px, 80dvh)
+  - Field Environment: min(340px, calc(100vw - 16px))
+  - Details/Progression: min(300px, calc(100vw - 16px)), max-height: min(calc(100vh - 200px), 80dvh)
+  - Features dropdown: min(260px, calc(100vw - 16px))
+- [x] index.css: added comprehensive Mobile/Desktop Integration section:
+  - iOS momentum scrolling (-webkit-overflow-scrolling: touch)
+  - Input zoom prevention on iOS (font-size: max(16px, 1em))
+  - Touch action: manipulation for buttons/links (prevents double-tap zoom)
+  - Landscape phone compact layout (.page-header-compact)
+  - Responsive video container class (.video-responsive)
+  - PWA standalone mode safe area padding
+  - Touch device range slider improvements (height: 28px)
+- [x] index.html: added SEO meta description, OG tags, apple-mobile-web-app-title
+- [x] TypeScript: 0 errors
+- [x] Save checkpoint
