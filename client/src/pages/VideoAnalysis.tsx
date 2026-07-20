@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
+import { getLoginUrl } from "@/const";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -942,9 +943,33 @@ export default function VideoAnalysis() {
                 </Button>
 
                 {!isAuthenticated && (
-                  <p className="text-xs text-gray-500 text-center">
-                    <span className="text-orange-400">Log in</span> to save analysis history
-                  </p>
+                  <div className="flex items-center justify-center">
+                    <a
+                      href={getLoginUrl("/video-analysis")}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-semibold transition-all active:scale-95"
+                      style={{
+                        background: "rgba(251,146,60,0.15)",
+                        border: "1px solid rgba(251,146,60,0.45)",
+                        color: "#fb923c",
+                        minHeight: "36px",
+                      }}
+                      onMouseEnter={e => {
+                        (e.currentTarget as HTMLAnchorElement).style.background = "rgba(251,146,60,0.28)";
+                        (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(251,146,60,0.75)";
+                      }}
+                      onMouseLeave={e => {
+                        (e.currentTarget as HTMLAnchorElement).style.background = "rgba(251,146,60,0.15)";
+                        (e.currentTarget as HTMLAnchorElement).style.borderColor = "rgba(251,146,60,0.45)";
+                      }}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                        <polyline points="10 17 15 12 10 7" />
+                        <line x1="15" y1="12" x2="3" y2="12" />
+                      </svg>
+                      Log In to Save Analysis History
+                    </a>
+                  </div>
                 )}
               </div>
             </div>
