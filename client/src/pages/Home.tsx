@@ -45,7 +45,9 @@ import { trpc } from "@/lib/trpc";
 import NotificationBell from "@/components/NotificationBell";
 import MobileRotationBanner from "@/components/MobileRotationBanner";
 import MobileSimulatorControls from "@/components/MobileSimulatorControls";
+import MobileSimulatorSheet, { type MobileSheetKind } from "@/components/MobileSimulatorSheet";
 import { useDeviceOrientation } from "@/hooks/useDeviceOrientation";
+import { useSavedDrillSetups, type SavedDrillSetup } from "@/hooks/useSavedDrillSetups";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -78,7 +80,7 @@ export default function Home() {
   const [showPath, setShowPath] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [mobilePanel, setMobilePanel] = useState<"library" | "right" | null>(null);
+  const [mobileSheet, setMobileSheet] = useState<MobileSheetKind | null>(null);
 
   // Right panel tab
   const [rightPanel, setRightPanel] = useState<RightPanel>("details");
@@ -119,6 +121,7 @@ export default function Home() {
 
   // Custom builder
   const [customCones, setCustomCones] = useState<ConePosition[]>([]);
+  const { savedSetups, saveSetup, removeSetup } = useSavedDrillSetups();
 
   // Share link state
   const [shareUrl, setShareUrl] = useState<string>("");
@@ -332,6 +335,35 @@ export default function Home() {
     setAnimKey((k) => k + 1);
   };
 
+  const handleSaveCurrentSetup = () => {
+    const label = appMode === "custom"
+      ? `Custom setup · ${customCones.length} cones`
+      : selectedDrill?.name ?? "Cone drill setup";
+    saveSetup({
+      label,
+      mode: appMode,
+      drillId: selectedDrill?.id ?? null,
+      customCones,
+      landscape,
+      activeEquipment,
+      placedEquipment,
+    });
+    toast.success("Saved to this device");
+  };
+
+  const handleRestoreSavedSetup = (setup: SavedDrillSetup) => {
+    const drill = setup.drillId ? DRILLS.find((item) => item.id === setup.drillId) ?? null : null;
+    if (drill) handleSelectDrill(drill);
+    setAppMode(setup.mode);
+    setCustomCones(setup.customCones);
+    setLandscape(setup.landscape);
+    setLandscapeAuto(false);
+    setActiveEquipment(setup.activeEquipment);
+    setPlacedEquipment(setup.placedEquipment);
+    setMobileSheet(null);
+    toast.success("Saved setup loaded on the field");
+  };
+
   // Sport icons map (reused in multiple places)
   const SPORT_ICONS: Record<string, string> = {
     "All Sports": "🏟️", Football: "🏈", Soccer: "⚽", Basketball: "🏀",
@@ -343,9 +375,20 @@ export default function Home() {
     <div className="h-screen flex flex-col overflow-hidden" style={{ background: "#0A0D12" }}>
       {/* Mobile rotation prompt */}
       <MobileRotationBanner fullscreen={false} mobileOnly={true} />
+      <header className="md:hidden flex-shrink-0 flex items-center justify-between px-3 py-2" style={{ minHeight: 58, borderBottom: "1px solid rgba(170,255,0,0.12)", background: "rgba(10,13,18,0.98)" }}>
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg" style={{ background: "rgba(170,255,0,0.12)", border: "1px solid rgba(170,255,0,0.28)" }}>🔺</div>
+          <div className="min-w-0"><h1 className="truncate text-sm font-black uppercase tracking-[0.09em]" style={{ fontFamily: "Barlow Condensed, sans-serif", color: "#AAFF00" }}>Cone Drill Builder</h1><p className="text-[9px] uppercase tracking-[0.12em] text-white/35">Training field</p></div>
+        </div>
+        <div className="ml-2 flex flex-shrink-0 items-center gap-1">
+          <button onClick={() => handleModeSwitch("library")} className="flex h-9 items-center gap-1 rounded-lg px-2 text-[10px] font-black uppercase tracking-[0.05em]" style={{ background: appMode === "library" ? "rgba(170,255,0,0.13)" : "rgba(255,255,255,0.04)", border: `1px solid ${appMode === "library" ? "rgba(170,255,0,0.32)" : "rgba(255,255,255,0.09)"}`, color: appMode === "library" ? "#AAFF00" : "rgba(255,255,255,0.52)", fontFamily: "Barlow Condensed, sans-serif" }}><BookOpen size={13} />Library</button>
+          <button onClick={() => handleModeSwitch("custom")} className="flex h-9 items-center gap-1 rounded-lg px-2 text-[10px] font-black uppercase tracking-[0.05em]" style={{ background: appMode === "custom" ? "rgba(249,115,22,0.13)" : "rgba(255,255,255,0.04)", border: `1px solid ${appMode === "custom" ? "rgba(249,115,22,0.32)" : "rgba(255,255,255,0.09)"}`, color: appMode === "custom" ? "#fb923c" : "rgba(255,255,255,0.52)", fontFamily: "Barlow Condensed, sans-serif" }}><Hammer size={13} /></button>
+        </div>
+      </header>
+
       {/* -- TOP NAV -- */}
       <header
-        className="flex-shrink-0 flex items-center justify-between px-4 h-12 border-b"
+        className="hidden md:flex flex-shrink-0 items-center justify-between px-4 h-12 border-b"
         style={{ borderColor: "rgba(170,255,0,0.1)", background: "rgba(10,13,18,0.98)" }}
       >
         <div className="flex items-center gap-3">
@@ -901,7 +944,7 @@ export default function Home() {
 
         {/* ===== FIELD CANVAS (full workspace) ===== */}
         {appMode === "library" ? (
-          <div className="absolute inset-0">
+          <div className="absolute inset-x-0 top-0 bottom-[138px] md:inset-0">
               <DrillCanvas
                 key={animKey}
                 drill={selectedDrill}
@@ -937,7 +980,7 @@ export default function Home() {
               )}
           </div>
         ) : (
-          <div className="absolute inset-0" style={{ backgroundImage: `url(${FIELD_BG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
+          <div className="absolute inset-x-0 top-0 bottom-[138px] md:inset-0" style={{ backgroundImage: `url(${FIELD_BG})`, backgroundSize: "cover", backgroundPosition: "center" }}>
             <div className="absolute inset-0" style={{ background: "rgba(8,12,16,0.78)" }} />
             <div className="absolute inset-0 flex flex-col">
               <CustomDrillBuilder cones={customCones} onConesChange={setCustomCones} />
@@ -946,7 +989,7 @@ export default function Home() {
         )}
 
         {/* ===== TOP-LEFT FLOATING PANELS (Drill Library + Environments) ===== */}
-        <div className="absolute top-3 left-3 z-30 flex flex-col gap-2">
+        <div className="absolute top-3 left-3 z-30 hidden md:flex flex-col gap-2">
 
           {/* -- DRILL LIBRARY BUTTON + PANEL -- */}
           <div className="relative">
@@ -1304,7 +1347,7 @@ export default function Home() {
         </div>
 
         {/* ===== TOP-RIGHT FLOATING PANELS (Details, Equipment, Progression, Video, Football) ===== */}
-        <div className="absolute top-3 right-3 z-30 flex flex-col gap-2 items-end">
+        <div className="absolute top-3 right-3 z-30 hidden md:flex flex-col gap-2 items-end">
 
           {/* Panel trigger buttons row */}
           <div className="flex items-center gap-1.5">
@@ -1422,7 +1465,7 @@ export default function Home() {
 
         {/* ===== BOTTOM PLAYBACK BAR ===== */}
         <div
-          className="absolute bottom-0 left-0 right-0 z-30 flex items-center gap-2 px-4 py-2.5"
+          className="absolute bottom-0 left-0 right-0 z-30 hidden md:flex items-center gap-2 px-4 py-2.5"
           style={{ background: "rgba(8,12,18,0.92)", borderTop: "1px solid rgba(170,255,0,0.1)", backdropFilter: "blur(16px)" }}
         >
           {/* Prev/Play/Reset/Next */}
@@ -1493,7 +1536,7 @@ export default function Home() {
         </div>
 
         {/* ===== BOTTOM-LEFT: Field type label ===== */}
-        <div className="absolute bottom-14 left-3 z-20 flex items-center gap-1.5" style={{ pointerEvents: "none" }}>
+        <div className="absolute bottom-14 left-3 z-20 hidden md:flex items-center gap-1.5" style={{ pointerEvents: "none" }}>
           <span className="px-2.5 py-1 rounded-lg text-[10px]" style={{ background: "rgba(0,0,0,0.65)", border: `1px solid ${LANDSCAPE_COLORS[landscape]?.label ?? "rgba(255,255,255,0.15)"}40`, color: LANDSCAPE_COLORS[landscape]?.label ?? "rgba(255,255,255,0.5)", fontFamily: "Barlow Condensed, sans-serif", fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", backdropFilter: "blur(4px)" }}>
             🏟 {LANDSCAPE_LABELS[landscape] ?? landscape.toUpperCase()}
           </span>
@@ -1503,16 +1546,52 @@ export default function Home() {
         </div>
 
         {/* Movement legend overlay */}
-        <div className="absolute bottom-12 right-3 z-20" style={{ pointerEvents: "none" }}>
+        <div className="absolute bottom-12 right-3 z-20 hidden md:block" style={{ pointerEvents: "none" }}>
           <MovementLegend />
         </div>
 
       </div>
 
-      {/* Mobile overlay backdrop */}
-      {mobilePanel && (
-        <div className="fixed inset-0 bg-black/60 z-40 md:hidden" onClick={() => setMobilePanel(null)} />
-      )}
+      <MobileSimulatorSheet
+        activeSheet={mobileSheet}
+        drills={DRILLS}
+        filteredDrills={filteredDrills}
+        selectedDrill={selectedDrill}
+        selectedSport={selectedSport}
+        sports={ALL_SPORTS}
+        searchQuery={searchQuery}
+        appMode={appMode}
+        speed={speed}
+        autoPlayAll={autoPlayAll}
+        showPath={showPath}
+        showLabels={showLabels}
+        landscape={landscape}
+        landscapeLabels={LANDSCAPE_LABELS}
+        landscapeColors={LANDSCAPE_COLORS}
+        activeEquipmentType={activeEquipType}
+        equipmentPlacementEnabled={equipPlaceActive}
+        placedEquipmentCount={placedEquipment.length}
+        savedSetups={savedSetups}
+        onClose={() => setMobileSheet(null)}
+        onViewChange={(view) => {
+          if (view === "saved" && mobileSheet === "tools") handleSaveCurrentSetup();
+          setMobileSheet(view);
+        }}
+        onSelectDrill={(drill) => { handleSelectDrill(drill); setMobileSheet(null); }}
+        onRestoreSetup={handleRestoreSavedSetup}
+        onRemoveSetup={removeSetup}
+        onSportChange={setSelectedSport}
+        onSearchChange={setSearchQuery}
+        onModeChange={(mode) => { handleModeSwitch(mode); if (mode === "custom") setMobileSheet(null); }}
+        onSpeedChange={setSpeed}
+        onToggleAutoPlay={handleToggleAutoPlay}
+        onTogglePath={() => setShowPath((value) => !value)}
+        onToggleLabels={() => setShowLabels((value) => !value)}
+        onLandscapeChange={(value) => { setLandscape(value); setLandscapeAuto(false); }}
+        onEquipmentSelect={(type) => { setActiveEquipType(type); if (type) setEquipPlaceActive(true); }}
+        onEquipmentToggle={() => setEquipPlaceActive((value) => { if (value) setActiveEquipType(null); return !value; })}
+        onClearEquipment={() => setPlacedEquipment([])}
+      />
       {/* Mobile bottom controls bar */}
       <MobileSimulatorControls
         isPlaying={isPlaying}
@@ -1523,8 +1602,9 @@ export default function Home() {
         onSpeedChange={setSpeed}
         onPrev={handlePrev}
         onNext={handleNext}
-        onReset={handleReset}
-        onOpenDrillList={() => toggleFloating("drills")}
+        onOpenDrillList={() => setMobileSheet("drills")}
+        onOpenTools={() => setMobileSheet("tools")}
+        onOpenSaved={() => setMobileSheet("saved")}
       />
     </div>
   );

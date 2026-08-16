@@ -33,13 +33,11 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
   const [mode, setMode] = useState<"place" | "move" | "delete">("place");
   const counterRef = useRef(0);
 
-  const getSVGCoords = useCallback((e: React.MouseEvent | React.TouchEvent) => {
+  const getSVGCoords = useCallback((e: React.MouseEvent | React.PointerEvent) => {
     if (!svgRef.current) return { x: 50, y: 50 };
     const rect = svgRef.current.getBoundingClientRect();
-    const clientX = "touches" in e ? e.touches[0].clientX : e.clientX;
-    const clientY = "touches" in e ? e.touches[0].clientY : e.clientY;
-    const rawX = ((clientX - rect.left) / rect.width) * 100;
-    const rawY = ((clientY - rect.top) / rect.height) * 100;
+    const rawX = ((e.clientX - rect.left) / rect.width) * 100;
+    const rawY = ((e.clientY - rect.top) / rect.height) * 100;
     return {
       x: Math.max(5, Math.min(95, rawX)),
       y: Math.max(5, Math.min(95, rawY)),
@@ -59,8 +57,8 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
     [mode, cones, getSVGCoords, onConesChange]
   );
 
-  const handleConeMouseDown = useCallback(
-    (e: React.MouseEvent, id: string) => {
+  const handleConePointerDown = useCallback(
+    (e: React.PointerEvent<SVGGElement>, id: string) => {
       e.stopPropagation();
       if (mode === "delete") {
         onConesChange(cones.filter((c) => c.id !== id));
@@ -76,8 +74,8 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
     [mode, cones, onConesChange]
   );
 
-  const handleMouseMove = useCallback(
-    (e: React.MouseEvent) => {
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<SVGSVGElement>) => {
       if (!draggingId) return;
       const { x, y } = getSVGCoords(e);
       onConesChange(
@@ -87,7 +85,7 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
     [draggingId, cones, getSVGCoords, onConesChange]
   );
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     setDraggingId(null);
   }, []);
 
@@ -200,11 +198,12 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
                 : draggingId
                 ? "grabbing"
                 : "grab",
+            touchAction: "none",
           }}
           onClick={handleCanvasClick}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
-          onMouseLeave={handleMouseUp}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
         >
           <defs>
             <filter id="custom-glow">
@@ -267,7 +266,7 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
             return (
               <g
                 key={cone.id}
-                onMouseDown={(e) => handleConeMouseDown(e, cone.id)}
+                onPointerDown={(e) => handleConePointerDown(e, cone.id)}
                 style={{ cursor: mode === "move" ? "grab" : mode === "delete" ? "not-allowed" : "pointer" }}
               >
                 {/* Selection ring */}
@@ -328,7 +327,7 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
               textAnchor="middle"
               letterSpacing="0.1em"
             >
-              CLICK TO PLACE CONES
+              TAP TO PLACE CONES
             </text>
           )}
         </svg>
@@ -340,9 +339,9 @@ export default function CustomDrillBuilder({ onConesChange, cones }: CustomDrill
         style={{ borderColor: "rgba(255,255,255,0.06)" }}
       >
         <Info size={11} />
-        {mode === "place" && "Click anywhere on the field to place a cone"}
-        {mode === "move" && "Click and drag cones to reposition them"}
-        {mode === "delete" && "Click a cone to remove it"}
+        {mode === "place" && "Tap anywhere on the field to place a cone"}
+        {mode === "move" && "Drag cones to reposition them"}
+        {mode === "delete" && "Tap a cone to remove it"}
       </div>
     </div>
   );

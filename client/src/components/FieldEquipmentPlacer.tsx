@@ -290,9 +290,10 @@ export default function FieldEquipmentPlacer({
   }, [activeType, enabled, items, onChange]);
 
   // Start drag
-  const handleMouseDown = useCallback((e: React.MouseEvent, id: string) => {
+  const handlePointerDown = useCallback((e: React.PointerEvent<SVGGElement>, id: string) => {
     if (!enabled) return;
     e.stopPropagation();
+    svgRef.current?.setPointerCapture?.(e.pointerId);
     setSelectedId(id);
     const item = items.find((i) => i.id === id)!;
     setDragging({
@@ -305,7 +306,7 @@ export default function FieldEquipmentPlacer({
   }, [enabled, items]);
 
   // Drag move
-  const handleMouseMove = useCallback((e: MouseEvent) => {
+  const handlePointerMove = useCallback((e: React.PointerEvent<SVGSVGElement>) => {
     if (!dragging || !svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
     const dx = ((e.clientX - dragging.startX) / rect.width) * 100;
@@ -317,20 +318,9 @@ export default function FieldEquipmentPlacer({
     ));
   }, [dragging, items, onChange]);
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     setDragging(null);
   }, []);
-
-  useEffect(() => {
-    if (dragging) {
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-    }
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("mouseup", handleMouseUp);
-    };
-  }, [dragging, handleMouseMove, handleMouseUp]);
 
   // Keyboard: Delete selected, R to rotate
   useEffect(() => {
@@ -368,8 +358,12 @@ export default function FieldEquipmentPlacer({
         inset: 0,
         cursor: activeType && enabled ? "crosshair" : "default",
         pointerEvents: enabled ? "all" : "none",
+        touchAction: "none",
       }}
       onClick={handleCanvasClick}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerLeave={handlePointerUp}
     >
       {items.map((item) => {
         const meta = EQUIP_META[item.type];
@@ -383,7 +377,7 @@ export default function FieldEquipmentPlacer({
             data-equipment="true"
             transform={`translate(${cx}, ${cy}) rotate(${item.rotation})`}
             style={{ cursor: "grab" }}
-            onMouseDown={(e) => handleMouseDown(e, item.id)}
+            onPointerDown={(e) => handlePointerDown(e, item.id)}
             onClick={(e) => { e.stopPropagation(); setSelectedId(item.id); }}
           >
             {/* Selection highlight */}
@@ -403,7 +397,7 @@ export default function FieldEquipmentPlacer({
                 <g
                   transform="translate(48, -48)"
                   style={{ cursor: "pointer" }}
-                  onMouseDown={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => { e.stopPropagation(); rotateItem(item.id); }}
                 >
                   <circle r="12" fill="rgba(170,255,0,0.15)" stroke="rgba(170,255,0,0.6)" strokeWidth="1.5" />
@@ -413,7 +407,7 @@ export default function FieldEquipmentPlacer({
                 <g
                   transform="translate(48, -24)"
                   style={{ cursor: "pointer" }}
-                  onMouseDown={(e) => e.stopPropagation()}
+                  onPointerDown={(e) => e.stopPropagation()}
                   onClick={(e) => { e.stopPropagation(); deleteItem(item.id); }}
                 >
                   <circle r="12" fill="rgba(220,38,38,0.15)" stroke="rgba(220,38,38,0.6)" strokeWidth="1.5" />
@@ -541,7 +535,7 @@ export function EquipmentToolbar({
           className="flex-shrink-0 text-[9px] ml-1 hidden sm:block"
           style={{ color: "rgba(255,255,255,0.3)", fontFamily: "Barlow Condensed, sans-serif" }}
         >
-          Click field to place . Drag to move . R to rotate . Del to remove
+          Tap field to place . Drag to move . Use on-field controls to rotate or remove
         </span>
       )}
     </div>

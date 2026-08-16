@@ -1,9 +1,4 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Play, Pause, SkipBack, SkipForward, ChevronUp, ChevronDown,
-  Gauge, ListVideo, RotateCcw
-} from "lucide-react";
+import { Play, Pause, SkipBack, SkipForward, ListVideo, SlidersHorizontal, Bookmark } from "lucide-react";
 import type { Drill } from "@/lib/drillData";
 
 interface MobileSimulatorControlsProps {
@@ -12,11 +7,12 @@ interface MobileSimulatorControlsProps {
   selectedDrill: Drill | null;
   drillCount: number;
   onPlayPause: () => void;
-  onSpeedChange: (s: number) => void;
+  onSpeedChange: (speed: number) => void;
   onPrev: () => void;
   onNext: () => void;
-  onReset: () => void;
   onOpenDrillList: () => void;
+  onOpenTools: () => void;
+  onOpenSaved: () => void;
 }
 
 const SPEED_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
@@ -30,145 +26,40 @@ export default function MobileSimulatorControls({
   onSpeedChange,
   onPrev,
   onNext,
-  onReset,
   onOpenDrillList,
+  onOpenTools,
+  onOpenSaved,
 }: MobileSimulatorControlsProps) {
-  const [expanded, setExpanded] = useState(false);
-
   const speedIdx = SPEED_STEPS.indexOf(speed);
   const canSpeedUp = speedIdx < SPEED_STEPS.length - 1;
   const canSlowDown = speedIdx > 0;
 
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-40 md:hidden"
-      style={{ background: "rgba(8,12,16,0.97)", borderTop: "1px solid rgba(170,255,0,0.18)" }}
-    >
-      {/* Expand/collapse handle */}
-      <button
-        onClick={() => setExpanded((v) => !v)}
-        className="w-full flex items-center justify-center py-1 gap-1"
-        style={{ color: "rgba(170,255,0,0.5)" }}
-      >
-        {expanded ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
-        <span className="text-[10px] uppercase tracking-widest font-bold">
-          {expanded ? "Hide Controls" : "Controls"}
-        </span>
-      </button>
-
-      {/* Primary controls — always visible */}
-      <div className="flex items-center justify-between px-4 pb-3 gap-2">
-        {/* Drill name */}
-        <button
-          onClick={onOpenDrillList}
-          className="flex-1 text-left truncate"
-        >
-          <p className="text-[10px] text-gray-500 uppercase tracking-wider">Drill</p>
-          <p
-            className="text-sm font-bold truncate"
-            style={{ fontFamily: "Barlow Condensed, sans-serif", color: "rgba(170,255,0,0.9)" }}
-          >
-            {selectedDrill?.name ?? "Select a Drill"}
-          </p>
+    <div className="fixed bottom-0 left-0 right-0 z-40 pb-[max(8px,env(safe-area-inset-bottom))] md:hidden" style={{ background: "rgba(8,12,16,0.98)", borderTop: "1px solid rgba(170,255,0,0.18)", boxShadow: "0 -12px 34px rgba(0,0,0,0.35)" }}>
+      <div className="flex items-center justify-between gap-2 px-3 pt-2">
+        <button onClick={onOpenDrillList} className="min-w-0 flex-1 truncate py-1 text-left">
+          <p className="text-[9px] uppercase tracking-wider text-gray-500">Active drill</p>
+          <p className="truncate text-sm font-bold" style={{ fontFamily: "Barlow Condensed, sans-serif", color: "rgba(170,255,0,0.92)" }}>{selectedDrill?.name ?? "Select a drill"}</p>
         </button>
-
-        {/* Playback controls */}
         <div className="flex items-center gap-1">
-          <button
-            onClick={onPrev}
-            className="w-9 h-9 rounded-full flex items-center justify-center border border-white/10 hover:border-white/30 transition-all"
-          >
-            <SkipBack size={15} className="text-gray-300" />
-          </button>
-
-          <button
-            onClick={onPlayPause}
-            className="w-11 h-11 rounded-full flex items-center justify-center transition-all"
-            style={{
-              background: isPlaying ? "rgba(170,255,0,0.15)" : "rgba(170,255,0,0.9)",
-              border: "1px solid rgba(170,255,0,0.5)",
-            }}
-          >
-            {isPlaying
-              ? <Pause size={18} className="text-white" />
-              : <Play size={18} className="text-black ml-0.5" />
-            }
-          </button>
-
-          <button
-            onClick={onNext}
-            className="w-9 h-9 rounded-full flex items-center justify-center border border-white/10 hover:border-white/30 transition-all"
-          >
-            <SkipForward size={15} className="text-gray-300" />
-          </button>
+          <button onClick={onPrev} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10" aria-label="Previous drill"><SkipBack size={15} className="text-gray-300" /></button>
+          <button onClick={onPlayPause} className="flex h-12 w-12 items-center justify-center rounded-full active:scale-[0.97]" style={{ background: isPlaying ? "rgba(170,255,0,0.15)" : "rgba(170,255,0,0.92)", border: "1px solid rgba(170,255,0,0.5)" }} aria-label={isPlaying ? "Pause drill" : "Play drill"}>{isPlaying ? <Pause size={18} className="text-white" /> : <Play size={18} className="ml-0.5 text-black" />}</button>
+          <button onClick={onNext} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10" aria-label="Next drill"><SkipForward size={15} className="text-gray-300" /></button>
         </div>
-
-        {/* Speed badge */}
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-[9px] text-gray-500 uppercase tracking-wider">Speed</span>
+          <span className="text-[9px] uppercase tracking-wider text-gray-500">Speed</span>
           <div className="flex items-center gap-1">
-            <button
-              disabled={!canSlowDown}
-              onClick={() => canSlowDown && onSpeedChange(SPEED_STEPS[speedIdx - 1])}
-              className="w-6 h-6 rounded flex items-center justify-center border border-white/10 disabled:opacity-30 transition-all"
-            >
-              <span className="text-xs text-gray-300">-</span>
-            </button>
-            <span
-              className="text-sm font-black w-10 text-center"
-              style={{ fontFamily: "Barlow Condensed, sans-serif", color: "rgba(170,255,0,0.9)" }}
-            >
-              {speed}x
-            </span>
-            <button
-              disabled={!canSpeedUp}
-              onClick={() => canSpeedUp && onSpeedChange(SPEED_STEPS[speedIdx + 1])}
-              className="w-6 h-6 rounded flex items-center justify-center border border-white/10 disabled:opacity-30 transition-all"
-            >
-              <span className="text-xs text-gray-300">+</span>
-            </button>
+            <button disabled={!canSlowDown} onClick={() => canSlowDown && onSpeedChange(SPEED_STEPS[speedIdx - 1])} className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 disabled:opacity-30"><span className="text-xs text-gray-300">−</span></button>
+            <span className="w-9 text-center text-sm font-black" style={{ fontFamily: "Barlow Condensed, sans-serif", color: "rgba(170,255,0,0.9)" }}>{speed}x</span>
+            <button disabled={!canSpeedUp} onClick={() => canSpeedUp && onSpeedChange(SPEED_STEPS[speedIdx + 1])} className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 disabled:opacity-30"><span className="text-xs text-gray-300">+</span></button>
           </div>
         </div>
       </div>
-
-      {/* Expanded panel — extra controls */}
-      <AnimatePresence>
-        {expanded && (
-          <motion.div
-            key="expanded"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="overflow-hidden"
-          >
-            <div className="px-4 pb-4 grid grid-cols-3 gap-2">
-              <button
-                onClick={onReset}
-                className="flex flex-col items-center gap-1 py-2 rounded-lg border border-white/10 hover:border-white/25 transition-all"
-              >
-                <RotateCcw size={16} className="text-gray-400" />
-                <span className="text-[10px] text-gray-400">Reset</span>
-              </button>
-
-              <button
-                onClick={onOpenDrillList}
-                className="flex flex-col items-center gap-1 py-2 rounded-lg border border-white/10 hover:border-white/25 transition-all"
-              >
-                <ListVideo size={16} className="text-gray-400" />
-                <span className="text-[10px] text-gray-400">Drills ({drillCount})</span>
-              </button>
-
-              <div className="flex flex-col items-center gap-1 py-2 rounded-lg border border-white/10">
-                <Gauge size={16} style={{ color: "rgba(170,255,0,0.6)" }} />
-                <span className="text-[10px]" style={{ color: "rgba(170,255,0,0.6)" }}>
-                  {speed}x Speed
-                </span>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="mt-2 grid grid-cols-3 gap-2 px-3">
+        <button onClick={onOpenDrillList} className="flex h-10 items-center justify-center gap-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.07em]" style={{ background: "rgba(170,255,0,0.1)", border: "1px solid rgba(170,255,0,0.25)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><ListVideo size={13} />Drills {drillCount}</button>
+        <button onClick={onOpenSaved} className="flex h-10 items-center justify-center gap-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.07em]" style={{ background: "rgba(249,115,22,0.1)", border: "1px solid rgba(249,115,22,0.28)", color: "#fb923c", fontFamily: "Barlow Condensed, sans-serif" }}><Bookmark size={13} />Saved</button>
+        <button onClick={onOpenTools} className="flex h-10 items-center justify-center gap-1.5 rounded-xl text-[10px] font-black uppercase tracking-[0.07em]" style={{ background: "rgba(56,189,248,0.09)", border: "1px solid rgba(56,189,248,0.26)", color: "#7dd3fc", fontFamily: "Barlow Condensed, sans-serif" }}><SlidersHorizontal size={13} />Tools</button>
+      </div>
     </div>
   );
 }
