@@ -11,3 +11,14 @@
 - [x] Verify desktop and mobile rendering, then save a published checkpoint.
 - [x] Verify the simulator on a desktop viewport.
 - [x] Save the final verified mobile app as a published checkpoint.
+- [x] Check frontend build health, client-side errors, and deployed rendering.
+- [x] Check backend API availability, server logs, and automated test status.
+- [x] Verify representative public backend routes beyond authentication and recheck server health.
+- [x] Evaluate core mobile and desktop drill workflows for UX blockers.
+- [x] Verify the mobile drill library, playback, speed, saved-work, and custom-builder flows end to end.
+- [x] Verify desktop drill selection, playback, and floating-panel flows end to end.
+- [x] Document confirmed UX blockers and resolve only critical issues before reporting results.
+- [x] Ensure selecting a library drill from mobile custom-builder mode returns the athlete to the simulator view.
+- [x] Verify mobile play/pause and speed changes cause observable simulator state updates.
+- [x] Verify desktop play/pause and speed changes cause observable simulator state updates.
+- [x] Resolve any verified critical issues and publish the systems-check results.

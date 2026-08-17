@@ -1577,7 +1577,7 @@ export default function Home() {
           if (view === "saved" && mobileSheet === "tools") handleSaveCurrentSetup();
           setMobileSheet(view);
         }}
-        onSelectDrill={(drill) => { handleSelectDrill(drill); setMobileSheet(null); }}
+        onSelectDrill={(drill) => { handleModeSwitch("library"); handleSelectDrill(drill); setMobileSheet(null); }}
         onRestoreSetup={handleRestoreSavedSetup}
         onRemoveSetup={removeSetup}
         onSportChange={setSelectedSport}
