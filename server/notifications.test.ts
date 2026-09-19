@@ -14,10 +14,11 @@ describe("Notification types", () => {
     "document_shared",
     "achievement",
     "system",
+    "assessment_reminder",
   ] as const;
 
-  it("should have 7 valid notification types", () => {
-    expect(VALID_TYPES.length).toBe(7);
+  it("should have 8 valid notification types", () => {
+    expect(VALID_TYPES.length).toBe(8);
   });
 
   it("should include drill_reminder type", () => {
@@ -30,6 +31,10 @@ describe("Notification types", () => {
 
   it("should include system type", () => {
     expect(VALID_TYPES).toContain("system");
+  });
+
+  it("should include assessment reminder type", () => {
+    expect(VALID_TYPES).toContain("assessment_reminder");
   });
 });
 

@@ -53,6 +53,45 @@ export type AssessmentSport =
   | "Tennis"
   | "Rugby";
 export type AssessmentStage = "foundation" | "build" | "compete" | "perform";
+export type BenchmarkAgeBand = "10-12" | "13-14" | "15-17" | "18-22" | "23-plus";
+export type BenchmarkGender = "female" | "male" | "open";
+
+export type AssessmentBenchmarkProfile = {
+  ageBand: BenchmarkAgeBand;
+  gender: BenchmarkGender;
+};
+
+export const AGE_BENCHMARKS: Record<BenchmarkAgeBand, { label: string; timeMultiplier: number; powerMultiplier: number }> = {
+  "10-12": { label: "Ages 10–12", timeMultiplier: 1.2, powerMultiplier: 0.65 },
+  "13-14": { label: "Ages 13–14", timeMultiplier: 1.13, powerMultiplier: 0.75 },
+  "15-17": { label: "Ages 15–17", timeMultiplier: 1.06, powerMultiplier: 0.88 },
+  "18-22": { label: "Ages 18–22", timeMultiplier: 1, powerMultiplier: 1 },
+  "23-plus": { label: "Ages 23+", timeMultiplier: 1.03, powerMultiplier: 0.95 },
+};
+
+export const GENDER_BENCHMARKS: Record<BenchmarkGender, { label: string; timeMultiplier: number; powerMultiplier: number }> = {
+  female: { label: "Female benchmark", timeMultiplier: 1.1, powerMultiplier: 0.82 },
+  male: { label: "Male benchmark", timeMultiplier: 1, powerMultiplier: 1 },
+  open: { label: "Open / self-selected benchmark", timeMultiplier: 1.05, powerMultiplier: 0.91 },
+};
+
+export const DEFAULT_BENCHMARK_PROFILE: AssessmentBenchmarkProfile = {
+  ageBand: "18-22",
+  gender: "male",
+};
+
+export const ASSESSMENT_REMINDER_INTERVALS = [4, 6] as const;
+export type AssessmentReminderInterval = (typeof ASSESSMENT_REMINDER_INTERVALS)[number];
+
+/** Computes the next retest date without relying on browser-local time. */
+export function getNextAssessmentReminder(
+  from: Date,
+  intervalWeeks: AssessmentReminderInterval,
+): Date {
+  const next = new Date(from);
+  next.setUTCDate(next.getUTCDate() + intervalWeeks * 7);
+  return next;
+}
 
 export type MetricTarget = {
   average: number;
@@ -296,16 +335,46 @@ export function scoreAssessmentMetric(
   return Math.max(20, Math.round(60 - ((target.average - value) / target.average) * 100));
 }
 
+/**
+ * Returns a sport target band calibrated to an athlete's chosen age and
+ * benchmark group. These are coaching references, not medical or official
+ * combine standards, and athletes can switch the profile at any time.
+ */
+export function getBenchmarkTargets(
+  sport: AssessmentSport,
+  benchmark: AssessmentBenchmarkProfile = DEFAULT_BENCHMARK_PROFILE,
+): Record<AssessmentMetricId, MetricTarget> {
+  const profile = SPORT_ASSESSMENT_PROFILES[sport];
+  const age = AGE_BENCHMARKS[benchmark.ageBand];
+  const gender = GENDER_BENCHMARKS[benchmark.gender];
+
+  return Object.fromEntries(ASSESSMENT_METRICS.map((metric) => {
+    const target = profile.targets[metric.id];
+    const multiplier = metric.lowerIsBetter
+      ? age.timeMultiplier * gender.timeMultiplier
+      : age.powerMultiplier * gender.powerMultiplier;
+    const normalize = (value: number) => metric.lowerIsBetter
+      ? Number((value * multiplier).toFixed(2))
+      : Math.round(value * multiplier);
+    return [metric.id, {
+      average: normalize(target.average),
+      strong: normalize(target.strong),
+      elite: normalize(target.elite),
+    }];
+  })) as Record<AssessmentMetricId, MetricTarget>;
+}
+
 export function createAssessmentSummary(
   sport: AssessmentSport,
   metricValues: Record<AssessmentMetricId, number>,
+  benchmark: AssessmentBenchmarkProfile = DEFAULT_BENCHMARK_PROFILE,
 ) {
-  const profile = SPORT_ASSESSMENT_PROFILES[sport];
+  const targets = getBenchmarkTargets(sport, benchmark);
   const metrics = ASSESSMENT_METRICS.map((metric) => ({
     ...metric,
     value: metricValues[metric.id],
-    target: profile.targets[metric.id],
-    score: scoreAssessmentMetric(metric.id, metricValues[metric.id], profile.targets[metric.id]),
+    target: targets[metric.id],
+    score: scoreAssessmentMetric(metric.id, metricValues[metric.id], targets[metric.id]),
   }));
   const score = Math.round(metrics.reduce((total, metric) => total + metric.score, 0) / metrics.length);
   const focusAreas = [...metrics].sort((a, b) => a.score - b.score).slice(0, 2).map((metric) => metric.dimension);
@@ -315,6 +384,7 @@ export function createAssessmentSummary(
     stage: getAssessmentStage(score),
     focusAreas,
     metrics,
+    benchmark,
   };
 }
 

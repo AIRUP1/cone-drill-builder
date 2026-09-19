@@ -1,4 +1,4 @@
-import { bigint, int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { bigint, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -228,6 +228,7 @@ export const notifications = mysqlTable("notifications", {
     "document_shared",
     "achievement",
     "system",
+    "assessment_reminder",
   ]).default("system").notNull(),
   /** Short notification title */
   title: varchar("title", { length: 255 }).notNull(),
@@ -529,6 +530,10 @@ export const progressionAssessments = mysqlTable("progression_assessments", {
   sport: varchar("sport", { length: 64 }).notNull(),
   /** Position or athlete role selected within the sport */
   position: varchar("position", { length: 64 }).notNull(),
+  /** Chosen age band used to calibrate training targets */
+  ageBand: varchar("ageBand", { length: 16 }),
+  /** Chosen benchmark group used to calibrate training targets */
+  benchmarkGender: varchar("benchmarkGender", { length: 16 }),
   /** Composite 0–100 progression score */
   score: int("score").notNull(),
   /** Foundation | Build | Compete | Perform */
@@ -541,6 +546,67 @@ export const progressionAssessments = mysqlTable("progression_assessments", {
 });
 export type ProgressionAssessment = typeof progressionAssessments.$inferSelect;
 export type InsertProgressionAssessment = typeof progressionAssessments.$inferInsert;
+
+/** Athlete-owned demographic benchmark and team-sharing preferences. */
+export const athleteProfiles = mysqlTable("athlete_profiles", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull().unique(),
+  preferredSport: varchar("preferredSport", { length: 64 }).notNull().default("Football"),
+  ageBand: varchar("ageBand", { length: 16 }).notNull().default("18-22"),
+  benchmarkGender: varchar("benchmarkGender", { length: 16 }).notNull().default("male"),
+  /** Athletes explicitly decide whether joined-team coaches can compare results. */
+  teamShareOptIn: int("teamShareOptIn").notNull().default(0),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type AthleteProfile = typeof athleteProfiles.$inferSelect;
+export type InsertAthleteProfile = typeof athleteProfiles.$inferInsert;
+
+/** Coach-owned team workspace. Athletes join only with the displayed invitation code. */
+export const assessmentTeams = mysqlTable("assessment_teams", {
+  id: int("id").autoincrement().primaryKey(),
+  ownerOpenId: varchar("ownerOpenId", { length: 64 }).notNull(),
+  name: varchar("name", { length: 128 }).notNull(),
+  sport: varchar("sport", { length: 64 }).notNull(),
+  inviteCode: varchar("inviteCode", { length: 16 }).notNull().unique(),
+  description: varchar("description", { length: 255 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type AssessmentTeam = typeof assessmentTeams.$inferSelect;
+export type InsertAssessmentTeam = typeof assessmentTeams.$inferInsert;
+
+/** Explicit team roster membership; no athlete data is surfaced without opt-in. */
+export const assessmentTeamMembers = mysqlTable("assessment_team_members", {
+  id: int("id").autoincrement().primaryKey(),
+  teamId: int("teamId").notNull(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  role: mysqlEnum("role", ["coach", "athlete"]).notNull().default("athlete"),
+  joinedAt: timestamp("joinedAt").defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex("assessment_team_member_unique").on(table.teamId, table.userOpenId),
+]);
+export type AssessmentTeamMember = typeof assessmentTeamMembers.$inferSelect;
+export type InsertAssessmentTeamMember = typeof assessmentTeamMembers.$inferInsert;
+
+/** Per-athlete retest cadence. The durable heartbeat task is referenced by task UID. */
+export const assessmentReminderSettings = mysqlTable("assessment_reminder_settings", {
+  id: int("id").autoincrement().primaryKey(),
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull().unique(),
+  sport: varchar("sport", { length: 64 }).notNull().default("Football"),
+  intervalWeeks: int("intervalWeeks").notNull().default(4),
+  enabled: int("enabled").notNull().default(0),
+  progressNotifications: int("progressNotifications").notNull().default(1),
+  nextReminderAt: timestamp("nextReminderAt"),
+  lastNotifiedAt: timestamp("lastNotifiedAt"),
+  scheduleCronTaskUid: varchar("scheduleCronTaskUid", { length: 65 }),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => [
+  index("assessment_reminder_task_uid_idx").on(table.scheduleCronTaskUid),
+]);
+export type AssessmentReminderSetting = typeof assessmentReminderSettings.$inferSelect;
+export type InsertAssessmentReminderSetting = typeof assessmentReminderSettings.$inferInsert;
 
 // ─── VIDEO ANALYSES ───────────────────────────────────────────────────────────
 /**

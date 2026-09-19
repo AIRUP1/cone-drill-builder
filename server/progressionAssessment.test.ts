@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   ASSESSMENT_METRICS,
+  DEFAULT_BENCHMARK_PROFILE,
+  getBenchmarkTargets,
   SPORT_ASSESSMENT_PROFILES,
   createAssessmentSummary,
   getAssessmentStage,
@@ -93,5 +95,39 @@ describe("assessment progression stages", () => {
     expect(getAssessmentStage(55)).toBe("build");
     expect(getAssessmentStage(70)).toBe("compete");
     expect(getAssessmentStage(85)).toBe("perform");
+  });
+});
+
+describe("demographic benchmark calibration", () => {
+  it("keeps the adult male default aligned to the sport reference targets", () => {
+    const calibrated = getBenchmarkTargets("Football", DEFAULT_BENCHMARK_PROFILE);
+    expect(calibrated).toEqual(SPORT_ASSESSMENT_PROFILES.Football.targets);
+  });
+
+  it("uses a developmentally appropriate target band for younger athletes", () => {
+    const adult = getBenchmarkTargets("Football", { ageBand: "18-22", gender: "male" });
+    const youth = getBenchmarkTargets("Football", { ageBand: "10-12", gender: "male" });
+    expect(youth.forty_yard_dash.average).toBeGreaterThan(adult.forty_yard_dash.average);
+    expect(youth.vertical_jump.average).toBeLessThan(adult.vertical_jump.average);
+  });
+
+  it("calibrates the open benchmark midway between the listed groups", () => {
+    const male = getBenchmarkTargets("Basketball", { ageBand: "18-22", gender: "male" });
+    const open = getBenchmarkTargets("Basketball", { ageBand: "18-22", gender: "open" });
+    expect(open.shuttle_5_10_5.average).toBeGreaterThan(male.shuttle_5_10_5.average);
+    expect(open.vertical_jump.average).toBeLessThan(male.vertical_jump.average);
+  });
+
+  it("uses the selected benchmark when generating an assessment score", () => {
+    const values = {
+      forty_yard_dash: 5.3,
+      shuttle_5_10_5: 5.0,
+      short_shuttle: 8.1,
+      vertical_jump: 24,
+      broad_jump: 94,
+    } as Record<AssessmentMetricId, number>;
+    const adult = createAssessmentSummary("Football", values, { ageBand: "18-22", gender: "male" });
+    const youth = createAssessmentSummary("Football", values, { ageBand: "10-12", gender: "male" });
+    expect(youth.score).toBeGreaterThan(adult.score);
   });
 });

@@ -17,6 +17,7 @@ const NOTIFICATION_TYPES = [
   "document_shared",
   "achievement",
   "system",
+  "assessment_reminder",
 ] as const;
 
 export const notificationsRouter = router({

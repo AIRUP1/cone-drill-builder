@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight, ChevronDown, Menu,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin, Users
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -804,6 +804,7 @@ export default function Home() {
                   {([
                     { label: "Timer", icon: <Timer size={13} />, path: "/performance", color: "#fbbf24" },
                     { label: "Assessment", icon: <Gauge size={13} />, path: "/assessment", color: "#aaff00" },
+                    { label: "Team Performance", icon: <Users size={13} />, path: "/team-performance", color: "#a78bfa" },
                     { label: "Video AI", icon: <Video size={13} />, path: "/video-analysis", color: "#fb923c" },
                     { label: "Hudl Import", icon: <Film size={13} />, path: "/hudl", color: "#fb923c" },
                     { label: "Videos", icon: <Video size={13} />, path: "/video-links", color: "#60a5fa" },

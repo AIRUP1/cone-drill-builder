@@ -8,6 +8,7 @@ import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
 import { handleStripeWebhook } from "../stripeRouter";
+import { handleAssessmentReminder } from "../assessmentReminderJob";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -40,6 +41,10 @@ async function startServer() {
 
   // Manus OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+
+  // Durable Manus Heartbeat callback for each athlete's assessment cadence.
+  // Must be mounted before the Vite/static fallthrough.
+  app.post("/api/scheduled/assessment-reminder", handleAssessmentReminder);
 
   // tRPC API
   app.use(

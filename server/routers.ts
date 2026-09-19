@@ -16,6 +16,8 @@ import { injuryRouter } from "./injuryRouter";
 import { hydrationRouter } from "./hydrationRouter";
 import { performanceRouter } from "./performanceRouter";
 import { progressionAssessmentRouter } from "./progressionAssessmentRouter";
+import { assessmentTeamRouter } from "./assessmentTeamRouter";
+import { assessmentReminderRouter } from "./assessmentReminderRouter";
 import { videoAnalysisRouter } from "./videoAnalysisRouter";
 import { shoeStoreRouter } from "./shoeStoreRouter";
 import { promoCodeRouter } from "./promoCodeRouter";
@@ -51,6 +53,8 @@ export const appRouter = router({
   hydration: hydrationRouter,
   performance: performanceRouter,
   progressionAssessment: progressionAssessmentRouter,
+  assessmentTeam: assessmentTeamRouter,
+  assessmentReminder: assessmentReminderRouter,
   videoAnalysis: videoAnalysisRouter,
   shoeStore: shoeStoreRouter,
   promoCode: promoCodeRouter,

@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronRight,
   CircleDot,
+  Clock3,
   Gauge,
   Loader2,
   LockKeyhole,
@@ -16,6 +17,7 @@ import {
   Timer,
   TrendingUp,
   Trophy,
+  UsersRound,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -28,9 +30,15 @@ import { DRILLS } from "@/lib/drillData";
 import {
   ASSESSMENT_METRICS,
   ASSESSMENT_STAGES,
+  AGE_BENCHMARKS,
+  DEFAULT_BENCHMARK_PROFILE,
+  GENDER_BENCHMARKS,
   SPORT_ASSESSMENT_PROFILES,
   createAssessmentSummary,
   formatAssessmentValue,
+  getBenchmarkTargets,
+  type BenchmarkAgeBand,
+  type BenchmarkGender,
   type AssessmentMetricId,
   type AssessmentSport,
 } from "@shared/sportAssessment";
@@ -64,8 +72,20 @@ export default function SportAssessment() {
   const [position, setPosition] = useState(SPORT_ASSESSMENT_PROFILES.Football.positions[0]);
   const [metricForm, setMetricForm] = useState<MetricForm>(EMPTY_METRICS);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [ageBand, setAgeBand] = useState<BenchmarkAgeBand>(DEFAULT_BENCHMARK_PROFILE.ageBand);
+  const [benchmarkGender, setBenchmarkGender] = useState<BenchmarkGender>(DEFAULT_BENCHMARK_PROFILE.gender);
+  const [teamShareOptIn, setTeamShareOptIn] = useState(false);
+  const [intervalWeeks, setIntervalWeeks] = useState<4 | 6>(4);
+  const [remindersEnabled, setRemindersEnabled] = useState(false);
+  const [progressNotifications, setProgressNotifications] = useState(true);
 
   const profile = SPORT_ASSESSMENT_PROFILES[sport];
+  const calibratedTargets = useMemo(
+    () => getBenchmarkTargets(sport, { ageBand, gender: benchmarkGender }),
+    [ageBand, benchmarkGender, sport],
+  );
+  const { data: athleteProfile } = trpc.progressionAssessment.getProfile.useQuery(undefined, { enabled: !!user });
+  const { data: reminderSettings } = trpc.assessmentReminder.getSettings.useQuery(undefined, { enabled: !!user });
   const { data: timerSnapshot, isFetching: isSnapshotLoading } = trpc.progressionAssessment.getTimerSnapshot.useQuery(
     undefined,
     { enabled: !!user },
@@ -81,10 +101,37 @@ export default function SportAssessment() {
     },
     onError: () => toast.error("Assessment could not be saved. Check all five test results and try again."),
   });
+  const saveAthleteProfile = trpc.progressionAssessment.updateProfile.useMutation({
+    onSuccess: () => toast.success("Benchmark and team sharing preferences saved."),
+    onError: () => toast.error("Profile preferences could not be saved."),
+  });
+  const saveReminderSettings = trpc.assessmentReminder.saveSettings.useMutation({
+    onSuccess: (result) => {
+      toast.success(result.deploymentRequired
+        ? "Reminder settings saved. Publish this update to activate your recurring reminder."
+        : result.enabled ? "Assessment reminder cadence is active." : "Assessment reminders are paused.");
+    },
+    onError: () => toast.error("Reminder settings could not be saved."),
+  });
 
   useEffect(() => {
     setPosition(profile.positions[0]);
   }, [profile.positions]);
+
+  useEffect(() => {
+    if (!athleteProfile) return;
+    setSport(athleteProfile.preferredSport as AssessmentSport);
+    setAgeBand(athleteProfile.ageBand as BenchmarkAgeBand);
+    setBenchmarkGender(athleteProfile.benchmarkGender as BenchmarkGender);
+    setTeamShareOptIn(athleteProfile.teamShareOptIn === 1 || athleteProfile.teamShareOptIn === true);
+  }, [athleteProfile]);
+
+  useEffect(() => {
+    if (!reminderSettings) return;
+    setIntervalWeeks(reminderSettings.intervalWeeks === 6 ? 6 : 4);
+    setRemindersEnabled(reminderSettings.enabled === 1 || reminderSettings.enabled === true);
+    setProgressNotifications(reminderSettings.progressNotifications === 1 || reminderSettings.progressNotifications === true);
+  }, [reminderSettings]);
 
   useEffect(() => () => {
     if (typeof window !== "undefined") window.speechSynthesis?.cancel();
@@ -98,8 +145,8 @@ export default function SportAssessment() {
   }, [metricForm]);
 
   const summary = useMemo(
-    () => (metricValues ? createAssessmentSummary(sport, metricValues) : null),
-    [metricValues, sport],
+    () => (metricValues ? createAssessmentSummary(sport, metricValues, { ageBand, gender: benchmarkGender }) : null),
+    [ageBand, benchmarkGender, metricValues, sport],
   );
   const stageInfo = summary ? ASSESSMENT_STAGES[summary.stage] : null;
   const latestSaved = history?.[0];
@@ -162,7 +209,28 @@ export default function SportAssessment() {
       toast.error("Enter all five assessment results before saving your progression baseline.");
       return;
     }
-    saveAssessment.mutate({ sport, position, metricValues });
+    saveAssessment.mutate({ sport, position, metricValues, ageBand, benchmarkGender });
+  };
+
+  const saveProfilePreferences = () => {
+    if (!user) {
+      window.location.href = getLoginUrl("/assessment");
+      return;
+    }
+    saveAthleteProfile.mutate({ preferredSport: sport, ageBand, benchmarkGender, teamShareOptIn });
+  };
+
+  const saveReminderPreferences = () => {
+    if (!user) {
+      window.location.href = getLoginUrl("/assessment");
+      return;
+    }
+    saveReminderSettings.mutate({
+      sport,
+      intervalWeeks,
+      enabled: remindersEnabled,
+      progressNotifications,
+    });
   };
 
   return (
@@ -193,6 +261,12 @@ export default function SportAssessment() {
               className="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-bold text-white/70 transition-colors hover:bg-white/[0.08] sm:flex"
             >
               <Timer size={14} className="text-amber-300" /> Performance Timer
+            </button>
+            <button
+              onClick={() => navigate("/team-performance")}
+              className="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-bold text-white/70 transition-colors hover:bg-white/[0.08] md:flex"
+            >
+              <UsersRound size={14} className="text-violet-300" /> Team view
             </button>
             {user ? (
               <span className="hidden max-w-36 truncate text-xs text-white/45 md:inline">{user.name ?? "Signed in athlete"}</span>
@@ -269,6 +343,35 @@ export default function SportAssessment() {
           </div>
         </section>
 
+        <section className="mt-6 grid gap-4 xl:grid-cols-2">
+          <div className="rounded-2xl border border-white/10 bg-[#0d1420] p-4 sm:p-5">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <div className="flex items-center gap-2"><Target size={16} style={{ color: profile.color }} /><p className="text-[11px] font-black uppercase tracking-[0.14em] text-white/45">Personal benchmark profile</p></div>
+                <h3 className="mt-1 text-lg font-black text-white">Compare against the right training band.</h3>
+                <p className="mt-1 max-w-xl text-xs leading-5 text-white/45">Age and benchmark selections calibrate your on-screen target bands. They are coaching references, not official recruiting or medical standards.</p>
+              </div>
+              <button onClick={() => navigate("/team-performance")} className="flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-violet-300/25 bg-violet-300/[0.08] px-3 text-xs font-black text-violet-200 transition-colors hover:bg-violet-300/[0.14]"><UsersRound size={14} /> Team hub</button>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <label className="block"><span className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.1em] text-white/40">Age band</span><select value={ageBand} onChange={(event) => setAgeBand(event.target.value as BenchmarkAgeBand)} className="min-h-11 w-full rounded-xl border border-white/12 bg-[#111b29] px-3 text-sm font-bold text-white outline-none focus:border-[#AAFF00]/60">{(Object.entries(AGE_BENCHMARKS) as [BenchmarkAgeBand, typeof AGE_BENCHMARKS[BenchmarkAgeBand]][]).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}</select></label>
+              <label className="block"><span className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.1em] text-white/40">Benchmark group</span><select value={benchmarkGender} onChange={(event) => setBenchmarkGender(event.target.value as BenchmarkGender)} className="min-h-11 w-full rounded-xl border border-white/12 bg-[#111b29] px-3 text-sm font-bold text-white outline-none focus:border-[#AAFF00]/60">{(Object.entries(GENDER_BENCHMARKS) as [BenchmarkGender, typeof GENDER_BENCHMARKS[BenchmarkGender]][]).map(([key, item]) => <option key={key} value={key}>{item.label}</option>)}</select></label>
+            </div>
+            <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-xl border border-white/8 bg-black/20 p-3 transition-colors hover:border-white/15">
+              <input type="checkbox" checked={teamShareOptIn} onChange={(event) => setTeamShareOptIn(event.target.checked)} className="mt-0.5 h-4 w-4 accent-[#AAFF00]" />
+              <span><span className="block text-xs font-bold text-white/78">Share assessment summaries with coaches on teams I join</span><span className="mt-0.5 block text-[11px] leading-4 text-white/42">Opt in only if you want a team owner to compare your latest score, stage, and focus areas. You can revoke this anytime.</span></span>
+            </label>
+            <div className="mt-4 flex justify-end"><button onClick={saveProfilePreferences} disabled={saveAthleteProfile.isPending} className="min-h-10 rounded-xl border px-3.5 text-xs font-black transition-all disabled:opacity-50 active:scale-[0.97]" style={{ borderColor: `${profile.color}55`, background: `${profile.color}14`, color: profile.color }}>{saveAthleteProfile.isPending ? "Saving..." : user ? "Save benchmark profile" : "Log in to save"}</button></div>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-[#0d1420] p-4 sm:p-5">
+            <div className="flex items-start gap-2"><Clock3 size={16} className="mt-0.5 text-amber-300" /><div><p className="text-[11px] font-black uppercase tracking-[0.14em] text-white/45">Assessment cadence</p><h3 className="mt-1 text-lg font-black text-white">Keep testing cycles consistent.</h3><p className="mt-1 text-xs leading-5 text-white/45">When enabled after publishing, a secure daily check delivers one in-app reminder when your next 4- or 6-week retest date arrives.</p></div></div>
+            <div className="mt-4 flex gap-2"><button onClick={() => setIntervalWeeks(4)} className="min-h-10 flex-1 rounded-xl border text-xs font-black transition-all" style={{ borderColor: intervalWeeks === 4 ? "#fbbf2488" : "rgba(255,255,255,0.1)", background: intervalWeeks === 4 ? "rgba(251,191,36,0.12)" : "rgba(255,255,255,0.025)", color: intervalWeeks === 4 ? "#fbbf24" : "rgba(255,255,255,0.55)" }}>Every 4 weeks</button><button onClick={() => setIntervalWeeks(6)} className="min-h-10 flex-1 rounded-xl border text-xs font-black transition-all" style={{ borderColor: intervalWeeks === 6 ? "#fbbf2488" : "rgba(255,255,255,0.1)", background: intervalWeeks === 6 ? "rgba(251,191,36,0.12)" : "rgba(255,255,255,0.025)", color: intervalWeeks === 6 ? "#fbbf24" : "rgba(255,255,255,0.55)" }}>Every 6 weeks</button></div>
+            <div className="mt-3 space-y-2"><label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/8 bg-black/20 px-3 py-2.5"><span><span className="block text-xs font-bold text-white/75">Retest reminders</span><span className="block text-[10px] text-white/40">Creates a recurring assessment notification.</span></span><input type="checkbox" checked={remindersEnabled} onChange={(event) => setRemindersEnabled(event.target.checked)} className="h-4 w-4 accent-amber-300" /></label><label className="flex cursor-pointer items-center justify-between rounded-xl border border-white/8 bg-black/20 px-3 py-2.5"><span><span className="block text-xs font-bold text-white/75">Progress notifications</span><span className="block text-[10px] text-white/40">Get an in-app update after score-to-score changes.</span></span><input type="checkbox" checked={progressNotifications} onChange={(event) => setProgressNotifications(event.target.checked)} className="h-4 w-4 accent-amber-300" /></label></div>
+            <div className="mt-4 flex items-center justify-between gap-3"><p className="text-[10px] leading-4 text-white/38">{reminderSettings?.nextReminderAt ? `Next due: ${new Date(reminderSettings.nextReminderAt).toLocaleDateString()}` : `Your next date is set from your latest ${sport} assessment.`}</p><button onClick={saveReminderPreferences} disabled={saveReminderSettings.isPending} className="min-h-10 shrink-0 rounded-xl bg-amber-300 px-3.5 text-xs font-black text-black transition-transform disabled:opacity-50 active:scale-[0.97]">{saveReminderSettings.isPending ? "Saving..." : user ? "Save cadence" : "Log in to save"}</button></div>
+          </div>
+        </section>
+
         <section className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.8fr)]">
           <div className="space-y-6">
             <div className="rounded-2xl border border-white/10 bg-[#0d1420] p-4 sm:p-6">
@@ -326,14 +429,14 @@ export default function SportAssessment() {
                 </label>
                 <div className="rounded-xl border border-white/8 bg-white/[0.025] p-3">
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white/40"><Target size={13} /> Retest rhythm</div>
-                  <div className="mt-1 text-sm font-black text-white">Every 4–6 weeks</div>
+                  <div className="mt-1 text-sm font-black text-white">Every {intervalWeeks} weeks</div>
                   <p className="mt-1 text-[11px] leading-4 text-white/42">Compare like-for-like conditions to make progression clear.</p>
                 </div>
               </div>
 
               <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                 {ASSESSMENT_METRICS.map((metric, index) => {
-                  const target = profile.targets[metric.id];
+                  const target = calibratedTargets[metric.id];
                   const value = metricForm[metric.id];
                   const metricScore = summary?.metrics[index]?.score;
                   return (
