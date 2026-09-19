@@ -1,11 +1,13 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Bookmark, Eye, Gauge, Hammer, Layers, ListVideo, MapPinned, RotateCcw, Search, Sparkles, Tag, Trash2, X, Zap } from "lucide-react";
+import { Bookmark, Download, Eye, Gauge, Hammer, Layers, ListVideo, MapPinned, RotateCcw, Search, Sparkles, Tag, Trash2, X, Zap } from "lucide-react";
 import type { Drill, Sport } from "@/lib/drillData";
 import type { LandscapeType } from "@/components/FieldLandscape";
 import type { FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 import { EquipmentToolbar } from "@/components/FieldEquipmentPlacer";
 import type { SavedDrillSetup } from "@/hooks/useSavedDrillSetups";
 import type { RunnerAvatar, RunnerAvatarId } from "@/lib/runnerAvatars";
+import type { RunnerIdentity } from "@/lib/runnerMotion";
+import RunnerIdentityEditor from "@/components/RunnerIdentityEditor";
 
 export type MobileSheetKind = "drills" | "tools" | "saved";
 
@@ -31,6 +33,8 @@ interface MobileSimulatorSheetProps {
   simulatorView: "tactical" | "three-d";
   runnerAvatarId: RunnerAvatarId;
   runnerAvatars: RunnerAvatar[];
+  runnerIdentity: RunnerIdentity;
+  isExporting3D: boolean;
   savedSetups: SavedDrillSetup[];
   onClose: () => void;
   onViewChange: (view: MobileSheetKind) => void;
@@ -50,6 +54,8 @@ interface MobileSimulatorSheetProps {
   onClearEquipment: () => void;
   onSimulatorViewChange: (view: "tactical" | "three-d") => void;
   onRunnerAvatarChange: (avatarId: RunnerAvatarId) => void;
+  onRunnerIdentityChange: (identity: RunnerIdentity) => void;
+  onExport3DClip: () => void;
 }
 
 const sportIcons: Record<string, string> = {
@@ -87,6 +93,8 @@ export default function MobileSimulatorSheet({
   simulatorView,
   runnerAvatarId,
   runnerAvatars,
+  runnerIdentity,
+  isExporting3D,
   savedSetups,
   onClose,
   onViewChange,
@@ -106,6 +114,8 @@ export default function MobileSimulatorSheet({
   onClearEquipment,
   onSimulatorViewChange,
   onRunnerAvatarChange,
+  onRunnerIdentityChange,
+  onExport3DClip,
 }: MobileSimulatorSheetProps) {
   const isOpen = activeSheet !== null;
   const isLibrary = activeSheet === "drills";
@@ -222,6 +232,8 @@ export default function MobileSimulatorSheet({
                   <div className="grid grid-cols-2 gap-2"><button onClick={() => onSimulatorViewChange("tactical")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "tactical" ? "rgba(170,255,0,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "tactical" ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "tactical" ? "#AAFF00" : "rgba(255,255,255,0.5)" }}>2D Tactical</button><button onClick={() => onSimulatorViewChange("three-d")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "three-d" ? "rgba(125,211,252,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "three-d" ? "rgba(125,211,252,0.45)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "three-d" ? "#7dd3fc" : "rgba(255,255,255,0.5)" }}>3D Field</button></div>
                   <div className="mt-3 flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>{runnerAvatars.map((avatar) => { const active = avatar.id === runnerAvatarId; return <button key={avatar.id} onClick={() => onRunnerAvatarChange(avatar.id)} className="w-[72px] flex-shrink-0 overflow-hidden rounded-xl border text-left" style={{ borderColor: active ? `${avatar.accent}85` : "rgba(255,255,255,0.1)", background: active ? `${avatar.accent}15` : "rgba(255,255,255,0.035)" }}><div className="h-16 overflow-hidden" style={{ background: avatar.secondary }}>{avatar.imageUrl ? <img src={avatar.imageUrl} alt="" className="h-full w-full object-cover object-top" /> : <span className="flex h-full items-center justify-center text-xl">🏃</span>}</div><span className="block truncate px-1.5 py-1 text-[9px] font-black uppercase" style={{ color: active ? avatar.accent : "rgba(255,255,255,0.55)", fontFamily: "Barlow Condensed, sans-serif" }}>{avatar.name.split(" ")[0]}</span></button>; })}</div>
                   {simulatorView === "three-d" && <p className="mt-2 flex items-center gap-1.5 text-[10px] leading-4 text-white/45"><Sparkles size={12} style={{ color: "#7dd3fc" }} />Drag the 3D field to orbit. Switch to tactical view to place equipment.</p>}
+                  <RunnerIdentityEditor identity={runnerIdentity} onChange={onRunnerIdentityChange} compact />
+                  <button onClick={onExport3DClip} disabled={isExporting3D} className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.08em] disabled:opacity-45" style={{ background: "rgba(170,255,0,0.11)", border: "1px solid rgba(170,255,0,0.32)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={13} />{isExporting3D ? "Recording 3D clip" : "Export 3D clip"}</button>
                 </div>
 
                 <div className="mt-4 rounded-2xl p-3" style={{ background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)" }}>
