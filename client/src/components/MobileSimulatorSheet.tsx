@@ -1,10 +1,11 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Bookmark, Eye, Gauge, Hammer, ListVideo, MapPinned, RotateCcw, Search, Tag, Trash2, X, Zap } from "lucide-react";
+import { Bookmark, Eye, Gauge, Hammer, Layers, ListVideo, MapPinned, RotateCcw, Search, Sparkles, Tag, Trash2, X, Zap } from "lucide-react";
 import type { Drill, Sport } from "@/lib/drillData";
 import type { LandscapeType } from "@/components/FieldLandscape";
 import type { FieldEquipmentType } from "@/components/FieldEquipmentPlacer";
 import { EquipmentToolbar } from "@/components/FieldEquipmentPlacer";
 import type { SavedDrillSetup } from "@/hooks/useSavedDrillSetups";
+import type { RunnerAvatar, RunnerAvatarId } from "@/lib/runnerAvatars";
 
 export type MobileSheetKind = "drills" | "tools" | "saved";
 
@@ -27,6 +28,9 @@ interface MobileSimulatorSheetProps {
   activeEquipmentType: FieldEquipmentType | null;
   equipmentPlacementEnabled: boolean;
   placedEquipmentCount: number;
+  simulatorView: "tactical" | "three-d";
+  runnerAvatarId: RunnerAvatarId;
+  runnerAvatars: RunnerAvatar[];
   savedSetups: SavedDrillSetup[];
   onClose: () => void;
   onViewChange: (view: MobileSheetKind) => void;
@@ -44,6 +48,8 @@ interface MobileSimulatorSheetProps {
   onEquipmentSelect: (type: FieldEquipmentType | null) => void;
   onEquipmentToggle: () => void;
   onClearEquipment: () => void;
+  onSimulatorViewChange: (view: "tactical" | "three-d") => void;
+  onRunnerAvatarChange: (avatarId: RunnerAvatarId) => void;
 }
 
 const sportIcons: Record<string, string> = {
@@ -78,6 +84,9 @@ export default function MobileSimulatorSheet({
   activeEquipmentType,
   equipmentPlacementEnabled,
   placedEquipmentCount,
+  simulatorView,
+  runnerAvatarId,
+  runnerAvatars,
   savedSetups,
   onClose,
   onViewChange,
@@ -95,6 +104,8 @@ export default function MobileSimulatorSheet({
   onEquipmentSelect,
   onEquipmentToggle,
   onClearEquipment,
+  onSimulatorViewChange,
+  onRunnerAvatarChange,
 }: MobileSimulatorSheetProps) {
   const isOpen = activeSheet !== null;
   const isLibrary = activeSheet === "drills";
@@ -204,6 +215,13 @@ export default function MobileSimulatorSheet({
                 <div className="grid grid-cols-2 gap-2">
                   <button onClick={onTogglePath} className="flex min-h-14 items-center gap-3 rounded-2xl px-3 text-left" style={{ background: showPath ? "rgba(170,255,0,0.1)" : "rgba(255,255,255,0.04)", border: `1px solid ${showPath ? "rgba(170,255,0,0.34)" : "rgba(255,255,255,0.08)"}`, color: showPath ? "#AAFF00" : "rgba(255,255,255,0.55)" }}><Eye size={16} /><span className="text-xs font-bold">Path {showPath ? "on" : "off"}</span></button>
                   <button onClick={onToggleLabels} className="flex min-h-14 items-center gap-3 rounded-2xl px-3 text-left" style={{ background: showLabels ? "rgba(170,255,0,0.1)" : "rgba(255,255,255,0.04)", border: `1px solid ${showLabels ? "rgba(170,255,0,0.34)" : "rgba(255,255,255,0.08)"}`, color: showLabels ? "#AAFF00" : "rgba(255,255,255,0.55)" }}><Tag size={16} /><span className="text-xs font-bold">Labels {showLabels ? "on" : "off"}</span></button>
+                </div>
+
+                <div className="mt-4 rounded-2xl p-3" style={{ background: "rgba(125,211,252,0.055)", border: "1px solid rgba(125,211,252,0.22)" }}>
+                  <div className="mb-3 flex items-center justify-between"><p className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.1em] text-white/70" style={{ fontFamily: "Barlow Condensed, sans-serif" }}><Layers size={14} style={{ color: "#7dd3fc" }} /> Simulator view</p><span className="text-[10px] font-bold" style={{ color: simulatorView === "three-d" ? "#7dd3fc" : "rgba(255,255,255,0.42)" }}>{simulatorView === "three-d" ? "3D LIVE" : "TACTICAL"}</span></div>
+                  <div className="grid grid-cols-2 gap-2"><button onClick={() => onSimulatorViewChange("tactical")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "tactical" ? "rgba(170,255,0,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "tactical" ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "tactical" ? "#AAFF00" : "rgba(255,255,255,0.5)" }}>2D Tactical</button><button onClick={() => onSimulatorViewChange("three-d")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "three-d" ? "rgba(125,211,252,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "three-d" ? "rgba(125,211,252,0.45)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "three-d" ? "#7dd3fc" : "rgba(255,255,255,0.5)" }}>3D Field</button></div>
+                  <div className="mt-3 flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>{runnerAvatars.map((avatar) => { const active = avatar.id === runnerAvatarId; return <button key={avatar.id} onClick={() => onRunnerAvatarChange(avatar.id)} className="w-[72px] flex-shrink-0 overflow-hidden rounded-xl border text-left" style={{ borderColor: active ? `${avatar.accent}85` : "rgba(255,255,255,0.1)", background: active ? `${avatar.accent}15` : "rgba(255,255,255,0.035)" }}><div className="h-16 overflow-hidden" style={{ background: avatar.secondary }}>{avatar.imageUrl ? <img src={avatar.imageUrl} alt="" className="h-full w-full object-cover object-top" /> : <span className="flex h-full items-center justify-center text-xl">🏃</span>}</div><span className="block truncate px-1.5 py-1 text-[9px] font-black uppercase" style={{ color: active ? avatar.accent : "rgba(255,255,255,0.55)", fontFamily: "Barlow Condensed, sans-serif" }}>{avatar.name.split(" ")[0]}</span></button>; })}</div>
+                  {simulatorView === "three-d" && <p className="mt-2 flex items-center gap-1.5 text-[10px] leading-4 text-white/45"><Sparkles size={12} style={{ color: "#7dd3fc" }} />Drag the 3D field to orbit. Switch to tactical view to place equipment.</p>}
                 </div>
 
                 <div className="mt-4 rounded-2xl p-3" style={{ background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)" }}>

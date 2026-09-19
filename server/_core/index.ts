@@ -4,8 +4,9 @@ import { createServer } from "http";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
 import { registerOAuthRoutes } from "./oauth";
-import { appRouter } from "../routers";
 import { createContext } from "./context";
+import { appRouter } from "../routers";
+import { registerStorageProxy } from "./storageProxy";
 import { serveStatic, setupVite } from "./vite";
 import { handleStripeWebhook } from "../stripeRouter";
 import { handleAssessmentReminder } from "../assessmentReminderJob";
@@ -40,6 +41,7 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "130mb", extended: true }));
 
   // Manus OAuth callback under /api/oauth/callback
+  registerStorageProxy(app);
   registerOAuthRoutes(app);
 
   // Durable Manus Heartbeat callback for each athlete's assessment cadence.

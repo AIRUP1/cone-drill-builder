@@ -19,6 +19,8 @@ import type { EquipmentType } from "@/lib/equipmentData";
 import FieldLandscape, { type LandscapeType } from "@/components/FieldLandscape";
 import { EQUIPMENT_OVERLAYS } from "@/lib/equipmentData";
 import type { LightingConfig } from "@/components/LightingControl";
+import Drill3DScene from "@/components/Drill3DScene";
+import type { RunnerAvatarId } from "@/lib/runnerAvatars";
 
 interface DrillCanvasProps {
   drill: Drill | null;
@@ -32,6 +34,8 @@ interface DrillCanvasProps {
   activeEquipment?: EquipmentType[];
   landscape?: LandscapeType;
   lighting?: LightingConfig;
+  viewMode?: "tactical" | "three-d";
+  avatarId?: RunnerAvatarId;
 }
 
 interface AthleteState {
@@ -109,6 +113,8 @@ export default function DrillCanvas({
   activeEquipment = [],
   landscape = "turf",
   lighting,
+  viewMode = "tactical",
+  avatarId = "night-sentinel",
 }: DrillCanvasProps) {
   const animRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
@@ -326,7 +332,18 @@ export default function DrillCanvas({
           }}
         />
       )}
-      <svg
+      {viewMode === "three-d" ? (
+        <Drill3DScene
+          drill={drill}
+          athlete={athlete}
+          isPlaying={isPlaying}
+          isComplete={isComplete}
+          showPath={showPath}
+          showLabels={showLabels}
+          avatarId={avatarId}
+          landscape={landscape}
+        />
+      ) : <svg
         viewBox={`0 0 ${CANVAS_W} ${CANVAS_H}`}
         className="w-full h-full"
         style={{ background: "transparent", position: "relative", zIndex: 1 }}
@@ -805,7 +822,7 @@ export default function DrillCanvas({
             </text>
           </g>
         )}
-      </svg>
+      </svg>}
     </div>
   );
 }

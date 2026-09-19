@@ -48,13 +48,14 @@ import MobileSimulatorControls from "@/components/MobileSimulatorControls";
 import MobileSimulatorSheet, { type MobileSheetKind } from "@/components/MobileSimulatorSheet";
 import { useDeviceOrientation } from "@/hooks/useDeviceOrientation";
 import { useSavedDrillSetups, type SavedDrillSetup } from "@/hooks/useSavedDrillSetups";
+import { DEFAULT_RUNNER_AVATAR, RUNNER_AVATARS, getRunnerAvatar, type RunnerAvatarId } from "@/lib/runnerAvatars";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
 
 type AppMode = "library" | "custom";
 type RightPanel = "details" | "equipment" | "progression" | "video" | "library" | "football";
-type FloatingPanel = "drills" | "environments" | "equipment" | "details" | "progression" | "video" | "football" | null;
+type FloatingPanel = "drills" | "environments" | "equipment" | "details" | "progression" | "video" | "football" | "avatars" | null;
 
 const AUTO_PLAY_DELAY = 1800;
 
@@ -79,14 +80,23 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showPath, setShowPath] = useState(true);
   const [showLabels, setShowLabels] = useState(true);
+  const [simulatorView, setSimulatorView] = useState<"tactical" | "three-d">(() =>
+    new URLSearchParams(window.location.search).get("view") === "3d" ? "three-d" : "tactical",
+  );
+  const [runnerAvatarId, setRunnerAvatarId] = useState<RunnerAvatarId>(DEFAULT_RUNNER_AVATAR);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [mobileSheet, setMobileSheet] = useState<MobileSheetKind | null>(null);
+  const [mobileSheet, setMobileSheet] = useState<MobileSheetKind | null>(() => {
+    const requestedSheet = new URLSearchParams(window.location.search).get("mobile");
+    return requestedSheet === "tools" || requestedSheet === "drills" || requestedSheet === "saved" ? requestedSheet : null;
+  });
 
   // Right panel tab
   const [rightPanel, setRightPanel] = useState<RightPanel>("details");
 
   // Floating panel (new field-centered layout)
-  const [floatingPanel, setFloatingPanel] = useState<FloatingPanel>(null);
+  const [floatingPanel, setFloatingPanel] = useState<FloatingPanel>(() =>
+    new URLSearchParams(window.location.search).get("panel") === "avatars" ? "avatars" : null,
+  );
   const floatingPanelRef = useRef<HTMLDivElement>(null);
 
   // Close floating panel on outside click
@@ -969,15 +979,17 @@ export default function Home() {
                 activeEquipment={activeEquipment}
                 landscape={landscape}
                 lighting={lighting}
+                viewMode={simulatorView}
+                avatarId={runnerAvatarId}
               />
-              <FieldEquipmentPlacer
-                items={placedEquipment}
-                onChange={setPlacedEquipment}
-                activeType={activeEquipType}
-                canvasW={800}
-                canvasH={520}
-                enabled={equipPlaceActive}
-              />
+              {simulatorView === "tactical" && <FieldEquipmentPlacer
+                  items={placedEquipment}
+                  onChange={setPlacedEquipment}
+                  activeType={activeEquipType}
+                  canvasW={800}
+                  canvasH={520}
+                  enabled={equipPlaceActive}
+                />}
               {!selectedDrill && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="text-center">
@@ -1373,6 +1385,11 @@ export default function Home() {
             )}
 
             {/* View toggles */}
+            <button onClick={() => setSimulatorView((mode) => mode === "tactical" ? "three-d" : "tactical")}
+              className="flex items-center gap-1.5 px-2 py-2 rounded-lg transition-all text-[10px] font-black" title="Switch between tactical and 3D field views"
+              style={{ fontFamily: "Barlow Condensed, sans-serif", letterSpacing: "0.05em", background: simulatorView === "three-d" ? "rgba(125,211,252,0.15)" : "rgba(8,12,18,0.88)", border: `1px solid ${simulatorView === "three-d" ? "rgba(125,211,252,0.5)" : "rgba(255,255,255,0.12)"}`, color: simulatorView === "three-d" ? "#7dd3fc" : "rgba(255,255,255,0.5)", backdropFilter: "blur(12px)" }}>
+              <Layers size={13} /> {simulatorView === "three-d" ? "3D" : "2D"}
+            </button>
             <button onClick={() => setShowPath((p) => !p)}
               className="p-2 rounded-lg transition-all" title="Toggle path"
               style={{ background: showPath ? "rgba(170,255,0,0.12)" : "rgba(8,12,18,0.88)", border: `1px solid ${showPath ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.12)"}`, color: showPath ? "#AAFF00" : "rgba(255,255,255,0.5)", backdropFilter: "blur(12px)" }}>
@@ -1398,6 +1415,7 @@ export default function Home() {
               { id: "progression", icon: <TrendingUp size={12} />, label: "Progress", color: "#22C55E" },
               { id: "video", icon: <Video size={12} />, label: "AI Video", color: "#8B5CF6" },
               { id: "football", icon: <span style={{ fontSize: "12px" }}>🏈</span>, label: "Positions", color: "#F97316" },
+              { id: "avatars", icon: <Sparkles size={12} />, label: "Avatars", color: getRunnerAvatar(runnerAvatarId).accent },
             ] as { id: Exclude<FloatingPanel, null | "drills" | "environments">, icon: React.ReactNode, label: string, color: string, badge?: number }[]).map(({ id, icon, label, color, badge }) => (
               <button key={id} onClick={() => toggleFloating(id)}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-black transition-all"
@@ -1438,6 +1456,7 @@ export default function Home() {
                     {floatingPanel === "progression" && "📈 Progression"}
                     {floatingPanel === "video" && "🎥 AI Video Analysis"}
                     {floatingPanel === "football" && "🏈 Position Drills"}
+                    {floatingPanel === "avatars" && "✨ 3D Runner Avatars"}
                   </span>
                   <button onClick={() => setFloatingPanel(null)} className="text-muted-foreground hover:text-white transition-colors"><X size={13} /></button>
                 </div>
@@ -1468,6 +1487,25 @@ export default function Home() {
                         if (match) { handleSelectDrill(match); setFloatingPanel("details"); toast.success(`Loaded: ${match.name} (${position.name})`); }
                         else { toast.info(`${drill.name} -- ${position.name} drill. Set up ${drill.coneCount} cones!`); }
                       }} />
+                  )}
+                  {floatingPanel === "avatars" && (
+                    <div className="h-full overflow-y-auto p-3" style={{ scrollbarWidth: "thin" }}>
+                      <div className="rounded-lg border p-2.5 mb-3" style={{ borderColor: "rgba(125,211,252,0.24)", background: "rgba(125,211,252,0.06)" }}>
+                        <p className="text-[10px] leading-4" style={{ color: "rgba(255,255,255,0.62)" }}>Original AI-generated sports archetypes. Select a runner, then switch to <b style={{ color: "#7dd3fc" }}>3D</b> to orbit the live drill field.</p>
+                      </div>
+                      <div className="grid grid-cols-1 gap-2">
+                        {RUNNER_AVATARS.map((avatar) => {
+                          const selected = runnerAvatarId === avatar.id;
+                          return <button key={avatar.id} onClick={() => { setRunnerAvatarId(avatar.id); toast.success(`${avatar.name} loaded for the drill.`); }} className="group flex items-center gap-2.5 rounded-lg border p-2 text-left transition-all" style={{ borderColor: selected ? `${avatar.accent}80` : "rgba(255,255,255,0.09)", background: selected ? `${avatar.accent}14` : "rgba(255,255,255,0.025)", boxShadow: selected ? `0 0 14px ${avatar.accent}15` : "none" }}>
+                            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border" style={{ borderColor: `${avatar.accent}55`, background: avatar.secondary }}>
+                              {avatar.imageUrl ? <img src={avatar.imageUrl} alt="" className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-110" /> : <span className="flex h-full items-center justify-center text-lg">🏃</span>}
+                            </div>
+                            <div className="min-w-0 flex-1"><div className="flex items-center gap-1.5"><span className="truncate text-[11px] font-black uppercase tracking-wide" style={{ fontFamily: "Barlow Condensed, sans-serif", color: selected ? avatar.accent : "rgba(255,255,255,0.78)" }}>{avatar.name}</span>{selected && <Check size={11} style={{ color: avatar.accent }} />}</div><p className="mt-0.5 text-[9px] font-black tracking-[0.08em]" style={{ color: avatar.accent }}>{avatar.callSign}</p><p className="mt-1 text-[9px] leading-3" style={{ color: "rgba(255,255,255,0.4)" }}>{avatar.description}</p></div>
+                          </button>;
+                        })}
+                      </div>
+                      <button onClick={() => setSimulatorView("three-d")} className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg px-3 py-2 text-[10px] font-black uppercase tracking-[0.08em]" style={{ background: "rgba(125,211,252,0.16)", border: "1px solid rgba(125,211,252,0.42)", color: "#7dd3fc", fontFamily: "Barlow Condensed, sans-serif" }}><Layers size={12} /> Open 3D field view</button>
+                    </div>
                   )}
                 </div>
               </motion.div>
@@ -1584,6 +1622,9 @@ export default function Home() {
         equipmentPlacementEnabled={equipPlaceActive}
         placedEquipmentCount={placedEquipment.length}
         savedSetups={savedSetups}
+        simulatorView={simulatorView}
+        runnerAvatarId={runnerAvatarId}
+        runnerAvatars={RUNNER_AVATARS}
         onClose={() => setMobileSheet(null)}
         onViewChange={(view) => {
           if (view === "saved" && mobileSheet === "tools") handleSaveCurrentSetup();
@@ -1603,6 +1644,17 @@ export default function Home() {
         onEquipmentSelect={(type) => { setActiveEquipType(type); if (type) setEquipPlaceActive(true); }}
         onEquipmentToggle={() => setEquipPlaceActive((value) => { if (value) setActiveEquipType(null); return !value; })}
         onClearEquipment={() => setPlacedEquipment([])}
+        onSimulatorViewChange={(view) => {
+          setSimulatorView(view);
+          if (view === "three-d") {
+            setEquipPlaceActive(false);
+            setActiveEquipType(null);
+          }
+        }}
+        onRunnerAvatarChange={(avatarId) => {
+          setRunnerAvatarId(avatarId);
+          toast.success(`${getRunnerAvatar(avatarId).name} loaded for the drill.`);
+        }}
       />
       {/* Mobile bottom controls bar */}
       <MobileSimulatorControls
