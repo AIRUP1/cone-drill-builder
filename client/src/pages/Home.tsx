@@ -803,6 +803,7 @@ export default function Home() {
                   </div>
                   {([
                     { label: "Timer", icon: <Timer size={13} />, path: "/performance", color: "#fbbf24" },
+                    { label: "Assessment", icon: <Gauge size={13} />, path: "/assessment", color: "#aaff00" },
                     { label: "Video AI", icon: <Video size={13} />, path: "/video-analysis", color: "#fb923c" },
                     { label: "Hudl Import", icon: <Film size={13} />, path: "/hudl", color: "#fb923c" },
                     { label: "Videos", icon: <Video size={13} />, path: "/video-links", color: "#60a5fa" },

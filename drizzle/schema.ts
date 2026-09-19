@@ -516,6 +516,32 @@ export const performanceTests = mysqlTable("performance_tests", {
 export type PerformanceTest = typeof performanceTests.$inferSelect;
 export type InsertPerformanceTest = typeof performanceTests.$inferInsert;
 
+/**
+ * Sport assessment snapshots — scored, repeatable five-metric assessments that
+ * connect existing timer results to an athlete's sport-specific progression.
+ * Values are stored as JSON so the one assessment record remains atomic.
+ */
+export const progressionAssessments = mysqlTable("progression_assessments", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Owner's Manus OAuth identifier */
+  userOpenId: varchar("userOpenId", { length: 64 }).notNull(),
+  /** Sport profile selected for this assessment */
+  sport: varchar("sport", { length: 64 }).notNull(),
+  /** Position or athlete role selected within the sport */
+  position: varchar("position", { length: 64 }).notNull(),
+  /** Composite 0–100 progression score */
+  score: int("score").notNull(),
+  /** Foundation | Build | Compete | Perform */
+  stage: mysqlEnum("stage", ["foundation", "build", "compete", "perform"]).notNull(),
+  /** JSON record of five normalized test values */
+  metricValuesJson: text("metricValuesJson").notNull(),
+  /** JSON list of the two lowest-scoring movement qualities */
+  focusAreasJson: text("focusAreasJson").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type ProgressionAssessment = typeof progressionAssessments.$inferSelect;
+export type InsertProgressionAssessment = typeof progressionAssessments.$inferInsert;
+
 // ─── VIDEO ANALYSES ───────────────────────────────────────────────────────────
 /**
  * Stores AI-powered video movement analysis results.
