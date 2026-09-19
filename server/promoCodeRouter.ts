@@ -28,7 +28,7 @@ import {
   users,
   subscriptions,
 } from "../drizzle/schema";
-import { PLAN_ORDER, type PlanId } from "./stripeProducts";
+import { PLAN_ORDER, getPlan, type PlanId } from "./stripeProducts";
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
@@ -47,6 +47,12 @@ function isCodeExpired(expiresAt: number | null): boolean {
 function isCodeExhausted(usedCount: number, maxUses: number | null): boolean {
   if (!maxUses) return false;
   return usedCount >= maxUses;
+}
+
+/** Access codes may raise access but must never downgrade a paid plan. */
+export function shouldApplyAccessPlan(existingPlan: PlanId | undefined, grantedPlan: PlanId): boolean {
+  const currentPlanIdx = existingPlan ? PLAN_ORDER.indexOf(existingPlan) : -1;
+  return PLAN_ORDER.indexOf(grantedPlan) >= currentPlanIdx;
 }
 
 /** Admin guard middleware */
@@ -149,6 +155,7 @@ export const promoCodeRouter = router({
         : null;
 
       const planId = code.plan as PlanId;
+      const planConfig = getPlan(planId);
 
       // Upsert userSubscriptions to grant the plan
       const existingRows = await db
@@ -159,9 +166,7 @@ export const promoCodeRouter = router({
       const existing = existingRows[0];
 
       if (existing) {
-        const currentPlanIdx = PLAN_ORDER.indexOf(existing.plan as PlanId);
-        const newPlanIdx = PLAN_ORDER.indexOf(planId);
-        if (newPlanIdx >= currentPlanIdx) {
+        if (shouldApplyAccessPlan(existing.plan as PlanId, planId)) {
           await db
             .update(userSubscriptions)
             .set({
@@ -180,6 +185,37 @@ export const promoCodeRouter = router({
           currentPeriodEnd: accessExpiresAt ?? undefined,
           hasUsedTrial: "yes",
         });
+      }
+
+      // Keep the legacy subscription projection in sync with access-code grants.
+      // Stripe billing IDs are deliberately untouched: codes grant application
+      // access only and must never alter an active paid subscription or its card.
+      const legacyRows = await db
+        .select()
+        .from(subscriptions)
+        .where(eq(subscriptions.userOpenId, userOpenId))
+        .limit(1);
+      const legacySubscription = legacyRows[0];
+
+      if (!legacySubscription) {
+        await db.insert(subscriptions).values({
+          userOpenId,
+          plan: planId,
+          status: "active",
+          currentPeriodEnd: accessExpiresAt ?? undefined,
+          videoCredits: planConfig.videoCredits,
+        });
+      } else if (shouldApplyAccessPlan(legacySubscription.plan as PlanId, planId)) {
+        await db
+          .update(subscriptions)
+          .set({
+            plan: planId,
+            status: "active",
+            currentPeriodEnd: accessExpiresAt ?? undefined,
+            videoCredits: planConfig.videoCredits,
+            updatedAt: new Date(),
+          })
+          .where(eq(subscriptions.id, legacySubscription.id));
       }
 
       // Record the redemption

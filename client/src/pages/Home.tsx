@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight, ChevronDown, Menu,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin, Users
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin, Users, UserRound
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -854,6 +854,7 @@ export default function Home() {
                     { label: "Shoe Store", icon: <ShoppingBag size={13} />, path: "/shoe-store", color: "#34d399" },
                     { label: "Strength & Conditioning", icon: <Dumbbell size={13} />, path: "/strength-conditioning", color: "#ef4444" },
                     { label: "Camp Locations", icon: <MapPin size={13} />, path: "/camps", color: "#22c55e" },
+                    { label: "My Profile & Access", icon: <UserRound size={13} />, path: "/profile", color: "#aaff00" },
                     { label: "Pricing", icon: <CreditCard size={13} />, path: "/pricing", color: "#aaff00" },
                     { label: "My Plan", icon: <Zap size={13} />, path: "/subscription", color: "#aaff00" },
                   ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
@@ -871,6 +872,15 @@ export default function Home() {
               )}
             </AnimatePresence>
           </div>
+
+          <button
+            onClick={() => navigate("/profile")}
+            title="My Profile & Access"
+            aria-label="Open profile and access"
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-white/10 bg-white/[0.035] text-white/55 transition-colors hover:border-[#AAFF00]/40 hover:bg-[#AAFF00]/10 hover:text-[#AAFF00]"
+          >
+            <UserRound size={14} />
+          </button>
 
           {/* Notification Bell */}
           <NotificationBell />

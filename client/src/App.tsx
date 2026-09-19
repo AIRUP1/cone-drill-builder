@@ -22,6 +22,7 @@ import AnatomyExplorer from "@/pages/AnatomyExplorer";
 import PerformanceTimer from "@/pages/PerformanceTimer";
 import SportAssessment from "@/pages/SportAssessment";
 import TeamPerformance from "@/pages/TeamPerformance";
+import AthleteProfile from "@/pages/AthleteProfile";
 import VideoAnalysis from "@/pages/VideoAnalysis";
 import ShoeStore from "@/pages/ShoeStore";
 import SubscriptionManage from "@/pages/SubscriptionManage";
@@ -56,6 +57,7 @@ function Router() {
       <Route path={"/performance"} component={PerformanceTimer} />
       <Route path={"/assessment"} component={SportAssessment} />
       <Route path={"/team-performance"} component={TeamPerformance} />
+      <Route path={"/profile"} component={AthleteProfile} />
       <Route path={"/video-analysis"} component={VideoAnalysis} />
       <Route path={"/shoe-store"} component={ShoeStore} />
       <Route path={"/subscription"} component={SubscriptionManage} />
