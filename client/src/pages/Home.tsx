@@ -51,6 +51,9 @@ import { useSavedDrillSetups, type SavedDrillSetup } from "@/hooks/useSavedDrill
 import { DEFAULT_RUNNER_AVATAR, RUNNER_AVATARS, getRunnerAvatar, type RunnerAvatarId } from "@/lib/runnerAvatars";
 import { estimateClipDurationMs, loadRunnerIdentity, saveRunnerIdentity, type RunnerIdentity } from "@/lib/runnerMotion";
 import RunnerIdentityEditor from "@/components/RunnerIdentityEditor";
+import CameraPresetPicker from "@/components/CameraPresetPicker";
+import { CAMERA_PRESETS, DEFAULT_CAMERA_PRESET, getCameraPreset, type CameraPresetId } from "@/lib/threeDCamera";
+import { createDrillExportTimeline, drawExportDrillFrame, drawExportIntro, drawExportOutro, getExportPhase, EXPORT_HEIGHT, EXPORT_WIDTH } from "@/lib/drillVideoExport";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -87,6 +90,10 @@ export default function Home() {
   );
   const [runnerAvatarId, setRunnerAvatarId] = useState<RunnerAvatarId>(DEFAULT_RUNNER_AVATAR);
   const [runnerIdentity, setRunnerIdentity] = useState<RunnerIdentity>(loadRunnerIdentity);
+  const [cameraPreset, setCameraPreset] = useState<CameraPresetId>(() => {
+    const value = new URLSearchParams(window.location.search).get("camera");
+    return CAMERA_PRESETS.some((preset) => preset.id === value) ? value as CameraPresetId : DEFAULT_CAMERA_PRESET;
+  });
   const [isExporting3D, setIsExporting3D] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetKind | null>(() => {
@@ -313,45 +320,92 @@ export default function Home() {
     }
 
     try {
-      const stream = canvas.captureStream(30);
+      const exportCanvas = document.createElement("canvas");
+      exportCanvas.width = EXPORT_WIDTH;
+      exportCanvas.height = EXPORT_HEIGHT;
+      const exportContext = exportCanvas.getContext("2d");
+      if (!exportContext || typeof exportCanvas.captureStream !== "function") {
+        setIsExporting3D(false);
+        toast.error("This browser cannot compose the branded drill clip.");
+        return;
+      }
+
+      const stream = exportCanvas.captureStream(30);
       const preferredMime = "video/webm;codecs=vp9";
       const recorder = MediaRecorder.isTypeSupported(preferredMime)
         ? new MediaRecorder(stream, { mimeType: preferredMime, videoBitsPerSecond: 4_000_000 })
         : new MediaRecorder(stream, { videoBitsPerSecond: 4_000_000 });
       const chunks: BlobPart[] = [];
-      const durationMs = estimateClipDurationMs(selectedDrill.metrics.estimatedTime);
+      const timeline = createDrillExportTimeline(estimateClipDurationMs(selectedDrill.metrics.estimatedTime));
+      const exportOptions = {
+        drill: selectedDrill,
+        identity: runnerIdentity,
+        accent: runnerIdentity.accentColor || getRunnerAvatar(runnerAvatarId).accent,
+        cameraLabel: getCameraPreset(cameraPreset).label,
+      };
+      let animationFrame = 0;
+      let startedAt = 0;
+      let drillPlaybackStarted = false;
 
       recorder.ondataavailable = (event) => {
         if (event.data.size > 0) chunks.push(event.data);
       };
       recorder.onerror = () => {
+        window.cancelAnimationFrame(animationFrame);
         setIsPlaying(false);
         setIsExporting3D(false);
         toast.error("The 3D clip could not be exported. Please try again.");
       };
       recorder.onstop = () => {
+        window.cancelAnimationFrame(animationFrame);
+        stream.getTracks().forEach((track) => track.stop());
+        if (chunks.length === 0) {
+          setIsPlaying(false);
+          setIsExporting3D(false);
+          toast.error("The 3D clip did not contain any frames. Please try again.");
+          return;
+        }
         const clip = new Blob(chunks, { type: recorder.mimeType || "video/webm" });
         const url = URL.createObjectURL(clip);
         const link = document.createElement("a");
         const slug = selectedDrill.shortName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
         link.href = url;
-        link.download = `cone-drill-3d-${slug || "clip"}.webm`;
+        link.download = `cone-drill-3d-${slug || "clip"}-branded.webm`;
         document.body.appendChild(link);
         link.click();
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 4_000);
         setIsPlaying(false);
         setIsExporting3D(false);
-        toast.success("3D drill clip downloaded — ready to share.");
+        toast.success("Branded 3D drill clip downloaded — ready to share.");
       };
 
       recorder.start(250);
-      setIsPlaying(true);
-      toast.message(`Recording ${Math.round(durationMs / 1000)}s 3D drill clip…`);
-      window.setTimeout(() => {
-        setIsPlaying(false);
-        if (recorder.state !== "inactive") recorder.stop();
-      }, durationMs);
+      const renderExportFrame = (now: number) => {
+        if (!startedAt) startedAt = now;
+        const elapsed = now - startedAt;
+        const phase = getExportPhase(elapsed, timeline);
+        if (phase === "intro") {
+          drawExportIntro(exportContext, exportOptions);
+        } else if (phase === "drill") {
+          if (!drillPlaybackStarted) {
+            drillPlaybackStarted = true;
+            setAnimKey((key) => key + 1);
+            setIsPlaying(true);
+          }
+          drawExportDrillFrame(exportContext, canvas, exportOptions);
+        } else {
+          if (drillPlaybackStarted) setIsPlaying(false);
+          drawExportOutro(exportContext, exportOptions);
+        }
+        if (elapsed < timeline.totalMs) {
+          animationFrame = window.requestAnimationFrame(renderExportFrame);
+        } else if (recorder.state !== "inactive") {
+          recorder.stop();
+        }
+      };
+      animationFrame = window.requestAnimationFrame(renderExportFrame);
+      toast.message(`Recording ${Math.round(timeline.totalMs / 1000)}s branded 3D drill clip…`);
     } catch {
       setIsPlaying(false);
       setIsExporting3D(false);
@@ -1059,6 +1113,7 @@ export default function Home() {
                 viewMode={simulatorView}
                 avatarId={runnerAvatarId}
                 runnerIdentity={runnerIdentity}
+                cameraPreset={cameraPreset}
               />
               {simulatorView === "tactical" && <FieldEquipmentPlacer
                   items={placedEquipment}
@@ -1493,7 +1548,7 @@ export default function Home() {
               { id: "progression", icon: <TrendingUp size={12} />, label: "Progress", color: "#22C55E" },
               { id: "video", icon: <Video size={12} />, label: "AI Video", color: "#8B5CF6" },
               { id: "football", icon: <span style={{ fontSize: "12px" }}>🏈</span>, label: "Positions", color: "#F97316" },
-              { id: "avatars", icon: <Sparkles size={12} />, label: "Avatars", color: getRunnerAvatar(runnerAvatarId).accent },
+              { id: "avatars", icon: <Sparkles size={12} />, label: "3D Studio", color: getRunnerAvatar(runnerAvatarId).accent },
             ] as { id: Exclude<FloatingPanel, null | "drills" | "environments">, icon: React.ReactNode, label: string, color: string, badge?: number }[]).map(({ id, icon, label, color, badge }) => (
               <button key={id} onClick={() => toggleFloating(id)}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-black transition-all"
@@ -1534,7 +1589,7 @@ export default function Home() {
                     {floatingPanel === "progression" && "📈 Progression"}
                     {floatingPanel === "video" && "🎥 AI Video Analysis"}
                     {floatingPanel === "football" && "🏈 Position Drills"}
-                    {floatingPanel === "avatars" && "✨ 3D Runner Avatars"}
+                    {floatingPanel === "avatars" && "✨ 3D Runner Studio"}
                   </span>
                   <button onClick={() => setFloatingPanel(null)} className="text-muted-foreground hover:text-white transition-colors"><X size={13} /></button>
                 </div>
@@ -1569,7 +1624,7 @@ export default function Home() {
                   {floatingPanel === "avatars" && (
                     <div className="h-full overflow-y-auto p-3" style={{ scrollbarWidth: "thin" }}>
                       <div className="rounded-lg border p-2.5 mb-3" style={{ borderColor: "rgba(125,211,252,0.24)", background: "rgba(125,211,252,0.06)" }}>
-                        <p className="text-[10px] leading-4" style={{ color: "rgba(255,255,255,0.62)" }}>Original AI-generated sports archetypes. Select a runner, then switch to <b style={{ color: "#7dd3fc" }}>3D</b> to orbit the live drill field.</p>
+                        <p className="text-[10px] leading-4" style={{ color: "rgba(255,255,255,0.62)" }}>Select a runner, configure the team identity, direct the camera, then export a branded 3D drill clip with performance targets.</p>
                       </div>
                       <div className="grid grid-cols-1 gap-2">
                         {RUNNER_AVATARS.map((avatar) => {
@@ -1582,6 +1637,7 @@ export default function Home() {
                           </button>;
                         })}
                       </div>
+                      <CameraPresetPicker value={cameraPreset} onChange={(preset) => { setCameraPreset(preset); setSimulatorView("three-d"); }} compact />
                       <RunnerIdentityEditor identity={runnerIdentity} onChange={handleRunnerIdentityChange} compact />
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         <button onClick={() => setSimulatorView("three-d")} className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[10px] font-black uppercase tracking-[0.08em]" style={{ background: "rgba(125,211,252,0.16)", border: "1px solid rgba(125,211,252,0.42)", color: "#7dd3fc", fontFamily: "Barlow Condensed, sans-serif" }}><Layers size={12} /> 3D field</button>
@@ -1708,6 +1764,7 @@ export default function Home() {
         runnerAvatarId={runnerAvatarId}
         runnerAvatars={RUNNER_AVATARS}
         runnerIdentity={runnerIdentity}
+        cameraPreset={cameraPreset}
         isExporting3D={isExporting3D}
         onClose={() => setMobileSheet(null)}
         onViewChange={(view) => {
@@ -1740,6 +1797,7 @@ export default function Home() {
           toast.success(`${getRunnerAvatar(avatarId).name} loaded for the drill.`);
         }}
         onRunnerIdentityChange={handleRunnerIdentityChange}
+        onCameraPresetChange={(preset) => { setCameraPreset(preset); setSimulatorView("three-d"); }}
         onExport3DClip={handleExport3DClip}
       />
       {/* Mobile bottom controls bar */}

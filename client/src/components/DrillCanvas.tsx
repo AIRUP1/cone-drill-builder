@@ -22,6 +22,7 @@ import type { LightingConfig } from "@/components/LightingControl";
 import Drill3DScene from "@/components/Drill3DScene";
 import type { RunnerAvatarId } from "@/lib/runnerAvatars";
 import type { RunnerIdentity } from "@/lib/runnerMotion";
+import type { CameraPresetId } from "@/lib/threeDCamera";
 
 interface DrillCanvasProps {
   drill: Drill | null;
@@ -38,6 +39,7 @@ interface DrillCanvasProps {
   viewMode?: "tactical" | "three-d";
   avatarId?: RunnerAvatarId;
   runnerIdentity?: RunnerIdentity;
+  cameraPreset?: CameraPresetId;
 }
 
 interface AthleteState {
@@ -118,6 +120,7 @@ export default function DrillCanvas({
   viewMode = "tactical",
   avatarId = "night-sentinel",
   runnerIdentity = { teamName: "AIR TRAINING", jerseyNumber: "01", primaryColor: "", secondaryColor: "", accentColor: "" },
+  cameraPreset = "sideline",
 }: DrillCanvasProps) {
   const animRef = useRef<number | null>(null);
   const startTimeRef = useRef<number | null>(null);
@@ -345,6 +348,7 @@ export default function DrillCanvas({
           showLabels={showLabels}
           avatarId={avatarId}
           identity={runnerIdentity}
+          cameraPreset={cameraPreset}
           landscape={landscape}
         />
       ) : <svg

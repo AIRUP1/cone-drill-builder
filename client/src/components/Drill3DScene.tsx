@@ -1,12 +1,13 @@
 import { useMemo, useRef } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Line, OrbitControls, PerspectiveCamera, Text } from "@react-three/drei";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Billboard, Line, OrbitControls, PerspectiveCamera, Text } from "@react-three/drei";
 import * as THREE from "three";
 import type { Drill, ConePosition, MovementType } from "@/lib/drillData";
 import { MOVEMENT_COLORS } from "@/lib/drillData";
 import type { LandscapeType } from "@/components/FieldLandscape";
 import { getRunnerAvatar, type RunnerAvatarId } from "@/lib/runnerAvatars";
 import { getRunnerIdentityColors, getRunnerMotionProfile, type RunnerIdentity, type RunnerMovement } from "@/lib/runnerMotion";
+import { getCameraPreset, type CameraPresetId } from "@/lib/threeDCamera";
 
 export type RunnerPosition = {
   x: number;
@@ -25,6 +26,7 @@ type Drill3DSceneProps = {
   showLabels: boolean;
   avatarId: RunnerAvatarId;
   identity: RunnerIdentity;
+  cameraPreset: CameraPresetId;
   landscape?: LandscapeType;
 };
 
@@ -63,6 +65,31 @@ function Cone({ cone, active, touched }: { cone: ConePosition; active: boolean; 
     <mesh castShadow position={[0, 0.19, 0]}><coneGeometry args={[0.16, 0.38, 24]} /><meshStandardMaterial color={glow} emissive={glow} emissiveIntensity={active ? 0.6 : 0.13} roughness={0.5} /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.011, 0]}><circleGeometry args={[active ? 0.38 : 0.24, 32]} /><meshBasicMaterial color={glow} transparent opacity={active ? 0.25 : 0.1} /></mesh>
   </group>;
+}
+
+function CameraDirector({ preset, athlete }: { preset: CameraPresetId; athlete: RunnerPosition }) {
+  const { camera } = useThree();
+  const desiredPosition = useMemo(() => new THREE.Vector3(), []);
+  const desiredTarget = useMemo(() => new THREE.Vector3(), []);
+
+  useFrame(() => {
+    if (preset === "orbit") return;
+    const [runnerX, , runnerZ] = toWorld(athlete);
+    if (preset === "overhead") {
+      desiredPosition.set(0, 12.4, 0.25);
+      desiredTarget.set(0, 0, 0);
+    } else if (preset === "follow") {
+      const angle = THREE.MathUtils.degToRad(athlete.angle);
+      desiredPosition.set(runnerX - Math.cos(angle) * 3.4, 3.05, runnerZ - Math.sin(angle) * 3.4);
+      desiredTarget.set(runnerX, 0.82, runnerZ);
+    } else {
+      desiredPosition.set(10.7, 3.55, 0.1);
+      desiredTarget.set(0, 0.34, 0);
+    }
+    camera.position.lerp(desiredPosition, 0.09);
+    camera.lookAt(desiredTarget);
+  });
+  return null;
 }
 
 function RunnerBody({ avatarId, athlete, isPlaying, movement, identity }: { avatarId: RunnerAvatarId; athlete: RunnerPosition; isPlaying: boolean; movement: RunnerMovement; identity: RunnerIdentity }) {
@@ -124,11 +151,11 @@ function RunnerBody({ avatarId, athlete, isPlaying, movement, identity }: { avat
     </group>
     <group ref={leftLeg} position={[-0.115, 0.64, 0]}><mesh castShadow position={[0, -0.33, 0]}><capsuleGeometry args={[0.085, 0.46, 6, 12]} /><meshStandardMaterial color={colors.primary} roughness={0.42} /></mesh><mesh position={[0, -0.62, 0.07]} castShadow><boxGeometry args={[0.13, 0.08, 0.3]} /><meshStandardMaterial color={colors.secondary} /></mesh></group>
     <group ref={rightLeg} position={[0.115, 0.64, 0]}><mesh castShadow position={[0, -0.33, 0]}><capsuleGeometry args={[0.085, 0.46, 6, 12]} /><meshStandardMaterial color={colors.primary} roughness={0.42} /></mesh><mesh position={[0, -0.62, 0.07]} castShadow><boxGeometry args={[0.13, 0.08, 0.3]} /><meshStandardMaterial color={colors.secondary} /></mesh></group>
-    <Text position={[0, 1.75, 0]} fontSize={0.12} color={colors.accent} outlineWidth={0.006} outlineColor="#07100d" anchorX="center" anchorY="middle">{identity.teamName || "AIR TRAINING"}</Text>
+    <Billboard position={[0, 1.75, 0]}><Text fontSize={0.12} color={colors.accent} outlineWidth={0.006} outlineColor="#07100d" anchorX="center" anchorY="middle">{identity.teamName || "AIR TRAINING"}</Text></Billboard>
   </group>;
 }
 
-function Scene({ drill, athlete, isPlaying, isComplete, showPath, avatarId, identity, landscape }: Drill3DSceneProps) {
+function Scene({ drill, athlete, isPlaying, isComplete, showPath, avatarId, identity, cameraPreset, landscape }: Drill3DSceneProps) {
   const cones = drill?.cones ?? [];
   const segmentPath = useMemo(() => drill?.path.map((segment) => {
     const from = cones.find((cone) => cone.id === segment.from);
@@ -146,6 +173,7 @@ function Scene({ drill, athlete, isPlaying, isComplete, showPath, avatarId, iden
     <spotLight position={[2.8, 8, 2.5]} angle={0.48} penumbra={0.7} intensity={2.2} color="#ffffff" castShadow />
     <pointLight position={[-4, 2.5, -2.5]} intensity={2} color={colors.accent} />
     <PerspectiveCamera makeDefault position={[0, 7.2, 8.7]} fov={46} />
+    <CameraDirector preset={cameraPreset} athlete={athlete} />
     <Field landscape={landscape} />
     {showPath && segmentPath.map((segment) => segment && <Line key={`${segment.from.id}-${segment.to.id}`} points={[toWorld(segment.from), toWorld(segment.to)]} color={MOVEMENT_COLORS[segment.movement]} transparent opacity={0.84} lineWidth={1.8} />)}
     {cones.map((cone) => {
@@ -154,18 +182,19 @@ function Scene({ drill, athlete, isPlaying, isComplete, showPath, avatarId, iden
       return <Cone key={cone.id} cone={cone} active={Boolean(active)} touched={athlete.segmentIndex > targetSegment} />;
     })}
     {drill && <RunnerBody avatarId={avatarId} athlete={athlete} isPlaying={isPlaying && !isComplete} movement={movement} identity={identity} />}
-    <OrbitControls enablePan={false} minDistance={6.5} maxDistance={13} maxPolarAngle={1.38} minPolarAngle={0.55} target={[0, 0.25, 0]} />
+    {cameraPreset === "orbit" && <OrbitControls enablePan={false} minDistance={6.5} maxDistance={13} maxPolarAngle={1.38} minPolarAngle={0.55} target={[0, 0.25, 0]} />}
   </>;
 }
 
 export default function Drill3DScene(props: Drill3DSceneProps) {
   const activeMovement = (props.drill?.path[props.athlete.segmentIndex]?.movement ?? "Ready") as RunnerMovement | "Ready";
   const motionLabel = activeMovement === "Ready" ? "Ready stance" : getRunnerMotionProfile(activeMovement).label;
+  const cameraLabel = getCameraPreset(props.cameraPreset).label;
   return <div className="absolute inset-0 overflow-hidden bg-[#07100d]" data-testid="drill-3d-scene">
     <Canvas shadows dpr={[1, 1.75]} gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}>
       <Scene {...props} />
     </Canvas>
-    <div className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-white/10 bg-black/45 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/60 backdrop-blur-sm">3D field · drag to orbit</div>
+    <div className="pointer-events-none absolute bottom-3 left-3 rounded-md border border-white/10 bg-black/45 px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-white/60 backdrop-blur-sm">{props.cameraPreset === "orbit" ? "3D field · drag to orbit" : `3D field · ${cameraLabel} camera`}</div>
     <div className="pointer-events-none absolute right-3 top-3 rounded-md border px-2.5 py-1.5 text-[10px] font-black uppercase tracking-[0.1em] backdrop-blur-sm" style={{ borderColor: `${getRunnerIdentityColors(props.identity, getRunnerAvatar(props.avatarId)).accent}55`, color: getRunnerIdentityColors(props.identity, getRunnerAvatar(props.avatarId)).accent, background: "rgba(0,0,0,0.38)" }}>{motionLabel}</div>
   </div>;
 }

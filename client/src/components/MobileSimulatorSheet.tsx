@@ -8,6 +8,8 @@ import type { SavedDrillSetup } from "@/hooks/useSavedDrillSetups";
 import type { RunnerAvatar, RunnerAvatarId } from "@/lib/runnerAvatars";
 import type { RunnerIdentity } from "@/lib/runnerMotion";
 import RunnerIdentityEditor from "@/components/RunnerIdentityEditor";
+import type { CameraPresetId } from "@/lib/threeDCamera";
+import CameraPresetPicker from "@/components/CameraPresetPicker";
 
 export type MobileSheetKind = "drills" | "tools" | "saved";
 
@@ -34,6 +36,7 @@ interface MobileSimulatorSheetProps {
   runnerAvatarId: RunnerAvatarId;
   runnerAvatars: RunnerAvatar[];
   runnerIdentity: RunnerIdentity;
+  cameraPreset: CameraPresetId;
   isExporting3D: boolean;
   savedSetups: SavedDrillSetup[];
   onClose: () => void;
@@ -55,6 +58,7 @@ interface MobileSimulatorSheetProps {
   onSimulatorViewChange: (view: "tactical" | "three-d") => void;
   onRunnerAvatarChange: (avatarId: RunnerAvatarId) => void;
   onRunnerIdentityChange: (identity: RunnerIdentity) => void;
+  onCameraPresetChange: (preset: CameraPresetId) => void;
   onExport3DClip: () => void;
 }
 
@@ -94,6 +98,7 @@ export default function MobileSimulatorSheet({
   runnerAvatarId,
   runnerAvatars,
   runnerIdentity,
+  cameraPreset,
   isExporting3D,
   savedSetups,
   onClose,
@@ -115,6 +120,7 @@ export default function MobileSimulatorSheet({
   onSimulatorViewChange,
   onRunnerAvatarChange,
   onRunnerIdentityChange,
+  onCameraPresetChange,
   onExport3DClip,
 }: MobileSimulatorSheetProps) {
   const isOpen = activeSheet !== null;
@@ -232,6 +238,7 @@ export default function MobileSimulatorSheet({
                   <div className="grid grid-cols-2 gap-2"><button onClick={() => onSimulatorViewChange("tactical")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "tactical" ? "rgba(170,255,0,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "tactical" ? "rgba(170,255,0,0.4)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "tactical" ? "#AAFF00" : "rgba(255,255,255,0.5)" }}>2D Tactical</button><button onClick={() => onSimulatorViewChange("three-d")} className="h-10 rounded-xl text-xs font-black" style={{ background: simulatorView === "three-d" ? "rgba(125,211,252,0.14)" : "rgba(255,255,255,0.04)", border: `1px solid ${simulatorView === "three-d" ? "rgba(125,211,252,0.45)" : "rgba(255,255,255,0.08)"}`, color: simulatorView === "three-d" ? "#7dd3fc" : "rgba(255,255,255,0.5)" }}>3D Field</button></div>
                   <div className="mt-3 flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: "none" }}>{runnerAvatars.map((avatar) => { const active = avatar.id === runnerAvatarId; return <button key={avatar.id} onClick={() => onRunnerAvatarChange(avatar.id)} className="w-[72px] flex-shrink-0 overflow-hidden rounded-xl border text-left" style={{ borderColor: active ? `${avatar.accent}85` : "rgba(255,255,255,0.1)", background: active ? `${avatar.accent}15` : "rgba(255,255,255,0.035)" }}><div className="h-16 overflow-hidden" style={{ background: avatar.secondary }}>{avatar.imageUrl ? <img src={avatar.imageUrl} alt="" className="h-full w-full object-cover object-top" /> : <span className="flex h-full items-center justify-center text-xl">🏃</span>}</div><span className="block truncate px-1.5 py-1 text-[9px] font-black uppercase" style={{ color: active ? avatar.accent : "rgba(255,255,255,0.55)", fontFamily: "Barlow Condensed, sans-serif" }}>{avatar.name.split(" ")[0]}</span></button>; })}</div>
                   {simulatorView === "three-d" && <p className="mt-2 flex items-center gap-1.5 text-[10px] leading-4 text-white/45"><Sparkles size={12} style={{ color: "#7dd3fc" }} />Drag the 3D field to orbit. Switch to tactical view to place equipment.</p>}
+                  <CameraPresetPicker value={cameraPreset} onChange={onCameraPresetChange} compact />
                   <RunnerIdentityEditor identity={runnerIdentity} onChange={onRunnerIdentityChange} compact />
                   <button onClick={onExport3DClip} disabled={isExporting3D} className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.08em] disabled:opacity-45" style={{ background: "rgba(170,255,0,0.11)", border: "1px solid rgba(170,255,0,0.32)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={13} />{isExporting3D ? "Recording 3D clip" : "Export 3D clip"}</button>
                 </div>
