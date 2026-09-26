@@ -16,7 +16,7 @@ import {
   Play, Pause, RotateCcw, Eye, EyeOff, Tag, Zap,
   Layers, X, Search, Gauge, BookOpen, Hammer,
   SkipForward, SkipBack, ListVideo, ChevronRight, ChevronDown, Menu,
-  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Download, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin, Users, UserRound
+  Dumbbell, TrendingUp, Copy, Check, Video, Film, FolderOpen, Camera, Download, Sparkles, GraduationCap, ShieldCheck, Droplets, Bone, Timer, ShoppingBag, CreditCard, MapPin, Trophy, Users, UserRound
 } from "lucide-react";
 import DrillCanvas from "@/components/DrillCanvas";
 import DrillCard from "@/components/DrillCard";
@@ -42,6 +42,7 @@ import { encodeShareState, decodeShareState, hasShareParams, clearShareParams } 
 import { toast } from "sonner";
 import { useLocation } from "wouter";
 import { trpc } from "@/lib/trpc";
+import { useAuth } from "@/_core/hooks/useAuth";
 import NotificationBell from "@/components/NotificationBell";
 import MobileRotationBanner from "@/components/MobileRotationBanner";
 import MobileSimulatorControls from "@/components/MobileSimulatorControls";
@@ -53,7 +54,7 @@ import { estimateClipDurationMs, loadRunnerIdentity, saveRunnerIdentity, type Ru
 import RunnerIdentityEditor from "@/components/RunnerIdentityEditor";
 import CameraPresetPicker from "@/components/CameraPresetPicker";
 import { CAMERA_PRESETS, DEFAULT_CAMERA_PRESET, getCameraPreset, type CameraPresetId } from "@/lib/threeDCamera";
-import { createDrillExportTimeline, drawExportDrillFrame, drawExportIntro, drawExportOutro, getExportPhase, EXPORT_HEIGHT, EXPORT_WIDTH } from "@/lib/drillVideoExport";
+import { CLIP_EXPORT_FORMATS, createDrillExportTimeline, drawExportDrillFrame, drawExportIntro, drawExportOutro, getExportDimensions, getExportPhase, type ClipExportFormat } from "@/lib/drillVideoExport";
 
 const FIELD_BG =
   "https://d2xsxph8kpxj0f.cloudfront.net/310519663116715947/nDQiFc9fUrGKfyLq34ndJp/field-bg-b3aan3agvsxKxMDMEwktvy.webp";
@@ -66,6 +67,7 @@ const AUTO_PLAY_DELAY = 1800;
 
 export default function Home() {
   const [, navigate] = useLocation();
+  const { isAuthenticated } = useAuth();
   const device = useDeviceOrientation();
   const [appMode, setAppMode] = useState<AppMode>("library");
 
@@ -95,6 +97,7 @@ export default function Home() {
     return CAMERA_PRESETS.some((preset) => preset.id === value) ? value as CameraPresetId : DEFAULT_CAMERA_PRESET;
   });
   const [isExporting3D, setIsExporting3D] = useState(false);
+  const [clipExportFormat, setClipExportFormat] = useState<ClipExportFormat>("landscape");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileSheet, setMobileSheet] = useState<MobileSheetKind | null>(() => {
     const requestedSheet = new URLSearchParams(window.location.search).get("mobile");
@@ -298,6 +301,8 @@ export default function Home() {
     saveRunnerIdentity(identity);
   }, []);
 
+  const saveClipMutation = trpc.sportsDesk.saveClip.useMutation();
+
   const handleExport3DClip = async () => {
     if (!selectedDrill || isExporting3D) return;
     if (!("MediaRecorder" in window)) {
@@ -321,8 +326,9 @@ export default function Home() {
 
     try {
       const exportCanvas = document.createElement("canvas");
-      exportCanvas.width = EXPORT_WIDTH;
-      exportCanvas.height = EXPORT_HEIGHT;
+      const exportDimensions = getExportDimensions(clipExportFormat);
+      exportCanvas.width = exportDimensions.width;
+      exportCanvas.height = exportDimensions.height;
       const exportContext = exportCanvas.getContext("2d");
       if (!exportContext || typeof exportCanvas.captureStream !== "function") {
         setIsExporting3D(false);
@@ -342,6 +348,7 @@ export default function Home() {
         identity: runnerIdentity,
         accent: runnerIdentity.accentColor || getRunnerAvatar(runnerAvatarId).accent,
         cameraLabel: getCameraPreset(cameraPreset).label,
+        format: clipExportFormat,
       };
       let animationFrame = 0;
       let startedAt = 0;
@@ -356,7 +363,7 @@ export default function Home() {
         setIsExporting3D(false);
         toast.error("The 3D clip could not be exported. Please try again.");
       };
-      recorder.onstop = () => {
+      recorder.onstop = async () => {
         window.cancelAnimationFrame(animationFrame);
         stream.getTracks().forEach((track) => track.stop());
         if (chunks.length === 0) {
@@ -370,14 +377,40 @@ export default function Home() {
         const link = document.createElement("a");
         const slug = selectedDrill.shortName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
         link.href = url;
-        link.download = `cone-drill-3d-${slug || "clip"}-branded.webm`;
+        const formatSuffix = clipExportFormat === "portrait" ? "reel-9x16" : "landscape-16x9";
+        link.download = `cone-drill-3d-${slug || "clip"}-${formatSuffix}.webm`;
         document.body.appendChild(link);
         link.click();
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 4_000);
+        if (isAuthenticated) {
+          try {
+            const reader = new FileReader();
+            const base64 = await new Promise<string>((resolve, reject) => {
+              reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
+              reader.onerror = () => reject(reader.error);
+              reader.readAsDataURL(clip);
+            });
+            await saveClipMutation.mutateAsync({
+              title: `${selectedDrill.shortName} · ${clipExportFormat === "portrait" ? "9:16 Reel" : "16:9 Film"}`,
+              drillName: selectedDrill.name,
+              sport: selectedDrill.sports[0] ?? "Football",
+              fileBase64: base64,
+              aspectRatio: clipExportFormat,
+              cameraPreset,
+              teamName: runnerIdentity.teamName || undefined,
+              jerseyNumber: runnerIdentity.jerseyNumber || undefined,
+              durationSeconds: Math.ceil(timeline.totalMs / 1000),
+            });
+            toast.success("Branded 3D clip downloaded and saved to your private Clip Gallery.");
+          } catch {
+            toast.success("Branded 3D clip downloaded. Gallery save was unavailable.");
+          }
+        } else {
+          toast.success("Branded 3D clip downloaded. Sign in to save it in your Clip Gallery.");
+        }
         setIsPlaying(false);
         setIsExporting3D(false);
-        toast.success("Branded 3D drill clip downloaded — ready to share.");
       };
 
       recorder.start(250);
@@ -405,7 +438,7 @@ export default function Home() {
         }
       };
       animationFrame = window.requestAnimationFrame(renderExportFrame);
-      toast.message(`Recording ${Math.round(timeline.totalMs / 1000)}s branded 3D drill clip…`);
+      toast.message(`Recording ${Math.round(timeline.totalMs / 1000)}s ${clipExportFormat === "portrait" ? "9:16 Reel" : "16:9 film"} clip…`);
     } catch {
       setIsPlaying(false);
       setIsExporting3D(false);
@@ -946,7 +979,9 @@ export default function Home() {
                     { label: "Timer", icon: <Timer size={13} />, path: "/performance", color: "#fbbf24" },
                     { label: "Assessment", icon: <Gauge size={13} />, path: "/assessment", color: "#aaff00" },
                     { label: "Team Performance", icon: <Users size={13} />, path: "/team-performance", color: "#a78bfa" },
+                    { label: "Clip Gallery", icon: <Film size={13} />, path: "/clip-gallery", color: "#aaff00" },
                     { label: "Video AI", icon: <Video size={13} />, path: "/video-analysis", color: "#fb923c" },
+                    { label: "Sports Desk", icon: <Trophy size={13} />, path: "/sports-desk", color: "#7dd3fc" },
                     { label: "Hudl Import", icon: <Film size={13} />, path: "/hudl", color: "#fb923c" },
                     { label: "Videos", icon: <Video size={13} />, path: "/video-links", color: "#60a5fa" },
                   ] as { label: string; icon: React.ReactNode; path: string; color: string }[]).map((item) => (
@@ -1639,9 +1674,13 @@ export default function Home() {
                       </div>
                       <CameraPresetPicker value={cameraPreset} onChange={(preset) => { setCameraPreset(preset); setSimulatorView("three-d"); }} compact />
                       <RunnerIdentityEditor identity={runnerIdentity} onChange={handleRunnerIdentityChange} compact />
+                      <div className="mt-3 rounded-lg border p-2" style={{ borderColor: "rgba(249,115,22,0.26)", background: "rgba(249,115,22,0.055)" }}>
+                        <div className="mb-2 flex items-center justify-between gap-2"><span className="text-[10px] font-black uppercase tracking-[0.1em]" style={{ color: "rgba(255,255,255,0.68)", fontFamily: "Barlow Condensed, sans-serif" }}>Export format</span><span className="text-[9px] font-bold" style={{ color: "#fb923c" }}>{clipExportFormat === "portrait" ? "TIKTOK + REELS" : "TEAM FILM"}</span></div>
+                        <div className="grid grid-cols-2 gap-1.5">{CLIP_EXPORT_FORMATS.map((format) => <button key={format.id} onClick={() => setClipExportFormat(format.id)} className="rounded-md px-1.5 py-2 text-left transition-all" style={{ background: clipExportFormat === format.id ? "rgba(249,115,22,0.16)" : "rgba(255,255,255,0.035)", border: `1px solid ${clipExportFormat === format.id ? "rgba(249,115,22,0.5)" : "rgba(255,255,255,0.09)"}`, color: clipExportFormat === format.id ? "#fdba74" : "rgba(255,255,255,0.52)" }}><span className="block text-[10px] font-black uppercase">{format.label} <span className="opacity-70">{format.aspect}</span></span><span className="mt-0.5 block text-[8px] leading-3 opacity-70">{format.socialLabel}</span></button>)}</div>
+                      </div>
                       <div className="mt-3 grid grid-cols-2 gap-2">
                         <button onClick={() => setSimulatorView("three-d")} className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[10px] font-black uppercase tracking-[0.08em]" style={{ background: "rgba(125,211,252,0.16)", border: "1px solid rgba(125,211,252,0.42)", color: "#7dd3fc", fontFamily: "Barlow Condensed, sans-serif" }}><Layers size={12} /> 3D field</button>
-                        <button onClick={handleExport3DClip} disabled={!selectedDrill || isExporting3D} className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[10px] font-black uppercase tracking-[0.08em] disabled:cursor-not-allowed disabled:opacity-45" style={{ background: "rgba(170,255,0,0.12)", border: "1px solid rgba(170,255,0,0.35)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={12} /> {isExporting3D ? "Recording" : "Export clip"}</button>
+                        <button onClick={handleExport3DClip} disabled={!selectedDrill || isExporting3D} className="flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[10px] font-black uppercase tracking-[0.08em] disabled:cursor-not-allowed disabled:opacity-45" style={{ background: "rgba(170,255,0,0.12)", border: "1px solid rgba(170,255,0,0.35)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={12} /> {isExporting3D ? "Recording" : `Export ${clipExportFormat === "portrait" ? "Reel" : "Film"}`}</button>
                       </div>
                     </div>
                   )}
@@ -1765,6 +1804,7 @@ export default function Home() {
         runnerAvatars={RUNNER_AVATARS}
         runnerIdentity={runnerIdentity}
         cameraPreset={cameraPreset}
+        clipExportFormat={clipExportFormat}
         isExporting3D={isExporting3D}
         onClose={() => setMobileSheet(null)}
         onViewChange={(view) => {
@@ -1798,6 +1838,7 @@ export default function Home() {
         }}
         onRunnerIdentityChange={handleRunnerIdentityChange}
         onCameraPresetChange={(preset) => { setCameraPreset(preset); setSimulatorView("three-d"); }}
+        onClipExportFormatChange={setClipExportFormat}
         onExport3DClip={handleExport3DClip}
       />
       {/* Mobile bottom controls bar */}

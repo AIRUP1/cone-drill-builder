@@ -35,6 +35,8 @@ import UserActivityLog from "@/pages/UserActivityLog";
 import PaymentMethods from "@/pages/PaymentMethods";
 import CampLocations from "@/pages/CampLocations";
 import DrillGuide from "@/pages/DrillGuide";
+import SportsDesk from "@/pages/SportsDesk";
+import ClipGallery from "@/pages/ClipGallery";
 
 function Router() {
   return (
@@ -70,6 +72,8 @@ function Router() {
       <Route path={"/payment-methods"} component={PaymentMethods} />
       <Route path={"/camps"} component={CampLocations} />
       <Route path={"/drill-guide"} component={DrillGuide} />
+      <Route path={"/sports-desk"} component={SportsDesk} />
+      <Route path={"/clip-gallery"} component={ClipGallery} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

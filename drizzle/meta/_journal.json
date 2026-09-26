@@ -141,6 +141,13 @@
       "when": 1789786221103,
       "tag": "0019_assessment_intelligence",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "5",
+      "when": 1790459903581,
+      "tag": "0020_sports_desk_clips",
+      "breakpoints": true
     }
   ]
 }

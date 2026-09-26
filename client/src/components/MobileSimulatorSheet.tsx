@@ -10,6 +10,7 @@ import type { RunnerIdentity } from "@/lib/runnerMotion";
 import RunnerIdentityEditor from "@/components/RunnerIdentityEditor";
 import type { CameraPresetId } from "@/lib/threeDCamera";
 import CameraPresetPicker from "@/components/CameraPresetPicker";
+import { CLIP_EXPORT_FORMATS, type ClipExportFormat } from "@/lib/drillVideoExport";
 
 export type MobileSheetKind = "drills" | "tools" | "saved";
 
@@ -37,6 +38,7 @@ interface MobileSimulatorSheetProps {
   runnerAvatars: RunnerAvatar[];
   runnerIdentity: RunnerIdentity;
   cameraPreset: CameraPresetId;
+  clipExportFormat: ClipExportFormat;
   isExporting3D: boolean;
   savedSetups: SavedDrillSetup[];
   onClose: () => void;
@@ -59,6 +61,7 @@ interface MobileSimulatorSheetProps {
   onRunnerAvatarChange: (avatarId: RunnerAvatarId) => void;
   onRunnerIdentityChange: (identity: RunnerIdentity) => void;
   onCameraPresetChange: (preset: CameraPresetId) => void;
+  onClipExportFormatChange: (format: ClipExportFormat) => void;
   onExport3DClip: () => void;
 }
 
@@ -99,6 +102,7 @@ export default function MobileSimulatorSheet({
   runnerAvatars,
   runnerIdentity,
   cameraPreset,
+  clipExportFormat,
   isExporting3D,
   savedSetups,
   onClose,
@@ -121,6 +125,7 @@ export default function MobileSimulatorSheet({
   onRunnerAvatarChange,
   onRunnerIdentityChange,
   onCameraPresetChange,
+  onClipExportFormatChange,
   onExport3DClip,
 }: MobileSimulatorSheetProps) {
   const isOpen = activeSheet !== null;
@@ -240,7 +245,11 @@ export default function MobileSimulatorSheet({
                   {simulatorView === "three-d" && <p className="mt-2 flex items-center gap-1.5 text-[10px] leading-4 text-white/45"><Sparkles size={12} style={{ color: "#7dd3fc" }} />Drag the 3D field to orbit. Switch to tactical view to place equipment.</p>}
                   <CameraPresetPicker value={cameraPreset} onChange={onCameraPresetChange} compact />
                   <RunnerIdentityEditor identity={runnerIdentity} onChange={onRunnerIdentityChange} compact />
-                  <button onClick={onExport3DClip} disabled={isExporting3D} className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.08em] disabled:opacity-45" style={{ background: "rgba(170,255,0,0.11)", border: "1px solid rgba(170,255,0,0.32)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={13} />{isExporting3D ? "Recording 3D clip" : "Export 3D clip"}</button>
+                  <div className="mt-3 rounded-xl p-2.5" style={{ background: "rgba(249,115,22,0.055)", border: "1px solid rgba(249,115,22,0.22)" }}>
+                    <div className="mb-2 flex items-center justify-between"><span className="text-[10px] font-black uppercase tracking-[0.08em] text-white/65" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>Export format</span><span className="text-[9px] font-bold" style={{ color: "#fb923c" }}>{clipExportFormat === "portrait" ? "9:16 REEL" : "16:9 FILM"}</span></div>
+                    <div className="grid grid-cols-2 gap-2">{CLIP_EXPORT_FORMATS.map((format) => <button key={format.id} onClick={() => onClipExportFormatChange(format.id)} className="rounded-lg px-2 py-2 text-left" style={{ background: clipExportFormat === format.id ? "rgba(249,115,22,0.16)" : "rgba(255,255,255,0.04)", border: `1px solid ${clipExportFormat === format.id ? "rgba(249,115,22,0.48)" : "rgba(255,255,255,0.08)"}`, color: clipExportFormat === format.id ? "#fdba74" : "rgba(255,255,255,0.55)" }}><span className="block text-[10px] font-black uppercase">{format.label} {format.aspect}</span><span className="mt-0.5 block text-[8px] leading-3 opacity-70">{format.socialLabel}</span></button>)}</div>
+                  </div>
+                  <button onClick={onExport3DClip} disabled={isExporting3D} className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl text-[10px] font-black uppercase tracking-[0.08em] disabled:opacity-45" style={{ background: "rgba(170,255,0,0.11)", border: "1px solid rgba(170,255,0,0.32)", color: "#AAFF00", fontFamily: "Barlow Condensed, sans-serif" }}><Download size={13} />{isExporting3D ? "Recording 3D clip" : `Export ${clipExportFormat === "portrait" ? "9:16 Reel" : "16:9 film"}`}</button>
                 </div>
 
                 <div className="mt-4 rounded-2xl p-3" style={{ background: "rgba(255,255,255,0.035)", border: "1px solid rgba(255,255,255,0.08)" }}>

@@ -647,6 +647,74 @@ export const videoAnalyses = mysqlTable("video_analyses", {
 export type VideoAnalysis = typeof videoAnalyses.$inferSelect;
 export type InsertVideoAnalysis = typeof videoAnalyses.$inferInsert;
 
+// ─── SPORTS DESK & SHARED CLIPS ─────────────────────────────────────────────
+
+/** A saved, on-demand Sports Desk edition. Live headlines are fetched from public feeds; this table preserves user-saved editions. */
+export const sportsNewsletterIssues = mysqlTable("sports_newsletter_issues", {
+  id: int("id").autoincrement().primaryKey(),
+  ownerOpenId: varchar("ownerOpenId", { length: 64 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  /** Serialized high school, college, professional, and Texas Spotlight story blocks. */
+  editionJson: text("editionJson").notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+export type SportsNewsletterIssue = typeof sportsNewsletterIssues.$inferSelect;
+export type InsertSportsNewsletterIssue = typeof sportsNewsletterIssues.$inferInsert;
+
+/** An exported 3D drill clip owned by the athlete who created it. The video bytes live in project storage. */
+export const drillClips = mysqlTable("drill_clips", {
+  id: int("id").autoincrement().primaryKey(),
+  ownerOpenId: varchar("ownerOpenId", { length: 64 }).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  drillName: varchar("drillName", { length: 128 }).notNull(),
+  sport: varchar("sport", { length: 64 }).notNull().default("Football"),
+  videoS3Key: varchar("videoS3Key", { length: 512 }).notNull(),
+  videoUrl: text("videoUrl").notNull(),
+  /** landscape | portrait */
+  aspectRatio: varchar("aspectRatio", { length: 16 }).notNull().default("landscape"),
+  cameraPreset: varchar("cameraPreset", { length: 32 }),
+  teamName: varchar("teamName", { length: 128 }),
+  jerseyNumber: varchar("jerseyNumber", { length: 8 }),
+  durationSeconds: int("durationSeconds"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type DrillClip = typeof drillClips.$inferSelect;
+export type InsertDrillClip = typeof drillClips.$inferInsert;
+
+/** Explicit team-specific grant. A clip stays private unless its owner creates one of these rows. */
+export const drillClipShares = mysqlTable("drill_clip_shares", {
+  id: int("id").autoincrement().primaryKey(),
+  clipId: int("clipId").notNull(),
+  teamId: int("teamId").notNull(),
+  /** view: roster can watch; comment: team coaches can also provide feedback. */
+  permission: mysqlEnum("permission", ["view", "comment"]).notNull().default("view"),
+  sharedByOpenId: varchar("sharedByOpenId", { length: 64 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => [
+  uniqueIndex("drill_clip_team_share_unique").on(table.clipId, table.teamId),
+  index("drill_clip_shares_team_idx").on(table.teamId),
+]);
+export type DrillClipShare = typeof drillClipShares.$inferSelect;
+export type InsertDrillClipShare = typeof drillClipShares.$inferInsert;
+
+/** Coach-only feedback connected to a clip and the team context through which it was shared. */
+export const drillClipFeedback = mysqlTable("drill_clip_feedback", {
+  id: int("id").autoincrement().primaryKey(),
+  clipId: int("clipId").notNull(),
+  teamId: int("teamId").notNull(),
+  coachOpenId: varchar("coachOpenId", { length: 64 }).notNull(),
+  message: text("message").notNull(),
+  focusArea: varchar("focusArea", { length: 64 }),
+  timestampSeconds: int("timestampSeconds"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+}, (table) => [
+  index("drill_clip_feedback_clip_idx").on(table.clipId),
+  index("drill_clip_feedback_team_idx").on(table.teamId),
+]);
+export type DrillClipFeedback = typeof drillClipFeedback.$inferSelect;
+export type InsertDrillClipFeedback = typeof drillClipFeedback.$inferInsert;
+
 // ─── SHOE STORE ───────────────────────────────────────────────────────────────
 /**
  * Product catalog for the shoe store.

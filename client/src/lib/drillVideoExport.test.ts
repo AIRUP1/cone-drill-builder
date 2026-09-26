@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { DRILLS } from "@/lib/drillData";
 import {
   createDrillExportTimeline,
+  getExportDimensions,
+  getExportFormatLabel,
   getExportPhase,
   getPerformanceMetrics,
 } from "./drillVideoExport";
@@ -28,6 +30,14 @@ describe("branded drill video timeline", () => {
       { label: "Direction changes", value: `${drill.metrics.directionChanges}` },
       { label: "Cones", value: `${drill.metrics.coneCount}` },
     ]);
+  });
+});
+
+describe("social-ready export formats", () => {
+  it("keeps landscape film and adds a native vertical Reel format", () => {
+    expect(getExportDimensions("landscape")).toEqual({ width: 1280, height: 720 });
+    expect(getExportDimensions("portrait")).toEqual({ width: 720, height: 1280 });
+    expect(getExportFormatLabel("portrait")).toBe("TikTok / Instagram Reels");
   });
 });
 
