@@ -736,6 +736,7 @@ export default function LandingPage() {
         </div>
         <div className="flex items-center gap-4">
           <button onClick={() => navigate("/simulator")} className="hover:text-white transition-colors">Simulator</button>
+          <button onClick={() => navigate("/platform-blueprint")} className="hidden hover:text-white transition-colors sm:inline">Blueprint</button>
           <button onClick={() => navigate("/pricing")} className="hover:text-white transition-colors">Pricing</button>
         </div>
       </footer>

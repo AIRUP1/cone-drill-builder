@@ -37,6 +37,7 @@ import CampLocations from "@/pages/CampLocations";
 import DrillGuide from "@/pages/DrillGuide";
 import SportsDesk from "@/pages/SportsDesk";
 import ClipGallery from "@/pages/ClipGallery";
+import PlatformArchitecture from "@/pages/PlatformArchitecture";
 
 function Router() {
   return (
@@ -74,6 +75,7 @@ function Router() {
       <Route path={"/drill-guide"} component={DrillGuide} />
       <Route path={"/sports-desk"} component={SportsDesk} />
       <Route path={"/clip-gallery"} component={ClipGallery} />
+      <Route path={"/platform-blueprint"} component={PlatformArchitecture} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
