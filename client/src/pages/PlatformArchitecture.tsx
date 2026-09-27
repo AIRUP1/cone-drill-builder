@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -8,6 +8,7 @@ import {
   BarChart3,
   Boxes,
   CheckCircle2,
+  Camera,
   ChevronRight,
   Database,
   Eye,
@@ -19,9 +20,11 @@ import {
   ShieldCheck,
   Sparkles,
   Target,
+  UserRound,
   Workflow,
   Zap,
 } from "lucide-react";
+import BlueprintExportControls from "@/components/BlueprintExportControls";
 import {
   getArchitectureStep,
   getBuildCompletionLabel,
@@ -39,10 +42,15 @@ function StageNumber({ value }: { value: number }) {
 
 export default function PlatformArchitecture() {
   const [selectedStage, setSelectedStage] = useState(1);
+  const [hoveredStage, setHoveredStage] = useState<number | null>(null);
   const [focusMode, setFocusMode] = useState<"flow" | "foundation" | "analytics">("flow");
+  const blueprintRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const selected = getArchitectureStep(selectedStage);
   const selectedIndex = PLATFORM_ARCHITECTURE_STEPS.findIndex((stage) => stage.id === selectedStage);
+  const cameraTarget = hoveredStage ?? selectedStage;
+  const cameraIndex = PLATFORM_ARCHITECTURE_STEPS.findIndex((stage) => stage.id === cameraTarget);
+  const cameraOrigin = `${((cameraIndex + 0.5) / PLATFORM_ARCHITECTURE_STEPS.length) * 100}% 50%`;
   const StageIcon = STAGE_ICONS[selectedIndex] ?? Target;
   const progressLabel = useMemo(() => getBuildCompletionLabel(PLATFORM_ARCHITECTURE_STEPS.length), []);
 
@@ -65,11 +73,13 @@ export default function PlatformArchitecture() {
           <Link href="/simulator" className="flex h-10 items-center gap-1.5 rounded-xl px-2 text-sm text-white/50 transition hover:bg-white/[0.05] hover:text-white"><ArrowLeft size={16} /> <span className="hidden sm:inline">Simulator</span></Link>
           <div className="h-6 w-px bg-white/[0.10]" />
           <div className="min-w-0 flex flex-1 items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#aaff00]/40 bg-[#aaff00]/10 text-[#aaff00]"><Boxes size={16} /></span><div className="min-w-0"><p className="truncate text-sm font-black uppercase tracking-[0.12em]" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>Platform Blueprint</p><p className="hidden text-[10px] font-bold uppercase tracking-[0.13em] text-white/35 sm:block">Cone Drill Builder · 7-stage operating system</p></div></div>
-          <div className="hidden items-center gap-2 rounded-xl border border-[#aaff00]/20 bg-[#aaff00]/[0.045] px-3 py-2 text-[10px] font-black uppercase tracking-[0.1em] text-[#aaff00] md:flex"><CheckCircle2 size={13} /> {progressLabel}</div>
+          <div className="hidden items-center gap-2 rounded-xl border border-[#aaff00]/20 bg-[#aaff00]/[0.045] px-3 py-2 text-[10px] font-black uppercase tracking-[0.1em] text-[#aaff00] xl:flex"><CheckCircle2 size={13} /> {progressLabel}</div>
+          <BlueprintExportControls targetRef={blueprintRef} />
           <a href="#analytics-loop" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] px-3 text-[11px] font-black uppercase tracking-[0.08em] text-cyan-100 transition hover:border-cyan-300/55 hover:bg-cyan-300/[0.12]"><BarChart3 size={14} /><span className="hidden sm:inline">Feedback loop</span></a>
         </div>
       </header>
 
+      <div ref={blueprintRef} className="relative overflow-hidden bg-[#050907]">
       <section className="relative mx-auto max-w-[1520px] px-4 pb-10 pt-10 sm:px-6 sm:pt-14 lg:px-8">
         <div className="grid items-end gap-8 xl:grid-cols-[1fr_auto]">
           <div>
@@ -90,19 +100,27 @@ export default function PlatformArchitecture() {
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#aaff00]">01 — 07 · Platform build runway</p><p className="mt-1 text-sm text-white/44">Choose any stage to inspect the outcome it produces and the systems it unlocks.</p></div><span className="rounded-full border border-white/[0.10] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.11em] text-white/45">Interactive blueprint</span></div>
 
-              <div className="relative mt-6 pb-4 pt-2">
+              <div className="relative mt-6 pb-4 pt-2" style={{ perspective: "1400px" }}>
                 <div className="pointer-events-none absolute left-6 right-6 top-[69px] hidden h-px bg-gradient-to-r from-[#aaff00]/25 via-cyan-300/30 to-white/20 lg:block" />
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-7">
+                <motion.div
+                  animate={reduceMotion ? undefined : { scale: 1.018, rotateX: -1.4, y: -2 }}
+                  transition={{ type: "spring", stiffness: 170, damping: 24, mass: 0.7 }}
+                  className="grid gap-3 sm:grid-cols-2 lg:grid-cols-7"
+                  style={{ transformOrigin: cameraOrigin, transformStyle: "preserve-3d" }}
+                >
                   {PLATFORM_ARCHITECTURE_STEPS.map((stage, index) => {
                     const Icon = STAGE_ICONS[index] ?? Target;
                     const isActive = selectedStage === stage.id;
-                    return <motion.button key={stage.id} onClick={() => setSelectedStage(stage.id)} whileHover={reduceMotion ? undefined : { y: -6, rotateX: 2 }} whileTap={{ scale: 0.98 }} className="group relative min-h-[192px] overflow-hidden rounded-2xl border p-4 text-left transition-all focus:outline-none focus:ring-2 focus:ring-[#aaff00]/70 sm:min-h-[178px] lg:min-h-[232px]" style={{ borderColor: isActive ? stage.color : "rgba(255,255,255,0.11)", background: isActive ? `linear-gradient(145deg, ${stage.accent}, rgba(5,9,7,0.92) 72%)` : "linear-gradient(145deg, rgba(255,255,255,0.035), rgba(5,9,7,0.65))", boxShadow: isActive ? `0 18px 38px ${stage.color}1c, inset 0 1px 0 ${stage.color}35` : "inset 0 1px 0 rgba(255,255,255,0.04)" }}>
+                    const isCameraTarget = cameraTarget === stage.id;
+                    return <motion.button key={stage.id} onClick={() => setSelectedStage(stage.id)} onMouseEnter={() => setHoveredStage(stage.id)} onMouseLeave={() => setHoveredStage(null)} onFocus={() => setHoveredStage(stage.id)} onBlur={() => setHoveredStage(null)} aria-pressed={isActive} whileHover={reduceMotion ? undefined : { y: -10, rotateX: 6, scale: 1.035 }} whileTap={{ scale: 0.98 }} animate={reduceMotion ? undefined : { z: isCameraTarget ? 48 : 0, y: isCameraTarget ? -4 : 0 }} transition={{ type: "spring", stiffness: 250, damping: 20 }} className="group relative min-h-[192px] overflow-hidden rounded-2xl border p-4 text-left transition-all focus:outline-none focus:ring-2 focus:ring-[#aaff00]/70 sm:min-h-[178px] lg:min-h-[232px]" style={{ transformStyle: "preserve-3d", borderColor: isCameraTarget ? stage.color : "rgba(255,255,255,0.11)", background: isActive ? `linear-gradient(145deg, ${stage.accent}, rgba(5,9,7,0.92) 72%)` : "linear-gradient(145deg, rgba(255,255,255,0.035), rgba(5,9,7,0.65))", boxShadow: isCameraTarget ? `0 24px 50px ${stage.color}28, 0 0 0 1px ${stage.color}38, inset 0 1px 0 ${stage.color}45` : "inset 0 1px 0 rgba(255,255,255,0.04)" }}>
                       <div className="absolute -right-7 -top-8 h-24 w-24 rounded-full blur-2xl transition-opacity" style={{ background: stage.color, opacity: isActive ? 0.24 : 0.04 }} />
+                      <motion.div initial={false} animate={{ opacity: isCameraTarget ? 1 : 0, scale: isCameraTarget ? 1 : 0.94 }} className="pointer-events-none absolute inset-0 rounded-2xl" style={{ border: `1px solid ${stage.color}`, boxShadow: `inset 0 0 34px ${stage.color}16` }} />
                       <div className="relative flex h-full flex-col"><div className="flex items-center justify-between"><span className="flex h-9 w-9 items-center justify-center rounded-xl border" style={{ borderColor: `${stage.color}70`, background: `${stage.color}16`, color: stage.color }}><Icon size={17} /></span><StageNumber value={stage.id} /></div><div className="mt-auto pt-5"><p className="text-[9px] font-black uppercase tracking-[0.13em]" style={{ color: isActive ? stage.color : "rgba(255,255,255,0.40)" }}>{stage.phase}</p><h2 className="mt-1.5 text-xl font-black uppercase leading-[0.88] text-white sm:text-2xl" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>{stage.shortTitle}</h2><p className="mt-2 hidden text-[11px] leading-4 text-white/48 lg:block">{stage.lens}</p></div></div>
                       {index < PLATFORM_ARCHITECTURE_STEPS.length - 1 && <span className="absolute -right-[11px] top-[67px] z-20 hidden h-5 w-5 items-center justify-center rounded-full border border-white/[0.13] bg-[#0a100d] text-white/55 lg:flex"><ChevronRight size={12} /></span>}
                     </motion.button>;
                   })}
-                </div>
+                </motion.div>
+                <div className="mt-4 flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.12em] text-white/38"><Camera size={12} className="text-[#aaff00]" /> Camera locks to {getArchitectureStep(cameraTarget).shortTitle} on hover or selection</div>
               </div>
               <div className="mt-2 grid gap-3 md:grid-cols-3"><div className="rounded-2xl border border-[#aaff00]/18 bg-[#aaff00]/[0.04] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-[#aaff00]">North star</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Make each athlete&apos;s next rep more informed than the last.</p></div><div className="rounded-2xl border border-cyan-300/16 bg-cyan-300/[0.035] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-cyan-200">Experience plane</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Athletes, coaches, teams, and partners share a consistent training surface.</p></div><div className="rounded-2xl border border-violet-300/16 bg-violet-300/[0.035] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-violet-200">Decision plane</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Signals become measurable product, coaching, and operating decisions.</p></div></div>
             </div>
@@ -112,6 +130,8 @@ export default function PlatformArchitecture() {
               <div className="relative"><div className="flex items-start justify-between gap-4"><div><p className="text-[10px] font-black uppercase tracking-[0.15em]" style={{ color: selected.color }}>Selected platform stage</p><div className="mt-3 flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl border" style={{ borderColor: `${selected.color}70`, background: `${selected.color}18`, color: selected.color }}><StageIcon size={22} /></span><div><p className="text-[10px] font-black uppercase tracking-[0.14em] text-white/44"><StageNumber value={selected.id} /> · {selected.phase}</p><h2 className="mt-0.5 text-3xl font-black uppercase leading-none" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>{selected.title}</h2></div></div></div><div className="flex gap-1"><button onClick={() => shiftStage(-1)} aria-label="Previous blueprint stage" className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.12] text-white/50 transition hover:border-white/35 hover:text-white"><ArrowLeft size={14} /></button><button onClick={() => shiftStage(1)} aria-label="Next blueprint stage" className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.12] text-white/50 transition hover:border-white/35 hover:text-white"><ArrowRight size={14} /></button></div></div>
                 <p className="mt-6 text-sm leading-6 text-white/66">{selected.description}</p>
                 <div className="mt-5 rounded-2xl border border-white/[0.10] bg-black/20 p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em]" style={{ color: selected.color }}>Primary output</p><p className="mt-1.5 text-base font-bold text-white/86">{selected.output}</p></div>
+                <div className="mt-4 rounded-2xl border border-white/[0.10] bg-black/20 p-4"><div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border" style={{ borderColor: `${selected.color}55`, background: `${selected.color}12`, color: selected.color }}><UserRound size={16} /></span><div><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Accountable owner</p><p className="mt-1 text-sm font-bold text-white/88">{selected.accountableOwner}</p><p className="mt-1 text-[11px] leading-4 text-white/50">{selected.ownerMandate}</p></div></div></div>
+                <div className="mt-4"><div className="flex items-center justify-between gap-3"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">KPI targets</p><span className="rounded-full border px-2 py-1 text-[8px] font-black uppercase tracking-[0.1em]" style={{ borderColor: `${selected.color}42`, color: selected.color }}>2 targets</span></div><div className="mt-2 grid gap-2">{selected.kpiTargets.map((kpi) => <div key={kpi.metric} className="rounded-xl border border-white/[0.09] bg-white/[0.025] px-3 py-2.5"><div className="flex items-start justify-between gap-2"><p className="text-[11px] font-bold text-white/76">{kpi.metric}</p><span className="shrink-0 text-[8px] font-black uppercase tracking-[0.08em] text-white/35">{kpi.cadence}</span></div><p className="mt-1 text-sm font-black" style={{ color: selected.color }}>{kpi.target}</p></div>)}</div></div>
                 <div className="mt-5"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Connected capabilities</p><div className="mt-2 flex flex-wrap gap-2">{selected.capabilityIds.map((capability) => <span key={capability} className="rounded-full border px-2.5 py-1 text-[10px] font-bold" style={{ borderColor: `${selected.color}44`, background: `${selected.color}10`, color: selected.color }}>{capability}</span>)}</div></div>
                 <div className="mt-5 border-t border-white/[0.10] pt-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Unlocks next</p><p className="mt-1.5 text-sm leading-5 text-white/70">{selected.enables}</p></div>
               </div>
@@ -140,6 +160,7 @@ export default function PlatformArchitecture() {
       <section className="mx-auto max-w-[1520px] px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
         <div className="relative overflow-hidden rounded-[28px] border border-[#aaff00]/22 bg-[linear-gradient(105deg,rgba(170,255,0,0.11),rgba(9,18,12,0.92)_38%,rgba(103,232,249,0.07))] p-6 sm:p-8"><div className="absolute right-0 top-0 h-full w-1/2 bg-[radial-gradient(circle_at_85%_40%,rgba(170,255,0,0.14),transparent_50%)]" /><div className="relative grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center"><div><p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#aaff00]">Blueprint principle</p><h2 className="mt-2 max-w-4xl text-4xl font-black uppercase leading-[0.88] sm:text-5xl" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>A better platform makes the athlete, coach, and operator <span className="text-[#aaff00]">better at the same time.</span></h2><p className="mt-4 max-w-3xl text-sm leading-6 text-white/58">Use the sequence as the build order: earn trust through the brand and content; deliver an undeniable training experience; turn the work into intelligence and network value; then scale revenue and operations with evidence.</p></div><div className="flex flex-wrap gap-2 lg:max-w-xs lg:justify-end">{["Trust", "Reps", "Intelligence", "Network", "Revenue", "Reliability"].map((word) => <span key={word} className="rounded-full border border-[#aaff00]/25 bg-[#aaff00]/[0.07] px-3 py-2 text-[10px] font-black uppercase tracking-[0.08em] text-[#aaff00]">{word}</span>)}</div></div></div>
       </section>
+      </div>
     </main>
   );
 }

@@ -1,3 +1,9 @@
+export type PlatformKpiTarget = {
+  metric: string;
+  target: string;
+  cadence: string;
+};
+
 export type PlatformArchitectureStep = {
   id: number;
   phase: string;
@@ -10,6 +16,9 @@ export type PlatformArchitectureStep = {
   accent: string;
   capabilityIds: string[];
   enables: string;
+  accountableOwner: string;
+  ownerMandate: string;
+  kpiTargets: PlatformKpiTarget[];
 };
 
 export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
@@ -25,6 +34,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(170,255,0,0.20)",
     capabilityIds: ["Athlete promise", "Positioning system", "Partner narrative"],
     enables: "Content direction, acquisition, and durable differentiation.",
+    accountableOwner: "Chief Brand & Growth Officer",
+    ownerMandate: "Own the category narrative, priority audience, and partner story.",
+    kpiTargets: [
+      { metric: "Aided brand recall", target: "30% of activated athletes", cadence: "12-month target" },
+      { metric: "Qualified distribution partners", target: "12 signed partners / quarter", cadence: "Quarterly" },
+    ],
   },
   {
     id: 2,
@@ -38,6 +53,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(103,232,249,0.18)",
     capabilityIds: ["Coach courses", "Sports Desk", "Drill library"],
     enables: "Product adoption and lower-cost audience growth.",
+    accountableOwner: "Head of Content & Coach Education",
+    ownerMandate: "Create trusted coaching value that moves an audience into training.",
+    kpiTargets: [
+      { metric: "Coach-backed lessons", target: "2 published / week", cadence: "Weekly" },
+      { metric: "Content-to-simulator activation", target: "35% of engaged viewers", cadence: "Monthly" },
+    ],
   },
   {
     id: 3,
@@ -51,6 +72,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(251,191,36,0.18)",
     capabilityIds: ["2D/3D simulator", "Equipment", "Performance timer"],
     enables: "Reliable performance data and shareable training moments.",
+    accountableOwner: "VP, Product & Training Experience",
+    ownerMandate: "Deliver a fast, repeatable rep experience athletes want to return to.",
+    kpiTargets: [
+      { metric: "First-session completion", target: "≥ 70%", cadence: "Monthly" },
+      { metric: "Simulator interactive-ready time", target: "≤ 3 seconds at p75", cadence: "Weekly" },
+    ],
   },
   {
     id: 4,
@@ -64,6 +91,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(167,139,250,0.18)",
     capabilityIds: ["AI analysis", "Assessments", "Progression plans"],
     enables: "Retention, coaching value, and individualized improvement.",
+    accountableOwner: "Performance Intelligence Lead",
+    ownerMandate: "Translate athlete signals into trusted, actionable training guidance.",
+    kpiTargets: [
+      { metric: "Assessment plan completion", target: "50% within 30 days", cadence: "Monthly" },
+      { metric: "8-week benchmark improvement", target: "15% of assessed athletes", cadence: "Cohort" },
+    ],
   },
   {
     id: 5,
@@ -77,6 +110,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(251,113,133,0.18)",
     capabilityIds: ["Team dashboards", "Clip feedback", "Camps"],
     enables: "Coach adoption, social proof, and multi-user expansion.",
+    accountableOwner: "Coach Success Lead",
+    ownerMandate: "Make team onboarding, feedback, and recurring coaching value effortless.",
+    kpiTargets: [
+      { metric: "Team-member activation", target: "70% within 14 days", cadence: "Cohort" },
+      { metric: "Coach feedback response", target: "< 48 hours", cadence: "Weekly" },
+    ],
   },
   {
     id: 6,
@@ -90,6 +129,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(251,146,60,0.18)",
     capabilityIds: ["Subscriptions", "Access codes", "Partner offers"],
     enables: "Reinvestment in product, content, and support.",
+    accountableOwner: "Growth & Revenue Lead",
+    ownerMandate: "Align offers, channels, and retention around measurable athlete value.",
+    kpiTargets: [
+      { metric: "Free-to-paid conversion", target: "8%", cadence: "Monthly" },
+      { metric: "Monthly recurring revenue retention", target: "≥ 90%", cadence: "Monthly" },
+    ],
   },
   {
     id: 7,
@@ -103,6 +148,12 @@ export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
     accent: "rgba(248,250,252,0.14)",
     capabilityIds: ["Service playbooks", "Governance", "Quality systems"],
     enables: "Consistent outcomes as users, teams, and partners grow.",
+    accountableOwner: "COO, Platform Operations",
+    ownerMandate: "Protect reliability, operating quality, and cost discipline as the platform expands.",
+    kpiTargets: [
+      { metric: "Platform availability", target: "99.9%", cadence: "Monthly" },
+      { metric: "Support first response", target: "< 1 business day", cadence: "Weekly" },
+    ],
   },
 ];
 
@@ -128,4 +179,8 @@ export function getArchitectureStep(id: number) {
 export function getBuildCompletionLabel(completedSteps: number) {
   const clamped = Math.max(0, Math.min(completedSteps, PLATFORM_ARCHITECTURE_STEPS.length));
   return `${clamped} / ${PLATFORM_ARCHITECTURE_STEPS.length} platform stages mapped`;
+}
+
+export function getArchitectureKpiCount() {
+  return PLATFORM_ARCHITECTURE_STEPS.reduce((total, step) => total + step.kpiTargets.length, 0);
 }

@@ -2,6 +2,7 @@ flowchart LR
   classDef step fill:#101914,stroke:#aaff00,stroke-width:2px,color:#f8fafc;
   classDef foundation fill:#10141a,stroke:#67e8f9,stroke-width:1px,color:#f8fafc;
   classDef loop fill:#171121,stroke:#a78bfa,stroke-width:2px,color:#f8fafc;
+  classDef governance fill:#19130b,stroke:#fbbf24,stroke-width:1px,color:#f8fafc;
 
   subgraph BUILD["Cone Drill 7-Step Platform Build"]
     direction LR
@@ -11,6 +12,11 @@ flowchart LR
   subgraph FOUNDATION["Infrastructure Foundation"]
     direction LR
     F1["Identity & Access"] --- F2["Core Data & API"] --- F3["Media & Compute"] --- F4["Commerce & Trust"] --- F5["Delivery & Reliability"]
+  end
+
+  subgraph GOVERNANCE["Stage Governance"]
+    direction LR
+    G1["One accountable owner per stage"] --- G2["Two operating KPI targets per stage"]
   end
 
   subgraph LOOP["Analytics Feedback Loop"]
@@ -23,6 +29,8 @@ flowchart LR
   F3 --> S4
   F4 --> S6
   F5 --> S7
+  G1 --> S1
+  G2 --> S7
   S2 --> A1
   S3 --> A1
   S4 --> A1
@@ -34,4 +42,5 @@ flowchart LR
 
   class S1,S2,S3,S4,S5,S6,S7 step;
   class F1,F2,F3,F4,F5 foundation;
+  class G1,G2 governance;
   class A1,A2,A3,A4 loop;
