@@ -1,0 +1,52 @@
+flowchart TB
+  classDef title fill:#07100a,stroke:#aaff00,stroke-width:3px,color:#ffffff;
+  classDef stage fill:#08100c,stroke:#aaff00,stroke-width:2px,color:#ffffff;
+  classDef experience fill:#0a1720,stroke:#67e8f9,stroke-width:2px,color:#ffffff;
+  classDef intelligence fill:#171126,stroke:#a78bfa,stroke-width:2px,color:#ffffff;
+  classDef growth fill:#1b1109,stroke:#fb923c,stroke-width:2px,color:#ffffff;
+  classDef foundation fill:#0d1520,stroke:#d8f8ff,stroke-width:1.5px,color:#ffffff;
+  classDef loop fill:#16110b,stroke:#fbbf24,stroke-width:1.5px,color:#ffffff;
+  classDef action fill:#0b1410,stroke:#f8fafc,stroke-width:1.5px,color:#ffffff;
+
+  H["CONE DRILL BUILDER<br/>PLATFORM INFRASTRUCTURE — BUILD IN THIS ORDER"]:::title
+
+  subgraph BUILD["01 — 07 · Build the platform"]
+    direction LR
+    S1["01 Brand & Positioning<br/><small>Audience · promise · partner story</small>"]:::stage -->
+    S2["02 Content & Education<br/><small>Coach courses · Sports Desk · drills</small>"]:::stage -->
+    S3["03 Core Drill Experience<br/><small>2D/3D simulator · timer · equipment</small>"]:::experience -->
+    S4["04 Athlete Intelligence<br/><small>AI video · assessments · progression</small>"]:::intelligence -->
+    S5["05 Coach & Team Network<br/><small>Teams · clips · feedback · camps</small>"]:::experience -->
+    S6["06 Monetization & Growth<br/><small>Subscriptions · access · partners</small>"]:::growth -->
+    S7["07 Operations & Scale<br/><small>Reliability · support · governance</small>"]:::stage
+  end
+
+  subgraph FOUNDATION["Shared foundation — establish first, strengthen continuously"]
+    direction LR
+    F1["Identity & Access<br/><small>Manus OAuth · roles · profiles</small>"]:::foundation ---
+    F2["Core Data & API<br/><small>tRPC · MySQL/TiDB · Drizzle</small>"]:::foundation ---
+    F3["Media & Compute<br/><small>Storage · 3D render · AI services</small>"]:::foundation ---
+    F4["Commerce & Trust<br/><small>Stripe · access codes · audit trails</small>"]:::foundation ---
+    F5["Delivery & Reliability<br/><small>Web delivery · health · observability</small>"]:::foundation
+  end
+
+  subgraph HOW["Step-by-step execution"]
+    direction LR
+    A1["1. Establish the foundation"]:::action -->
+    A2["2. Launch trusted content + simulator"]:::action -->
+    A3["3. Instrument athlete + business signals"]:::action -->
+    A4["4. Activate teams, revenue, and operations"]:::action
+  end
+
+  subgraph LOOP["Continuous analytics loop — repeat every planning cycle"]
+    direction LR
+    L1["Capture<br/><small>usage · performance · revenue</small>"]:::loop -->
+    L2["Learn<br/><small>activation · retention · outcomes</small>"]:::loop -->
+    L3["Decide<br/><small>product · content · offers</small>"]:::loop -->
+    L4["Release & Measure<br/><small>ship · test · refine</small>"]:::loop
+  end
+
+  H --> BUILD
+  BUILD --> FOUNDATION
+  FOUNDATION --> HOW
+  HOW --> LOOP

@@ -54,6 +54,33 @@ export type InvestorHighlight = {
   supportingCopy: string;
 };
 
+export type PlatformKpiHistoryPoint = {
+  stageId: number;
+  kpiKey: string;
+  actualValue: number;
+  recordedAt: Date | string;
+  dataSource: string;
+};
+
+export type InvestorKpiTrend = {
+  id: InvestorHighlight["id"];
+  metric: string;
+  unit: string;
+  direction: BlueprintKpiDirection;
+  points: Array<{ value: number; recordedAt: Date | string }>;
+  deltaValue: number;
+  deltaLabel: string;
+  trend: "up" | "down" | "flat";
+  status: BlueprintKpiStatus;
+};
+
+export type InvestorEmailUpdate = {
+  subject: string;
+  previewText: string;
+  emailText: string;
+  generatedWith: "ai" | "fallback";
+};
+
 export const PLATFORM_ARCHITECTURE_STEPS: PlatformArchitectureStep[] = [
   {
     id: 1,
@@ -288,4 +315,59 @@ export function getInvestorHighlights(stages: PlatformStagePerformance[]): Inves
     makeHighlight("retention", "Retention", retention, "Revenue durability signal for the subscription and coaching ecosystem."),
     makeHighlight("growth", "Growth milestone", partners, "Distribution capacity across strategic sports, training, and team partners."),
   ];
+}
+
+const INVESTOR_KPI_REFS: Array<{ id: InvestorHighlight["id"]; stageId: number; kpiKey: string }> = [
+  { id: "revenue", stageId: 6, kpiKey: "paid-conversion" },
+  { id: "retention", stageId: 6, kpiKey: "revenue-retention" },
+  { id: "growth", stageId: 1, kpiKey: "distribution-partners" },
+];
+
+export function getInvestorKpiRefs() {
+  return INVESTOR_KPI_REFS;
+}
+
+export function getInvestorKpiTrends(
+  stages: PlatformStagePerformance[],
+  history: PlatformKpiHistoryPoint[],
+): InvestorKpiTrend[] {
+  return INVESTOR_KPI_REFS.map((reference) => {
+    const kpi = stages
+      .find((stage) => stage.id === reference.stageId)
+      ?.kpiTargets.find((target) => target.key === reference.kpiKey);
+    const rawPoints = history
+      .filter((point) => point.stageId === reference.stageId && point.kpiKey === reference.kpiKey)
+      .sort((a, b) => new Date(a.recordedAt).getTime() - new Date(b.recordedAt).getTime());
+
+    const monthPoints = new Map<string, PlatformKpiHistoryPoint>();
+    rawPoints.forEach((point) => {
+      const monthKey = new Date(point.recordedAt).toISOString().slice(0, 7);
+      monthPoints.set(monthKey, point);
+    });
+    const points = Array.from(monthPoints.values()).slice(-6).map((point) => ({
+      value: point.actualValue,
+      recordedAt: point.recordedAt,
+    }));
+    const firstValue = points[0]?.value ?? kpi?.actualValue ?? 0;
+    const lastValue = points.at(-1)?.value ?? kpi?.actualValue ?? 0;
+    const deltaValue = lastValue - firstValue;
+    const trend = Math.abs(deltaValue) < 0.001
+      ? "flat"
+      : (kpi?.direction === "lower" ? deltaValue < 0 : deltaValue > 0) ? "up" : "down";
+    const deltaLabel = Math.abs(deltaValue) < 0.001
+      ? "No change"
+      : `${deltaValue > 0 ? "+" : "−"}${formatKpiValue(Math.abs(deltaValue), kpi?.unit ?? "")}`;
+
+    return {
+      id: reference.id,
+      metric: kpi?.metric ?? "Metric unavailable",
+      unit: kpi?.unit ?? "",
+      direction: kpi?.direction ?? "higher",
+      points: points.length > 0 ? points : [{ value: lastValue, recordedAt: new Date() }],
+      deltaValue,
+      deltaLabel,
+      trend,
+      status: kpi?.status ?? "watch",
+    };
+  });
 }

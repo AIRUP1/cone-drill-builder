@@ -751,6 +751,22 @@ export const platformBlueprintKpiOverrides = mysqlTable("platform_blueprint_kpi_
 export type PlatformBlueprintKpiOverride = typeof platformBlueprintKpiOverrides.$inferSelect;
 export type InsertPlatformBlueprintKpiOverride = typeof platformBlueprintKpiOverrides.$inferInsert;
 
+/** Time-stamped KPI actuals used for monthly investor trends and sparklines. */
+export const platformBlueprintKpiHistory = mysqlTable("platform_blueprint_kpi_history", {
+  id: int("id").autoincrement().primaryKey(),
+  stageId: int("stageId").notNull(),
+  kpiKey: varchar("kpiKey", { length: 64 }).notNull(),
+  actualValue: decimal("actualValue", { precision: 12, scale: 3 }).notNull(),
+  dataSource: varchar("dataSource", { length: 128 }).notNull().default("Planning baseline"),
+  recordedByOpenId: varchar("recordedByOpenId", { length: 64 }).notNull(),
+  /** Stored as UTC; monthly reporting groups records by this value. */
+  recordedAt: timestamp("recordedAt").defaultNow().notNull(),
+}, (table) => [
+  index("platform_blueprint_history_kpi_idx").on(table.stageId, table.kpiKey, table.recordedAt),
+]);
+export type PlatformBlueprintKpiHistory = typeof platformBlueprintKpiHistory.$inferSelect;
+export type InsertPlatformBlueprintKpiHistory = typeof platformBlueprintKpiHistory.$inferInsert;
+
 // ─── SHOE STORE ───────────────────────────────────────────────────────────────
 /**
  * Product catalog for the shoe store.

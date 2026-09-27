@@ -36,6 +36,7 @@ import {
   getArchitectureStep,
   getBuildCompletionLabel,
   getInvestorHighlights,
+  getInvestorKpiTrends,
   PLATFORM_ARCHITECTURE_STEPS,
   PLATFORM_FEEDBACK_LOOP,
   PLATFORM_FOUNDATION,
@@ -60,6 +61,7 @@ export default function PlatformArchitecture() {
   const dashboardQuery = trpc.platformBlueprint.dashboard.useQuery(undefined, { refetchOnWindowFocus: false });
   const stages = dashboardQuery.data?.stages ?? createDefaultPlatformPerformance();
   const investorHighlights = dashboardQuery.data?.investorHighlights ?? getInvestorHighlights(stages);
+  const investorTrends = dashboardQuery.data?.investorTrends ?? getInvestorKpiTrends(stages, []);
   const selected = stages.find((stage) => stage.id === selectedStage) ?? stages[0] ?? createDefaultPlatformPerformance()[0];
   const selectedIndex = stages.findIndex((stage) => stage.id === selected.id);
   const cameraTarget = hoveredStage ?? selectedStage;
@@ -160,10 +162,14 @@ export default function PlatformArchitecture() {
       <InvestorBlueprintPreset
         targetRef={investorRef}
         highlights={investorHighlights}
+        trends={investorTrends}
         stages={stages}
         dataMode={dashboardQuery.data?.dataMode ?? "planning"}
         updatedAt={dashboardQuery.data?.updatedAt ?? null}
+        isAdmin={isAdmin}
       />
+
+      <section className="mx-auto max-w-[1520px] px-4 py-3 sm:px-6 lg:px-8"><figure className="overflow-hidden rounded-[26px] border border-white/[0.10] bg-[#09100c] p-3 shadow-[0_18px_50px_rgba(0,0,0,0.22)] sm:p-5"><div className="mb-3 flex flex-wrap items-center justify-between gap-3"><figcaption><p className="text-[9px] font-black uppercase tracking-[0.14em] text-[#aaff00]">Infrastructure build guide</p><p className="mt-1 text-xs text-white/52">A step-by-step system image for the seven-stage platform, shared foundation, and measurement loop.</p></figcaption><span className="rounded-full border border-white/[0.12] px-2.5 py-1 text-[8px] font-black uppercase tracking-[0.09em] text-white/46">Presentation asset</span></div><img src="/manus-storage/cone-drill-infrastructure-build-guide_301eae01.png" alt="Cone Drill Builder platform infrastructure build guide with seven stages, shared foundation, execution sequence, and analytics loop" className="w-full rounded-xl border border-white/[0.08] bg-white object-contain" loading="lazy" /></figure></section>
 
       <section className="mx-auto max-w-[1520px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">
