@@ -25,6 +25,7 @@ import { strengthRouter } from "./strengthRouter";
 import { activityLogRouter } from "./activityLogRouter";
 import { campsRouter } from "./campsRouter";
 import { sportsDeskRouter } from "./sportsDeskRouter";
+import { platformBlueprintRouter } from "./platformBlueprintRouter";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -63,6 +64,7 @@ export const appRouter = router({
   activityLog: activityLogRouter,
   camps: campsRouter,
   sportsDesk: sportsDeskRouter,
+  platformBlueprint: platformBlueprintRouter,
 
   // TODO: add feature routers here, e.g.
   // todo: router({

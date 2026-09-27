@@ -5,9 +5,11 @@ import { exportBlueprintNode, type BlueprintExportFormat } from "@/lib/platformB
 
 type BlueprintExportControlsProps = {
   targetRef: RefObject<HTMLElement | null>;
+  basename?: string;
+  label?: string;
 };
 
-export default function BlueprintExportControls({ targetRef }: BlueprintExportControlsProps) {
+export default function BlueprintExportControls({ targetRef, basename, label = "Export" }: BlueprintExportControlsProps) {
   const [activeFormat, setActiveFormat] = useState<BlueprintExportFormat | null>(null);
 
   const handleExport = async (format: BlueprintExportFormat) => {
@@ -19,7 +21,7 @@ export default function BlueprintExportControls({ targetRef }: BlueprintExportCo
 
     setActiveFormat(format);
     try {
-      await exportBlueprintNode(target, format);
+      await exportBlueprintNode(target, format, basename);
       toast.success(`High-quality ${format.toUpperCase()} blueprint downloaded.`);
     } catch (error) {
       console.error("[Blueprint export]", error);
@@ -31,7 +33,7 @@ export default function BlueprintExportControls({ targetRef }: BlueprintExportCo
 
   return (
     <div className="flex items-center gap-1 rounded-xl border border-white/[0.10] bg-white/[0.035] p-1">
-      <span className="hidden h-8 items-center gap-1.5 px-2 text-[9px] font-black uppercase tracking-[0.1em] text-white/42 lg:flex"><Download size={12} /> Export</span>
+      <span className="hidden h-8 items-center gap-1.5 px-2 text-[9px] font-black uppercase tracking-[0.1em] text-white/42 lg:flex"><Download size={12} /> {label}</span>
       <button
         onClick={() => handleExport("png")}
         disabled={activeFormat !== null}

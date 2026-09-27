@@ -15,6 +15,7 @@ import {
   Gauge,
   Layers3,
   Network,
+  Pencil,
   Radar,
   RefreshCw,
   ShieldCheck,
@@ -25,9 +26,16 @@ import {
   Zap,
 } from "lucide-react";
 import BlueprintExportControls from "@/components/BlueprintExportControls";
+import BlueprintAdminEditor from "@/components/BlueprintAdminEditor";
+import BlueprintKpiProgress from "@/components/BlueprintKpiProgress";
+import InvestorBlueprintPreset from "@/components/InvestorBlueprintPreset";
+import { useAuth } from "@/_core/hooks/useAuth";
+import { trpc } from "@/lib/trpc";
 import {
+  createDefaultPlatformPerformance,
   getArchitectureStep,
   getBuildCompletionLabel,
+  getInvestorHighlights,
   PLATFORM_ARCHITECTURE_STEPS,
   PLATFORM_FEEDBACK_LOOP,
   PLATFORM_FOUNDATION,
@@ -44,18 +52,25 @@ export default function PlatformArchitecture() {
   const [selectedStage, setSelectedStage] = useState(1);
   const [hoveredStage, setHoveredStage] = useState<number | null>(null);
   const [focusMode, setFocusMode] = useState<"flow" | "foundation" | "analytics">("flow");
+  const [isEditMode, setIsEditMode] = useState(false);
   const blueprintRef = useRef<HTMLDivElement>(null);
+  const investorRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-  const selected = getArchitectureStep(selectedStage);
-  const selectedIndex = PLATFORM_ARCHITECTURE_STEPS.findIndex((stage) => stage.id === selectedStage);
+  const { user } = useAuth();
+  const dashboardQuery = trpc.platformBlueprint.dashboard.useQuery(undefined, { refetchOnWindowFocus: false });
+  const stages = dashboardQuery.data?.stages ?? createDefaultPlatformPerformance();
+  const investorHighlights = dashboardQuery.data?.investorHighlights ?? getInvestorHighlights(stages);
+  const selected = stages.find((stage) => stage.id === selectedStage) ?? stages[0] ?? createDefaultPlatformPerformance()[0];
+  const selectedIndex = stages.findIndex((stage) => stage.id === selected.id);
   const cameraTarget = hoveredStage ?? selectedStage;
-  const cameraIndex = PLATFORM_ARCHITECTURE_STEPS.findIndex((stage) => stage.id === cameraTarget);
-  const cameraOrigin = `${((cameraIndex + 0.5) / PLATFORM_ARCHITECTURE_STEPS.length) * 100}% 50%`;
+  const cameraIndex = stages.findIndex((stage) => stage.id === cameraTarget);
+  const cameraOrigin = `${((cameraIndex + 0.5) / stages.length) * 100}% 50%`;
   const StageIcon = STAGE_ICONS[selectedIndex] ?? Target;
-  const progressLabel = useMemo(() => getBuildCompletionLabel(PLATFORM_ARCHITECTURE_STEPS.length), []);
+  const progressLabel = useMemo(() => getBuildCompletionLabel(stages.length), [stages.length]);
+  const isAdmin = user?.role === "admin";
 
   const shiftStage = (direction: number) => {
-    const target = PLATFORM_ARCHITECTURE_STEPS[(selectedIndex + direction + PLATFORM_ARCHITECTURE_STEPS.length) % PLATFORM_ARCHITECTURE_STEPS.length];
+    const target = stages[(selectedIndex + direction + stages.length) % stages.length];
     if (target) setSelectedStage(target.id);
   };
 
@@ -74,6 +89,7 @@ export default function PlatformArchitecture() {
           <div className="h-6 w-px bg-white/[0.10]" />
           <div className="min-w-0 flex flex-1 items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#aaff00]/40 bg-[#aaff00]/10 text-[#aaff00]"><Boxes size={16} /></span><div className="min-w-0"><p className="truncate text-sm font-black uppercase tracking-[0.12em]" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>Platform Blueprint</p><p className="hidden text-[10px] font-bold uppercase tracking-[0.13em] text-white/35 sm:block">Cone Drill Builder · 7-stage operating system</p></div></div>
           <div className="hidden items-center gap-2 rounded-xl border border-[#aaff00]/20 bg-[#aaff00]/[0.045] px-3 py-2 text-[10px] font-black uppercase tracking-[0.1em] text-[#aaff00] xl:flex"><CheckCircle2 size={13} /> {progressLabel}</div>
+          {isAdmin && <button onClick={() => setIsEditMode((current) => !current)} aria-pressed={isEditMode} className="flex h-10 items-center gap-2 rounded-xl border px-3 text-[10px] font-black uppercase tracking-[0.08em] transition" style={{ borderColor: isEditMode ? "#aaff00" : "rgba(255,255,255,0.12)", background: isEditMode ? "rgba(170,255,0,0.12)" : "rgba(255,255,255,0.03)", color: isEditMode ? "#aaff00" : "rgba(255,255,255,0.6)" }}><Pencil size={13} /><span className="hidden lg:inline">{isEditMode ? "Editing" : "Edit blueprint"}</span></button>}
           <BlueprintExportControls targetRef={blueprintRef} />
           <a href="#analytics-loop" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] px-3 text-[11px] font-black uppercase tracking-[0.08em] text-cyan-100 transition hover:border-cyan-300/55 hover:bg-cyan-300/[0.12]"><BarChart3 size={14} /><span className="hidden sm:inline">Feedback loop</span></a>
         </div>
@@ -108,7 +124,7 @@ export default function PlatformArchitecture() {
                   className="grid gap-3 sm:grid-cols-2 lg:grid-cols-7"
                   style={{ transformOrigin: cameraOrigin, transformStyle: "preserve-3d" }}
                 >
-                  {PLATFORM_ARCHITECTURE_STEPS.map((stage, index) => {
+                  {stages.map((stage, index) => {
                     const Icon = STAGE_ICONS[index] ?? Target;
                     const isActive = selectedStage === stage.id;
                     const isCameraTarget = cameraTarget === stage.id;
@@ -116,11 +132,11 @@ export default function PlatformArchitecture() {
                       <div className="absolute -right-7 -top-8 h-24 w-24 rounded-full blur-2xl transition-opacity" style={{ background: stage.color, opacity: isActive ? 0.24 : 0.04 }} />
                       <motion.div initial={false} animate={{ opacity: isCameraTarget ? 1 : 0, scale: isCameraTarget ? 1 : 0.94 }} className="pointer-events-none absolute inset-0 rounded-2xl" style={{ border: `1px solid ${stage.color}`, boxShadow: `inset 0 0 34px ${stage.color}16` }} />
                       <div className="relative flex h-full flex-col"><div className="flex items-center justify-between"><span className="flex h-9 w-9 items-center justify-center rounded-xl border" style={{ borderColor: `${stage.color}70`, background: `${stage.color}16`, color: stage.color }}><Icon size={17} /></span><StageNumber value={stage.id} /></div><div className="mt-auto pt-5"><p className="text-[9px] font-black uppercase tracking-[0.13em]" style={{ color: isActive ? stage.color : "rgba(255,255,255,0.40)" }}>{stage.phase}</p><h2 className="mt-1.5 text-xl font-black uppercase leading-[0.88] text-white sm:text-2xl" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>{stage.shortTitle}</h2><p className="mt-2 hidden text-[11px] leading-4 text-white/48 lg:block">{stage.lens}</p></div></div>
-                      {index < PLATFORM_ARCHITECTURE_STEPS.length - 1 && <span className="absolute -right-[11px] top-[67px] z-20 hidden h-5 w-5 items-center justify-center rounded-full border border-white/[0.13] bg-[#0a100d] text-white/55 lg:flex"><ChevronRight size={12} /></span>}
+                      {index < stages.length - 1 && <span className="absolute -right-[11px] top-[67px] z-20 hidden h-5 w-5 items-center justify-center rounded-full border border-white/[0.13] bg-[#0a100d] text-white/55 lg:flex"><ChevronRight size={12} /></span>}
                     </motion.button>;
                   })}
                 </motion.div>
-                <div className="mt-4 flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.12em] text-white/38"><Camera size={12} className="text-[#aaff00]" /> Camera locks to {getArchitectureStep(cameraTarget).shortTitle} on hover or selection</div>
+                <div className="mt-4 flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.12em] text-white/38"><Camera size={12} className="text-[#aaff00]" /> Camera locks to {(stages.find((stage) => stage.id === cameraTarget) ?? getArchitectureStep(cameraTarget)).shortTitle} on hover or selection</div>
               </div>
               <div className="mt-2 grid gap-3 md:grid-cols-3"><div className="rounded-2xl border border-[#aaff00]/18 bg-[#aaff00]/[0.04] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-[#aaff00]">North star</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Make each athlete&apos;s next rep more informed than the last.</p></div><div className="rounded-2xl border border-cyan-300/16 bg-cyan-300/[0.035] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-cyan-200">Experience plane</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Athletes, coaches, teams, and partners share a consistent training surface.</p></div><div className="rounded-2xl border border-violet-300/16 bg-violet-300/[0.035] p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-violet-200">Decision plane</p><p className="mt-2 text-sm font-bold leading-5 text-white/74">Signals become measurable product, coaching, and operating decisions.</p></div></div>
             </div>
@@ -131,7 +147,8 @@ export default function PlatformArchitecture() {
                 <p className="mt-6 text-sm leading-6 text-white/66">{selected.description}</p>
                 <div className="mt-5 rounded-2xl border border-white/[0.10] bg-black/20 p-4"><p className="text-[9px] font-black uppercase tracking-[0.13em]" style={{ color: selected.color }}>Primary output</p><p className="mt-1.5 text-base font-bold text-white/86">{selected.output}</p></div>
                 <div className="mt-4 rounded-2xl border border-white/[0.10] bg-black/20 p-4"><div className="flex items-start gap-3"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border" style={{ borderColor: `${selected.color}55`, background: `${selected.color}12`, color: selected.color }}><UserRound size={16} /></span><div><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Accountable owner</p><p className="mt-1 text-sm font-bold text-white/88">{selected.accountableOwner}</p><p className="mt-1 text-[11px] leading-4 text-white/50">{selected.ownerMandate}</p></div></div></div>
-                <div className="mt-4"><div className="flex items-center justify-between gap-3"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">KPI targets</p><span className="rounded-full border px-2 py-1 text-[8px] font-black uppercase tracking-[0.1em]" style={{ borderColor: `${selected.color}42`, color: selected.color }}>2 targets</span></div><div className="mt-2 grid gap-2">{selected.kpiTargets.map((kpi) => <div key={kpi.metric} className="rounded-xl border border-white/[0.09] bg-white/[0.025] px-3 py-2.5"><div className="flex items-start justify-between gap-2"><p className="text-[11px] font-bold text-white/76">{kpi.metric}</p><span className="shrink-0 text-[8px] font-black uppercase tracking-[0.08em] text-white/35">{kpi.cadence}</span></div><p className="mt-1 text-sm font-black" style={{ color: selected.color }}>{kpi.target}</p></div>)}</div></div>
+                <div className="mt-4"><div className="flex items-center justify-between gap-3"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">KPI performance</p><span className="rounded-full border px-2 py-1 text-[8px] font-black uppercase tracking-[0.1em]" style={{ borderColor: `${selected.color}42`, color: selected.color }}>{dashboardQuery.data?.dataMode === "configured" ? "Live scorecard" : "Planning baseline"}</span></div><div className="mt-2 grid gap-2">{selected.kpiTargets.map((kpi) => <BlueprintKpiProgress key={kpi.key} kpi={kpi} accentColor={selected.color} />)}</div></div>
+                {isEditMode && isAdmin && <BlueprintAdminEditor stage={selected} accentColor={selected.color} onClose={() => setIsEditMode(false)} />}
                 <div className="mt-5"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Connected capabilities</p><div className="mt-2 flex flex-wrap gap-2">{selected.capabilityIds.map((capability) => <span key={capability} className="rounded-full border px-2.5 py-1 text-[10px] font-bold" style={{ borderColor: `${selected.color}44`, background: `${selected.color}10`, color: selected.color }}>{capability}</span>)}</div></div>
                 <div className="mt-5 border-t border-white/[0.10] pt-4"><p className="text-[9px] font-black uppercase tracking-[0.13em] text-white/42">Unlocks next</p><p className="mt-1.5 text-sm leading-5 text-white/70">{selected.enables}</p></div>
               </div>
@@ -139,6 +156,14 @@ export default function PlatformArchitecture() {
           </div>
         </div>
       </section>
+
+      <InvestorBlueprintPreset
+        targetRef={investorRef}
+        highlights={investorHighlights}
+        stages={stages}
+        dataMode={dashboardQuery.data?.dataMode ?? "planning"}
+        updatedAt={dashboardQuery.data?.updatedAt ?? null}
+      />
 
       <section className="mx-auto max-w-[1520px] px-4 py-6 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(380px,0.85fr)]">

@@ -5,8 +5,8 @@ const MAX_EXPORT_EDGE_PX = 4400;
 const MIN_PIXEL_RATIO = 1.5;
 const MAX_PIXEL_RATIO = 3;
 
-export function getBlueprintExportFilename(format: BlueprintExportFormat) {
-  return `${EXPORT_BASENAME}.${format}`;
+export function getBlueprintExportFilename(format: BlueprintExportFormat, basename = EXPORT_BASENAME) {
+  return `${basename}.${format}`;
 }
 
 export function getBlueprintExportPixelRatio(width: number, height: number) {
@@ -22,7 +22,7 @@ function downloadDataUrl(dataUrl: string, filename: string) {
   link.click();
 }
 
-export async function exportBlueprintNode(node: HTMLElement, format: BlueprintExportFormat) {
+export async function exportBlueprintNode(node: HTMLElement, format: BlueprintExportFormat, basename = EXPORT_BASENAME) {
   const width = Math.ceil(node.scrollWidth);
   const height = Math.ceil(node.scrollHeight);
   const pixelRatio = getBlueprintExportPixelRatio(width, height);
@@ -42,7 +42,7 @@ export async function exportBlueprintNode(node: HTMLElement, format: BlueprintEx
   });
 
   if (format === "png") {
-    downloadDataUrl(imageDataUrl, getBlueprintExportFilename("png"));
+    downloadDataUrl(imageDataUrl, getBlueprintExportFilename("png", basename));
     return imageDataUrl;
   }
 
@@ -55,6 +55,6 @@ export async function exportBlueprintNode(node: HTMLElement, format: BlueprintEx
     compress: true,
   });
   pdf.addImage(imageDataUrl, "PNG", 0, 0, width, height, undefined, "FAST");
-  pdf.save(getBlueprintExportFilename("pdf"));
+  pdf.save(getBlueprintExportFilename("pdf", basename));
   return imageDataUrl;
 }

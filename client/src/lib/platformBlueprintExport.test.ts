@@ -12,6 +12,7 @@ describe("platform blueprint exports", () => {
   it("uses presentation-ready names for both download types", () => {
     expect(getBlueprintExportFilename("png")).toBe("cone-drill-platform-architecture-blueprint.png");
     expect(getBlueprintExportFilename("pdf")).toBe("cone-drill-platform-architecture-blueprint.pdf");
+    expect(getBlueprintExportFilename("pdf", "cone-drill-investor-blueprint-one-page")).toBe("cone-drill-investor-blueprint-one-page.pdf");
   });
 
   it("keeps exports high quality without exceeding a safe render scale", () => {
@@ -30,7 +31,9 @@ describe("platform blueprint accountability", () => {
       expect(stage.kpiTargets).toHaveLength(2);
       stage.kpiTargets.forEach((kpi) => {
         expect(kpi.metric.length).toBeGreaterThan(0);
-        expect(kpi.target.length).toBeGreaterThan(0);
+        expect(kpi.targetValue).toBeGreaterThan(0);
+        expect(kpi.actualValue).toBeGreaterThanOrEqual(0);
+        expect(kpi.key.length).toBeGreaterThan(0);
         expect(kpi.cadence.length).toBeGreaterThan(0);
       });
     }

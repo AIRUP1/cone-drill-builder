@@ -1,4 +1,4 @@
-import { bigint, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
+import { bigint, decimal, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
@@ -714,6 +714,42 @@ export const drillClipFeedback = mysqlTable("drill_clip_feedback", {
 ]);
 export type DrillClipFeedback = typeof drillClipFeedback.$inferSelect;
 export type InsertDrillClipFeedback = typeof drillClipFeedback.$inferInsert;
+
+// ─── PLATFORM BLUEPRINT INTELLIGENCE ─────────────────────────────────────────
+
+/** Admin-managed accountable owner details for a platform architecture stage. */
+export const platformBlueprintStageOverrides = mysqlTable("platform_blueprint_stage_overrides", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Matches the stable stage ID in shared/platformBlueprint.ts. */
+  stageId: int("stageId").notNull().unique(),
+  accountableOwner: varchar("accountableOwner", { length: 128 }).notNull(),
+  ownerMandate: varchar("ownerMandate", { length: 512 }).notNull(),
+  updatedByOpenId: varchar("updatedByOpenId", { length: 64 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+export type PlatformBlueprintStageOverride = typeof platformBlueprintStageOverrides.$inferSelect;
+export type InsertPlatformBlueprintStageOverride = typeof platformBlueprintStageOverrides.$inferInsert;
+
+/** Admin-managed numeric goals and actual performance for the blueprint KPI scorecard. */
+export const platformBlueprintKpiOverrides = mysqlTable("platform_blueprint_kpi_overrides", {
+  id: int("id").autoincrement().primaryKey(),
+  /** Stable stage ID plus KPI key are unique and map to shared defaults. */
+  stageId: int("stageId").notNull(),
+  kpiKey: varchar("kpiKey", { length: 64 }).notNull(),
+  targetValue: decimal("targetValue", { precision: 12, scale: 3 }).notNull(),
+  actualValue: decimal("actualValue", { precision: 12, scale: 3 }).notNull(),
+  cadence: varchar("cadence", { length: 64 }).notNull(),
+  dataSource: varchar("dataSource", { length: 128 }).notNull().default("Planning baseline"),
+  updatedByOpenId: varchar("updatedByOpenId", { length: 64 }).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+}, (table) => [
+  uniqueIndex("platform_blueprint_kpi_stage_key_unique").on(table.stageId, table.kpiKey),
+  index("platform_blueprint_kpi_stage_idx").on(table.stageId),
+]);
+export type PlatformBlueprintKpiOverride = typeof platformBlueprintKpiOverrides.$inferSelect;
+export type InsertPlatformBlueprintKpiOverride = typeof platformBlueprintKpiOverrides.$inferInsert;
 
 // ─── SHOE STORE ───────────────────────────────────────────────────────────────
 /**
