@@ -16,6 +16,7 @@ import {
   Layers3,
   Network,
   Pencil,
+  Palette,
   Radar,
   RefreshCw,
   ShieldCheck,
@@ -92,6 +93,7 @@ export default function PlatformArchitecture() {
           <div className="min-w-0 flex flex-1 items-center gap-2"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#aaff00]/40 bg-[#aaff00]/10 text-[#aaff00]"><Boxes size={16} /></span><div className="min-w-0"><p className="truncate text-sm font-black uppercase tracking-[0.12em]" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>Platform Blueprint</p><p className="hidden text-[10px] font-bold uppercase tracking-[0.13em] text-white/35 sm:block">Cone Drill Builder · 7-stage operating system</p></div></div>
           <div className="hidden items-center gap-2 rounded-xl border border-[#aaff00]/20 bg-[#aaff00]/[0.045] px-3 py-2 text-[10px] font-black uppercase tracking-[0.1em] text-[#aaff00] xl:flex"><CheckCircle2 size={13} /> {progressLabel}</div>
           {isAdmin && <button onClick={() => setIsEditMode((current) => !current)} aria-pressed={isEditMode} className="flex h-10 items-center gap-2 rounded-xl border px-3 text-[10px] font-black uppercase tracking-[0.08em] transition" style={{ borderColor: isEditMode ? "#aaff00" : "rgba(255,255,255,0.12)", background: isEditMode ? "rgba(170,255,0,0.12)" : "rgba(255,255,255,0.03)", color: isEditMode ? "#aaff00" : "rgba(255,255,255,0.6)" }}><Pencil size={13} /><span className="hidden lg:inline">{isEditMode ? "Editing" : "Edit blueprint"}</span></button>}
+          <Link href="/style-template" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/[0.05] px-3 text-[10px] font-black uppercase tracking-[0.08em] text-cyan-100 transition hover:border-cyan-300/55 hover:bg-cyan-300/[0.12]"><Palette size={13} /><span className="hidden lg:inline">Style template</span></Link>
           <BlueprintExportControls targetRef={blueprintRef} />
           <a href="#analytics-loop" className="flex h-10 items-center gap-2 rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] px-3 text-[11px] font-black uppercase tracking-[0.08em] text-cyan-100 transition hover:border-cyan-300/55 hover:bg-cyan-300/[0.12]"><BarChart3 size={14} /><span className="hidden sm:inline">Feedback loop</span></a>
         </div>

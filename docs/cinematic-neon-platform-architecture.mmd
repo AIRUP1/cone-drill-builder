@@ -1,0 +1,47 @@
+%%{init: {'theme': 'base', 'themeVariables': {'background': '#050907', 'primaryColor': '#0B1210', 'primaryTextColor': '#F8FAFC', 'primaryBorderColor': '#67E8F9', 'lineColor': '#7DD3FC', 'secondaryColor': '#08100D', 'tertiaryColor': '#11101A', 'clusterBkg': '#07100D', 'clusterBorder': '#1A766C', 'fontFamily': 'Arial'}}}%%
+flowchart TB
+  classDef title fill:#050907,stroke:#AAFF00,stroke-width:2px,color:#F8FAFC;
+  classDef lime fill:#0B1210,stroke:#AAFF00,stroke-width:2px,color:#F8FAFC;
+  classDef cyan fill:#0B1210,stroke:#67E8F9,stroke-width:2px,color:#F8FAFC;
+  classDef violet fill:#0D0A12,stroke:#C4B5FD,stroke-width:2px,color:#F8FAFC;
+  classDef magenta fill:#120A12,stroke:#F472D0,stroke-width:2px,color:#F8FAFC;
+  classDef orange fill:#15100C,stroke:#FB923C,stroke-width:2px,color:#F8FAFC;
+  classDef foundation fill:#08100D,stroke:#1A766C,stroke-width:1.5px,color:#D8FFF9;
+  classDef feedback fill:#11101A,stroke:#A78BFA,stroke-width:1.5px,color:#F5F3FF;
+
+  title["CONE DRILL BUILDER<br/>CINEMATIC NEON PLATFORM ARCHITECTURE"]:::title
+
+  subgraph runway["01 — 07  ·  PRODUCT BUILD RUNWAY"]
+    direction LR
+    brand["01 · BRAND + CONTENT<br/>Positioning · education · trust"]:::lime
+    simulator["02 · DRILL SIMULATOR<br/>3D field · drills · athlete identity"]:::cyan
+    intelligence["03 · ATHLETE INTELLIGENCE<br/>Video · assessment · benchmark"]:::violet
+    network["04 · COACH + TEAM NETWORK<br/>Courses · teams · feedback · clips"]:::cyan
+    revenue["05 · REVENUE + RETENTION<br/>Subscriptions · access · cards"]:::magenta
+    growth["06 · SPORTS DESK + GROWTH<br/>Newsletter · partners · media"]:::magenta
+    operations["07 · OPERATIONS + SCALE<br/>Admin · alerts · reporting"]:::orange
+    brand --> simulator --> intelligence --> network --> revenue --> growth --> operations
+  end
+
+  subgraph foundation_row["SHARED INFRASTRUCTURE FOUNDATION"]
+    direction LR
+    identity["IDENTITY + ACCESS<br/>Manus OAuth · roles"]:::foundation
+    data["DATA + ANALYTICS<br/>MySQL · KPI history · event signals"]:::foundation
+    media["AI + MEDIA COMPUTE<br/>LLM · video analysis · image generation"]:::foundation
+    commerce["COMMERCE + TRUST<br/>Stripe · entitlements · consent"]:::foundation
+    delivery["DELIVERY + RELIABILITY<br/>Vite · Express · CDN/storage · monitoring"]:::foundation
+    identity --- data --- media --- commerce --- delivery
+  end
+
+  subgraph feedback_row["CONTINUOUS ATHLETE + BUSINESS FEEDBACK LOOP"]
+    direction LR
+    capture["CAPTURE<br/>Drill · video · session · subscription signals"]:::feedback
+    learn["LEARN<br/>Assess · benchmark · surface insight"]:::feedback
+    guide["GUIDE<br/>Coach feedback · next drill · progression"]:::feedback
+    improve["IMPROVE<br/>Product · content · growth · operations"]:::feedback
+    capture --> learn --> guide --> improve --> capture
+  end
+
+  title --> brand
+  operations -. "system signals" .-> capture
+  improve -. "evidence returns" .-> brand

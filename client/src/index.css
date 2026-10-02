@@ -423,6 +423,16 @@ body {
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.88), transparent 92%);
 }
 
+/* ── Cinematic Neon 3D style template ── */
+.cinematic-grid {
+  background-image:
+    linear-gradient(rgba(103, 232, 249, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(103, 232, 249, 0.032) 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, rgba(170, 255, 0, 0.045) 1px, transparent 1.5px);
+  background-size: 48px 48px, 48px 48px, 12px 12px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 0%, rgba(0, 0, 0, 0.7) 46%, transparent 86%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .architecture-grid {
     opacity: 0.3 !important;
