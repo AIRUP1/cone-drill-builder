@@ -9,6 +9,7 @@ import { getDb } from "./db";
 import { mediaItems, type MediaItem } from "../drizzle/schema";
 import { eq, desc, and } from "drizzle-orm";
 import { storagePut } from "./storage";
+import { assertSafeUpload } from "./securityGuardrails";
 
 function randomSuffix() {
   return Math.random().toString(36).slice(2, 8);
@@ -19,7 +20,7 @@ const MAX_VIDEO_BYTES = 120 * 1024 * 1024;  // 120 MB
 
 export const mediaRouter = router({
   /** Upload a photo or video (base64-encoded) to S3 and save metadata */
-  upload: publicProcedure
+  upload: protectedProcedure
     .input(z.object({
       title: z.string().min(1).max(255),
       description: z.string().optional(),
@@ -39,40 +40,33 @@ export const mediaRouter = router({
       isPublic: z.boolean().default(true),
     }))
     .mutation(async ({ input, ctx }) => {
-      const buffer = Buffer.from(input.fileBase64, "base64");
+      const safeUpload = assertSafeUpload({
+        base64: input.fileBase64,
+        originalFilename: input.originalFilename,
+        mimeType: input.mimeType,
+        kind: input.mediaType === "video" ? "media-video" : "media-photo",
+      });
 
-      // Enforce size limits per media type
-      const maxBytes = input.mediaType === "video" ? MAX_VIDEO_BYTES : MAX_PHOTO_BYTES;
-      const limitLabel = input.mediaType === "video" ? "120MB" : "50MB";
-      if (buffer.byteLength > maxBytes) {
-        throw new TRPCError({
-          code: "PAYLOAD_TOO_LARGE",
-          message: `File exceeds the ${limitLabel} ${input.mediaType} upload limit (${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB received).`,
-        });
-      }
-
-      const safeName = input.originalFilename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
+      const safeName = safeUpload.filename;
       const folder = input.mediaType === "video" ? "media/videos" : "media/photos";
       const s3Key = `${folder}/${Date.now()}-${randomSuffix()}-${safeName}`;
 
-      const { key, url } = await storagePut(s3Key, buffer, input.mimeType);
-
-      const uploaderOpenId = (ctx as any)?.user?.openId ?? null;
+      const { key, url } = await storagePut(s3Key, safeUpload.buffer, safeUpload.mimeType);
 
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
 
       const [inserted] = await db.insert(mediaItems).values({
-        uploaderOpenId,
+        uploaderOpenId: ctx.user.openId,
         title: input.title,
         description: input.description ?? null,
         mediaType: input.mediaType,
         s3Key: key,
         fileUrl: url,
         thumbnailUrl: null,
-        originalFilename: input.originalFilename,
-        mimeType: input.mimeType,
-        fileSizeBytes: input.fileSizeBytes ?? buffer.byteLength,
+        originalFilename: safeName,
+        mimeType: safeUpload.mimeType,
+        fileSizeBytes: safeUpload.sizeBytes,
         durationSeconds: input.durationSeconds ?? null,
         width: input.width ?? null,
         height: input.height ?? null,
@@ -100,7 +94,7 @@ export const mediaRouter = router({
       limit: z.number().min(1).max(200).default(100),
       offset: z.number().min(0).default(0),
     }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) return { items: [], total: 0 };
 
@@ -110,22 +104,26 @@ export const mediaRouter = router({
       } else {
         rows = await db.select().from(mediaItems).where(eq(mediaItems.mediaType, input.mediaType)).orderBy(desc(mediaItems.createdAt)).limit(input.limit).offset(input.offset);
       }
-      return { items: rows, total: rows.length };
+      const items = rows.filter(row => row.isPublic === 1 || row.uploaderOpenId === ctx.user?.openId);
+      return { items, total: items.length };
     }),
 
   /** Get a single media item by ID */
   get: publicProcedure
     .input(z.object({ id: z.number() }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       const [item] = await db.select().from(mediaItems).where(eq(mediaItems.id, input.id)).limit(1);
       if (!item) throw new TRPCError({ code: "NOT_FOUND", message: "Media item not found" });
+      if (item.isPublic !== 1 && item.uploaderOpenId !== ctx.user?.openId) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This media item is private." });
+      }
       return item;
     }),
 
   /** Update metadata for a media item */
-  update: publicProcedure
+  update: protectedProcedure
     .input(z.object({
       id: z.number(),
       title: z.string().min(1).max(255).optional(),
@@ -135,21 +133,31 @@ export const mediaRouter = router({
       positionGroup: z.string().optional(),
       tags: z.string().optional(),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
       const { id, ...updates } = input;
+      const [existing] = await db.select().from(mediaItems).where(eq(mediaItems.id, id)).limit(1);
+      if (!existing) throw new TRPCError({ code: "NOT_FOUND", message: "Media item not found" });
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or an administrator can edit this media item." });
+      }
       await db.update(mediaItems).set(updates).where(eq(mediaItems.id, id));
       const [item] = await db.select().from(mediaItems).where(eq(mediaItems.id, id)).limit(1);
       return item;
     }),
 
   /** Delete a media item */
-  delete: publicProcedure
+  delete: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Database unavailable" });
+      const [existing] = await db.select().from(mediaItems).where(eq(mediaItems.id, input.id)).limit(1);
+      if (!existing) throw new TRPCError({ code: "NOT_FOUND", message: "Media item not found" });
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or an administrator can delete this media item." });
+      }
       await db.delete(mediaItems).where(eq(mediaItems.id, input.id));
       return { success: true };
     }),

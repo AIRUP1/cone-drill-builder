@@ -9,6 +9,7 @@ import { getDb } from "./db";
 import { documents, type Document } from "../drizzle/schema";
 import { eq, desc } from "drizzle-orm";
 import { storagePut } from "./storage";
+import { assertSafeUpload } from "./securityGuardrails";
 
 // -- helpers ------------------------------------------------------------------
 
@@ -26,13 +27,14 @@ function mimeToCategory(mime: string): "playbook" | "drill_sheet" | "training_pl
 
 async function listDocuments(opts: {
   uploaderOpenId?: string;
+  requesterOpenId?: string;
   category?: string;
   sport?: string;
   search?: string;
   limit?: number;
   offset?: number;
 }): Promise<Document[]> {
-  const { uploaderOpenId, category, sport, search, limit = 50, offset = 0 } = opts;
+  const { uploaderOpenId, requesterOpenId, category, sport, search, limit = 50, offset = 0 } = opts;
   const db = await getDb();
   if (!db) return [];
   const rows = await db.select().from(documents)
@@ -42,6 +44,7 @@ async function listDocuments(opts: {
 
   return rows.filter((row: Document) => {
     if (uploaderOpenId && row.uploaderOpenId !== uploaderOpenId) return false;
+    if (!uploaderOpenId && row.isPublic !== 1 && row.uploaderOpenId !== requesterOpenId) return false;
     if (category && row.category !== category) return false;
     if (sport && row.sport !== sport) return false;
     if (search) {
@@ -70,8 +73,9 @@ export const documentsRouter = router({
       limit: z.number().min(1).max(100).default(50),
       offset: z.number().min(0).default(0),
     }).optional())
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       return listDocuments({
+        requesterOpenId: ctx.user?.openId,
         category: input?.category,
         sport: input?.sport,
         search: input?.search,
@@ -99,16 +103,19 @@ export const documentsRouter = router({
   /** Get a single document by ID */
   get: publicProcedure
     .input(z.object({ id: z.number() }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
       const [doc] = await db.select().from(documents).where(eq(documents.id, input.id));
       if (!doc) throw new Error("Document not found");
+      if (doc.isPublic !== 1 && doc.uploaderOpenId !== ctx.user?.openId) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "This document is private." });
+      }
       return doc;
     }),
 
   /** Upload a document -- accepts base64-encoded file data */
-  upload: publicProcedure
+  upload: protectedProcedure
     .input(z.object({
       title: z.string().min(1).max(255),
       description: z.string().optional(),
@@ -125,44 +132,32 @@ export const documentsRouter = router({
       organization: z.string().optional(),
       tags: z.string().optional(),
       isPublic: z.boolean().default(true),
-      uploaderOpenId: z.string().optional(),
     }))
     .mutation(async ({ input, ctx }) => {
-      // Decode base64 to buffer
-      const buffer = Buffer.from(input.fileBase64, "base64");
-
-      // Enforce 50MB limit for documents/images
-      const MAX_DOC_BYTES = 50 * 1024 * 1024;
-      if (buffer.byteLength > MAX_DOC_BYTES) {
-        throw new TRPCError({
-          code: "PAYLOAD_TOO_LARGE",
-          message: `File exceeds the 50MB document upload limit (${(buffer.byteLength / 1024 / 1024).toFixed(1)} MB received).`,
-        });
-      }
-
-      // Build a safe S3 key
-      const ext = input.originalFilename.split(".").pop() ?? "bin";
-      const safeName = input.originalFilename.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80);
+      const safeUpload = assertSafeUpload({
+        base64: input.fileBase64,
+        originalFilename: input.originalFilename,
+        mimeType: input.mimeType,
+        kind: "document",
+      });
+      const safeName = safeUpload.filename;
       const s3Key = `documents/${Date.now()}-${randomSuffix()}-${safeName}`;
 
       // Upload to S3
-      const { key, url } = await storagePut(s3Key, buffer, input.mimeType);
-
-      // Determine uploader
-      const uploaderOpenId = (ctx as any)?.user?.openId ?? input.uploaderOpenId ?? null;
+      const { key, url } = await storagePut(s3Key, safeUpload.buffer, safeUpload.mimeType);
 
       // Insert DB record
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
       const [inserted] = await db.insert(documents).values({
-        uploaderOpenId,
+        uploaderOpenId: ctx.user.openId,
         title: input.title,
         description: input.description ?? null,
         s3Key: key,
         fileUrl: url,
-        originalFilename: input.originalFilename,
-        mimeType: input.mimeType,
-        fileSizeBytes: input.fileSizeBytes ?? buffer.byteLength,
+        originalFilename: safeName,
+        mimeType: safeUpload.mimeType,
+        fileSizeBytes: safeUpload.sizeBytes,
         category: input.category,
         sport: input.sport ?? null,
         drillName: input.drillName ?? null,
@@ -178,7 +173,7 @@ export const documentsRouter = router({
     }),
 
   /** Update document metadata */
-  update: publicProcedure
+  update: protectedProcedure
     .input(z.object({
       id: z.number(),
       title: z.string().min(1).max(255).optional(),
@@ -192,10 +187,15 @@ export const documentsRouter = router({
       tags: z.string().optional(),
       isPublic: z.boolean().optional(),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
       const { id, isPublic, ...rest } = input;
+      const [existing] = await db.select().from(documents).where(eq(documents.id, id)).limit(1);
+      if (!existing) throw new TRPCError({ code: "NOT_FOUND", message: "Document not found" });
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or an administrator can edit this document." });
+      }
       const updateData: Record<string, unknown> = { ...rest };
       if (isPublic !== undefined) updateData.isPublic = isPublic ? 1 : 0;
       await db.update(documents).set(updateData).where(eq(documents.id, id));
@@ -204,11 +204,16 @@ export const documentsRouter = router({
     }),
 
   /** Delete a document */
-  delete: publicProcedure
+  delete: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
+      const [existing] = await db.select().from(documents).where(eq(documents.id, input.id)).limit(1);
+      if (!existing) throw new TRPCError({ code: "NOT_FOUND", message: "Document not found" });
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Only the uploader or an administrator can delete this document." });
+      }
       await db.delete(documents).where(eq(documents.id, input.id));
       return { success: true };
     }),

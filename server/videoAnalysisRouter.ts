@@ -16,6 +16,7 @@ import { videoAnalyses } from "../drizzle/schema";
 import { eq, desc, and } from "drizzle-orm";
 import { invokeLLM } from "./_core/llm";
 import { storagePut } from "./storage";
+import { assertSafeExternalUrl } from "./securityGuardrails";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -130,7 +131,7 @@ export const videoAnalysisRouter = router({
    * Analyze a pasted video URL (YouTube, Vimeo, or direct link).
    * Works for both authenticated and guest users.
    */
-  analyzeLink: publicProcedure
+  analyzeLink: protectedProcedure
     .input(z.object({
       videoUrl: z.string().url("Please enter a valid video URL"),
       title: z.string().max(255).optional(),
@@ -138,16 +139,17 @@ export const videoAnalysisRouter = router({
       drillContext: z.string().max(2000).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      const videoUrl = (await assertSafeExternalUrl(input.videoUrl)).toString();
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
 
-      const userOpenId = (ctx as { user?: { openId: string } }).user?.openId ?? null;
+      const userOpenId = ctx.user.openId;
 
       // Insert pending record
       const [inserted] = await db.insert(videoAnalyses).values({
         userOpenId,
         sourceType: "link",
-        videoUrl: input.videoUrl,
+        videoUrl,
         title: input.title ?? `Analysis ${new Date().toLocaleDateString()}`,
         sport: input.sport,
         status: "processing",
@@ -157,9 +159,9 @@ export const videoAnalysisRouter = router({
 
       try {
         // Build AI prompt and call LLM with video URL
-        const prompt = buildAnalysisPrompt(input.videoUrl, input.sport, input.drillContext);
+        const prompt = buildAnalysisPrompt(videoUrl, input.sport, input.drillContext);
 
-        const platform = detectPlatform(input.videoUrl);
+        const platform = detectPlatform(videoUrl);
         let llmMessages: Array<{ role: "user" | "system"; content: string | Array<{ type: string; [key: string]: unknown }> }>;
 
         if (platform === "youtube" || platform === "vimeo" || platform === "direct") {
@@ -175,7 +177,7 @@ export const videoAnalysisRouter = router({
                 {
                   type: "file_url",
                   file_url: {
-                    url: input.videoUrl,
+                    url: videoUrl,
                     mime_type: "video/mp4",
                   },
                 },
@@ -240,9 +242,9 @@ export const videoAnalysisRouter = router({
           drillPattern,
           sport: detectedSport,
           analysis: analysisData,
-          videoUrl: input.videoUrl,
+          videoUrl,
           platform,
-          youTubeId: platform === "youtube" ? extractYouTubeId(input.videoUrl) : null,
+          youTubeId: platform === "youtube" ? extractYouTubeId(videoUrl) : null,
         };
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Analysis failed";
@@ -267,6 +269,10 @@ export const videoAnalysisRouter = router({
       sport: z.string().max(64).optional(),
     }))
     .mutation(async ({ input, ctx }) => {
+      if (!input.s3Key.startsWith(`video-analysis/${ctx.user.openId}/`)) {
+        throw new Error("The uploaded video key does not belong to the current user.");
+      }
+      const s3Url = (await assertSafeExternalUrl(input.s3Url)).toString();
       const db = await getDb();
       if (!db) throw new Error("Database unavailable");
 
@@ -274,9 +280,9 @@ export const videoAnalysisRouter = router({
       const [inserted] = await db.insert(videoAnalyses).values({
         userOpenId: ctx.user.openId,
         sourceType: "upload",
-        videoUrl: input.s3Url,
+        videoUrl: s3Url,
         videoS3Key: input.s3Key,
-        videoS3Url: input.s3Url,
+        videoS3Url: s3Url,
         fileName: input.fileName,
         title: input.title ?? input.fileName,
         sport: input.sport,
@@ -286,7 +292,7 @@ export const videoAnalysisRouter = router({
       const analysisId = (inserted as { insertId?: number })?.insertId ?? 0;
 
       try {
-        const prompt = buildAnalysisPrompt(input.s3Url, input.sport);
+        const prompt = buildAnalysisPrompt(s3Url, input.sport);
 
         const response = await invokeLLM({
           messages: [
@@ -299,7 +305,7 @@ export const videoAnalysisRouter = router({
               content: [
                 {
                   type: "file_url",
-                  file_url: { url: input.s3Url, mime_type: "video/mp4" },
+                  file_url: { url: s3Url, mime_type: "video/mp4" },
                 },
                 { type: "text", text: prompt },
               ] as Array<{ type: string; [key: string]: unknown }>,
@@ -332,7 +338,7 @@ export const videoAnalysisRouter = router({
           status: "complete" as const,
           movementScore,
           analysis: analysisData,
-          videoUrl: input.s3Url,
+          videoUrl: s3Url,
         };
       } catch (err) {
         const errorMsg = err instanceof Error ? err.message : "Analysis failed";
@@ -352,7 +358,7 @@ export const videoAnalysisRouter = router({
   getUploadUrl: protectedProcedure
     .input(z.object({
       fileName: z.string().max(255),
-      mimeType: z.string().max(64),
+      mimeType: z.enum(["video/mp4", "video/webm", "video/quicktime"]),
     }))
     .mutation(async ({ input, ctx }) => {
       const suffix = Math.random().toString(36).slice(2, 10);
@@ -385,11 +391,11 @@ export const videoAnalysisRouter = router({
     }),
 
   /**
-   * Get a single analysis by ID (public — for sharing).
+   * Get a single analysis by ID for its owner or an administrator.
    */
-  getAnalysis: publicProcedure
+  getAnalysis: protectedProcedure
     .input(z.object({ id: z.number().int().positive() }))
-    .query(async ({ input }) => {
+    .query(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) return null;
 
@@ -399,6 +405,9 @@ export const videoAnalysisRouter = router({
         .limit(1);
 
       if (!row) return null;
+      if (row.userOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new Error("You do not have permission to view this analysis.");
+      }
 
       return {
         ...row,
@@ -414,7 +423,7 @@ export const videoAnalysisRouter = router({
    * Research prompt — ask a freeform sports-science question about a video.
    * Returns a streaming-style LLM response grounded in biomechanics context.
    */
-  researchPrompt: publicProcedure
+  researchPrompt: protectedProcedure
     .input(z.object({
       videoUrl: z.string().url(),
       question: z.string().min(3).max(1000),
@@ -422,6 +431,7 @@ export const videoAnalysisRouter = router({
       context: z.string().optional(), // e.g. previous analysis summary
     }))
     .mutation(async ({ input }) => {
+      const videoUrl = (await assertSafeExternalUrl(input.videoUrl)).toString();
       const sportCtx = input.sport ? `The sport is ${input.sport}.` : "";
       const prevCtx = input.context
         ? `\n\nPrevious analysis context:\n${input.context}`
@@ -429,7 +439,7 @@ export const videoAnalysisRouter = router({
 
       const systemPrompt = `You are an elite sports biomechanics researcher and coach with deep expertise in movement science, kinesiology, and athletic performance. You have access to the latest sports science research and can reference specific studies, techniques, and methodologies. Provide detailed, evidence-based answers that are practical and actionable for coaches and athletes.`;
 
-      const userPrompt = `Video URL: ${input.videoUrl}
+      const userPrompt = `Video URL: ${videoUrl}
 ${sportCtx}${prevCtx}
 
 Research Question: ${input.question}
@@ -451,20 +461,21 @@ Use clear headings and be specific. Avoid generic advice.`;
       });
 
       const content = response?.choices?.[0]?.message?.content ?? "Unable to generate research response.";
-      return { answer: content, videoUrl: input.videoUrl, question: input.question };
+      return { answer: content, videoUrl, question: input.question };
     }),
 
   /**
    * Pose analysis — extract skeleton keypoints, joint angles, and movement phases
    * from a video using LLM-based visual analysis.
    */
-  poseAnalysis: publicProcedure
+  poseAnalysis: protectedProcedure
     .input(z.object({
       videoUrl: z.string().url(),
       sport: z.string().optional(),
       focusJoints: z.array(z.string()).optional(), // e.g. ["knee", "hip", "ankle"]
     }))
     .mutation(async ({ input }) => {
+      const videoUrl = (await assertSafeExternalUrl(input.videoUrl)).toString();
       const sportCtx = input.sport ? `Sport: ${input.sport}.` : "";
       const focusCtx = input.focusJoints?.length
         ? `Focus particularly on these joints: ${input.focusJoints.join(", ")}.`
@@ -472,7 +483,7 @@ Use clear headings and be specific. Avoid generic advice.`;
 
       const prompt = `You are an expert sports biomechanist specializing in pose estimation and movement analysis. Analyze this athletic video and extract detailed pose/skeleton data.
 
-Video URL: ${input.videoUrl}
+Video URL: ${videoUrl}
 ${sportCtx}
 ${focusCtx}
 
@@ -538,7 +549,7 @@ Return ONLY valid JSON. Be specific and evidence-based.`;
       }
 
       return {
-        videoUrl: input.videoUrl,
+        videoUrl,
         sport: input.sport,
         poseData,
         analyzedAt: new Date().toISOString(),

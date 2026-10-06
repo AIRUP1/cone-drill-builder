@@ -11,12 +11,13 @@
 
 import { z } from "zod";
 import { eq, desc } from "drizzle-orm";
-import { publicProcedure, router } from "./_core/trpc";
+import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import { invokeLLM } from "./_core/llm";
 import { storagePut } from "./storage";
 import { getDb } from "./db";
 import { videoUploads } from "../drizzle/schema";
 import { nanoid } from "nanoid";
+import { assertSafeExternalUrl, assertSafeUpload } from "./securityGuardrails";
 
 // -- AI Analysis JSON Schema ----------------------------------
 const ANALYSIS_SCHEMA = {
@@ -99,7 +100,7 @@ const ANALYSIS_SCHEMA = {
 export const videoRouter = router({
 
   // -- 1. Upload video to S3 + save record to SQL -------------
-  uploadAndSave: publicProcedure
+  uploadAndSave: protectedProcedure
     .input(
       z.object({
         base64Data: z.string(),
@@ -111,28 +112,31 @@ export const videoRouter = router({
         notes: z.string().optional(),
         durationSeconds: z.number().optional(),
         fileSizeBytes: z.number().optional(),
-        uploaderOpenId: z.string().optional(),
       })
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const {
         base64Data, mimeType, fileName, title,
         sport, drillName, notes, durationSeconds,
-        fileSizeBytes, uploaderOpenId,
+        fileSizeBytes,
       } = input;
 
-      // 1. Upload to S3
-      const buffer = Buffer.from(base64Data, "base64");
-      const ext = fileName.split(".").pop() ?? "mp4";
+      const safeUpload = assertSafeUpload({
+        base64: base64Data,
+        originalFilename: fileName,
+        mimeType,
+        kind: "training-video",
+      });
+      const ext = safeUpload.filename.split(".").pop() ?? "mp4";
       const s3Key = `video-uploads/${nanoid()}.${ext}`;
-      const { url: videoUrl } = await storagePut(s3Key, buffer, mimeType);
+      const { url: videoUrl } = await storagePut(s3Key, safeUpload.buffer, safeUpload.mimeType);
 
       // 2. Save metadata to SQL
       const db = await getDb();
       if (!db) throw new Error("Database not available");
 
       await db.insert(videoUploads).values({
-        uploaderOpenId: uploaderOpenId ?? null,
+        uploaderOpenId: ctx.user.openId,
         title,
         s3Key,
         videoUrl,
@@ -140,8 +144,8 @@ export const videoRouter = router({
         drillName: drillName ?? null,
         notes: notes ?? null,
         durationSeconds: durationSeconds ?? null,
-        fileSizeBytes: fileSizeBytes ?? null,
-        mimeType,
+        fileSizeBytes: safeUpload.sizeBytes,
+        mimeType: safeUpload.mimeType,
         status: "ready",
       });
 
@@ -185,7 +189,7 @@ export const videoRouter = router({
     }),
 
   // -- 3. Update video metadata --------------------------------
-  updateVideo: publicProcedure
+  updateVideo: protectedProcedure
     .input(
       z.object({
         id: z.number(),
@@ -195,10 +199,15 @@ export const videoRouter = router({
         notes: z.string().optional(),
       })
     )
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const { id, ...updates } = input;
       const db = await getDb();
       if (!db) throw new Error("Database not available");
+      const [existing] = await db.select().from(videoUploads).where(eq(videoUploads.id, id)).limit(1);
+      if (!existing) throw new Error("Video not found");
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new Error("You do not have permission to edit this video");
+      }
 
       const updateData: Record<string, string | null> = {};
       if (updates.title !== undefined) updateData.title = updates.title;
@@ -211,18 +220,23 @@ export const videoRouter = router({
     }),
 
   // -- 4. Delete video from SQL (S3 key retained for safety) --
-  deleteVideo: publicProcedure
+  deleteVideo: protectedProcedure
     .input(z.object({ id: z.number() }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input, ctx }) => {
       const db = await getDb();
       if (!db) throw new Error("Database not available");
+      const [existing] = await db.select().from(videoUploads).where(eq(videoUploads.id, input.id)).limit(1);
+      if (!existing) throw new Error("Video not found");
+      if (existing.uploaderOpenId !== ctx.user.openId && ctx.user.role !== "admin") {
+        throw new Error("You do not have permission to delete this video");
+      }
 
       await db.delete(videoUploads).where(eq(videoUploads.id, input.id));
       return { success: true };
     }),
 
   // -- 5. AI analysis of a stored video URL -------------------
-  analyzeVideo: publicProcedure
+  analyzeVideo: protectedProcedure
     .input(
       z.object({
         videoUrl: z.string().url(),
@@ -231,7 +245,8 @@ export const videoRouter = router({
       })
     )
     .mutation(async ({ input }) => {
-      const { videoUrl, mimeType, context } = input;
+      const { mimeType, context } = input;
+      const videoUrl = (await assertSafeExternalUrl(input.videoUrl)).toString();
 
       const systemPrompt = `You are an elite sports performance analyst and certified strength & conditioning specialist. 
 Analyze athlete training videos to identify movement patterns, cone drill configurations, and provide actionable coaching feedback.
@@ -264,10 +279,11 @@ Focus on: exact movement types, direction change mechanics, cone placement patte
     }),
 
   // -- 6. Analyze a single image frame ------------------------
-  analyzeFrame: publicProcedure
-    .input(z.object({ imageUrl: z.string(), context: z.string().optional() }))
+  analyzeFrame: protectedProcedure
+    .input(z.object({ imageUrl: z.string().url(), context: z.string().optional() }))
     .mutation(async ({ input }) => {
-      const { imageUrl, context } = input;
+      const { context } = input;
+      const imageUrl = (await assertSafeExternalUrl(input.imageUrl)).toString();
 
       const result = await invokeLLM({
         messages: [

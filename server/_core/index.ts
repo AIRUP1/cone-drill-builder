@@ -10,6 +10,7 @@ import { registerStorageProxy } from "./storageProxy";
 import { serveStatic, setupVite } from "./vite";
 import { handleStripeWebhook } from "../stripeRouter";
 import { handleAssessmentReminder } from "../assessmentReminderJob";
+import { createApiRateLimitMiddleware, securityHeaders } from "../securityGuardrails";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -33,6 +34,11 @@ async function findAvailablePort(startPort: number = 3000): Promise<number> {
 async function startServer() {
   const app = express();
   const server = createServer(app);
+  app.disable("x-powered-by");
+  app.set("trust proxy", 1);
+  app.use(securityHeaders);
+  app.use(createApiRateLimitMiddleware());
+
   // Stripe webhook must receive raw body BEFORE json middleware
   app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), handleStripeWebhook);
 
