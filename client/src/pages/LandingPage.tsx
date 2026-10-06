@@ -530,18 +530,16 @@ export default function LandingPage() {
               </span>
             </motion.h1>
 
-            {/* Subtitle */}
-            <motion.p
+            {/* Descriptive search heading */}
+            <motion.h2
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.35 }}
               className="text-gray-300 text-sm sm:text-base max-w-sm mb-8"
               style={{ textShadow: "0 2px 12px rgba(0,0,0,0.9)" }}
             >
-              Design, simulate, and analyze change-of-direction drills.
-              <br />
-              AI-powered video analysis . Animated athlete simulation
-            </motion.p>
+              AI-Powered Change-of-Direction Training for Athletes and Coaches
+            </motion.h2>
 
             {/* CTA buttons */}
             <motion.div
