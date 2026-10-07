@@ -983,6 +983,7 @@ export default function Home() {
                     { label: "Video AI", icon: <Video size={13} />, path: "/video-analysis", color: "#fb923c" },
                     { label: "Sports Desk", icon: <Trophy size={13} />, path: "/sports-desk", color: "#7dd3fc" },
                     { label: "Platform Blueprint", icon: <Boxes size={13} />, path: "/platform-blueprint", color: "#a78bfa" },
+                    { label: "Operations Architecture", icon: <Boxes size={13} />, path: "/operations-architecture", color: "#22d3ee" },
                     { label: "12-Week Roadmap", icon: <ListChecks size={13} />, path: "/roadmap", color: "#aaff00" },
                     { label: "Hudl Import", icon: <Film size={13} />, path: "/hudl", color: "#fb923c" },
                     { label: "Videos", icon: <Video size={13} />, path: "/video-links", color: "#60a5fa" },
