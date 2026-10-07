@@ -37,7 +37,7 @@ async function startServer() {
   app.disable("x-powered-by");
   app.set("trust proxy", 1);
   app.use(securityHeaders);
-  app.use(createApiRateLimitMiddleware());
+  app.use("/api", createApiRateLimitMiddleware());
 
   // Stripe webhook must receive raw body BEFORE json middleware
   app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), handleStripeWebhook);

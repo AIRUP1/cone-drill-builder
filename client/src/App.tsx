@@ -39,6 +39,7 @@ import SportsDesk from "@/pages/SportsDesk";
 import ClipGallery from "@/pages/ClipGallery";
 import PlatformArchitecture from "@/pages/PlatformArchitecture";
 import CinematicStyleTemplate from "@/pages/CinematicStyleTemplate";
+import NoRenderingRoadmap from "@/pages/NoRenderingRoadmap";
 
 function Router() {
   return (
@@ -78,6 +79,7 @@ function Router() {
       <Route path={"/clip-gallery"} component={ClipGallery} />
       <Route path={"/platform-blueprint"} component={PlatformArchitecture} />
       <Route path={"/style-template"} component={CinematicStyleTemplate} />
+      <Route path={"/roadmap"} component={NoRenderingRoadmap} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
