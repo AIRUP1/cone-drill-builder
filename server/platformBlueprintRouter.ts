@@ -65,7 +65,7 @@ type BlueprintDashboardData = {
   updatedAt: Date | null;
 };
 
-async function loadBlueprintDashboard(): Promise<BlueprintDashboardData> {
+export async function loadBlueprintDashboard(): Promise<BlueprintDashboardData> {
   const db = await getDb();
   if (!db) {
     const stages = createDefaultPlatformPerformance();

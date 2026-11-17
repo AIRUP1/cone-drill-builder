@@ -1260,3 +1260,30 @@ export const campRegistrations = mysqlTable("camp_registrations", {
 });
 export type CampRegistration = typeof campRegistrations.$inferSelect;
 export type InsertCampRegistration = typeof campRegistrations.$inferInsert;
+
+// ─── Immutable operations architecture snapshots ──────────────────────────────
+import { json } from "drizzle-orm/mysql-core";
+import type { PlatformStagePerformance } from "../shared/platformBlueprint";
+
+export type ArchitectureSnapshotPayload = {
+  version: 1;
+  view: "flow" | "operate" | "foundation" | "feedback";
+  selectedNodeId: string;
+  audience: "investor" | "coach" | "operations";
+  stages: PlatformStagePerformance[];
+  dataMode: "planning" | "configured";
+  scorecardUpdatedAt: number | null;
+};
+
+export const architectureSnapshots = mysqlTable("architecture_snapshots", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  name: varchar("name", { length: 100 }).notNull(),
+  ownerOpenId: varchar("ownerOpenId", { length: 64 }).notNull(),
+  payload: json("payload").$type<ArchitectureSnapshotPayload>().notNull(),
+  createdAt: bigint("createdAt", { mode: "number" }).notNull(),
+  shareTokenHash: varchar("shareTokenHash", { length: 64 }).unique(),
+  shareExpiresAt: bigint("shareExpiresAt", { mode: "number" }),
+}, (table) => [index("architecture_snapshots_created_idx").on(table.createdAt, table.id)]);
+
+export type ArchitectureSnapshot = typeof architectureSnapshots.$inferSelect;
+export type InsertArchitectureSnapshot = typeof architectureSnapshots.$inferInsert;

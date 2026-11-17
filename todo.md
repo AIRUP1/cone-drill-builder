@@ -562,3 +562,14 @@
 - [x] index.html: added SEO meta description, OG tags, apple-mobile-web-app-title
 - [x] TypeScript: 0 errors
 - [x] Save checkpoint
+
+## Audience Architecture Exports & Named Snapshots — November 2026
+- [x] Confirm Descript connector enabled and workspace access succeeds; no rendering or publishing.
+- [x] Add Investor, Coach, and Operations PNG/PDF presets to Operations Architecture.
+- [x] Add branded AIR AGENTS LLC covers, complete current map, and audience KPI scorecards to 3-page PDFs.
+- [x] Label planning/configured data; include source, cadence, direction, actual/target status, and owners.
+- [x] Add durable admin-only named snapshots with frozen server-side scorecards and selected lens/node/audience.
+- [x] Add private-by-default saves, expiring hashed-token shares (1/7/30 days), rotation, revocation, deletion, and read-only recipients.
+- [x] Protect snapshot responses with no-store/no-index headers and shared-page no-referrer metadata.
+- [x] Apply additive MySQL/TiDB snapshot migration; preserve billing, subscriptions, and Manus OAuth.
+- [x] Verify real PDF/PNG downloads, mobile/desktop layouts, mocked snapshot UI flows; 916 tests pass, TypeScript clean, production build succeeds.
