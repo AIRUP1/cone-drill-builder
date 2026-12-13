@@ -10,7 +10,7 @@
 // ============================================================
 
 import { useState, useRef, useCallback, useEffect } from "react";
-import { useLocation } from "wouter";
+import { Link, useLocation } from "wouter";
 import {
   Video, Link2, Upload, Play, RotateCcw, ChevronDown, ChevronUp,
   Zap, Target, TrendingUp, AlertTriangle, CheckCircle2, Clock,
@@ -755,6 +755,10 @@ export default function VideoAnalysis() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
+        <Link href="/forty-yard-analyzer" className="mb-6 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-lime-400/25 bg-lime-400/5 px-4 py-3 text-sm text-lime-200 hover:bg-lime-400/10">
+          <span><strong>40-Yard Dash Analyzer</strong> — review a local clip frame by frame, mark yard lines, and calculate splits.</span>
+          <span className="font-semibold">Open analyzer →</span>
+        </Link>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Left column: Input + Video Preview */}
           <div className="space-y-6">

@@ -1,0 +1,118 @@
+{
+  "routes": [
+    {
+      "path": "/"
+    },
+    {
+      "path": "/simulator"
+    },
+    {
+      "path": "/pricing"
+    },
+    {
+      "path": "/drills"
+    },
+    {
+      "path": "/footwork-king"
+    },
+    {
+      "path": "/video-links"
+    },
+    {
+      "path": "/documents"
+    },
+    {
+      "path": "/media-gallery"
+    },
+    {
+      "path": "/ai-coach"
+    },
+    {
+      "path": "/supabase"
+    },
+    {
+      "path": "/hudl"
+    },
+    {
+      "path": "/courses"
+    },
+    {
+      "path": "/injuries"
+    },
+    {
+      "path": "/hydration"
+    },
+    {
+      "path": "/anatomy"
+    },
+    {
+      "path": "/performance"
+    },
+    {
+      "path": "/forty-yard-analyzer"
+    },
+    {
+      "path": "/assessment"
+    },
+    {
+      "path": "/team-performance"
+    },
+    {
+      "path": "/profile"
+    },
+    {
+      "path": "/video-analysis"
+    },
+    {
+      "path": "/shoe-store"
+    },
+    {
+      "path": "/subscription"
+    },
+    {
+      "path": "/strength-conditioning"
+    },
+    {
+      "path": "/strength-conditioning/exercises"
+    },
+    {
+      "path": "/strength-conditioning/workouts"
+    },
+    {
+      "path": "/strength-conditioning/programs"
+    },
+    {
+      "path": "/admin"
+    },
+    {
+      "path": "/activity"
+    },
+    {
+      "path": "/payment-methods"
+    },
+    {
+      "path": "/camps"
+    },
+    {
+      "path": "/drill-guide"
+    },
+    {
+      "path": "/sports-desk"
+    },
+    {
+      "path": "/clip-gallery"
+    },
+    {
+      "path": "/platform-blueprint"
+    },
+    {
+      "path": "/style-template"
+    },
+    {
+      "path": "/roadmap"
+    },
+    {
+      "path": "/operations-architecture"
+    }
+  ]
+}

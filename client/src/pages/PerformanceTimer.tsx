@@ -19,6 +19,7 @@ import {
 import { trpc } from "@/lib/trpc";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { toast } from "sonner";
+import { Link } from "wouter";
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, ReferenceLine
 } from "recharts";
@@ -332,6 +333,10 @@ export default function PerformanceTimer() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <Link href="/forty-yard-analyzer" className="lg:col-span-3 flex min-h-12 flex-wrap items-center justify-between gap-2 rounded-xl border border-lime-400/25 bg-lime-400/5 px-4 py-3 text-sm text-lime-200 hover:bg-lime-400/10">
+          <span><strong>40-Yard Dash Analyzer</strong> — time your video frame by frame and compare split speeds.</span>
+          <span className="font-semibold">Open analyzer →</span>
+        </Link>
 
         {/* ── LEFT: Timer / Jump Entry ── */}
         <div className="lg:col-span-2 space-y-4">

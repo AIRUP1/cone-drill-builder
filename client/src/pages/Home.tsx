@@ -977,6 +977,7 @@ export default function Home() {
                   </div>
                   {([
                     { label: "Timer", icon: <Timer size={13} />, path: "/performance", color: "#fbbf24" },
+                    { label: "40-Yard Analyzer", icon: <Timer size={13} />, path: "/forty-yard-analyzer", color: "#aaff00" },
                     { label: "Assessment", icon: <Gauge size={13} />, path: "/assessment", color: "#aaff00" },
                     { label: "Team Performance", icon: <Users size={13} />, path: "/team-performance", color: "#a78bfa" },
                     { label: "Clip Gallery", icon: <Film size={13} />, path: "/clip-gallery", color: "#aaff00" },

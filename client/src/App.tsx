@@ -20,6 +20,7 @@ import PreventativeInjuries from "@/pages/PreventativeInjuries";
 import Hydration from "@/pages/Hydration";
 import AnatomyExplorer from "@/pages/AnatomyExplorer";
 import PerformanceTimer from "@/pages/PerformanceTimer";
+import FortyYardAnalyzer from "@/pages/FortyYardAnalyzer";
 import SportAssessment from "@/pages/SportAssessment";
 import TeamPerformance from "@/pages/TeamPerformance";
 import AthleteProfile from "@/pages/AthleteProfile";
@@ -61,6 +62,7 @@ function Router() {
       <Route path={"/hydration"} component={Hydration} />
       <Route path={"/anatomy"} component={AnatomyExplorer} />
       <Route path={"/performance"} component={PerformanceTimer} />
+      <Route path={"/forty-yard-analyzer"} component={FortyYardAnalyzer} />
       <Route path={"/assessment"} component={SportAssessment} />
       <Route path={"/team-performance"} component={TeamPerformance} />
       <Route path={"/profile"} component={AthleteProfile} />

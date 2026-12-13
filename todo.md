@@ -573,3 +573,18 @@
 - [x] Protect snapshot responses with no-store/no-index headers and shared-page no-referrer metadata.
 - [x] Apply additive MySQL/TiDB snapshot migration; preserve billing, subscriptions, and Manus OAuth.
 - [x] Verify real PDF/PNG downloads, mobile/desktop layouts, mocked snapshot UI flows; 916 tests pass, TypeScript clean, production build succeeds.
+
+## Uploaded 40-Yard Dash Analyzer — December 2026
+- [x] Restore the existing repository's managed dev command and verify preview/route manifest HTTP 200.
+- [x] Integrate the supplied analyzer at `/forty-yard-analyzer` in the existing dark/lime Cone Drill style.
+- [x] Add links from simulator Performance menu, Performance Timer, and Video Analysis.
+- [x] Keep local videos in the browser; reset state on file change, revoke object URLs, validate type/120 MB limit, and show playback errors.
+- [x] Add 1/5-frame stepping, optional yard marks, elapsed time, ft/s/mph averages, mark clearing/reset, and chronological validation.
+- [x] Add bounded/cancellable playback-fps estimation with settings restoration and truthful slow-motion/accuracy limits.
+- [x] Retain NFL historical reference values with primary sources and a qualifier for Stallworth's 2002 NFL-reported result.
+- [x] Preserve Manus OAuth, Stripe subscriptions/card-on-file, snapshot privacy, database schema, and the no-video-rendering direction.
+- [x] Add 82 timing, file-validation, lifecycle, and rendered-page tests; all 998 tests across 43 files pass.
+- [x] TypeScript clean, production build succeeds, whitespace checks clean; existing bundle-size warning remains.
+- [x] Verify a real existing local clip: 4.50 s marked span, optional longer intervals, invalid-order warning, reset, 1-frame step, and fps estimation restores position/mute/rate.
+- [x] Verify desktop and 390px phone layout with no horizontal page overflow. Preview's existing analytics script is blocked by its CSP; analyzer has no runtime error.
+- [ ] Production publication is not verified for this change: the migrated project currently has no build/deploy declaration or Dockerfile. Do not describe the new analyzer as live based on preview/checkpoint alone.
