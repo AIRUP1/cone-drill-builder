@@ -5,6 +5,9 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
+import { renderToString } from "react-dom/server";
+import { createElement } from "react";
+import { newsletterHtml } from "../../shared/athleteHubNewsletterHtml";
 
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
@@ -38,6 +41,10 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx"`,
         `src="/src/main.tsx?v=${nanoid()}"`
       );
+      if (url.split("?")[0].replace(/\/$/, "") === "/athletehub-newsletter") {
+        const { default: Newsletter } = await vite.ssrLoadModule("/src/pages/AthleteHubNewsletter.tsx");
+        template = newsletterHtml(template, renderToString(createElement(Newsletter)));
+      }
       const page = await vite.transformIndexHtml(url, template);
       res.status(200).set({ "Content-Type": "text/html" }).end(page);
     } catch (e) {
@@ -58,6 +65,9 @@ export function serveStatic(app: Express) {
     );
   }
 
+  app.get(["/athletehub-newsletter", "/athletehub-newsletter/"], (_req, res) => {
+    res.sendFile(path.resolve(distPath, "athletehub-newsletter", "index.html"));
+  });
   app.use(express.static(distPath));
 
   // fall through to index.html if the file doesn't exist

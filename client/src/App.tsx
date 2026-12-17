@@ -37,6 +37,7 @@ import PaymentMethods from "@/pages/PaymentMethods";
 import CampLocations from "@/pages/CampLocations";
 import DrillGuide from "@/pages/DrillGuide";
 import SportsDesk from "@/pages/SportsDesk";
+import AthleteHubNewsletter from "@/pages/AthleteHubNewsletter";
 import ClipGallery from "@/pages/ClipGallery";
 import PlatformArchitecture from "@/pages/PlatformArchitecture";
 import CinematicStyleTemplate from "@/pages/CinematicStyleTemplate";
@@ -79,6 +80,7 @@ function Router() {
       <Route path={"/camps"} component={CampLocations} />
       <Route path={"/drill-guide"} component={DrillGuide} />
       <Route path={"/sports-desk"} component={SportsDesk} />
+      <Route path={"/athletehub-newsletter"} component={AthleteHubNewsletter} />
       <Route path={"/clip-gallery"} component={ClipGallery} />
       <Route path={"/platform-blueprint"} component={PlatformArchitecture} />
       <Route path={"/style-template"} component={CinematicStyleTemplate} />

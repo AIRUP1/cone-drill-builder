@@ -587,4 +587,19 @@
 - [x] TypeScript clean, production build succeeds, whitespace checks clean; existing bundle-size warning remains.
 - [x] Verify a real existing local clip: 4.50 s marked span, optional longer intervals, invalid-order warning, reset, 1-frame step, and fps estimation restores position/mute/rate.
 - [x] Verify desktop and 390px phone layout with no horizontal page overflow. Preview's existing analytics script is blocked by its CSP; analyzer has no runtime error.
-- [ ] Production publication is not verified for this change: the migrated project currently has no build/deploy declaration or Dockerfile. Do not describe the new analyzer as live based on preview/checkpoint alone.
+- [x] Analyzer integration publication was subsequently confirmed for the prior saved version on conedrill.com and its connected domains. This historical result does not establish publication of later export/newsletter changes.
+
+## Performance report exports and AthleteHub newsletter — December 17, 2026
+
+- [x] Implement local-only PDF/CSV split reports with optional athlete, team, and notes; partial/complete snapshots, safe numeric eligibility, spreadsheet-safe CSV, vector PDF, and download cleanup.
+- [x] Verify real browser downloads for a partial CSV and a complete 4.50-second PDF using a local clip, without uploading athlete video.
+- [x] Create exactly two requested Nano Banana 2 campaign photos and use full-content optimized encodings in the interactive edition.
+- [x] Add `/athletehub-newsletter` and Sports Desk navigation, perspective interaction, feature tabs, chapter navigation, sharing, and browser-local profile checklist with reduced-motion support.
+- [x] Verify both images, feature tabs, checklist persistence/reset, reduced motion, and phone layout without horizontal overflow.
+- [x] Add visible clickable conedrill.com publisher links in the opening and footer of both the interactive edition and updated static companion; keep AthleteHub the featured promotion.
+- [x] Generate and visually verify the updated two-photo PDF companion, retaining AIR AGENTS LLC copyright and AthleteHub CTA.
+- [x] Add newsletter initial HTML and canonical/social metadata in development and production; fix test placement so the metadata regression actually runs.
+- [x] Complete the migrated deployment contract with a pinned-pnpm Dockerfile and unauthenticated `/_app/health` while preserving billing/authentication.
+- [x] Validate 181 affected tests across four files, TypeScript, production build, and whitespace checks; verify raw initial HTML contains the two new website links.
+- [ ] Editable Canva design remains unverified: originals and an earlier PDF were uploaded as files; AI layout creation failed for insufficient credits and the connector now needs reconnection. The updated PDF is a completed static companion, not a confirmed Canva design.
+- [ ] Confirm publication of this new export/newsletter edition after its saved checkpoint; do not infer live status from preview or the prior analyzer deployment.

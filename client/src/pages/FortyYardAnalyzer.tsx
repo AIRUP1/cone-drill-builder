@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { Link } from "wouter";
 import { ArrowLeft, Flag, Film, RotateCcw, ShieldCheck, Timer, Upload, Zap } from "lucide-react";
+import FortyYardReportControls from "@/components/FortyYardReportControls";
 import {
   analyzeFortyMarks, fmt, FPS_CHOICES, MARKS, MPH_PER_FPS, startPlaybackFpsEstimate,
   steppedTime, validateLocalVideo, type FortyMarks, type MarkKey,
@@ -186,6 +187,7 @@ export default function FortyYardAnalyzer() {
           </> : <p className="text-sm text-white/50">{result.errors.length ? "Correct the mark order before viewing results." : "Mark Start and Finish to get a time. Intermediate yard marks are optional."}</p>}
           {!!result.intervals.length && <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[400px] text-left text-sm"><caption className="mb-3 text-left text-xs text-white/50">Average speed between marked yard lines; missing marks create longer intervals.</caption><thead className="text-xs text-white/45"><tr><th scope="col" className="pb-2">Interval</th><th scope="col">Time</th><th scope="col">ft/s</th><th scope="col">mph</th></tr></thead><tbody>{result.intervals.map(interval => <tr key={interval.label} className="border-t border-white/10"><th scope="row" className="py-3 font-normal">{interval.label}</th><td className="font-mono">{fmt(interval.secs)} s</td><td className="font-mono text-[#aaff00]">{fmt(interval.feetPerSecond, 1)}</td><td className="font-mono">{fmt(interval.mph, 1)}</td></tr>)}</tbody></table></div>}
           {result.fastest && <p className="mt-3 text-sm text-white/60">Fastest marked interval average: {fmt(result.fastest.feetPerSecond, 1)} ft/s over {result.fastest.label}. This is not instantaneous peak speed.</p>}
+          <FortyYardReportControls marks={marks} fps={fps} fileName={fileName} enabled={ready && !detecting} />
         </section>
 
         <section aria-label="NFL combine references" className="rounded-2xl border border-white/10 bg-[#101821] p-4 sm:p-5">

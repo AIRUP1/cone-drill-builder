@@ -38,6 +38,7 @@ async function startServer() {
   app.set("trust proxy", 1);
   app.use(securityHeaders);
   app.use("/api", createApiRateLimitMiddleware());
+  app.get("/_app/health", (_req, res) => res.status(200).json({ status: "ok", app: "Cone Drill Builder" }));
 
   // Stripe webhook must receive raw body BEFORE json middleware
   app.post("/api/stripe/webhook", express.raw({ type: "application/json" }), handleStripeWebhook);

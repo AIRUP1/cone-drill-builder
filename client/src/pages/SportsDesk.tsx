@@ -110,6 +110,10 @@ export default function SportsDesk() {
       </section>
 
       <div className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6">
+        <Link href="/athletehub-newsletter" className="group flex flex-wrap items-center justify-between gap-6 border border-[#aaff00]/30 bg-gradient-to-r from-[#aaff00]/10 to-transparent p-6 sm:p-8">
+          <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#aaff00]">The Next Rep / AthleteHub Spotlight</p><h2 className="mt-2 text-4xl font-black uppercase leading-none" style={{ fontFamily: "Barlow Condensed, sans-serif" }}>Your game. Your story. Your next move.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/60">Explore a cinematic, interactive AthleteHub promotional edition with two original Nano Banana 2 visuals and a profile-preparation checklist.</p></div>
+          <span className="flex min-h-11 items-center gap-3 text-xs font-bold uppercase tracking-wider text-[#aaff00]">Open newsletter <ArrowUpRight size={18} /></span>
+        </Link>
         {liveBrief.isLoading ? <div className="flex min-h-72 items-center justify-center"><Loader2 className="animate-spin text-[#aaff00]" size={30} /></div> : SECTIONS.map((section) => {
           const stories = sectionStories.get(section.id) ?? [];
           return <section key={section.id} className="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.025]">
